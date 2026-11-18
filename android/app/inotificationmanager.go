@@ -11784,11 +11784,14 @@ func (s *NotificationManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_adjustments = make([]serviceNotification.Adjustment, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_adjustments[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_adjustments[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -12330,11 +12333,14 @@ func (s *NotificationManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_conditions = make([]serviceNotification.Condition, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_conditions[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_conditions[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}

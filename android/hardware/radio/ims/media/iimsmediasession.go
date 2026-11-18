@@ -468,11 +468,14 @@ func (s *ImsMediaSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_extensions = make([]RtpHeaderExtension, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_extensions[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}

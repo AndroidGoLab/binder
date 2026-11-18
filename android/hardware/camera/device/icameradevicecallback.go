@@ -355,11 +355,14 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_msgs = make([]NotifyMsg, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_msgs[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_msgs[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -385,11 +388,14 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_results = make([]CaptureResult, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_results[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -415,11 +421,14 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_bufReqs = make([]BufferRequest, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_bufReqs[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_bufReqs[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -458,11 +467,14 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_buffers = make([]StreamBuffer, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_buffers[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}

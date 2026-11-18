@@ -245,11 +245,14 @@ func (s *SpellCheckerSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_textInfos = make([]viewTextservice.TextInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_textInfos[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_textInfos[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -277,11 +280,14 @@ func (s *SpellCheckerSessionStub) OnTransaction(
 			if _count >= 0 {
 				_arg_textInfos = make([]viewTextservice.TextInfo, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_textInfos[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_textInfos[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}

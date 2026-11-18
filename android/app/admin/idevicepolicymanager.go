@@ -27843,11 +27843,14 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_preferentialNetworkServiceConfigs = make([]PreferentialNetworkServiceConfig, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_preferentialNetworkServiceConfigs[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_preferentialNetworkServiceConfigs[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -32723,11 +32726,14 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_drawables = make([]DevicePolicyDrawableResource, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_drawables[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_drawables[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -32829,11 +32835,14 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			if _count >= 0 {
 				_arg_strings = make([]DevicePolicyStringResource, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_strings[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_strings[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}

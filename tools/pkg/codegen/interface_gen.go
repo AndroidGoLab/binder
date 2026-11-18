@@ -778,13 +778,8 @@ func writeStubReadArrayParam(
 
 		switch {
 		case strings.Contains(elemInfo.ReadExpr, ".UnmarshalParcel"):
-			// Parcelable element: read null indicator, then unmarshal.
-			f.P("\t\t\t\t\tif _, _err = _data.ReadInt32(); _err != nil {")
-			f.P("\t\t\t\t\t\treturn nil, _err")
-			f.P("\t\t\t\t\t}")
-			f.P("\t\t\t\t\tif _err = %s[_i].UnmarshalParcel(_data); _err != nil {", varName)
-			f.P("\t\t\t\t\t\treturn nil, _err")
-			f.P("\t\t\t\t\t}")
+			// Java writeTypedArray/writeTypedList write zero and no body for a null element.
+			emitReadTypedElement(f, "\t\t\t\t\t", "_data", varName+"[_i]", "nil, ")
 		case elemInfo.IsInterface:
 			proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 			f.P("\t\t\t\t\t_binder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})")
@@ -817,6 +812,27 @@ func writeStubReadArrayParam(
 
 	f.P("\t\t\t}")
 	f.P("\t\t}")
+}
+
+// emitReadTypedElement reads a Java typed-object marker and decodes only a present body.
+//
+// Example: a null array member leaves its destination index at zero value.
+func emitReadTypedElement(
+	f *GoFile,
+	indent string,
+	parcelVar string,
+	element string,
+	errorPrefix string,
+) {
+	f.P("%s_nonNull, _err := %s.ReadInt32()", indent, parcelVar)
+	f.P("%sif _err != nil {", indent)
+	f.P("%s\treturn %s_err", indent, errorPrefix)
+	f.P("%s}", indent)
+	f.P("%sif _nonNull != 0 {", indent)
+	f.P("%s\tif _err = %s.UnmarshalParcel(%s); _err != nil {", indent, element, parcelVar)
+	f.P("%s\t\treturn %s_err", indent, errorPrefix)
+	f.P("%s\t}", indent)
+	f.P("%s}", indent)
 }
 
 // writeStubReadMapParam generates code to read a Map parameter from the
@@ -1916,15 +1932,7 @@ func readArrayFromReply(
 	case strings.Contains(elemReadExpr, ".UnmarshalParcel"):
 		// Parcel.writeTypedObject writes a presence marker followed directly
 		// by the parcelable, without a list-specific size envelope.
-		f.P("\t\t\t_nonNull, _err := _reply.ReadInt32()")
-		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\treturn _result, _err")
-		f.P("\t\t\t}")
-		f.P("\t\t\tif _nonNull != 0 {")
-		f.P("\t\t\t\tif _err = _result[_i].UnmarshalParcel(_reply); _err != nil {")
-		f.P("\t\t\t\t\treturn _result, _err")
-		f.P("\t\t\t\t}")
-		f.P("\t\t\t}")
+		emitReadTypedElement(f, "\t\t\t", "_reply", "_result[_i]", "_result, ")
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")

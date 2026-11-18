@@ -1391,11 +1391,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_remoteA2dpCapabilities = make([]A2dpRemoteCapabilities, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_remoteA2dpCapabilities[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_remoteA2dpCapabilities[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1462,11 +1465,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_remoteSinkAudioCapabilities = make([]IBluetoothAudioProviderLeAudioDeviceCapabilities, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_remoteSinkAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_remoteSinkAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1483,11 +1489,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_remoteSourceAudioCapabilities = make([]IBluetoothAudioProviderLeAudioDeviceCapabilities, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_remoteSourceAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_remoteSourceAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1504,11 +1513,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_requirements = make([]IBluetoothAudioProviderLeAudioConfigurationRequirement, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_requirements[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_requirements[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1622,11 +1634,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_metadata = make([]MetadataLtv, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_metadata[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_metadata[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1665,11 +1680,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_metadata = make([]MetadataLtv, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_metadata[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_metadata[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1695,11 +1713,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_remoteSinkAudioCapabilities = make([]IBluetoothAudioProviderLeAudioDeviceCapabilities, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_remoteSinkAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_remoteSinkAudioCapabilities[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
@@ -1753,11 +1774,14 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			if _count >= 0 {
 				_arg_streamMap = make([]LeAudioBroadcastConfigurationBroadcastStreamMap, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					if _, _err = _data.ReadInt32(); _err != nil {
+					_nonNull, _err := _data.ReadInt32()
+					if _err != nil {
 						return nil, _err
 					}
-					if _err = _arg_streamMap[_i].UnmarshalParcel(_data); _err != nil {
-						return nil, _err
+					if _nonNull != 0 {
+						if _err = _arg_streamMap[_i].UnmarshalParcel(_data); _err != nil {
+							return nil, _err
+						}
 					}
 				}
 			}
