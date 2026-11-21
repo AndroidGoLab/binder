@@ -110,6 +110,67 @@ func TestSnapshotRejectsEscapingSymlink(t *testing.T) {
 	require.Error(t, snapshot(root, filepath.Join(t.TempDir(), "snapshot")))
 }
 
+// TestSnapshotCopiesContainedDanglingSymlinks preserves pinned corpus links.
+//
+// Example: a missing AOSP header stays missing in the isolated snapshot.
+func TestSnapshotCopiesContainedDanglingSymlinks(t *testing.T) {
+	t.Parallel()
+	root := t.TempDir()
+	dst := filepath.Join(t.TempDir(), "snapshot")
+	links := map[string]string{
+		"tools/pkg/3rdparty/frameworks-base/native/android/include/android/multinetwork.h": "../../../../../native/include/android/multinetwork.h",
+		"tools/pkg/3rdparty/frameworks-native/include/private/binder":                      "../../libs/binder/include/private/binder",
+		"tools/pkg/3rdparty/system-vold/.clang-format":                                     "../../build/soong/scripts/system-clang-format",
+	}
+	for path, target := range links {
+		link := filepath.Join(root, path)
+		require.NoError(t, os.MkdirAll(filepath.Dir(link), 0o755))
+		require.NoError(t, os.Symlink(target, link))
+	}
+	require.NoError(t, snapshot(root, dst))
+	for path, target := range links {
+		link := filepath.Join(dst, path)
+		copied, err := os.Readlink(link)
+		require.NoError(t, err)
+		assert.Equal(t, target, copied)
+		_, err = os.Stat(link)
+		assert.ErrorIs(t, err, os.ErrNotExist)
+	}
+}
+
+// TestSnapshotRejectsUncontainedSymlinks checks the snapshot isolation boundary.
+//
+// Example: a missing absolute target is rejected rather than copied.
+func TestSnapshotRejectsUncontainedSymlinks(t *testing.T) {
+	t.Parallel()
+	for _, name := range []string{"above-root", "ascent-after-link", "missing-absolute", "existing-outside"} {
+		t.Run(name,
+			// Exercise each invalid target in an otherwise isolated checkout.
+			func(t *testing.T) {
+				t.Parallel()
+				parent := t.TempDir()
+				root := filepath.Join(parent, "checkout")
+				dir := filepath.Join(root, "inputs")
+				require.NoError(t, os.MkdirAll(dir, 0o755))
+				var target string
+				switch name {
+				case "above-root":
+					target = "../../Missing.aidl"
+				case "ascent-after-link":
+					require.NoError(t, os.Symlink("missing-dir", filepath.Join(dir, "via")))
+					target = "via/../Missing.aidl"
+				case "missing-absolute":
+					target = filepath.Join(parent, "Missing.aidl")
+				case "existing-outside":
+					require.NoError(t, os.WriteFile(filepath.Join(parent, "External.aidl"), []byte("parcelable External;"), 0o644))
+					target = "../../External.aidl"
+				}
+				require.NoError(t, os.Symlink(target, filepath.Join(dir, "Input.aidl")))
+				require.Error(t, snapshot(root, filepath.Join(parent, "snapshot")))
+			})
+	}
+}
+
 // TestCleanOwnedPreservesHandwrittenNeighbors exercises generated-only cleanup.
 //
 // Example: a generated spec is removed while its overlay remains.

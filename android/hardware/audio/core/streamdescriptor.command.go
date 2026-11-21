@@ -189,6 +189,9 @@ func (u *StreamDescriptorCommand) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	if int32(StreamDescriptorCommandTag(_tagRaw)) != _tagRaw {
+		return fmt.Errorf("unknown union tag %d for StreamDescriptorCommand", _tagRaw)
+	}
 	u.Tag = StreamDescriptorCommandTag(_tagRaw)
 
 	switch u.Tag {

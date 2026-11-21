@@ -135,6 +135,9 @@ func (u *ChannelMessageChannelMessageContents) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	if int32(ChannelMessageChannelMessageContentsTag(_tagRaw)) != _tagRaw {
+		return fmt.Errorf("unknown union tag %d for ChannelMessageChannelMessageContents", _tagRaw)
+	}
 	u.Tag = ChannelMessageChannelMessageContentsTag(_tagRaw)
 
 	switch u.Tag {

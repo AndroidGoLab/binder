@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	netTypes "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Intent struct {
 	ExtendedFlags   int32
 	Package         string
 	ContentUserHint int32
+	Uri             netTypes.Uri
 	ComponentName   ComponentName
 	Selector        *Intent
 	ClipData        *ClipData
@@ -28,6 +30,9 @@ func (s *Intent) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Action)
+	if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
 	p.WriteString(s.Type)
 	p.WriteString(s.Identifier)
 	p.WriteInt32(s.Flags)
@@ -73,6 +78,9 @@ func (s *Intent) UnmarshalParcel(
 	var _err error
 	s.Action, _err = p.ReadString()
 	if _err != nil {
+		return _err
+	}
+	if _err := s.Uri.UnmarshalParcel(p); _err != nil {
 		return _err
 	}
 	s.Type, _err = p.ReadString()

@@ -77,6 +77,9 @@ func (u *AdditionalInfoAdditionalInfoPayload) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	if int32(AdditionalInfoAdditionalInfoPayloadTag(_tagRaw)) != _tagRaw {
+		return fmt.Errorf("unknown union tag %d for AdditionalInfoAdditionalInfoPayload", _tagRaw)
+	}
 	u.Tag = AdditionalInfoAdditionalInfoPayloadTag(_tagRaw)
 
 	switch u.Tag {

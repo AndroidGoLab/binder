@@ -2,7 +2,9 @@ package types
 
 import (
 	"context"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
+	netTypes "github.com/AndroidGoLab/binder/android/net/types"
 	widgetTypes "github.com/AndroidGoLab/binder/android/widget/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -40,10 +42,12 @@ type Notification struct {
 	TickerView                            *widgetTypes.RemoteViews
 	ContentView                           *widgetTypes.RemoteViews
 	LargeIcon                             *drawable.Icon
+	Sound                                 *netTypes.Uri
 	FullScreenIntent                      *PendingIntent
 	BigContentView                        *widgetTypes.RemoteViews
 	HeadsUpContentView                    *widgetTypes.RemoteViews
 	PublicVersion                         *Notification
+	LocusId                               *contentTypes.LocusId
 	SettingsText                          *string
 }
 
@@ -111,6 +115,14 @@ func (s *Notification) MarshalParcel(
 	}
 	p.WriteInt32(s.Defaults)
 	p.WriteInt32(s.Flags)
+	if s.Sound != nil {
+		p.WriteInt32(1)
+		if _err := s.Sound.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
 	p.WriteInt32(s.AudioStreamType)
 	p.WriteInt32(-1) // null AudioAttributes
 	p.WriteInt32(-1) // null Vibrate
@@ -168,6 +180,14 @@ func (s *Notification) MarshalParcel(
 	if s.ShortcutId != "" {
 		p.WriteInt32(1)
 		p.WriteString(s.ShortcutId)
+	} else {
+		p.WriteInt32(0)
+	}
+	if s.LocusId != nil {
+		p.WriteInt32(1)
+		if _err := s.LocusId.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
 	} else {
 		p.WriteInt32(0)
 	}
@@ -288,6 +308,18 @@ func (s *Notification) UnmarshalParcel(
 	s.Flags, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
+	}
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.Sound = &netTypes.Uri{}
+			if _err = s.Sound.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		}
 	}
 	s.AudioStreamType, _err = p.ReadInt32()
 	if _err != nil {

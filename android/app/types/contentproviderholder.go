@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	pmTypes "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,6 +11,7 @@ import (
 type ContentProviderHolder struct {
 	NoReleaseNeeded bool
 	Local           bool
+	Info            pmTypes.ProviderInfo
 }
 
 var _ parcel.Parcelable = (*ContentProviderHolder)(nil)
@@ -18,6 +20,9 @@ func (s *ContentProviderHolder) MarshalParcel(
 	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
+	if _err := s.Info.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
 	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
 		return _err
 	}
@@ -33,6 +38,9 @@ func (s *ContentProviderHolder) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	var _err error
+	if _err := s.Info.UnmarshalParcel(p); _err != nil {
+		return _err
+	}
 	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}

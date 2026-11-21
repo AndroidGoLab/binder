@@ -39,7 +39,8 @@ func GenerateUnion(
 	// provides the tag type and constants, so the union must use
 	// the named enum type instead of int32 and skip inline constants.
 	tagGoType := "int32"
-	hasTagEnum := lookupTagEnum(qualifiedName, opts)
+	tagBacking := lookupTagEnum(qualifiedName, opts)
+	hasTagEnum := tagBacking != ""
 	if hasTagEnum {
 		tagGoType = structName + "Tag"
 	}
@@ -100,7 +101,7 @@ func GenerateUnion(
 	writeUnionMarshalParcel(f, structName, decl.Fields, opts, typeRef, recFields, hasTagEnum)
 
 	// UnmarshalParcel method.
-	writeUnionUnmarshalParcel(f, structName, decl.Fields, opts, typeRef, recFields, hasTagEnum)
+	writeUnionUnmarshalParcel(f, structName, decl.Fields, opts, typeRef, recFields, tagBacking)
 
 	return f.Bytes()
 }
@@ -249,7 +250,7 @@ func writeUnionUnmarshalParcel(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	recFields *recursiveFieldSet,
-	hasTagEnum bool,
+	tagBacking string,
 ) {
 	tagGoType := structName + "Tag"
 	f.P("func (u *%s) UnmarshalParcel(", structName)
@@ -259,12 +260,17 @@ func writeUnionUnmarshalParcel(
 	// They read only: [tag: int32][variant data].
 	f.P("\tvar _err error")
 	f.P("")
-	if hasTagEnum {
+	if tagBacking != "" {
 		// Read int32 from the wire and convert to the named Tag type.
 		f.P("\t_tagRaw, _err := p.ReadInt32()")
 		f.P("\tif _err != nil {")
 		f.P("\t\treturn _err")
 		f.P("\t}")
+		if tagBacking == "byte" || tagBacking == "int8" {
+			f.P("\tif int32(%s(_tagRaw)) != _tagRaw {", tagGoType)
+			f.P("\t\treturn fmt.Errorf(\"unknown union tag %%d for %s\", _tagRaw)", structName)
+			f.P("\t}")
+		}
 		f.P("\tu.Tag = %s(_tagRaw)", tagGoType)
 	} else {
 		f.P("\tu.Tag, _err = p.ReadInt32()")
@@ -410,15 +416,18 @@ func isUnmarshalParcelRead(readExpr string) bool {
 func lookupTagEnum(
 	unionQualifiedName string,
 	opts GenOptions,
-) bool {
+) string {
 	if opts.Registry == nil {
-		return false
+		return ""
 	}
 	tagQN := unionQualifiedName + ".Tag"
 	def, ok := opts.Registry.Lookup(tagQN)
 	if !ok {
-		return false
+		return ""
 	}
-	_, isEnum := def.(*parser.EnumDecl)
-	return isEnum
+	enum, ok := def.(*parser.EnumDecl)
+	if !ok {
+		return ""
+	}
+	return enumBackingGoType(enum)
 }

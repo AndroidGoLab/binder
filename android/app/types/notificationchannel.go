@@ -2,6 +2,8 @@ package types
 
 import (
 	"context"
+	netTypes "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,6 +29,8 @@ type NotificationChannel struct {
 	ImportantConvo             bool
 	DeletedTime                int64
 	ImportanceLockedDefaultApp bool
+	Sound                      netTypes.Uri
+	VibrationEffect            *osTypes.VibrationEffect
 }
 
 var _ parcel.Parcelable = (*NotificationChannel)(nil)
@@ -45,8 +49,19 @@ func (s *NotificationChannel) MarshalParcel(
 	p.WriteBool(s.BypassDnd)
 	p.WriteInt32(s.LockscreenVisibility)
 	p.WriteInt32(0) // placeholder (byte)1
+	if _err := s.Sound.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.Lights)
 	p.WriteInt32(-1) // null VibrationPattern
+	if s.VibrationEffect != nil {
+		p.WriteInt32(1)
+		if _err := s.VibrationEffect.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
 	p.WriteInt32(s.UserLockedFields)
 	p.WriteBool(s.UserVisibleTaskShown)
 	p.WriteBool(s.VibrationEnabled)
@@ -123,6 +138,9 @@ func (s *NotificationChannel) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)1
 		return _err
 	}
+	if _err := s.Sound.UnmarshalParcel(p); _err != nil {
+		return _err
+	}
 	s.Lights, _err = p.ReadBool()
 	if _err != nil {
 		return _err
@@ -134,6 +152,18 @@ func (s *NotificationChannel) UnmarshalParcel(
 		}
 		if _arrLen > 0 {
 			p.SetPosition(p.Position() + int(_arrLen)*8)
+		}
+	}
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.VibrationEffect = &osTypes.VibrationEffect{}
+			if _err = s.VibrationEffect.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
 		}
 	}
 	s.UserLockedFields, _err = p.ReadInt32()

@@ -3,8 +3,13 @@ package codegen
 import (
 	"errors"
 	"fmt"
+	"go/ast"
+	goparser "go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
@@ -168,6 +173,7 @@ func (g *Generator) GenerateAll() (_err error) {
 	}
 
 	var errs []error
+	splitImports := &ImportGraph{Edges: make(map[string]map[string]bool)}
 	for qualifiedName, def := range allDefs {
 		if skippedDefs[qualifiedName] {
 			continue
@@ -193,6 +199,9 @@ func (g *Generator) GenerateAll() (_err error) {
 
 		if src == nil {
 			continue
+		}
+		if err := recordSplitImports(splitImports, pkg, src); err != nil {
+			return err
 		}
 
 		outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(pkg))
@@ -232,9 +241,12 @@ func (g *Generator) GenerateAll() (_err error) {
 			outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(typesPkg))
 			fileName := strings.ToLower(goTypeName) + ".go"
 
-			src := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback)
-			if src == nil {
-				continue
+			src, err := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback)
+			if err != nil {
+				return fmt.Errorf("generating cycle copy %s: %w", qualifiedName, err)
+			}
+			if err := recordSplitImports(splitImports, typesPkg, src); err != nil {
+				return err
 			}
 
 			generatedFiles[filepath.Join(outDir, fileName)] = true
@@ -251,6 +263,25 @@ func (g *Generator) GenerateAll() (_err error) {
 
 		if !newTypes {
 			break
+		}
+	}
+	// The first pass establishes actual package edges without optional Java redirects.
+	// Re-emit in stable order so each accepted redirect is visible to the next one.
+	copies := g.expandCycleTypes(registry)
+	names := make([]string, 0, len(copies))
+	for name := range copies {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		typesPkg := copies[name]
+		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports)
+		if err != nil {
+			return fmt.Errorf("generating cycle copy %s: %w", name, err)
+		}
+		def, _ := registry.Lookup(name)
+		if err := writeOutputFile(filepath.Join(g.OutputDir, AIDLToGoPackage(typesPkg)), strings.ToLower(AIDLToGoName(def.GetName()))+".go", src); err != nil {
+			return fmt.Errorf("writing cycle copy %s: %w", name, err)
 		}
 	}
 
@@ -412,17 +443,18 @@ func (g *Generator) generateCycleTypeSource(
 	registry *resolver.TypeRegistry,
 	importGraph *ImportGraph,
 	cycleTypeCallback func(string, string),
-) []byte {
+	projected ...*ImportGraph,
+) ([]byte, error) {
 	def, ok := registry.Lookup(qualifiedName)
 	if !ok {
-		return nil
+		return nil, fmt.Errorf("missing canonical declaration %s for %s", qualifiedName, typesPkg)
 	}
 
 	goPackage := "types"
-	origPkg, _ := definitionParts(registry, qualifiedName, def)
+	origPkg, typeName := definitionParts(registry, qualifiedName, def)
 
 	if iface, isIface := def.(*parser.InterfaceDecl); isIface && !splitInterfaceHasStableSignature(iface, origPkg, registry, importGraph) {
-		return generateCycleInterfaceDefinition(iface, goPackage)
+		return generateCycleInterfaceDefinition(iface, goPackage), nil
 	}
 
 	// Use the ORIGINAL package as CurrentPkg so that co-package type
@@ -433,17 +465,104 @@ func (g *Generator) generateCycleTypeSource(
 	// sub-package is a node. Use a "strict" graph that treats all
 	// intra-SCC edges as cycle-causing.
 	strictGraph := importGraph.StrictForSCC(origPkg)
+	if len(projected) != 0 {
+		copy := *strictGraph
+		strictGraph = &copy
+		strictGraph.SplitImports = projected[0]
+		strictGraph.SplitSource = AIDLToGoPackage(typesPkg)
+		strictGraph.SplitTargets = g.CycleTypes
+	}
 	src, err := g.generateDefinition(def, goPackage, qualifiedName,
 		WithCurrentPkg(origPkg),
 		WithRegistry(registry),
 		WithImportGraph(strictGraph),
 		WithCycleTypeCallback(cycleTypeCallback),
 	)
-	if err != nil || src == nil {
-		goTypeName := AIDLToGoName(def.GetName())
-		return generateEmptyCycleType(goPackage, goTypeName)
+	if err == nil && len(projected) != 0 {
+		if decl, ok := def.(*parser.ParcelableDecl); ok {
+			err = checkSplitJavaFields(src, qualifiedName, AIDLToGoName(typeName), decl)
+			if err == nil {
+				canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph))
+				if canonicalErr != nil {
+					return nil, canonicalErr
+				}
+				blocked := make(map[string]string)
+				for _, field := range decl.JavaWireFormat {
+					name := AIDLToGoName(field.Name)
+					guard := field.GoType + " " + AIDLToGoName(typeName) + "." + name
+					if field.GoType != "" && strings.Contains(string(src), strconv.Quote(guard+": %w")) &&
+						!strings.Contains(string(canonical), strconv.Quote(guard+": %w")) {
+						blocked[name] = guard
+					}
+				}
+				err = verifyCycleParity(canonical, src, blocked)
+			}
+		}
 	}
-	return src
+	return src, err
+}
+
+// checkSplitJavaFields rejects a copied delegate dropped without a codec error.
+//
+// Example: a blocked URI field must produce ErrIncompleteCodec, not shift later fields.
+func checkSplitJavaFields(src []byte, qualifiedName, goName string, decl *parser.ParcelableDecl) error {
+	if len(decl.Fields) != 0 {
+		return nil
+	}
+	file, err := goparser.ParseFile(token.NewFileSet(), qualifiedName, src, 0)
+	if err != nil {
+		return err
+	}
+	fields := make(map[string]bool)
+	for _, node := range file.Decls {
+		gen, ok := node.(*ast.GenDecl)
+		if !ok || gen.Tok != token.TYPE {
+			continue
+		}
+		for _, spec := range gen.Specs {
+			if st, ok := spec.(*ast.TypeSpec).Type.(*ast.StructType); ok {
+				for _, field := range st.Fields.List {
+					for _, name := range field.Names {
+						fields[name.Name] = true
+					}
+				}
+			}
+		}
+	}
+	for _, field := range decl.JavaWireFormat {
+		if field.GoType == "" || (field.WriteMethod != "delegate" && field.WriteMethod != "typed_object") {
+			continue
+		}
+		name := AIDLToGoName(field.Name)
+		if !fields[name] && !strings.Contains(string(src), strconv.Quote(field.GoType+" "+goName+"."+name+": %w")) {
+			return fmt.Errorf("cycle copy %s omitted Java wire field %s", qualifiedName, name)
+		}
+	}
+	return nil
+}
+
+// recordSplitImports records imports from the conservative emission pass.
+//
+// Example: a leaf type in app/types still inherits that package's other imports.
+func recordSplitImports(graph *ImportGraph, pkg string, src []byte) error {
+	file, err := goparser.ParseFile(token.NewFileSet(), pkg, src, goparser.ImportsOnly)
+	if err != nil {
+		return fmt.Errorf("parsing imports of %s: %w", pkg, err)
+	}
+	from := AIDLToGoPackage(pkg)
+	if graph.Edges[from] == nil {
+		graph.Edges[from] = make(map[string]bool)
+	}
+	for _, spec := range file.Imports {
+		path, err := strconv.Unquote(spec.Path.Value)
+		if err != nil {
+			return err
+		}
+		if target, ok := strings.CutPrefix(path, goModulePath+"/"); ok {
+			graph.Edges[from][target] = true
+		}
+	}
+	return nil
 }
 
 // splitInterfaceHasStableSignature checks whether an owner and split proxy
@@ -503,38 +622,6 @@ func deriveInterfaceName(aidlName string) string {
 	return AIDLToGoName(aidlName)
 }
 
-// generateEmptyCycleType generates a minimal Go source file for an empty
-// parcelable type.
-func generateEmptyCycleType(goPkg, goTypeName string) []byte {
-	f := NewGoFile(goPkg)
-	f.AddImport("context", "")
-	f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
-
-	f.P("// Code generated by aidlgen. DO NOT EDIT.")
-	f.P("")
-	f.P("type %s struct{}", goTypeName)
-	f.P("")
-	f.P("var _ parcel.Parcelable = (*%s)(nil)", goTypeName)
-	f.P("")
-	f.P("func (s *%s) MarshalParcel(ctx context.Context, p *parcel.Parcel) error {", goTypeName)
-	f.P("	_headerPos := parcel.WriteParcelableHeader(p)")
-	f.P("	parcel.WriteParcelableFooter(p, _headerPos)")
-	f.P("	return nil")
-	f.P("}")
-	f.P("")
-	f.P("func (s *%s) UnmarshalParcel(p *parcel.Parcel) error {", goTypeName)
-	f.P("	_endPos, _err := parcel.ReadParcelableHeader(p)")
-	f.P("	if _err != nil { return _err }")
-	f.P("	parcel.SkipToParcelableEnd(p, _endPos)")
-	f.P("	return nil")
-	f.P("}")
-
-	src, err := f.Bytes()
-	if err != nil {
-		return nil
-	}
-	return src
-}
 
 // detectGoNameCollisions finds definitions that would produce the same Go
 // type name within the same Go package. When a collision is detected, the

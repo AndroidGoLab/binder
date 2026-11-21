@@ -29,6 +29,10 @@ type ImportGraph struct {
 	// generating types sub-package code. In strict mode, ALL intra-SCC
 	// edges are treated as cycle-causing.
 	Strict bool
+	// SplitImports holds the projected Go package edges during copy emission.
+	SplitImports *ImportGraph
+	SplitSource string
+	SplitTargets map[string]string
 }
 
 // BuildImportGraph scans all definitions in the registry and builds a

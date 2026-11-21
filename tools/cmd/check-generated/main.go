@@ -346,22 +346,7 @@ func (w *snapshotWalker) visit(
 		return os.MkdirAll(target, info.Mode().Perm())
 	}
 	if info.Mode()&os.ModeSymlink != 0 {
-		resolved, err := filepath.EvalSymlinks(path)
-		if err != nil {
-			return fmt.Errorf("resolving %s: %w", rel, err)
-		}
-		inside, err := filepath.Rel(w.root, resolved)
-		if err != nil || inside == ".." || strings.HasPrefix(inside, ".."+string(filepath.Separator)) {
-			return fmt.Errorf("symlink %s escapes checkout", rel)
-		}
-		link, err := os.Readlink(path)
-		if err != nil {
-			return err
-		}
-		if filepath.IsAbs(link) {
-			return fmt.Errorf("absolute symlink %s cannot be isolated", rel)
-		}
-		return os.Symlink(link, target)
+		return w.copySymlink(path, rel, target)
 	}
 	if !info.Mode().IsRegular() {
 		return fmt.Errorf("unsupported input %s (%s)", rel, info.Mode())
@@ -376,6 +361,61 @@ func (w *snapshotWalker) visit(
 		}
 	}
 	return copyFile(path, target, info.Mode().Perm())
+}
+
+// copySymlink preserves relative links that cannot leave the checkout.
+//
+// Example: an upstream symlink to a missing in-tree header stays dangling.
+func (w *snapshotWalker) copySymlink(
+	path string,
+	rel string,
+	target string,
+) error {
+	link, err := os.Readlink(path)
+	if err != nil {
+		return err
+	}
+	if filepath.IsAbs(link) {
+		return fmt.Errorf("absolute symlink %s cannot be isolated", rel)
+	}
+	resolved, err := filepath.EvalSymlinks(path)
+	switch {
+	case err == nil:
+		inside, relErr := filepath.Rel(w.root, resolved)
+		if relErr != nil || inside == ".." || strings.HasPrefix(inside, ".."+string(filepath.Separator)) {
+			return fmt.Errorf("symlink %s escapes checkout", rel)
+		}
+	case errors.Is(err, fs.ErrNotExist) && danglingTargetContained(rel, link):
+		// Preserve absence rather than silently omitting a possible input.
+	default:
+		return fmt.Errorf("resolving %s: %w", rel, err)
+	}
+	return os.Symlink(link, target)
+}
+
+// danglingTargetContained checks a relative link without cleaning its components.
+//
+// Example: "../missing/header.h" can be contained, but "via/../header.h"
+// cannot be proven contained because "via" could itself be a link.
+func danglingTargetContained(
+	rel string,
+	link string,
+) bool {
+	depth := strings.Count(rel, string(filepath.Separator))
+	descending := false
+	for part := range strings.SplitSeq(link, string(filepath.Separator)) {
+		switch part {
+		case "", ".":
+		case "..":
+			if descending || depth == 0 {
+				return false
+			}
+			depth--
+		default:
+			descending = true
+		}
+	}
+	return true
 }
 
 // isELF identifies root build artifacts without excluding source files.

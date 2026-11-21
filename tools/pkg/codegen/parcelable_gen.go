@@ -1084,6 +1084,8 @@ func writeJavaWireMarshalParcel(
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
+				f.AddImport("fmt", "")
+				f.P("\tif _err := fmt.Errorf(%q, parcel.ErrIncompleteCodec); _err != nil { return _err }", wf.GoType+" "+structName+"."+AIDLToGoName(wf.Name)+": %w")
 				continue
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -1121,8 +1123,8 @@ func writeJavaWireMarshalParcel(
 		if wf.WriteMethod == "typed_object" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
-				// Unbreakable cycle — write null marker.
-				f.P("\tp.WriteInt32(0) // opaque: cycle prevents typed marshal")
+				f.AddImport("fmt", "")
+				f.P("\tif _err := fmt.Errorf(%q, parcel.ErrIncompleteCodec); _err != nil { return _err }", wf.GoType+" "+structName+"."+AIDLToGoName(wf.Name)+": %w")
 				continue
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -1345,6 +1347,8 @@ fieldLoop:
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
+				f.AddImport("fmt", "")
+				f.P("\tif _err := fmt.Errorf(%q, parcel.ErrIncompleteCodec); _err != nil { return _err }", wf.GoType+" "+structName+"."+AIDLToGoName(wf.Name)+": %w")
 				continue
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -1388,14 +1392,7 @@ fieldLoop:
 		if wf.WriteMethod == "typed_object" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
-				// Unbreakable cycle — skip as opaque (null marker already consumed).
-				f.P("\t{")
-				f.P("\t\t_flag, _err := p.ReadInt32()")
-				f.P("\t\tif _err != nil {")
-				f.P("\t\t\treturn _err")
-				f.P("\t\t}")
-				f.P("\t\t_ = _flag // opaque: cycle prevents typed unmarshal")
-				f.P("\t}")
+				emitNominalFieldRead(f, "p", wf.GoType+" "+structName+"."+AIDLToGoName(wf.Name), "p.Len()")
 				continue
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -1778,7 +1775,14 @@ func resolveJavaWireGoType(
 					// is safe because types sub-packages don't import
 					// non-types packages within the SCC.
 					if typeRef.ImportGraph.Strict {
-						return ""
+						graph := typeRef.ImportGraph
+						target := AIDLToGoPackage(typePkg + ".types")
+						if graph.SplitImports == nil ||
+							graph.SplitTargets[aidlQualifiedName] != typePkg+".types" ||
+							graph.SplitImports.WouldCreateCycle(graph.SplitSource, target) {
+							return ""
+						}
+						graph.SplitImports.Edges[graph.SplitSource][target] = true
 					}
 				}
 				typesPkg := typePkg + ".types"

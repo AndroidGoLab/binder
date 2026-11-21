@@ -331,6 +331,9 @@ func (u *EventEventPayload) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
+	if int32(EventEventPayloadTag(_tagRaw)) != _tagRaw {
+		return fmt.Errorf("unknown union tag %d for EventEventPayload", _tagRaw)
+	}
 	u.Tag = EventEventPayloadTag(_tagRaw)
 
 	switch u.Tag {

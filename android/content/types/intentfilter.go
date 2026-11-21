@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type IntentFilter struct {
 	StaticDataTypes        []string
 	DataTypes              []string
 	MimeGroups             []string
+	Extras                 *osTypes.PersistableBundle
 }
 
 var _ parcel.Parcelable = (*IntentFilter)(nil)
@@ -41,6 +43,14 @@ func (s *IntentFilter) MarshalParcel(
 	p.WriteBool(false) // placeholder GetAutoVerify()
 	p.WriteInt32(s.InstantAppVisibility)
 	p.WriteInt32(s.Order)
+	if s.Extras != nil {
+		p.WriteInt32(1)
+		if _err := s.Extras.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
 	p.WriteInt32(0) // null N
 	return nil
 }
@@ -144,6 +154,18 @@ func (s *IntentFilter) UnmarshalParcel(
 	s.Order, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
+	}
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.Extras = &osTypes.PersistableBundle{}
+			if _err = s.Extras.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		}
 	}
 	{
 		_opaqueFlag, _opaqueErr := p.ReadInt32()

@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type ResolveInfo struct {
 	AutoResolutionAllowed bool
 	IsInstantAppAvailable bool
 	ActivityInfo          *ActivityInfo
+	Filter                *contentTypes.IntentFilter
 	NonLocalizedLabel     *string
 }
 
@@ -35,6 +37,14 @@ func (s *ResolveInfo) MarshalParcel(
 	if s.ActivityInfo != nil {
 		p.WriteInt32(1)
 		if _err := s.ActivityInfo.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
+	if s.Filter != nil {
+		p.WriteInt32(1)
+		if _err := s.Filter.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,6 +81,18 @@ func (s *ResolveInfo) UnmarshalParcel(
 		if _flag != 0 {
 			s.ActivityInfo = &ActivityInfo{}
 			if _err = s.ActivityInfo.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		}
+	}
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.Filter = &contentTypes.IntentFilter{}
+			if _err = s.Filter.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
 		}
