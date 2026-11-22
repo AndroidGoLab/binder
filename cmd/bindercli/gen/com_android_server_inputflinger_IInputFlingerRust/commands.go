@@ -5,9 +5,7 @@
 package com_android_server_inputflinger_IInputFlingerRust
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -39,7 +37,7 @@ func newCmdComAndroidServerInputflingerIInputFlingerRustIInputFlingerRustBootstr
 		Use:   "on-provide-input-flinger-rust",
 		Short: "Call OnProvideInputFlingerRust(inputFlingerRust IInputFlingerRust)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdComAndroidServerInputflingerIInputFlingerRustIInputFlingerRustBootstr
 
 			err = svcProxy.OnProvideInputFlingerRust(ctx, flagInputFlingerRust)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFlingerRust.IInputFlingerRustBootstrapCallback.OnProvideInputFlingerRust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

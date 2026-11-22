@@ -5,11 +5,9 @@
 package android_hardware_camera_device
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -58,7 +56,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetCameraCharacteristics() *
 		Use:   "get-camera-characteristics",
 		Short: "Call GetCameraCharacteristics() -> CameraMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetCameraCharacteristics() *
 
 			result, err := svcProxy.GetCameraCharacteristics(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.GetCameraCharacteristics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetPhysicalCameraCharacteris
 		Use:   "get-physical-camera-characteristics",
 		Short: "Call GetPhysicalCameraCharacteristics(physicalCameraId string) -> CameraMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetPhysicalCameraCharacteris
 
 			result, err := svcProxy.GetPhysicalCameraCharacteristics(ctx, flagPhysicalCameraId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.GetPhysicalCameraCharacteristics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetResourceCost() *cobra.Com
 		Use:   "get-resource-cost",
 		Short: "Call GetResourceCost() -> CameraResourceCost",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetResourceCost() *cobra.Com
 
 			result, err := svcProxy.GetResourceCost(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.GetResourceCost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -194,7 +192,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_IsStreamCombinationSupported
 		Use:   "is-stream-combination-supported",
 		Short: "Call IsStreamCombinationSupported(streams StreamConfiguration) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -236,11 +234,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_IsStreamCombinationSupported
 
 			result, err := svcProxy.IsStreamCombinationSupported(ctx, flagStreams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.IsStreamCombinationSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -262,7 +260,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(callback ICameraDeviceCallback) -> ICameraDeviceSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -295,11 +293,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_Open() *cobra.Command {
 
 			result, err := svcProxy.Open(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -317,7 +315,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_OpenInjectionSession() *cobr
 		Use:   "open-injection-session",
 		Short: "Call OpenInjectionSession(callback ICameraDeviceCallback) -> ICameraInjectionSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -350,11 +348,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_OpenInjectionSession() *cobr
 
 			result, err := svcProxy.OpenInjectionSession(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.OpenInjectionSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -372,7 +370,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_SetTorchMode() *cobra.Comman
 		Use:   "set-torch-mode",
 		Short: "Call SetTorchMode(on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -400,11 +398,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_SetTorchMode() *cobra.Comman
 
 			err = svcProxy.SetTorchMode(ctx, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.SetTorchMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -422,7 +420,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_TurnOnTorchWithStrengthLevel
 		Use:   "turn-on-torch-with-strength-level",
 		Short: "Call TurnOnTorchWithStrengthLevel(torchStrength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -450,11 +448,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_TurnOnTorchWithStrengthLevel
 
 			err = svcProxy.TurnOnTorchWithStrengthLevel(ctx, flagTorchStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.TurnOnTorchWithStrengthLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -472,7 +470,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetTorchStrengthLevel() *cob
 		Use:   "get-torch-strength-level",
 		Short: "Call GetTorchStrengthLevel() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -495,11 +493,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetTorchStrengthLevel() *cob
 
 			result, err := svcProxy.GetTorchStrengthLevel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.GetTorchStrengthLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -515,7 +513,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_ConstructDefaultRequestSetti
 		Use:   "construct-default-request-settings",
 		Short: "Call ConstructDefaultRequestSettings(type_ RequestTemplate) -> CameraMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -544,11 +542,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_ConstructDefaultRequestSetti
 
 			result, err := svcProxy.ConstructDefaultRequestSettings(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.ConstructDefaultRequestSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -566,7 +564,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_IsStreamCombinationWithSetti
 		Use:   "is-stream-combination-with-settings-supported",
 		Short: "Call IsStreamCombinationWithSettingsSupported(streams StreamConfiguration) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -608,11 +606,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_IsStreamCombinationWithSetti
 
 			result, err := svcProxy.IsStreamCombinationWithSettingsSupported(ctx, flagStreams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.IsStreamCombinationWithSettingsSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -634,7 +632,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetSessionCharacteristics() 
 		Use:   "get-session-characteristics",
 		Short: "Call GetSessionCharacteristics(sessionConfig StreamConfiguration) -> CameraMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -676,11 +674,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDevice_GetSessionCharacteristics() 
 
 			result, err := svcProxy.GetSessionCharacteristics(ctx, flagSessionConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDevice.GetSessionCharacteristics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -716,7 +714,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_Notify() *cobra.Comm
 		Use:   "notify",
 		Short: "Call Notify(msgs []NotifyMsg)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_Notify() *cobra.Comm
 
 			err = svcProxy.Notify(ctx, flagMsgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.Notify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -772,7 +770,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_ProcessCaptureResult
 		Use:   "process-capture-result",
 		Short: "Call ProcessCaptureResult(results []CaptureResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -806,11 +804,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_ProcessCaptureResult
 
 			err = svcProxy.ProcessCaptureResult(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.ProcessCaptureResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -828,7 +826,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 		Use:   "request-stream-buffers",
 		Short: "Call RequestStreamBuffers(bufReqs []BufferRequest, buffers []StreamBufferRet) -> BufferRequestStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -863,11 +861,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 			var flagBuffers []device.StreamBufferRet
 			result, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, flagBuffers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.RequestStreamBuffers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -885,7 +883,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_ReturnStreamBuffers(
 		Use:   "return-stream-buffers",
 		Short: "Call ReturnStreamBuffers(buffers []StreamBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -919,11 +917,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_ReturnStreamBuffers(
 
 			err = svcProxy.ReturnStreamBuffers(ctx, flagBuffers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.ReturnStreamBuffers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -963,7 +961,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_Close() *cobra.Comman
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -986,11 +984,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_Close() *cobra.Comman
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1006,7 +1004,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConfigureStreams() *c
 		Use:   "configure-streams",
 		Short: "Call ConfigureStreams(requestedConfiguration StreamConfiguration) -> []HalStream",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1048,11 +1046,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConfigureStreams() *c
 
 			result, err := svcProxy.ConfigureStreams(ctx, flagRequestedConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.ConfigureStreams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1074,7 +1072,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConstructDefaultReque
 		Use:   "construct-default-request-settings",
 		Short: "Call ConstructDefaultRequestSettings(type_ RequestTemplate) -> CameraMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1103,11 +1101,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConstructDefaultReque
 
 			result, err := svcProxy.ConstructDefaultRequestSettings(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.ConstructDefaultRequestSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1125,7 +1123,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_Flush() *cobra.Comman
 		Use:   "flush",
 		Short: "Call Flush()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1148,11 +1146,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_Flush() *cobra.Comman
 
 			err = svcProxy.Flush(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1168,7 +1166,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_GetCaptureRequestMeta
 		Use:   "get-capture-request-metadata-queue",
 		Short: "Call GetCaptureRequestMetadataQueue() -> MQDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1191,11 +1189,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_GetCaptureRequestMeta
 
 			result, err := svcProxy.GetCaptureRequestMetadataQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.GetCaptureRequestMetadataQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1211,7 +1209,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_GetCaptureResultMetad
 		Use:   "get-capture-result-metadata-queue",
 		Short: "Call GetCaptureResultMetadataQueue() -> MQDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1234,11 +1232,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_GetCaptureResultMetad
 
 			result, err := svcProxy.GetCaptureResultMetadataQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.GetCaptureResultMetadataQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1254,7 +1252,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_IsReconfigurationRequ
 		Use:   "is-reconfiguration-required",
 		Short: "Call IsReconfigurationRequired(oldSessionParams CameraMetadata, newSessionParams CameraMetadata) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1295,11 +1293,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_IsReconfigurationRequ
 
 			result, err := svcProxy.IsReconfigurationRequired(ctx, flagOldSessionParams, flagNewSessionParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.IsReconfigurationRequired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1317,7 +1315,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ProcessCaptureRequest
 		Use:   "process-capture-request",
 		Short: "Call ProcessCaptureRequest(requests []CaptureRequest, cachesToRemove []BufferCache) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1362,11 +1360,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ProcessCaptureRequest
 
 			result, err := svcProxy.ProcessCaptureRequest(ctx, flagRequests, flagCachesToRemove)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.ProcessCaptureRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1386,7 +1384,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SignalStreamFlush() *
 		Use:   "signal-stream-flush",
 		Short: "Call SignalStreamFlush(streamIds []int32, streamConfigCounter int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1429,11 +1427,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SignalStreamFlush() *
 
 			err = svcProxy.SignalStreamFlush(ctx, flagStreamIds, flagStreamConfigCounter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.SignalStreamFlush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1453,7 +1451,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SwitchToOffline() *co
 		Use:   "switch-to-offline",
 		Short: "Call SwitchToOffline(streamsToKeep []int32, offlineSessionInfo CameraOfflineSessionInfo) -> ICameraOfflineSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1492,11 +1490,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_SwitchToOffline() *co
 			var flagOfflineSessionInfo device.CameraOfflineSessionInfo
 			result, err := svcProxy.SwitchToOffline(ctx, flagStreamsToKeep, flagOfflineSessionInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.SwitchToOffline: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1514,7 +1512,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_RepeatingRequestEnd()
 		Use:   "repeating-request-end",
 		Short: "Call RepeatingRequestEnd(frameNumber int32, streamIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1557,11 +1555,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_RepeatingRequestEnd()
 
 			err = svcProxy.RepeatingRequestEnd(ctx, flagFrameNumber, flagStreamIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.RepeatingRequestEnd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1581,7 +1579,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConfigureStreamsV2() 
 		Use:   "configure-streams-v2",
 		Short: "Call ConfigureStreamsV2(requestedConfiguration StreamConfiguration) -> ConfigureStreamsRet",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1623,11 +1621,11 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceSession_ConfigureStreamsV2() 
 
 			result, err := svcProxy.ConfigureStreamsV2(ctx, flagRequestedConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceSession.ConfigureStreamsV2: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1661,7 +1659,7 @@ func newCmdAndroidHardwareCameraDeviceICameraInjectionSession_ConfigureInjection
 		Use:   "configure-injection-streams",
 		Short: "Call ConfigureInjectionStreams(requestedConfiguration StreamConfiguration, characteristics CameraMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1712,11 +1710,11 @@ func newCmdAndroidHardwareCameraDeviceICameraInjectionSession_ConfigureInjection
 
 			err = svcProxy.ConfigureInjectionStreams(ctx, flagRequestedConfiguration, flagCharacteristics)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraInjectionSession.ConfigureInjectionStreams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1739,7 +1737,7 @@ func newCmdAndroidHardwareCameraDeviceICameraInjectionSession_GetCameraDeviceSes
 		Use:   "get-camera-device-session",
 		Short: "Call GetCameraDeviceSession() -> ICameraDeviceSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1762,11 +1760,11 @@ func newCmdAndroidHardwareCameraDeviceICameraInjectionSession_GetCameraDeviceSes
 
 			result, err := svcProxy.GetCameraDeviceSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraInjectionSession.GetCameraDeviceSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1795,7 +1793,7 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_Close() *cobra.Comma
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1818,11 +1816,11 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_Close() *cobra.Comma
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraOfflineSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1838,7 +1836,7 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_GetCaptureResultMeta
 		Use:   "get-capture-result-metadata-queue",
 		Short: "Call GetCaptureResultMetadataQueue() -> MQDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1861,11 +1859,11 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_GetCaptureResultMeta
 
 			result, err := svcProxy.GetCaptureResultMetadataQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraOfflineSession.GetCaptureResultMetadataQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1881,7 +1879,7 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_SetCallback() *cobra
 		Use:   "set-callback",
 		Short: "Call SetCallback(cb ICameraDeviceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1914,11 +1912,11 @@ func newCmdAndroidHardwareCameraDeviceICameraOfflineSession_SetCallback() *cobra
 
 			err = svcProxy.SetCallback(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.camera.device.ICameraOfflineSession.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

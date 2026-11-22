@@ -718,7 +718,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 <!-- BEGIN GENERATED PACKAGES -->
 
-391 packages: 1552 interfaces, 2428 parcelables, 1090 enums, 133 unions.
+391 packages: 1552 interfaces, 2430 parcelables, 1090 enums, 133 unions.
 
 <details>
 <summary><strong>aaudio</strong> (1 packages)</summary>
@@ -1125,7 +1125,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/net/netstats/provider`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/netstats/provider) | 2 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/netstats/provider` |
 | [`android/net/nsd`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/nsd) | 4 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/nsd` |
 | [`android/net/vcn`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/vcn) | 3 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/vcn` |
-| [`android/net/wifi/nl80211`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/nl80211) | 10 | 6 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/nl80211` |
+| [`android/net/wifi/nl80211`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/nl80211) | 10 | 8 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/nl80211` |
 | [`android/net/wifi/sharedconnectivity/app`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app) | 0 | 6 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app` |
 | [`android/net/wifi/sharedconnectivity/service`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/service) | 2 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/service` |
 
@@ -2101,7 +2101,7 @@ go run ./tools/cmd/aidl2spec -3rdparty tools/pkg/3rdparty -output specs/ -type-b
 go run ./tools/cmd/spec2go -specs specs/ -output . -smoke-tests
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,418 Go files** across **416 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,421 Go files** across **417 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2422,11 +2422,11 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,418 files)
+├── android/                  Pre-generated AOSP service proxies (5,421 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces
-│   └── ...                   416 packages total
+│   └── ...                   417 packages total
 ├── com/                      AOSP com.android.* service proxies
 ├── interop/                  Interoperability helpers
 │   ├── gadb/                 Pure-Go ADB integration

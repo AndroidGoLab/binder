@@ -5,11 +5,9 @@
 package android_hardware_graphics_allocator
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_Allocate() *cobra.Command 
 		Use:   "allocate",
 		Short: "Call Allocate(descriptor []byte, count int32) -> AllocationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_Allocate() *cobra.Command 
 
 			result, err := svcProxy.Allocate(ctx, flagDescriptor, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.allocator.IAllocator.Allocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_Allocate2() *cobra.Command
 		Use:   "allocate2",
 		Short: "Call Allocate2(descriptor BufferDescriptorInfo, count int32) -> AllocationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -156,11 +154,11 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_Allocate2() *cobra.Command
 
 			result, err := svcProxy.Allocate2(ctx, flagDescriptor, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.allocator.IAllocator.Allocate2: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -186,7 +184,7 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_IsSupported() *cobra.Comma
 		Use:   "is-supported",
 		Short: "Call IsSupported(descriptor BufferDescriptorInfo) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -231,11 +229,11 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_IsSupported() *cobra.Comma
 
 			result, err := svcProxy.IsSupported(ctx, flagDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.allocator.IAllocator.IsSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -259,7 +257,7 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_GetIMapperLibrarySuffix() 
 		Use:   "get-i-mapper-library-suffix",
 		Short: "Call GetIMapperLibrarySuffix() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -282,11 +280,11 @@ func newCmdAndroidHardwareGraphicsAllocatorIAllocator_GetIMapperLibrarySuffix() 
 
 			result, err := svcProxy.GetIMapperLibrarySuffix(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.allocator.IAllocator.GetIMapperLibrarySuffix: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,9 +5,7 @@
 package android_hardware_gnss_visibility_control
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControl_EnableNfw
 		Use:   "enable-nfw-location-access",
 		Short: "Call EnableNfwLocationAccess(proxyApps []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControl_EnableNfw
 
 			err = svcProxy.EnableNfwLocationAccess(ctx, flagProxyApps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.visibility_control.IGnssVisibilityControl.EnableNfwLocationAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -96,7 +94,7 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControl_SetCallba
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssVisibilityControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControl_SetCallba
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.visibility_control.IGnssVisibilityControl.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_N
 		Use:   "nfw-notify-cb",
 		Short: "Call NfwNotifyCb(notification IGnssVisibilityControlCallbackNfwNotification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -199,11 +197,11 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_N
 
 			err = svcProxy.NfwNotifyCb(ctx, flagNotification)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.NfwNotifyCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -227,7 +225,7 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_I
 		Use:   "is-in-emergency-session",
 		Short: "Call IsInEmergencySession() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -250,11 +248,11 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_I
 
 			result, err := svcProxy.IsInEmergencySession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.IsInEmergencySession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,11 +5,9 @@
 package android_app_admin
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -59,7 +57,7 @@ func newCmdAndroidAppAdminIAuditLogEventsCallback_OnNewAuditLogEvents() *cobra.C
 		Use:   "on-new-audit-log-events",
 		Short: "Call OnNewAuditLogEvents(events []SecurityLogSecurityEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -93,11 +91,11 @@ func newCmdAndroidAppAdminIAuditLogEventsCallback_OnNewAuditLogEvents() *cobra.C
 
 			err = svcProxy.OnNewAuditLogEvents(ctx, flagEvents)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IAuditLogEventsCallback.OnNewAuditLogEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -522,7 +520,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordQuality() *cobra.Comma
 		Use:   "set-password-quality",
 		Short: "Call SetPasswordQuality(who ComponentName, quality int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -557,11 +555,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordQuality() *cobra.Comma
 
 			err = svcProxy.SetPasswordQuality(ctx, flagWho, flagQuality, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordQuality: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -581,7 +579,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordQuality() *cobra.Comma
 		Use:   "get-password-quality",
 		Short: "Call GetPasswordQuality(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -611,11 +609,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordQuality() *cobra.Comma
 
 			result, err := svcProxy.GetPasswordQuality(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordQuality: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -633,7 +631,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLength() *cobra
 		Use:   "set-password-minimum-length",
 		Short: "Call SetPasswordMinimumLength(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -668,11 +666,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLength() *cobra
 
 			err = svcProxy.SetPasswordMinimumLength(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -692,7 +690,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLength() *cobra
 		Use:   "get-password-minimum-length",
 		Short: "Call GetPasswordMinimumLength(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -722,11 +720,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLength() *cobra
 
 			result, err := svcProxy.GetPasswordMinimumLength(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -744,7 +742,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumUpperCase() *co
 		Use:   "set-password-minimum-upper-case",
 		Short: "Call SetPasswordMinimumUpperCase(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -779,11 +777,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumUpperCase() *co
 
 			err = svcProxy.SetPasswordMinimumUpperCase(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumUpperCase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -803,7 +801,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumUpperCase() *co
 		Use:   "get-password-minimum-upper-case",
 		Short: "Call GetPasswordMinimumUpperCase(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -833,11 +831,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumUpperCase() *co
 
 			result, err := svcProxy.GetPasswordMinimumUpperCase(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumUpperCase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -855,7 +853,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLowerCase() *co
 		Use:   "set-password-minimum-lower-case",
 		Short: "Call SetPasswordMinimumLowerCase(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -890,11 +888,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLowerCase() *co
 
 			err = svcProxy.SetPasswordMinimumLowerCase(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumLowerCase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -914,7 +912,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLowerCase() *co
 		Use:   "get-password-minimum-lower-case",
 		Short: "Call GetPasswordMinimumLowerCase(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -944,11 +942,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLowerCase() *co
 
 			result, err := svcProxy.GetPasswordMinimumLowerCase(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumLowerCase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -966,7 +964,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLetters() *cobr
 		Use:   "set-password-minimum-letters",
 		Short: "Call SetPasswordMinimumLetters(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1001,11 +999,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumLetters() *cobr
 
 			err = svcProxy.SetPasswordMinimumLetters(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumLetters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1025,7 +1023,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLetters() *cobr
 		Use:   "get-password-minimum-letters",
 		Short: "Call GetPasswordMinimumLetters(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1055,11 +1053,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumLetters() *cobr
 
 			result, err := svcProxy.GetPasswordMinimumLetters(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumLetters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1077,7 +1075,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumNumeric() *cobr
 		Use:   "set-password-minimum-numeric",
 		Short: "Call SetPasswordMinimumNumeric(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1112,11 +1110,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumNumeric() *cobr
 
 			err = svcProxy.SetPasswordMinimumNumeric(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumNumeric: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1136,7 +1134,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumNumeric() *cobr
 		Use:   "get-password-minimum-numeric",
 		Short: "Call GetPasswordMinimumNumeric(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1166,11 +1164,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumNumeric() *cobr
 
 			result, err := svcProxy.GetPasswordMinimumNumeric(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumNumeric: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1188,7 +1186,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumSymbols() *cobr
 		Use:   "set-password-minimum-symbols",
 		Short: "Call SetPasswordMinimumSymbols(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1223,11 +1221,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumSymbols() *cobr
 
 			err = svcProxy.SetPasswordMinimumSymbols(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumSymbols: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1247,7 +1245,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumSymbols() *cobr
 		Use:   "get-password-minimum-symbols",
 		Short: "Call GetPasswordMinimumSymbols(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1277,11 +1275,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumSymbols() *cobr
 
 			result, err := svcProxy.GetPasswordMinimumSymbols(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumSymbols: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1299,7 +1297,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumNonLetter() *co
 		Use:   "set-password-minimum-non-letter",
 		Short: "Call SetPasswordMinimumNonLetter(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1334,11 +1332,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordMinimumNonLetter() *co
 
 			err = svcProxy.SetPasswordMinimumNonLetter(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordMinimumNonLetter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1358,7 +1356,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumNonLetter() *co
 		Use:   "get-password-minimum-non-letter",
 		Short: "Call GetPasswordMinimumNonLetter(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1388,11 +1386,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumNonLetter() *co
 
 			result, err := svcProxy.GetPasswordMinimumNonLetter(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumNonLetter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1410,7 +1408,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumMetrics() *cobr
 		Use:   "get-password-minimum-metrics",
 		Short: "Call GetPasswordMinimumMetrics(deviceWideOnly bool) -> PasswordMetrics",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1438,11 +1436,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordMinimumMetrics() *cobr
 
 			result, err := svcProxy.GetPasswordMinimumMetrics(ctx, flagDeviceWideOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordMinimumMetrics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1460,7 +1458,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordHistoryLength() *cobra
 		Use:   "set-password-history-length",
 		Short: "Call SetPasswordHistoryLength(who ComponentName, length int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1495,11 +1493,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordHistoryLength() *cobra
 
 			err = svcProxy.SetPasswordHistoryLength(ctx, flagWho, flagLength, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordHistoryLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1519,7 +1517,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordHistoryLength() *cobra
 		Use:   "get-password-history-length",
 		Short: "Call GetPasswordHistoryLength(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1549,11 +1547,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordHistoryLength() *cobra
 
 			result, err := svcProxy.GetPasswordHistoryLength(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordHistoryLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1571,7 +1569,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordExpirationTimeout() *c
 		Use:   "set-password-expiration-timeout",
 		Short: "Call SetPasswordExpirationTimeout(who ComponentName, callerPackageName string, expiration int64, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1611,11 +1609,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPasswordExpirationTimeout() *c
 
 			err = svcProxy.SetPasswordExpirationTimeout(ctx, flagWho, flagCallerPackageName, flagExpiration, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPasswordExpirationTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1637,7 +1635,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordExpirationTimeout() *c
 		Use:   "get-password-expiration-timeout",
 		Short: "Call GetPasswordExpirationTimeout(who ComponentName, parent bool) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1667,11 +1665,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordExpirationTimeout() *c
 
 			result, err := svcProxy.GetPasswordExpirationTimeout(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordExpirationTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1689,7 +1687,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordExpiration() *cobra.Co
 		Use:   "get-password-expiration",
 		Short: "Call GetPasswordExpiration(who ComponentName, parent bool) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1719,11 +1717,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordExpiration() *cobra.Co
 
 			result, err := svcProxy.GetPasswordExpiration(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordExpiration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1741,7 +1739,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsActivePasswordSufficient() *cob
 		Use:   "is-active-password-sufficient",
 		Short: "Call IsActivePasswordSufficient(callerPackageName string, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1774,11 +1772,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsActivePasswordSufficient() *cob
 
 			result, err := svcProxy.IsActivePasswordSufficient(ctx, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsActivePasswordSufficient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1798,7 +1796,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsActivePasswordSufficientForDevi
 		Use:   "is-active-password-sufficient-for-device-requirement",
 		Short: "Call IsActivePasswordSufficientForDeviceRequirement() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1821,11 +1819,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsActivePasswordSufficientForDevi
 
 			result, err := svcProxy.IsActivePasswordSufficientForDeviceRequirement(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsActivePasswordSufficientForDeviceRequirement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1841,7 +1839,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPasswordSufficientAfterProfileU
 		Use:   "is-password-sufficient-after-profile-unification",
 		Short: "Call IsPasswordSufficientAfterProfileUnification(profileUser int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1869,11 +1867,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPasswordSufficientAfterProfileU
 
 			result, err := svcProxy.IsPasswordSufficientAfterProfileUnification(ctx, flagProfileUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsPasswordSufficientAfterProfileUnification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1891,7 +1889,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordComplexity() *cobra.Co
 		Use:   "get-password-complexity",
 		Short: "Call GetPasswordComplexity(parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1919,11 +1917,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPasswordComplexity() *cobra.Co
 
 			result, err := svcProxy.GetPasswordComplexity(ctx, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPasswordComplexity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1941,7 +1939,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRequiredPasswordComplexity() *
 		Use:   "set-required-password-complexity",
 		Short: "Call SetRequiredPasswordComplexity(callerPackageName string, passwordComplexity int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1979,11 +1977,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRequiredPasswordComplexity() *
 
 			err = svcProxy.SetRequiredPasswordComplexity(ctx, flagCallerPackageName, flagPasswordComplexity, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetRequiredPasswordComplexity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2005,7 +2003,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRequiredPasswordComplexity() *
 		Use:   "get-required-password-complexity",
 		Short: "Call GetRequiredPasswordComplexity(callerPackageName string, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2038,11 +2036,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRequiredPasswordComplexity() *
 
 			result, err := svcProxy.GetRequiredPasswordComplexity(ctx, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetRequiredPasswordComplexity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2062,7 +2060,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAggregatedPasswordComplexityFo
 		Use:   "get-aggregated-password-complexity-for-user",
 		Short: "Call GetAggregatedPasswordComplexityForUser(deviceWideOnly bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2090,11 +2088,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAggregatedPasswordComplexityFo
 
 			result, err := svcProxy.GetAggregatedPasswordComplexityForUser(ctx, flagDeviceWideOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAggregatedPasswordComplexityForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2112,7 +2110,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUsingUnifiedPassword() *cobra.C
 		Use:   "is-using-unified-password",
 		Short: "Call IsUsingUnifiedPassword(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2137,11 +2135,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUsingUnifiedPassword() *cobra.C
 
 			result, err := svcProxy.IsUsingUnifiedPassword(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsUsingUnifiedPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2157,7 +2155,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCurrentFailedPasswordAttempts(
 		Use:   "get-current-failed-password-attempts",
 		Short: "Call GetCurrentFailedPasswordAttempts(callerPackageName string, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2190,11 +2188,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCurrentFailedPasswordAttempts(
 
 			result, err := svcProxy.GetCurrentFailedPasswordAttempts(ctx, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCurrentFailedPasswordAttempts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2214,7 +2212,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileWithMinimumFailedPasswo
 		Use:   "get-profile-with-minimum-failed-passwords-for-wipe",
 		Short: "Call GetProfileWithMinimumFailedPasswordsForWipe(parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2242,11 +2240,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileWithMinimumFailedPasswo
 
 			result, err := svcProxy.GetProfileWithMinimumFailedPasswordsForWipe(ctx, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetProfileWithMinimumFailedPasswordsForWipe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2264,7 +2262,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaximumFailedPasswordsForWipe(
 		Use:   "set-maximum-failed-passwords-for-wipe",
 		Short: "Call SetMaximumFailedPasswordsForWipe(admin ComponentName, callerPackageName string, num int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2304,11 +2302,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaximumFailedPasswordsForWipe(
 
 			err = svcProxy.SetMaximumFailedPasswordsForWipe(ctx, flagAdmin, flagCallerPackageName, flagNum, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMaximumFailedPasswordsForWipe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2330,7 +2328,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaximumFailedPasswordsForWipe(
 		Use:   "get-maximum-failed-passwords-for-wipe",
 		Short: "Call GetMaximumFailedPasswordsForWipe(admin ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2360,11 +2358,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaximumFailedPasswordsForWipe(
 
 			result, err := svcProxy.GetMaximumFailedPasswordsForWipe(ctx, flagAdmin, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMaximumFailedPasswordsForWipe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2382,7 +2380,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetPassword() *cobra.Command {
 		Use:   "reset-password",
 		Short: "Call ResetPassword(password string, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2415,11 +2413,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetPassword() *cobra.Command {
 
 			result, err := svcProxy.ResetPassword(ctx, flagPassword, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2439,7 +2437,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaximumTimeToLock() *cobra.Com
 		Use:   "set-maximum-time-to-lock",
 		Short: "Call SetMaximumTimeToLock(who ComponentName, callerPackageName string, timeMs int64, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2479,11 +2477,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaximumTimeToLock() *cobra.Com
 
 			err = svcProxy.SetMaximumTimeToLock(ctx, flagWho, flagCallerPackageName, flagTimeMs, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMaximumTimeToLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2505,7 +2503,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaximumTimeToLock() *cobra.Com
 		Use:   "get-maximum-time-to-lock",
 		Short: "Call GetMaximumTimeToLock(who ComponentName, parent bool) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2535,11 +2533,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaximumTimeToLock() *cobra.Com
 
 			result, err := svcProxy.GetMaximumTimeToLock(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMaximumTimeToLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2557,7 +2555,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRequiredStrongAuthTimeout() *c
 		Use:   "set-required-strong-auth-timeout",
 		Short: "Call SetRequiredStrongAuthTimeout(who ComponentName, callerPackageName string, timeMs int64, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2597,11 +2595,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRequiredStrongAuthTimeout() *c
 
 			err = svcProxy.SetRequiredStrongAuthTimeout(ctx, flagWho, flagCallerPackageName, flagTimeMs, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetRequiredStrongAuthTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2623,7 +2621,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRequiredStrongAuthTimeout() *c
 		Use:   "get-required-strong-auth-timeout",
 		Short: "Call GetRequiredStrongAuthTimeout(who ComponentName, parent bool) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2653,11 +2651,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRequiredStrongAuthTimeout() *c
 
 			result, err := svcProxy.GetRequiredStrongAuthTimeout(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetRequiredStrongAuthTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2675,7 +2673,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LockNow() *cobra.Command {
 		Use:   "lock-now",
 		Short: "Call LockNow(flags int32, callerPackageName string, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2713,11 +2711,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LockNow() *cobra.Command {
 
 			err = svcProxy.LockNow(ctx, flagFlags, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.LockNow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2739,7 +2737,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_WipeDataWithReason() *cobra.Comma
 		Use:   "wipe-data-with-reason",
 		Short: "Call WipeDataWithReason(callerPackageName string, flags int32, wipeReasonForUser string, parent bool, factoryReset bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2787,11 +2785,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_WipeDataWithReason() *cobra.Comma
 
 			err = svcProxy.WipeDataWithReason(ctx, flagCallerPackageName, flagFlags, flagWipeReasonForUser, flagParent, flagFactoryReset)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.WipeDataWithReason: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2817,7 +2815,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetFactoryResetProtectionPolicy()
 		Use:   "set-factory-reset-protection-policy",
 		Short: "Call SetFactoryResetProtectionPolicy(who ComponentName, callerPackageName string, policy FactoryResetProtectionPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2849,11 +2847,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetFactoryResetProtectionPolicy()
 
 			err = svcProxy.SetFactoryResetProtectionPolicy(ctx, flagWho, flagCallerPackageName, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetFactoryResetProtectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2871,7 +2869,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetFactoryResetProtectionPolicy()
 		Use:   "get-factory-reset-protection-policy",
 		Short: "Call GetFactoryResetProtectionPolicy(who ComponentName) -> FactoryResetProtectionPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2896,11 +2894,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetFactoryResetProtectionPolicy()
 
 			result, err := svcProxy.GetFactoryResetProtectionPolicy(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetFactoryResetProtectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2916,7 +2914,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsFactoryResetProtectionPolicySup
 		Use:   "is-factory-reset-protection-policy-supported",
 		Short: "Call IsFactoryResetProtectionPolicySupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2939,11 +2937,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsFactoryResetProtectionPolicySup
 
 			result, err := svcProxy.IsFactoryResetProtectionPolicySupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsFactoryResetProtectionPolicySupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2959,7 +2957,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SendLostModeLocationUpdate() *cob
 		Use:   "send-lost-mode-location-update",
 		Short: "Call SendLostModeLocationUpdate(future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2984,11 +2982,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SendLostModeLocationUpdate() *cob
 
 			err = svcProxy.SendLostModeLocationUpdate(ctx, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SendLostModeLocationUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3004,7 +3002,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalProxy() *cobra.Command {
 		Use:   "set-global-proxy",
 		Short: "Call SetGlobalProxy(admin ComponentName, proxySpec string, exclusionList string) -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3039,11 +3037,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalProxy() *cobra.Command {
 
 			result, err := svcProxy.SetGlobalProxy(ctx, flagAdmin, flagProxySpec, flagExclusionList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetGlobalProxy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3063,7 +3061,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalProxyAdmin() *cobra.Comm
 		Use:   "get-global-proxy-admin",
 		Short: "Call GetGlobalProxyAdmin() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3086,11 +3084,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalProxyAdmin() *cobra.Comm
 
 			result, err := svcProxy.GetGlobalProxyAdmin(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetGlobalProxyAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3106,7 +3104,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRecommendedGlobalProxy() *cobr
 		Use:   "set-recommended-global-proxy",
 		Short: "Call SetRecommendedGlobalProxy(admin ComponentName, proxyInfo *ProxyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3132,11 +3130,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRecommendedGlobalProxy() *cobr
 			var flagProxyInfo *net.ProxyInfo
 			err = svcProxy.SetRecommendedGlobalProxy(ctx, flagAdmin, flagProxyInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetRecommendedGlobalProxy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3152,7 +3150,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStorageEncryption() *cobra.Com
 		Use:   "set-storage-encryption",
 		Short: "Call SetStorageEncryption(who ComponentName, encrypt bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3182,11 +3180,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStorageEncryption() *cobra.Com
 
 			result, err := svcProxy.SetStorageEncryption(ctx, flagWho, flagEncrypt)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetStorageEncryption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3204,7 +3202,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryption() *cobra.Com
 		Use:   "get-storage-encryption",
 		Short: "Call GetStorageEncryption(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3229,11 +3227,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryption() *cobra.Com
 
 			result, err := svcProxy.GetStorageEncryption(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetStorageEncryption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3249,7 +3247,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryptionStatus() *cob
 		Use:   "get-storage-encryption-status",
 		Short: "Call GetStorageEncryptionStatus(callerPackage string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3277,11 +3275,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryptionStatus() *cob
 
 			result, err := svcProxy.GetStorageEncryptionStatus(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetStorageEncryptionStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3299,7 +3297,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RequestBugreport() *cobra.Command
 		Use:   "request-bugreport",
 		Short: "Call RequestBugreport(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3324,11 +3322,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RequestBugreport() *cobra.Command
 
 			result, err := svcProxy.RequestBugreport(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RequestBugreport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3344,7 +3342,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCameraDisabled() *cobra.Comman
 		Use:   "set-camera-disabled",
 		Short: "Call SetCameraDisabled(who ComponentName, callerPackageName string, disabled bool, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3384,11 +3382,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCameraDisabled() *cobra.Comman
 
 			err = svcProxy.SetCameraDisabled(ctx, flagWho, flagCallerPackageName, flagDisabled, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCameraDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3410,7 +3408,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCameraDisabled() *cobra.Comman
 		Use:   "get-camera-disabled",
 		Short: "Call GetCameraDisabled(who ComponentName, callerPackageName string, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3445,11 +3443,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCameraDisabled() *cobra.Comman
 
 			result, err := svcProxy.GetCameraDisabled(ctx, flagWho, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCameraDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3469,7 +3467,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetScreenCaptureDisabled() *cobra
 		Use:   "set-screen-capture-disabled",
 		Short: "Call SetScreenCaptureDisabled(who ComponentName, callerPackageName string, disabled bool, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3509,11 +3507,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetScreenCaptureDisabled() *cobra
 
 			err = svcProxy.SetScreenCaptureDisabled(ctx, flagWho, flagCallerPackageName, flagDisabled, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetScreenCaptureDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3535,7 +3533,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetScreenCaptureDisabled() *cobra
 		Use:   "get-screen-capture-disabled",
 		Short: "Call GetScreenCaptureDisabled(who ComponentName, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3565,11 +3563,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetScreenCaptureDisabled() *cobra
 
 			result, err := svcProxy.GetScreenCaptureDisabled(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetScreenCaptureDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3587,7 +3585,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNearbyNotificationStreamingPol
 		Use:   "set-nearby-notification-streaming-policy",
 		Short: "Call SetNearbyNotificationStreamingPolicy(policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3615,11 +3613,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNearbyNotificationStreamingPol
 
 			err = svcProxy.SetNearbyNotificationStreamingPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetNearbyNotificationStreamingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3637,7 +3635,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetNearbyNotificationStreamingPol
 		Use:   "get-nearby-notification-streaming-policy",
 		Short: "Call GetNearbyNotificationStreamingPolicy() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3660,11 +3658,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetNearbyNotificationStreamingPol
 
 			result, err := svcProxy.GetNearbyNotificationStreamingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetNearbyNotificationStreamingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3680,7 +3678,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNearbyAppStreamingPolicy() *co
 		Use:   "set-nearby-app-streaming-policy",
 		Short: "Call SetNearbyAppStreamingPolicy(policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3708,11 +3706,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNearbyAppStreamingPolicy() *co
 
 			err = svcProxy.SetNearbyAppStreamingPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetNearbyAppStreamingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3730,7 +3728,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetNearbyAppStreamingPolicy() *co
 		Use:   "get-nearby-app-streaming-policy",
 		Short: "Call GetNearbyAppStreamingPolicy() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3753,11 +3751,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetNearbyAppStreamingPolicy() *co
 
 			result, err := svcProxy.GetNearbyAppStreamingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetNearbyAppStreamingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3773,7 +3771,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyguardDisabledFeatures() *co
 		Use:   "set-keyguard-disabled-features",
 		Short: "Call SetKeyguardDisabledFeatures(who ComponentName, callerPackageName string, which int32, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3813,11 +3811,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyguardDisabledFeatures() *co
 
 			err = svcProxy.SetKeyguardDisabledFeatures(ctx, flagWho, flagCallerPackageName, flagWhich, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeyguardDisabledFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3839,7 +3837,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeyguardDisabledFeatures() *co
 		Use:   "get-keyguard-disabled-features",
 		Short: "Call GetKeyguardDisabledFeatures(who ComponentName, parent bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3869,11 +3867,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeyguardDisabledFeatures() *co
 
 			result, err := svcProxy.GetKeyguardDisabledFeatures(ctx, flagWho, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetKeyguardDisabledFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3891,7 +3889,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetActiveAdmin() *cobra.Command {
 		Use:   "set-active-admin",
 		Short: "Call SetActiveAdmin(policyReceiver ComponentName, refreshing bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3921,11 +3919,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetActiveAdmin() *cobra.Command {
 
 			err = svcProxy.SetActiveAdmin(ctx, flagPolicyReceiver, flagRefreshing)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetActiveAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3943,7 +3941,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAdminActive() *cobra.Command {
 		Use:   "is-admin-active",
 		Short: "Call IsAdminActive(policyReceiver ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3968,11 +3966,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAdminActive() *cobra.Command {
 
 			result, err := svcProxy.IsAdminActive(ctx, flagPolicyReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAdminActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3988,7 +3986,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetActiveAdmins() *cobra.Command 
 		Use:   "get-active-admins",
 		Short: "Call GetActiveAdmins() -> []ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4011,11 +4009,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetActiveAdmins() *cobra.Command 
 
 			result, err := svcProxy.GetActiveAdmins(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetActiveAdmins: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4031,7 +4029,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_PackageHasActiveAdmins() *cobra.C
 		Use:   "package-has-active-admins",
 		Short: "Call PackageHasActiveAdmins(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4059,11 +4057,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_PackageHasActiveAdmins() *cobra.C
 
 			result, err := svcProxy.PackageHasActiveAdmins(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.PackageHasActiveAdmins: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4081,7 +4079,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRemoveWarning() *cobra.Command
 		Use:   "get-remove-warning",
 		Short: "Call GetRemoveWarning(policyReceiver ComponentName, result RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4108,11 +4106,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRemoveWarning() *cobra.Command
 
 			err = svcProxy.GetRemoveWarning(ctx, flagPolicyReceiver, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetRemoveWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4128,7 +4126,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveActiveAdmin() *cobra.Comman
 		Use:   "remove-active-admin",
 		Short: "Call RemoveActiveAdmin(policyReceiver ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4153,11 +4151,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveActiveAdmin() *cobra.Comman
 
 			err = svcProxy.RemoveActiveAdmin(ctx, flagPolicyReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RemoveActiveAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4173,7 +4171,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceRemoveActiveAdmin() *cobra.C
 		Use:   "force-remove-active-admin",
 		Short: "Call ForceRemoveActiveAdmin(policyReceiver ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4198,11 +4196,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceRemoveActiveAdmin() *cobra.C
 
 			err = svcProxy.ForceRemoveActiveAdmin(ctx, flagPolicyReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ForceRemoveActiveAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4218,7 +4216,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasGrantedPolicy() *cobra.Command
 		Use:   "has-granted-policy",
 		Short: "Call HasGrantedPolicy(policyReceiver ComponentName, usesPolicy int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4248,11 +4246,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasGrantedPolicy() *cobra.Command
 
 			result, err := svcProxy.HasGrantedPolicy(ctx, flagPolicyReceiver, flagUsesPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasGrantedPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4270,7 +4268,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportPasswordChanged() *cobra.Co
 		Use:   "report-password-changed",
 		Short: "Call ReportPasswordChanged(metrics PasswordMetrics)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4295,11 +4293,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportPasswordChanged() *cobra.Co
 
 			err = svcProxy.ReportPasswordChanged(ctx, flagMetrics)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportPasswordChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4315,7 +4313,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportFailedPasswordAttempt() *co
 		Use:   "report-failed-password-attempt",
 		Short: "Call ReportFailedPasswordAttempt(parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4343,11 +4341,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportFailedPasswordAttempt() *co
 
 			err = svcProxy.ReportFailedPasswordAttempt(ctx, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportFailedPasswordAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4365,7 +4363,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportSuccessfulPasswordAttempt()
 		Use:   "report-successful-password-attempt",
 		Short: "Call ReportSuccessfulPasswordAttempt()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4388,11 +4386,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportSuccessfulPasswordAttempt()
 
 			err = svcProxy.ReportSuccessfulPasswordAttempt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportSuccessfulPasswordAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4408,7 +4406,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportFailedBiometricAttempt() *c
 		Use:   "report-failed-biometric-attempt",
 		Short: "Call ReportFailedBiometricAttempt()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4431,11 +4429,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportFailedBiometricAttempt() *c
 
 			err = svcProxy.ReportFailedBiometricAttempt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportFailedBiometricAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4451,7 +4449,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportSuccessfulBiometricAttempt(
 		Use:   "report-successful-biometric-attempt",
 		Short: "Call ReportSuccessfulBiometricAttempt()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4474,11 +4472,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportSuccessfulBiometricAttempt(
 
 			err = svcProxy.ReportSuccessfulBiometricAttempt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportSuccessfulBiometricAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4494,7 +4492,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportKeyguardDismissed() *cobra.
 		Use:   "report-keyguard-dismissed",
 		Short: "Call ReportKeyguardDismissed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4517,11 +4515,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportKeyguardDismissed() *cobra.
 
 			err = svcProxy.ReportKeyguardDismissed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportKeyguardDismissed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4537,7 +4535,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportKeyguardSecured() *cobra.Co
 		Use:   "report-keyguard-secured",
 		Short: "Call ReportKeyguardSecured()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4560,11 +4558,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ReportKeyguardSecured() *cobra.Co
 
 			err = svcProxy.ReportKeyguardSecured(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ReportKeyguardSecured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4580,7 +4578,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwner() *cobra.Command {
 		Use:   "set-device-owner",
 		Short: "Call SetDeviceOwner(who ComponentName, setProfileOwnerOnCurrentUserIfNecessary bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4610,11 +4608,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwner() *cobra.Command {
 
 			result, err := svcProxy.SetDeviceOwner(ctx, flagWho, flagSetProfileOwnerOnCurrentUserIfNecessary)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDeviceOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4632,7 +4630,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerComponent() *cobra.
 		Use:   "get-device-owner-component",
 		Short: "Call GetDeviceOwnerComponent(callingUserOnly bool) -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4660,11 +4658,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerComponent() *cobra.
 
 			result, err := svcProxy.GetDeviceOwnerComponent(ctx, flagCallingUserOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4682,7 +4680,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerComponentOnUser() *
 		Use:   "get-device-owner-component-on-user",
 		Short: "Call GetDeviceOwnerComponentOnUser() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4705,11 +4703,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerComponentOnUser() *
 
 			result, err := svcProxy.GetDeviceOwnerComponentOnUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerComponentOnUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4725,7 +4723,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasDeviceOwner() *cobra.Command {
 		Use:   "has-device-owner",
 		Short: "Call HasDeviceOwner() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4748,11 +4746,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasDeviceOwner() *cobra.Command {
 
 			result, err := svcProxy.HasDeviceOwner(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasDeviceOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4768,7 +4766,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerName() *cobra.Comma
 		Use:   "get-device-owner-name",
 		Short: "Call GetDeviceOwnerName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4791,11 +4789,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerName() *cobra.Comma
 
 			result, err := svcProxy.GetDeviceOwnerName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4811,7 +4809,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearDeviceOwner() *cobra.Command
 		Use:   "clear-device-owner",
 		Short: "Call ClearDeviceOwner(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4839,11 +4837,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearDeviceOwner() *cobra.Command
 
 			err = svcProxy.ClearDeviceOwner(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearDeviceOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4861,7 +4859,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerUserId() *cobra.Com
 		Use:   "get-device-owner-user-id",
 		Short: "Call GetDeviceOwnerUserId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4884,11 +4882,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerUserId() *cobra.Com
 
 			result, err := svcProxy.GetDeviceOwnerUserId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerUserId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4904,7 +4902,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileOwner() *cobra.Command 
 		Use:   "set-profile-owner",
 		Short: "Call SetProfileOwner(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4929,11 +4927,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileOwner() *cobra.Command 
 
 			result, err := svcProxy.SetProfileOwner(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetProfileOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4949,7 +4947,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerAsUser() *cobra.Co
 		Use:   "get-profile-owner-as-user",
 		Short: "Call GetProfileOwnerAsUser() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4972,11 +4970,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerAsUser() *cobra.Co
 
 			result, err := svcProxy.GetProfileOwnerAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetProfileOwnerAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4992,7 +4990,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerOrDeviceOwnerSuper
 		Use:   "get-profile-owner-or-device-owner-supervision-component",
 		Short: "Call GetProfileOwnerOrDeviceOwnerSupervisionComponent(userHandle UserHandle) -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5017,11 +5015,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerOrDeviceOwnerSuper
 
 			result, err := svcProxy.GetProfileOwnerOrDeviceOwnerSupervisionComponent(ctx, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetProfileOwnerOrDeviceOwnerSupervisionComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5037,7 +5035,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSupervisionComponent() *cobra.C
 		Use:   "is-supervision-component",
 		Short: "Call IsSupervisionComponent(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5062,11 +5060,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSupervisionComponent() *cobra.C
 
 			result, err := svcProxy.IsSupervisionComponent(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsSupervisionComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5082,7 +5080,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerName() *cobra.Comm
 		Use:   "get-profile-owner-name",
 		Short: "Call GetProfileOwnerName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5105,11 +5103,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetProfileOwnerName() *cobra.Comm
 
 			result, err := svcProxy.GetProfileOwnerName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetProfileOwnerName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5125,7 +5123,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileEnabled() *cobra.Comman
 		Use:   "set-profile-enabled",
 		Short: "Call SetProfileEnabled(who ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5150,11 +5148,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileEnabled() *cobra.Comman
 
 			err = svcProxy.SetProfileEnabled(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetProfileEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5170,7 +5168,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileName() *cobra.Command {
 		Use:   "set-profile-name",
 		Short: "Call SetProfileName(who ComponentName, profileName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5200,11 +5198,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileName() *cobra.Command {
 
 			err = svcProxy.SetProfileName(ctx, flagWho, flagProfileName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetProfileName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5222,7 +5220,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearProfileOwner() *cobra.Comman
 		Use:   "clear-profile-owner",
 		Short: "Call ClearProfileOwner(who ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5247,11 +5245,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearProfileOwner() *cobra.Comman
 
 			err = svcProxy.ClearProfileOwner(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearProfileOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5267,7 +5265,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasUserSetupCompleted() *cobra.Co
 		Use:   "has-user-setup-completed",
 		Short: "Call HasUserSetupCompleted() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5290,11 +5288,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasUserSetupCompleted() *cobra.Co
 
 			result, err := svcProxy.HasUserSetupCompleted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasUserSetupCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5310,7 +5308,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsOrganizationOwnedDeviceWithMana
 		Use:   "is-organization-owned-device-with-managed-profile",
 		Short: "Call IsOrganizationOwnedDeviceWithManagedProfile() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5333,11 +5331,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsOrganizationOwnedDeviceWithMana
 
 			result, err := svcProxy.IsOrganizationOwnedDeviceWithManagedProfile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsOrganizationOwnedDeviceWithManagedProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5353,7 +5351,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CheckDeviceIdentifierAccess() *co
 		Use:   "check-device-identifier-access",
 		Short: "Call CheckDeviceIdentifierAccess(packageName string, pid int32, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5391,11 +5389,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CheckDeviceIdentifierAccess() *co
 
 			result, err := svcProxy.CheckDeviceIdentifierAccess(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CheckDeviceIdentifierAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5417,7 +5415,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwnerLockScreenInfo() *c
 		Use:   "set-device-owner-lock-screen-info",
 		Short: "Call SetDeviceOwnerLockScreenInfo(who ComponentName, deviceOwnerInfo string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5447,11 +5445,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwnerLockScreenInfo() *c
 
 			err = svcProxy.SetDeviceOwnerLockScreenInfo(ctx, flagWho, flagDeviceOwnerInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDeviceOwnerLockScreenInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5469,7 +5467,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerLockScreenInfo() *c
 		Use:   "get-device-owner-lock-screen-info",
 		Short: "Call GetDeviceOwnerLockScreenInfo() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5492,11 +5490,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerLockScreenInfo() *c
 
 			result, err := svcProxy.GetDeviceOwnerLockScreenInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerLockScreenInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5512,7 +5510,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPackagesSuspended() *cobra.Com
 		Use:   "set-packages-suspended",
 		Short: "Call SetPackagesSuspended(admin ComponentName, callerPackage string, packageNames []string, suspended bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5556,11 +5554,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPackagesSuspended() *cobra.Com
 
 			result, err := svcProxy.SetPackagesSuspended(ctx, flagAdmin, flagCallerPackage, flagPackageNames, flagSuspended)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPackagesSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5582,7 +5580,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPackageSuspended() *cobra.Comma
 		Use:   "is-package-suspended",
 		Short: "Call IsPackageSuspended(admin ComponentName, callerPackage string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5617,11 +5615,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPackageSuspended() *cobra.Comma
 
 			result, err := svcProxy.IsPackageSuspended(ctx, flagAdmin, flagCallerPackage, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsPackageSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5641,7 +5639,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ListPolicyExemptApps() *cobra.Com
 		Use:   "list-policy-exempt-apps",
 		Short: "Call ListPolicyExemptApps() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5664,11 +5662,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ListPolicyExemptApps() *cobra.Com
 
 			result, err := svcProxy.ListPolicyExemptApps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ListPolicyExemptApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5684,7 +5682,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallCaCert() *cobra.Command {
 		Use:   "install-ca-cert",
 		Short: "Call InstallCaCert(admin ComponentName, callerPackage string, certBuffer []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5723,11 +5721,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallCaCert() *cobra.Command {
 
 			result, err := svcProxy.InstallCaCert(ctx, flagAdmin, flagCallerPackage, flagCertBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.InstallCaCert: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5747,7 +5745,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UninstallCaCerts() *cobra.Command
 		Use:   "uninstall-ca-certs",
 		Short: "Call UninstallCaCerts(admin ComponentName, callerPackage string, aliases []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5786,11 +5784,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UninstallCaCerts() *cobra.Command
 
 			err = svcProxy.UninstallCaCerts(ctx, flagAdmin, flagCallerPackage, flagAliases)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.UninstallCaCerts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5810,7 +5808,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnforceCanManageCaCerts() *cobra.
 		Use:   "enforce-can-manage-ca-certs",
 		Short: "Call EnforceCanManageCaCerts(admin ComponentName, callerPackage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5840,11 +5838,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnforceCanManageCaCerts() *cobra.
 
 			err = svcProxy.EnforceCanManageCaCerts(ctx, flagAdmin, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.EnforceCanManageCaCerts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5862,7 +5860,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ApproveCaCert() *cobra.Command {
 		Use:   "approve-ca-cert",
 		Short: "Call ApproveCaCert(alias string, approval bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5895,11 +5893,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ApproveCaCert() *cobra.Command {
 
 			result, err := svcProxy.ApproveCaCert(ctx, flagAlias, flagApproval)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ApproveCaCert: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5919,7 +5917,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCaCertApproved() *cobra.Command
 		Use:   "is-ca-cert-approved",
 		Short: "Call IsCaCertApproved(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5947,11 +5945,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCaCertApproved() *cobra.Command
 
 			result, err := svcProxy.IsCaCertApproved(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsCaCertApproved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5969,7 +5967,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallKeyPair() *cobra.Command {
 		Use:   "install-key-pair",
 		Short: "Call InstallKeyPair(who ComponentName, callerPackage string, privKeyBuffer []byte, certBuffer []byte, certChainBuffer []byte, alias string, requestAccess bool, isUserSelectable bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6041,11 +6039,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallKeyPair() *cobra.Command {
 
 			result, err := svcProxy.InstallKeyPair(ctx, flagWho, flagCallerPackage, flagPrivKeyBuffer, flagCertBuffer, flagCertChainBuffer, flagAlias, flagRequestAccess, flagIsUserSelectable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.InstallKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6075,7 +6073,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveKeyPair() *cobra.Command {
 		Use:   "remove-key-pair",
 		Short: "Call RemoveKeyPair(who ComponentName, callerPackage string, alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6110,11 +6108,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveKeyPair() *cobra.Command {
 
 			result, err := svcProxy.RemoveKeyPair(ctx, flagWho, flagCallerPackage, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RemoveKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6134,7 +6132,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasKeyPair() *cobra.Command {
 		Use:   "has-key-pair",
 		Short: "Call HasKeyPair(callerPackage string, alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6167,11 +6165,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasKeyPair() *cobra.Command {
 
 			result, err := svcProxy.HasKeyPair(ctx, flagCallerPackage, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6191,7 +6189,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GenerateKeyPair() *cobra.Command 
 		Use:   "generate-key-pair",
 		Short: "Call GenerateKeyPair(who ComponentName, callerPackage string, algorithm string, keySpec ParcelableKeyGenParameterSpec, idAttestationFlags int32, attestationChain KeymasterCertificateChain) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6234,11 +6232,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GenerateKeyPair() *cobra.Command 
 			var flagAttestationChain keymaster.KeymasterCertificateChain
 			result, err := svcProxy.GenerateKeyPair(ctx, flagWho, flagCallerPackage, flagAlgorithm, flagKeySpec, flagIdAttestationFlags, flagAttestationChain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GenerateKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6260,7 +6258,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyPairCertificate() *cobra.Co
 		Use:   "set-key-pair-certificate",
 		Short: "Call SetKeyPairCertificate(who ComponentName, callerPackage string, alias string, certBuffer []byte, certChainBuffer []byte, isUserSelectable bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6318,11 +6316,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyPairCertificate() *cobra.Co
 
 			result, err := svcProxy.SetKeyPairCertificate(ctx, flagWho, flagCallerPackage, flagAlias, flagCertBuffer, flagCertChainBuffer, flagIsUserSelectable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeyPairCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6348,7 +6346,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ChoosePrivateKeyAlias() *cobra.Co
 		Use:   "choose-private-key-alias",
 		Short: "Call ChoosePrivateKeyAlias(uid int32, uri Uri, alias string, aliasCallback binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6392,11 +6390,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ChoosePrivateKeyAlias() *cobra.Co
 
 			err = svcProxy.ChoosePrivateKeyAlias(ctx, flagUid, flagUri, flagAlias, flagAliasCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ChoosePrivateKeyAlias: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6418,7 +6416,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDelegatedScopes() *cobra.Comma
 		Use:   "set-delegated-scopes",
 		Short: "Call SetDelegatedScopes(who ComponentName, delegatePackage string, scopes []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6457,11 +6455,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDelegatedScopes() *cobra.Comma
 
 			err = svcProxy.SetDelegatedScopes(ctx, flagWho, flagDelegatePackage, flagScopes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDelegatedScopes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6481,7 +6479,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDelegatedScopes() *cobra.Comma
 		Use:   "get-delegated-scopes",
 		Short: "Call GetDelegatedScopes(who ComponentName, delegatePackage string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6511,11 +6509,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDelegatedScopes() *cobra.Comma
 
 			result, err := svcProxy.GetDelegatedScopes(ctx, flagWho, flagDelegatePackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDelegatedScopes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6533,7 +6531,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDelegatePackages() *cobra.Comm
 		Use:   "get-delegate-packages",
 		Short: "Call GetDelegatePackages(who ComponentName, scope string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6563,11 +6561,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDelegatePackages() *cobra.Comm
 
 			result, err := svcProxy.GetDelegatePackages(ctx, flagWho, flagScope)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDelegatePackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6585,7 +6583,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCertInstallerPackage() *cobra.
 		Use:   "set-cert-installer-package",
 		Short: "Call SetCertInstallerPackage(who ComponentName, installerPackage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6615,11 +6613,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCertInstallerPackage() *cobra.
 
 			err = svcProxy.SetCertInstallerPackage(ctx, flagWho, flagInstallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCertInstallerPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6637,7 +6635,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCertInstallerPackage() *cobra.
 		Use:   "get-cert-installer-package",
 		Short: "Call GetCertInstallerPackage(who ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6662,11 +6660,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCertInstallerPackage() *cobra.
 
 			result, err := svcProxy.GetCertInstallerPackage(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCertInstallerPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6682,7 +6680,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAlwaysOnVpnPackage() *cobra.Co
 		Use:   "set-always-on-vpn-package",
 		Short: "Call SetAlwaysOnVpnPackage(who ComponentName, vpnPackage string, lockdown bool, lockdownAllowlist []string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6726,11 +6724,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAlwaysOnVpnPackage() *cobra.Co
 
 			result, err := svcProxy.SetAlwaysOnVpnPackage(ctx, flagWho, flagVpnPackage, flagLockdown, flagLockdownAllowlist)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAlwaysOnVpnPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6752,7 +6750,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnPackage() *cobra.Co
 		Use:   "get-always-on-vpn-package",
 		Short: "Call GetAlwaysOnVpnPackage(who ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6777,11 +6775,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnPackage() *cobra.Co
 
 			result, err := svcProxy.GetAlwaysOnVpnPackage(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAlwaysOnVpnPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6797,7 +6795,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnPackageForUser() *c
 		Use:   "get-always-on-vpn-package-for-user",
 		Short: "Call GetAlwaysOnVpnPackageForUser() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6820,11 +6818,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnPackageForUser() *c
 
 			result, err := svcProxy.GetAlwaysOnVpnPackageForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAlwaysOnVpnPackageForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6840,7 +6838,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAlwaysOnVpnLockdownEnabled() *c
 		Use:   "is-always-on-vpn-lockdown-enabled",
 		Short: "Call IsAlwaysOnVpnLockdownEnabled(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6865,11 +6863,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAlwaysOnVpnLockdownEnabled() *c
 
 			result, err := svcProxy.IsAlwaysOnVpnLockdownEnabled(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAlwaysOnVpnLockdownEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6885,7 +6883,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAlwaysOnVpnLockdownEnabledForUs
 		Use:   "is-always-on-vpn-lockdown-enabled-for-user",
 		Short: "Call IsAlwaysOnVpnLockdownEnabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6908,11 +6906,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAlwaysOnVpnLockdownEnabledForUs
 
 			result, err := svcProxy.IsAlwaysOnVpnLockdownEnabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAlwaysOnVpnLockdownEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6928,7 +6926,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnLockdownAllowlist()
 		Use:   "get-always-on-vpn-lockdown-allowlist",
 		Short: "Call GetAlwaysOnVpnLockdownAllowlist(who ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6953,11 +6951,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAlwaysOnVpnLockdownAllowlist()
 
 			result, err := svcProxy.GetAlwaysOnVpnLockdownAllowlist(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAlwaysOnVpnLockdownAllowlist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6973,7 +6971,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddPersistentPreferredActivity() 
 		Use:   "add-persistent-preferred-activity",
 		Short: "Call AddPersistentPreferredActivity(admin ComponentName, callerPackageName string, filter IntentFilter, activity ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7007,11 +7005,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddPersistentPreferredActivity() 
 
 			err = svcProxy.AddPersistentPreferredActivity(ctx, flagAdmin, flagCallerPackageName, flagFilter, flagActivity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AddPersistentPreferredActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7029,7 +7027,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearPackagePersistentPreferredAc
 		Use:   "clear-package-persistent-preferred-activities",
 		Short: "Call ClearPackagePersistentPreferredActivities(admin ComponentName, callerPackageName string, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7064,11 +7062,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearPackagePersistentPreferredAc
 
 			err = svcProxy.ClearPackagePersistentPreferredActivities(ctx, flagAdmin, flagCallerPackageName, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearPackagePersistentPreferredActivities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7088,7 +7086,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDefaultSmsApplication() *cobra
 		Use:   "set-default-sms-application",
 		Short: "Call SetDefaultSmsApplication(admin ComponentName, callerPackageName string, packageName string, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7128,11 +7126,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDefaultSmsApplication() *cobra
 
 			err = svcProxy.SetDefaultSmsApplication(ctx, flagAdmin, flagCallerPackageName, flagPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDefaultSmsApplication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7154,7 +7152,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDefaultDialerApplication() *co
 		Use:   "set-default-dialer-application",
 		Short: "Call SetDefaultDialerApplication(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7182,11 +7180,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDefaultDialerApplication() *co
 
 			err = svcProxy.SetDefaultDialerApplication(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDefaultDialerApplication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7204,7 +7202,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationRestrictions() *cob
 		Use:   "set-application-restrictions",
 		Short: "Call SetApplicationRestrictions(who ComponentName, callerPackage string, packageName string, settings Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7241,11 +7239,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationRestrictions() *cob
 
 			err = svcProxy.SetApplicationRestrictions(ctx, flagWho, flagCallerPackage, flagPackageName, flagSettings)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetApplicationRestrictions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7265,7 +7263,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationRestrictions() *cob
 		Use:   "get-application-restrictions",
 		Short: "Call GetApplicationRestrictions(who ComponentName, callerPackage string, packageName string) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7300,11 +7298,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationRestrictions() *cob
 
 			result, err := svcProxy.GetApplicationRestrictions(ctx, flagWho, flagCallerPackage, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetApplicationRestrictions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7324,7 +7322,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationRestrictionsManagin
 		Use:   "set-application-restrictions-managing-package",
 		Short: "Call SetApplicationRestrictionsManagingPackage(admin ComponentName, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7354,11 +7352,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationRestrictionsManagin
 
 			result, err := svcProxy.SetApplicationRestrictionsManagingPackage(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetApplicationRestrictionsManagingPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7376,7 +7374,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationRestrictionsManagin
 		Use:   "get-application-restrictions-managing-package",
 		Short: "Call GetApplicationRestrictionsManagingPackage(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7401,11 +7399,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationRestrictionsManagin
 
 			result, err := svcProxy.GetApplicationRestrictionsManagingPackage(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetApplicationRestrictionsManagingPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7421,7 +7419,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCallerApplicationRestrictionsMa
 		Use:   "is-caller-application-restrictions-managing-package",
 		Short: "Call IsCallerApplicationRestrictionsManagingPackage(callerPackage string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7449,11 +7447,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCallerApplicationRestrictionsMa
 
 			result, err := svcProxy.IsCallerApplicationRestrictionsManagingPackage(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsCallerApplicationRestrictionsManagingPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7471,7 +7469,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRestrictionsProvider() *cobra.
 		Use:   "set-restrictions-provider",
 		Short: "Call SetRestrictionsProvider(who ComponentName, provider ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7498,11 +7496,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetRestrictionsProvider() *cobra.
 
 			err = svcProxy.SetRestrictionsProvider(ctx, flagWho, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetRestrictionsProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7518,7 +7516,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRestrictionsProvider() *cobra.
 		Use:   "get-restrictions-provider",
 		Short: "Call GetRestrictionsProvider() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7541,11 +7539,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetRestrictionsProvider() *cobra.
 
 			result, err := svcProxy.GetRestrictionsProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetRestrictionsProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7561,7 +7559,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserRestriction() *cobra.Comma
 		Use:   "set-user-restriction",
 		Short: "Call SetUserRestriction(who ComponentName, callerPackage string, key string, enable bool, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7606,11 +7604,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserRestriction() *cobra.Comma
 
 			err = svcProxy.SetUserRestriction(ctx, flagWho, flagCallerPackage, flagKey, flagEnable, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUserRestriction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7634,7 +7632,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserRestrictionGlobally() *cob
 		Use:   "set-user-restriction-globally",
 		Short: "Call SetUserRestrictionGlobally(callerPackage string, key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7667,11 +7665,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserRestrictionGlobally() *cob
 
 			err = svcProxy.SetUserRestrictionGlobally(ctx, flagCallerPackage, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUserRestrictionGlobally: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7691,7 +7689,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserRestrictions() *cobra.Comm
 		Use:   "get-user-restrictions",
 		Short: "Call GetUserRestrictions(who ComponentName, callerPackage string, parent bool) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7726,11 +7724,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserRestrictions() *cobra.Comm
 
 			result, err := svcProxy.GetUserRestrictions(ctx, flagWho, flagCallerPackage, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetUserRestrictions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7750,7 +7748,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserRestrictionsGlobally() *co
 		Use:   "get-user-restrictions-globally",
 		Short: "Call GetUserRestrictionsGlobally(callerPackage string) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7778,11 +7776,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserRestrictionsGlobally() *co
 
 			result, err := svcProxy.GetUserRestrictionsGlobally(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetUserRestrictionsGlobally: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7800,7 +7798,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddCrossProfileIntentFilter() *co
 		Use:   "add-cross-profile-intent-filter",
 		Short: "Call AddCrossProfileIntentFilter(admin ComponentName, callerPackageName string, filter IntentFilter, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7837,11 +7835,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddCrossProfileIntentFilter() *co
 
 			err = svcProxy.AddCrossProfileIntentFilter(ctx, flagAdmin, flagCallerPackageName, flagFilter, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AddCrossProfileIntentFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7861,7 +7859,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearCrossProfileIntentFilters() 
 		Use:   "clear-cross-profile-intent-filters",
 		Short: "Call ClearCrossProfileIntentFilters(admin ComponentName, callerPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7891,11 +7889,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearCrossProfileIntentFilters() 
 
 			err = svcProxy.ClearCrossProfileIntentFilters(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearCrossProfileIntentFilters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7913,7 +7911,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedAccessibilityServices
 		Use:   "set-permitted-accessibility-services",
 		Short: "Call SetPermittedAccessibilityServices(admin ComponentName, packageList []string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7947,11 +7945,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedAccessibilityServices
 
 			result, err := svcProxy.SetPermittedAccessibilityServices(ctx, flagAdmin, flagPackageList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPermittedAccessibilityServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7969,7 +7967,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedAccessibilityServices
 		Use:   "get-permitted-accessibility-services",
 		Short: "Call GetPermittedAccessibilityServices(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7994,11 +7992,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedAccessibilityServices
 
 			result, err := svcProxy.GetPermittedAccessibilityServices(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermittedAccessibilityServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8014,7 +8012,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedAccessibilityServices
 		Use:   "get-permitted-accessibility-services-for-user",
 		Short: "Call GetPermittedAccessibilityServicesForUser() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8037,11 +8035,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedAccessibilityServices
 
 			result, err := svcProxy.GetPermittedAccessibilityServicesForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermittedAccessibilityServicesForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8057,7 +8055,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAccessibilityServicePermittedBy
 		Use:   "is-accessibility-service-permitted-by-admin",
 		Short: "Call IsAccessibilityServicePermittedByAdmin(admin ComponentName, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8087,11 +8085,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAccessibilityServicePermittedBy
 
 			result, err := svcProxy.IsAccessibilityServicePermittedByAdmin(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAccessibilityServicePermittedByAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8109,7 +8107,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedInputMethods() *cobra
 		Use:   "set-permitted-input-methods",
 		Short: "Call SetPermittedInputMethods(admin ComponentName, callerPackageName string, packageList []string, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8153,11 +8151,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedInputMethods() *cobra
 
 			result, err := svcProxy.SetPermittedInputMethods(ctx, flagAdmin, flagCallerPackageName, flagPackageList, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPermittedInputMethods: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8179,7 +8177,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedInputMethods() *cobra
 		Use:   "get-permitted-input-methods",
 		Short: "Call GetPermittedInputMethods(admin ComponentName, callerPackageName string, parent bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8214,11 +8212,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedInputMethods() *cobra
 
 			result, err := svcProxy.GetPermittedInputMethods(ctx, flagAdmin, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermittedInputMethods: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8238,7 +8236,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedInputMethodsAsUser() 
 		Use:   "get-permitted-input-methods-as-user",
 		Short: "Call GetPermittedInputMethodsAsUser() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8261,11 +8259,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedInputMethodsAsUser() 
 
 			result, err := svcProxy.GetPermittedInputMethodsAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermittedInputMethodsAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8281,7 +8279,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsInputMethodPermittedByAdmin() *
 		Use:   "is-input-method-permitted-by-admin",
 		Short: "Call IsInputMethodPermittedByAdmin(admin ComponentName, packageName string, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8316,11 +8314,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsInputMethodPermittedByAdmin() *
 
 			result, err := svcProxy.IsInputMethodPermittedByAdmin(ctx, flagAdmin, flagPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsInputMethodPermittedByAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8340,7 +8338,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedCrossProfileNotificat
 		Use:   "set-permitted-cross-profile-notification-listeners",
 		Short: "Call SetPermittedCrossProfileNotificationListeners(admin ComponentName, packageList []string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8374,11 +8372,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermittedCrossProfileNotificat
 
 			result, err := svcProxy.SetPermittedCrossProfileNotificationListeners(ctx, flagAdmin, flagPackageList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPermittedCrossProfileNotificationListeners: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8396,7 +8394,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedCrossProfileNotificat
 		Use:   "get-permitted-cross-profile-notification-listeners",
 		Short: "Call GetPermittedCrossProfileNotificationListeners(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8421,11 +8419,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermittedCrossProfileNotificat
 
 			result, err := svcProxy.GetPermittedCrossProfileNotificationListeners(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermittedCrossProfileNotificationListeners: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8441,7 +8439,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNotificationListenerServicePerm
 		Use:   "is-notification-listener-service-permitted",
 		Short: "Call IsNotificationListenerServicePermitted(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8469,11 +8467,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNotificationListenerServicePerm
 
 			result, err := svcProxy.IsNotificationListenerServicePermitted(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsNotificationListenerServicePermitted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8491,7 +8489,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAdminSupportIntent() *cobra
 		Use:   "create-admin-support-intent",
 		Short: "Call CreateAdminSupportIntent(restriction string) -> Intent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8519,11 +8517,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAdminSupportIntent() *cobra
 
 			result, err := svcProxy.CreateAdminSupportIntent(ctx, flagRestriction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CreateAdminSupportIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8541,7 +8539,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnforcingAdminAndUserDetails()
 		Use:   "get-enforcing-admin-and-user-details",
 		Short: "Call GetEnforcingAdminAndUserDetails(restriction string) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8569,11 +8567,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnforcingAdminAndUserDetails()
 
 			result, err := svcProxy.GetEnforcingAdminAndUserDetails(ctx, flagRestriction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetEnforcingAdminAndUserDetails: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8591,7 +8589,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnforcingAdminsForRestriction(
 		Use:   "get-enforcing-admins-for-restriction",
 		Short: "Call GetEnforcingAdminsForRestriction(restriction string) -> []EnforcingAdmin",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8619,11 +8617,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnforcingAdminsForRestriction(
 
 			result, err := svcProxy.GetEnforcingAdminsForRestriction(ctx, flagRestriction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetEnforcingAdminsForRestriction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8641,7 +8639,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationHidden() *cobra.Com
 		Use:   "set-application-hidden",
 		Short: "Call SetApplicationHidden(admin ComponentName, callerPackage string, packageName string, hidden bool, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8686,11 +8684,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationHidden() *cobra.Com
 
 			result, err := svcProxy.SetApplicationHidden(ctx, flagAdmin, flagCallerPackage, flagPackageName, flagHidden, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetApplicationHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8714,7 +8712,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsApplicationHidden() *cobra.Comm
 		Use:   "is-application-hidden",
 		Short: "Call IsApplicationHidden(admin ComponentName, callerPackage string, packageName string, parent bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8754,11 +8752,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsApplicationHidden() *cobra.Comm
 
 			result, err := svcProxy.IsApplicationHidden(ctx, flagAdmin, flagCallerPackage, flagPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsApplicationHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8780,7 +8778,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAndManageUser() *cobra.Comm
 		Use:   "create-and-manage-user",
 		Short: "Call CreateAndManageUser(who ComponentName, name string, profileOwner ComponentName, adminExtras PersistableBundle, flags int32) -> UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8819,11 +8817,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAndManageUser() *cobra.Comm
 
 			result, err := svcProxy.CreateAndManageUser(ctx, flagWho, flagName, flagProfileOwner, flagAdminExtras, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CreateAndManageUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8843,7 +8841,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveUser() *cobra.Command {
 		Use:   "remove-user",
 		Short: "Call RemoveUser(who ComponentName, userHandle UserHandle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8870,11 +8868,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveUser() *cobra.Command {
 
 			result, err := svcProxy.RemoveUser(ctx, flagWho, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RemoveUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8890,7 +8888,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SwitchUser() *cobra.Command {
 		Use:   "switch-user",
 		Short: "Call SwitchUser(who ComponentName, userHandle UserHandle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8917,11 +8915,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SwitchUser() *cobra.Command {
 
 			result, err := svcProxy.SwitchUser(ctx, flagWho, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SwitchUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8937,7 +8935,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartUserInBackground() *cobra.Co
 		Use:   "start-user-in-background",
 		Short: "Call StartUserInBackground(who ComponentName, userHandle UserHandle) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8964,11 +8962,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartUserInBackground() *cobra.Co
 
 			result, err := svcProxy.StartUserInBackground(ctx, flagWho, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.StartUserInBackground: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8984,7 +8982,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StopUser() *cobra.Command {
 		Use:   "stop-user",
 		Short: "Call StopUser(who ComponentName, userHandle UserHandle) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9011,11 +9009,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StopUser() *cobra.Command {
 
 			result, err := svcProxy.StopUser(ctx, flagWho, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.StopUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9031,7 +9029,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LogoutUser() *cobra.Command {
 		Use:   "logout-user",
 		Short: "Call LogoutUser(who ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9056,11 +9054,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LogoutUser() *cobra.Command {
 
 			result, err := svcProxy.LogoutUser(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.LogoutUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9076,7 +9074,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LogoutUserInternal() *cobra.Comma
 		Use:   "logout-user-internal",
 		Short: "Call LogoutUserInternal() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9099,11 +9097,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_LogoutUserInternal() *cobra.Comma
 
 			result, err := svcProxy.LogoutUserInternal(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.LogoutUserInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9119,7 +9117,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLogoutUserId() *cobra.Command 
 		Use:   "get-logout-user-id",
 		Short: "Call GetLogoutUserId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9142,11 +9140,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLogoutUserId() *cobra.Command 
 
 			result, err := svcProxy.GetLogoutUserId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLogoutUserId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9162,7 +9160,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSecondaryUsers() *cobra.Comman
 		Use:   "get-secondary-users",
 		Short: "Call GetSecondaryUsers(who ComponentName) -> []UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9187,11 +9185,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSecondaryUsers() *cobra.Comman
 
 			result, err := svcProxy.GetSecondaryUsers(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetSecondaryUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9207,7 +9205,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AcknowledgeNewUserDisclaimer() *c
 		Use:   "acknowledge-new-user-disclaimer",
 		Short: "Call AcknowledgeNewUserDisclaimer()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9230,11 +9228,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AcknowledgeNewUserDisclaimer() *c
 
 			err = svcProxy.AcknowledgeNewUserDisclaimer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AcknowledgeNewUserDisclaimer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9250,7 +9248,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNewUserDisclaimerAcknowledged()
 		Use:   "is-new-user-disclaimer-acknowledged",
 		Short: "Call IsNewUserDisclaimerAcknowledged() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9273,11 +9271,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNewUserDisclaimerAcknowledged()
 
 			result, err := svcProxy.IsNewUserDisclaimerAcknowledged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsNewUserDisclaimerAcknowledged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9293,7 +9291,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnableSystemApp() *cobra.Command 
 		Use:   "enable-system-app",
 		Short: "Call EnableSystemApp(admin ComponentName, callerPackage string, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9328,11 +9326,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnableSystemApp() *cobra.Command 
 
 			err = svcProxy.EnableSystemApp(ctx, flagAdmin, flagCallerPackage, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.EnableSystemApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9352,7 +9350,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnableSystemAppWithIntent() *cobr
 		Use:   "enable-system-app-with-intent",
 		Short: "Call EnableSystemAppWithIntent(admin ComponentName, callerPackage string, intent Intent) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9384,11 +9382,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_EnableSystemAppWithIntent() *cobr
 
 			result, err := svcProxy.EnableSystemAppWithIntent(ctx, flagAdmin, flagCallerPackage, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.EnableSystemAppWithIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9406,7 +9404,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallExistingPackage() *cobra.C
 		Use:   "install-existing-package",
 		Short: "Call InstallExistingPackage(admin ComponentName, callerPackage string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9441,11 +9439,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallExistingPackage() *cobra.C
 
 			result, err := svcProxy.InstallExistingPackage(ctx, flagAdmin, flagCallerPackage, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.InstallExistingPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9465,7 +9463,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAccountManagementDisabled() *c
 		Use:   "set-account-management-disabled",
 		Short: "Call SetAccountManagementDisabled(who ComponentName, callerPackageName string, accountType string, disabled bool, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9510,11 +9508,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAccountManagementDisabled() *c
 
 			err = svcProxy.SetAccountManagementDisabled(ctx, flagWho, flagCallerPackageName, flagAccountType, flagDisabled, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAccountManagementDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9538,7 +9536,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAccountTypesWithManagementDisa
 		Use:   "get-account-types-with-management-disabled",
 		Short: "Call GetAccountTypesWithManagementDisabled(callerPackageName string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9566,11 +9564,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAccountTypesWithManagementDisa
 
 			result, err := svcProxy.GetAccountTypesWithManagementDisabled(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAccountTypesWithManagementDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9588,7 +9586,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAccountTypesWithManagementDisa
 		Use:   "get-account-types-with-management-disabled-as-user",
 		Short: "Call GetAccountTypesWithManagementDisabledAsUser(callerPackageName string, parent bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9621,11 +9619,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAccountTypesWithManagementDisa
 
 			result, err := svcProxy.GetAccountTypesWithManagementDisabledAsUser(ctx, flagCallerPackageName, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAccountTypesWithManagementDisabledAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9645,7 +9643,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecondaryLockscreenEnabled() *
 		Use:   "set-secondary-lockscreen-enabled",
 		Short: "Call SetSecondaryLockscreenEnabled(who ComponentName, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9675,11 +9673,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecondaryLockscreenEnabled() *
 
 			err = svcProxy.SetSecondaryLockscreenEnabled(ctx, flagWho, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetSecondaryLockscreenEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9697,7 +9695,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSecondaryLockscreenEnabled() *c
 		Use:   "is-secondary-lockscreen-enabled",
 		Short: "Call IsSecondaryLockscreenEnabled(userHandle UserHandle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9722,11 +9720,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSecondaryLockscreenEnabled() *c
 
 			result, err := svcProxy.IsSecondaryLockscreenEnabled(ctx, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsSecondaryLockscreenEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9742,7 +9740,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPreferentialNetworkServiceConf
 		Use:   "set-preferential-network-service-configs",
 		Short: "Call SetPreferentialNetworkServiceConfigs(preferentialNetworkServiceConfigs []PreferentialNetworkServiceConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9776,11 +9774,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPreferentialNetworkServiceConf
 
 			err = svcProxy.SetPreferentialNetworkServiceConfigs(ctx, flagPreferentialNetworkServiceConfigs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPreferentialNetworkServiceConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9798,7 +9796,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPreferentialNetworkServiceConf
 		Use:   "get-preferential-network-service-configs",
 		Short: "Call GetPreferentialNetworkServiceConfigs() -> []PreferentialNetworkServiceConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9821,11 +9819,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPreferentialNetworkServiceConf
 
 			result, err := svcProxy.GetPreferentialNetworkServiceConfigs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPreferentialNetworkServiceConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9841,7 +9839,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLockTaskPackages() *cobra.Comm
 		Use:   "set-lock-task-packages",
 		Short: "Call SetLockTaskPackages(who ComponentName, callerPackageName string, packages []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9880,11 +9878,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLockTaskPackages() *cobra.Comm
 
 			err = svcProxy.SetLockTaskPackages(ctx, flagWho, flagCallerPackageName, flagPackages)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetLockTaskPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9904,7 +9902,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLockTaskPackages() *cobra.Comm
 		Use:   "get-lock-task-packages",
 		Short: "Call GetLockTaskPackages(who ComponentName, callerPackageName string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9934,11 +9932,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLockTaskPackages() *cobra.Comm
 
 			result, err := svcProxy.GetLockTaskPackages(ctx, flagWho, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLockTaskPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9956,7 +9954,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsLockTaskPermitted() *cobra.Comm
 		Use:   "is-lock-task-permitted",
 		Short: "Call IsLockTaskPermitted(pkg string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9984,11 +9982,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsLockTaskPermitted() *cobra.Comm
 
 			result, err := svcProxy.IsLockTaskPermitted(ctx, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsLockTaskPermitted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10006,7 +10004,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLockTaskFeatures() *cobra.Comm
 		Use:   "set-lock-task-features",
 		Short: "Call SetLockTaskFeatures(who ComponentName, callerPackageName string, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10041,11 +10039,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLockTaskFeatures() *cobra.Comm
 
 			err = svcProxy.SetLockTaskFeatures(ctx, flagWho, flagCallerPackageName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetLockTaskFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10065,7 +10063,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLockTaskFeatures() *cobra.Comm
 		Use:   "get-lock-task-features",
 		Short: "Call GetLockTaskFeatures(who ComponentName, callerPackageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10095,11 +10093,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLockTaskFeatures() *cobra.Comm
 
 			result, err := svcProxy.GetLockTaskFeatures(ctx, flagWho, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLockTaskFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10117,7 +10115,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalSetting() *cobra.Command
 		Use:   "set-global-setting",
 		Short: "Call SetGlobalSetting(who ComponentName, setting string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10152,11 +10150,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalSetting() *cobra.Command
 
 			err = svcProxy.SetGlobalSetting(ctx, flagWho, flagSetting, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetGlobalSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10176,7 +10174,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSystemSetting() *cobra.Command
 		Use:   "set-system-setting",
 		Short: "Call SetSystemSetting(who ComponentName, setting string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10211,11 +10209,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSystemSetting() *cobra.Command
 
 			err = svcProxy.SetSystemSetting(ctx, flagWho, flagSetting, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetSystemSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10235,7 +10233,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecureSetting() *cobra.Command
 		Use:   "set-secure-setting",
 		Short: "Call SetSecureSetting(who ComponentName, setting string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10270,11 +10268,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecureSetting() *cobra.Command
 
 			err = svcProxy.SetSecureSetting(ctx, flagWho, flagSetting, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetSecureSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10294,7 +10292,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetConfiguredNetworksLockdownStat
 		Use:   "set-configured-networks-lockdown-state",
 		Short: "Call SetConfiguredNetworksLockdownState(who ComponentName, callerPackageName string, lockdown bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10329,11 +10327,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetConfiguredNetworksLockdownStat
 
 			err = svcProxy.SetConfiguredNetworksLockdownState(ctx, flagWho, flagCallerPackageName, flagLockdown)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetConfiguredNetworksLockdownState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10353,7 +10351,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasLockdownAdminConfiguredNetwork
 		Use:   "has-lockdown-admin-configured-networks",
 		Short: "Call HasLockdownAdminConfiguredNetworks(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10378,11 +10376,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasLockdownAdminConfiguredNetwork
 
 			result, err := svcProxy.HasLockdownAdminConfiguredNetworks(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasLockdownAdminConfiguredNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10398,7 +10396,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLocationEnabled() *cobra.Comma
 		Use:   "set-location-enabled",
 		Short: "Call SetLocationEnabled(who ComponentName, locationEnabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10428,11 +10426,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLocationEnabled() *cobra.Comma
 
 			err = svcProxy.SetLocationEnabled(ctx, flagWho, flagLocationEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetLocationEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10450,7 +10448,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTime() *cobra.Command {
 		Use:   "set-time",
 		Short: "Call SetTime(who ComponentName, callerPackageName string, millis int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10485,11 +10483,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTime() *cobra.Command {
 
 			result, err := svcProxy.SetTime(ctx, flagWho, flagCallerPackageName, flagMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10509,7 +10507,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTimeZone() *cobra.Command {
 		Use:   "set-time-zone",
 		Short: "Call SetTimeZone(who ComponentName, callerPackageName string, timeZone string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10544,11 +10542,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTimeZone() *cobra.Command {
 
 			result, err := svcProxy.SetTimeZone(ctx, flagWho, flagCallerPackageName, flagTimeZone)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetTimeZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10568,7 +10566,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMasterVolumeMuted() *cobra.Com
 		Use:   "set-master-volume-muted",
 		Short: "Call SetMasterVolumeMuted(admin ComponentName, on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10598,11 +10596,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMasterVolumeMuted() *cobra.Com
 
 			err = svcProxy.SetMasterVolumeMuted(ctx, flagAdmin, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMasterVolumeMuted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10620,7 +10618,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsMasterVolumeMuted() *cobra.Comm
 		Use:   "is-master-volume-muted",
 		Short: "Call IsMasterVolumeMuted(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10645,11 +10643,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsMasterVolumeMuted() *cobra.Comm
 
 			result, err := svcProxy.IsMasterVolumeMuted(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsMasterVolumeMuted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10665,7 +10663,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_NotifyLockTaskModeChanged() *cobr
 		Use:   "notify-lock-task-mode-changed",
 		Short: "Call NotifyLockTaskModeChanged(isEnabled bool, pkg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10698,11 +10696,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_NotifyLockTaskModeChanged() *cobr
 
 			err = svcProxy.NotifyLockTaskModeChanged(ctx, flagIsEnabled, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.NotifyLockTaskModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10722,7 +10720,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUninstallBlocked() *cobra.Comm
 		Use:   "set-uninstall-blocked",
 		Short: "Call SetUninstallBlocked(admin ComponentName, callerPackage string, packageName string, uninstallBlocked bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10762,11 +10760,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUninstallBlocked() *cobra.Comm
 
 			err = svcProxy.SetUninstallBlocked(ctx, flagAdmin, flagCallerPackage, flagPackageName, flagUninstallBlocked)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUninstallBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10788,7 +10786,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUninstallBlocked() *cobra.Comma
 		Use:   "is-uninstall-blocked",
 		Short: "Call IsUninstallBlocked(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10816,11 +10814,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUninstallBlocked() *cobra.Comma
 
 			result, err := svcProxy.IsUninstallBlocked(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsUninstallBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10838,7 +10836,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileCallerIdDisabled()
 		Use:   "set-cross-profile-caller-id-disabled",
 		Short: "Call SetCrossProfileCallerIdDisabled(who ComponentName, disabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10868,11 +10866,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileCallerIdDisabled()
 
 			err = svcProxy.SetCrossProfileCallerIdDisabled(ctx, flagWho, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCrossProfileCallerIdDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10890,7 +10888,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCallerIdDisabled()
 		Use:   "get-cross-profile-caller-id-disabled",
 		Short: "Call GetCrossProfileCallerIdDisabled(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10915,11 +10913,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCallerIdDisabled()
 
 			result, err := svcProxy.GetCrossProfileCallerIdDisabled(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileCallerIdDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10935,7 +10933,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCallerIdDisabledFo
 		Use:   "get-cross-profile-caller-id-disabled-for-user",
 		Short: "Call GetCrossProfileCallerIdDisabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10958,11 +10956,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCallerIdDisabledFo
 
 			result, err := svcProxy.GetCrossProfileCallerIdDisabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileCallerIdDisabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10978,7 +10976,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileContactsSearchDisa
 		Use:   "set-cross-profile-contacts-search-disabled",
 		Short: "Call SetCrossProfileContactsSearchDisabled(who ComponentName, disabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11008,11 +11006,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileContactsSearchDisa
 
 			err = svcProxy.SetCrossProfileContactsSearchDisabled(ctx, flagWho, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCrossProfileContactsSearchDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11030,7 +11028,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileContactsSearchDisa
 		Use:   "get-cross-profile-contacts-search-disabled",
 		Short: "Call GetCrossProfileContactsSearchDisabled(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11055,11 +11053,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileContactsSearchDisa
 
 			result, err := svcProxy.GetCrossProfileContactsSearchDisabled(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileContactsSearchDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11075,7 +11073,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileContactsSearchDisa
 		Use:   "get-cross-profile-contacts-search-disabled-for-user",
 		Short: "Call GetCrossProfileContactsSearchDisabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11098,11 +11096,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileContactsSearchDisa
 
 			result, err := svcProxy.GetCrossProfileContactsSearchDisabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileContactsSearchDisabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11118,7 +11116,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartManagedQuickContact() *cobra
 		Use:   "start-managed-quick-contact",
 		Short: "Call StartManagedQuickContact(lookupKey string, contactId int64, isContactIdIgnored bool, directoryId int64, originalIntent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11163,11 +11161,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartManagedQuickContact() *cobra
 
 			err = svcProxy.StartManagedQuickContact(ctx, flagLookupKey, flagContactId, flagIsContactIdIgnored, flagDirectoryId, flagOriginalIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.StartManagedQuickContact: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11191,7 +11189,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileCallerIdAccessPo
 		Use:   "set-managed-profile-caller-id-access-policy",
 		Short: "Call SetManagedProfileCallerIdAccessPolicy(policy PackagePolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11216,11 +11214,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileCallerIdAccessPo
 
 			err = svcProxy.SetManagedProfileCallerIdAccessPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetManagedProfileCallerIdAccessPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11236,7 +11234,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileCallerIdAccessPo
 		Use:   "get-managed-profile-caller-id-access-policy",
 		Short: "Call GetManagedProfileCallerIdAccessPolicy() -> PackagePolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11259,11 +11257,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileCallerIdAccessPo
 
 			result, err := svcProxy.GetManagedProfileCallerIdAccessPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetManagedProfileCallerIdAccessPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11279,7 +11277,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasManagedProfileCallerIdAccess()
 		Use:   "has-managed-profile-caller-id-access",
 		Short: "Call HasManagedProfileCallerIdAccess(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11307,11 +11305,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasManagedProfileCallerIdAccess()
 
 			result, err := svcProxy.HasManagedProfileCallerIdAccess(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasManagedProfileCallerIdAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11329,7 +11327,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCredentialManagerPolicy() *cob
 		Use:   "set-credential-manager-policy",
 		Short: "Call SetCredentialManagerPolicy(policy PackagePolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11354,11 +11352,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCredentialManagerPolicy() *cob
 
 			err = svcProxy.SetCredentialManagerPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCredentialManagerPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11374,7 +11372,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCredentialManagerPolicy() *cob
 		Use:   "get-credential-manager-policy",
 		Short: "Call GetCredentialManagerPolicy() -> PackagePolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11397,11 +11395,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCredentialManagerPolicy() *cob
 
 			result, err := svcProxy.GetCredentialManagerPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCredentialManagerPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11417,7 +11415,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileContactsAccessPo
 		Use:   "set-managed-profile-contacts-access-policy",
 		Short: "Call SetManagedProfileContactsAccessPolicy(policy PackagePolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11442,11 +11440,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileContactsAccessPo
 
 			err = svcProxy.SetManagedProfileContactsAccessPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetManagedProfileContactsAccessPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11462,7 +11460,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileContactsAccessPo
 		Use:   "get-managed-profile-contacts-access-policy",
 		Short: "Call GetManagedProfileContactsAccessPolicy() -> PackagePolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11485,11 +11483,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileContactsAccessPo
 
 			result, err := svcProxy.GetManagedProfileContactsAccessPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetManagedProfileContactsAccessPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11505,7 +11503,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasManagedProfileContactsAccess()
 		Use:   "has-managed-profile-contacts-access",
 		Short: "Call HasManagedProfileContactsAccess(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11533,11 +11531,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_HasManagedProfileContactsAccess()
 
 			result, err := svcProxy.HasManagedProfileContactsAccess(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.HasManagedProfileContactsAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11555,7 +11553,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetBluetoothContactSharingDisable
 		Use:   "set-bluetooth-contact-sharing-disabled",
 		Short: "Call SetBluetoothContactSharingDisabled(who ComponentName, disabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11585,11 +11583,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetBluetoothContactSharingDisable
 
 			err = svcProxy.SetBluetoothContactSharingDisabled(ctx, flagWho, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetBluetoothContactSharingDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11607,7 +11605,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBluetoothContactSharingDisable
 		Use:   "get-bluetooth-contact-sharing-disabled",
 		Short: "Call GetBluetoothContactSharingDisabled(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11632,11 +11630,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBluetoothContactSharingDisable
 
 			result, err := svcProxy.GetBluetoothContactSharingDisabled(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetBluetoothContactSharingDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11652,7 +11650,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBluetoothContactSharingDisable
 		Use:   "get-bluetooth-contact-sharing-disabled-for-user",
 		Short: "Call GetBluetoothContactSharingDisabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11675,11 +11673,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBluetoothContactSharingDisable
 
 			result, err := svcProxy.GetBluetoothContactSharingDisabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetBluetoothContactSharingDisabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11695,7 +11693,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTrustAgentConfiguration() *cob
 		Use:   "set-trust-agent-configuration",
 		Short: "Call SetTrustAgentConfiguration(admin ComponentName, callerPackageName string, agent ComponentName, args PersistableBundle, parent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11734,11 +11732,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetTrustAgentConfiguration() *cob
 
 			err = svcProxy.SetTrustAgentConfiguration(ctx, flagAdmin, flagCallerPackageName, flagAgent, flagArgs, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetTrustAgentConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11758,7 +11756,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetTrustAgentConfiguration() *cob
 		Use:   "get-trust-agent-configuration",
 		Short: "Call GetTrustAgentConfiguration(admin ComponentName, agent ComponentName, parent bool) -> []PersistableBundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11790,11 +11788,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetTrustAgentConfiguration() *cob
 
 			result, err := svcProxy.GetTrustAgentConfiguration(ctx, flagAdmin, flagAgent, flagParent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetTrustAgentConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11812,7 +11810,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddCrossProfileWidgetProvider() *
 		Use:   "add-cross-profile-widget-provider",
 		Short: "Call AddCrossProfileWidgetProvider(admin ComponentName, callerPackageName string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11847,11 +11845,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddCrossProfileWidgetProvider() *
 
 			result, err := svcProxy.AddCrossProfileWidgetProvider(ctx, flagAdmin, flagCallerPackageName, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AddCrossProfileWidgetProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11871,7 +11869,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveCrossProfileWidgetProvider(
 		Use:   "remove-cross-profile-widget-provider",
 		Short: "Call RemoveCrossProfileWidgetProvider(admin ComponentName, callerPackageName string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11906,11 +11904,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveCrossProfileWidgetProvider(
 
 			result, err := svcProxy.RemoveCrossProfileWidgetProvider(ctx, flagAdmin, flagCallerPackageName, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RemoveCrossProfileWidgetProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11930,7 +11928,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileWidgetProviders() 
 		Use:   "get-cross-profile-widget-providers",
 		Short: "Call GetCrossProfileWidgetProviders(admin ComponentName, callerPackageName string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11960,11 +11958,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileWidgetProviders() 
 
 			result, err := svcProxy.GetCrossProfileWidgetProviders(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileWidgetProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11982,7 +11980,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeRequired() *cobra.Comm
 		Use:   "set-auto-time-required",
 		Short: "Call SetAutoTimeRequired(who ComponentName, required bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12012,11 +12010,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeRequired() *cobra.Comm
 
 			err = svcProxy.SetAutoTimeRequired(ctx, flagWho, flagRequired)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAutoTimeRequired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12034,7 +12032,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeRequired() *cobra.Comm
 		Use:   "get-auto-time-required",
 		Short: "Call GetAutoTimeRequired() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12057,11 +12055,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeRequired() *cobra.Comm
 
 			result, err := svcProxy.GetAutoTimeRequired(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAutoTimeRequired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12077,7 +12075,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeEnabled() *cobra.Comma
 		Use:   "set-auto-time-enabled",
 		Short: "Call SetAutoTimeEnabled(who ComponentName, callerPackageName string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12112,11 +12110,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeEnabled() *cobra.Comma
 
 			err = svcProxy.SetAutoTimeEnabled(ctx, flagWho, flagCallerPackageName, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAutoTimeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12136,7 +12134,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeEnabled() *cobra.Comma
 		Use:   "get-auto-time-enabled",
 		Short: "Call GetAutoTimeEnabled(who ComponentName, callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12166,11 +12164,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeEnabled() *cobra.Comma
 
 			result, err := svcProxy.GetAutoTimeEnabled(ctx, flagWho, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAutoTimeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12188,7 +12186,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeZoneEnabled() *cobra.C
 		Use:   "set-auto-time-zone-enabled",
 		Short: "Call SetAutoTimeZoneEnabled(who ComponentName, callerPackageName string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12223,11 +12221,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAutoTimeZoneEnabled() *cobra.C
 
 			err = svcProxy.SetAutoTimeZoneEnabled(ctx, flagWho, flagCallerPackageName, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAutoTimeZoneEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12247,7 +12245,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeZoneEnabled() *cobra.C
 		Use:   "get-auto-time-zone-enabled",
 		Short: "Call GetAutoTimeZoneEnabled(who ComponentName, callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12277,11 +12275,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAutoTimeZoneEnabled() *cobra.C
 
 			result, err := svcProxy.GetAutoTimeZoneEnabled(ctx, flagWho, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAutoTimeZoneEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12299,7 +12297,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetForceEphemeralUsers() *cobra.C
 		Use:   "set-force-ephemeral-users",
 		Short: "Call SetForceEphemeralUsers(who ComponentName, forceEpehemeralUsers bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12329,11 +12327,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetForceEphemeralUsers() *cobra.C
 
 			err = svcProxy.SetForceEphemeralUsers(ctx, flagWho, flagForceEpehemeralUsers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetForceEphemeralUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12351,7 +12349,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetForceEphemeralUsers() *cobra.C
 		Use:   "get-force-ephemeral-users",
 		Short: "Call GetForceEphemeralUsers(who ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12376,11 +12374,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetForceEphemeralUsers() *cobra.C
 
 			result, err := svcProxy.GetForceEphemeralUsers(ctx, flagWho)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetForceEphemeralUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12396,7 +12394,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsRemovingAdmin() *cobra.Command 
 		Use:   "is-removing-admin",
 		Short: "Call IsRemovingAdmin(adminReceiver ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12421,11 +12419,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsRemovingAdmin() *cobra.Command 
 
 			result, err := svcProxy.IsRemovingAdmin(ctx, flagAdminReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsRemovingAdmin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12441,7 +12439,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserIcon() *cobra.Command {
 		Use:   "set-user-icon",
 		Short: "Call SetUserIcon(admin ComponentName, icon Bitmap)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12468,11 +12466,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserIcon() *cobra.Command {
 
 			err = svcProxy.SetUserIcon(ctx, flagAdmin, flagIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUserIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12488,7 +12486,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSystemUpdatePolicy() *cobra.Co
 		Use:   "set-system-update-policy",
 		Short: "Call SetSystemUpdatePolicy(who ComponentName, callerPackageName string, policy SystemUpdatePolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12520,11 +12518,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSystemUpdatePolicy() *cobra.Co
 
 			err = svcProxy.SetSystemUpdatePolicy(ctx, flagWho, flagCallerPackageName, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetSystemUpdatePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12542,7 +12540,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSystemUpdatePolicy() *cobra.Co
 		Use:   "get-system-update-policy",
 		Short: "Call GetSystemUpdatePolicy() -> SystemUpdatePolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12565,11 +12563,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSystemUpdatePolicy() *cobra.Co
 
 			result, err := svcProxy.GetSystemUpdatePolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetSystemUpdatePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12585,7 +12583,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearSystemUpdatePolicyFreezePeri
 		Use:   "clear-system-update-policy-freeze-period-record",
 		Short: "Call ClearSystemUpdatePolicyFreezePeriodRecord()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12608,11 +12606,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearSystemUpdatePolicyFreezePeri
 
 			err = svcProxy.ClearSystemUpdatePolicyFreezePeriodRecord(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearSystemUpdatePolicyFreezePeriodRecord: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12628,7 +12626,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyguardDisabled() *cobra.Comm
 		Use:   "set-keyguard-disabled",
 		Short: "Call SetKeyguardDisabled(admin ComponentName, disabled bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12658,11 +12656,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyguardDisabled() *cobra.Comm
 
 			result, err := svcProxy.SetKeyguardDisabled(ctx, flagAdmin, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeyguardDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12680,7 +12678,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStatusBarDisabled() *cobra.Com
 		Use:   "set-status-bar-disabled",
 		Short: "Call SetStatusBarDisabled(who ComponentName, callerPackageName string, disabled bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12715,11 +12713,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStatusBarDisabled() *cobra.Com
 
 			result, err := svcProxy.SetStatusBarDisabled(ctx, flagWho, flagCallerPackageName, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetStatusBarDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12739,7 +12737,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsStatusBarDisabled() *cobra.Comm
 		Use:   "is-status-bar-disabled",
 		Short: "Call IsStatusBarDisabled(callerPackage string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12767,11 +12765,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsStatusBarDisabled() *cobra.Comm
 
 			result, err := svcProxy.IsStatusBarDisabled(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsStatusBarDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12789,7 +12787,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDoNotAskCredentialsOnBoot() *c
 		Use:   "get-do-not-ask-credentials-on-boot",
 		Short: "Call GetDoNotAskCredentialsOnBoot() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12812,11 +12810,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDoNotAskCredentialsOnBoot() *c
 
 			result, err := svcProxy.GetDoNotAskCredentialsOnBoot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDoNotAskCredentialsOnBoot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12832,7 +12830,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_NotifyPendingSystemUpdate() *cobr
 		Use:   "notify-pending-system-update",
 		Short: "Call NotifyPendingSystemUpdate(info SystemUpdateInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12857,11 +12855,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_NotifyPendingSystemUpdate() *cobr
 
 			err = svcProxy.NotifyPendingSystemUpdate(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.NotifyPendingSystemUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12877,7 +12875,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPendingSystemUpdate() *cobra.C
 		Use:   "get-pending-system-update",
 		Short: "Call GetPendingSystemUpdate(admin ComponentName, callerPackage string) -> SystemUpdateInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12907,11 +12905,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPendingSystemUpdate() *cobra.C
 
 			result, err := svcProxy.GetPendingSystemUpdate(ctx, flagAdmin, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPendingSystemUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12929,7 +12927,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermissionPolicy() *cobra.Comm
 		Use:   "set-permission-policy",
 		Short: "Call SetPermissionPolicy(admin ComponentName, callerPackage string, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12964,11 +12962,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermissionPolicy() *cobra.Comm
 
 			err = svcProxy.SetPermissionPolicy(ctx, flagAdmin, flagCallerPackage, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPermissionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12988,7 +12986,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermissionPolicy() *cobra.Comm
 		Use:   "get-permission-policy",
 		Short: "Call GetPermissionPolicy(admin ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13013,11 +13011,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermissionPolicy() *cobra.Comm
 
 			result, err := svcProxy.GetPermissionPolicy(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermissionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13033,7 +13031,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermissionGrantState() *cobra.
 		Use:   "set-permission-grant-state",
 		Short: "Call SetPermissionGrantState(admin ComponentName, callerPackage string, packageName string, permission string, grantState int32, resultReceiver RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13080,11 +13078,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPermissionGrantState() *cobra.
 
 			err = svcProxy.SetPermissionGrantState(ctx, flagAdmin, flagCallerPackage, flagPackageName, flagPermission, flagGrantState, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPermissionGrantState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13108,7 +13106,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermissionGrantState() *cobra.
 		Use:   "get-permission-grant-state",
 		Short: "Call GetPermissionGrantState(admin ComponentName, callerPackage string, packageName string, permission string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13148,11 +13146,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPermissionGrantState() *cobra.
 
 			result, err := svcProxy.GetPermissionGrantState(ctx, flagAdmin, flagCallerPackage, flagPackageName, flagPermission)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPermissionGrantState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13174,7 +13172,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsProvisioningAllowed() *cobra.Co
 		Use:   "is-provisioning-allowed",
 		Short: "Call IsProvisioningAllowed(action string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13207,11 +13205,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsProvisioningAllowed() *cobra.Co
 
 			result, err := svcProxy.IsProvisioningAllowed(ctx, flagAction, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsProvisioningAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13231,7 +13229,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CheckProvisioningPrecondition() *
 		Use:   "check-provisioning-precondition",
 		Short: "Call CheckProvisioningPrecondition(action string, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13264,11 +13262,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CheckProvisioningPrecondition() *
 
 			result, err := svcProxy.CheckProvisioningPrecondition(ctx, flagAction, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CheckProvisioningPrecondition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13288,7 +13286,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeepUninstalledPackages() *cob
 		Use:   "set-keep-uninstalled-packages",
 		Short: "Call SetKeepUninstalledPackages(admin ComponentName, callerPackage string, packageList []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13327,11 +13325,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeepUninstalledPackages() *cob
 
 			err = svcProxy.SetKeepUninstalledPackages(ctx, flagAdmin, flagCallerPackage, flagPackageList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeepUninstalledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13351,7 +13349,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeepUninstalledPackages() *cob
 		Use:   "get-keep-uninstalled-packages",
 		Short: "Call GetKeepUninstalledPackages(admin ComponentName, callerPackage string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13381,11 +13379,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeepUninstalledPackages() *cob
 
 			result, err := svcProxy.GetKeepUninstalledPackages(ctx, flagAdmin, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetKeepUninstalledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13403,7 +13401,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsManagedProfile() *cobra.Command
 		Use:   "is-managed-profile",
 		Short: "Call IsManagedProfile(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13428,11 +13426,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsManagedProfile() *cobra.Command
 
 			result, err := svcProxy.IsManagedProfile(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsManagedProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13448,7 +13446,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetWifiMacAddress() *cobra.Comman
 		Use:   "get-wifi-mac-address",
 		Short: "Call GetWifiMacAddress(admin ComponentName, callerPackageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13478,11 +13476,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetWifiMacAddress() *cobra.Comman
 
 			result, err := svcProxy.GetWifiMacAddress(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetWifiMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13500,7 +13498,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_Reboot() *cobra.Command {
 		Use:   "reboot",
 		Short: "Call Reboot(admin ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13525,11 +13523,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_Reboot() *cobra.Command {
 
 			err = svcProxy.Reboot(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.Reboot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13545,7 +13543,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetShortSupportMessage() *cobra.C
 		Use:   "set-short-support-message",
 		Short: "Call SetShortSupportMessage(admin ComponentName, callerPackageName string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13580,11 +13578,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetShortSupportMessage() *cobra.C
 
 			err = svcProxy.SetShortSupportMessage(ctx, flagAdmin, flagCallerPackageName, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetShortSupportMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13604,7 +13602,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetShortSupportMessage() *cobra.C
 		Use:   "get-short-support-message",
 		Short: "Call GetShortSupportMessage(admin ComponentName, callerPackageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13634,11 +13632,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetShortSupportMessage() *cobra.C
 
 			result, err := svcProxy.GetShortSupportMessage(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetShortSupportMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13656,7 +13654,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLongSupportMessage() *cobra.Co
 		Use:   "set-long-support-message",
 		Short: "Call SetLongSupportMessage(admin ComponentName, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13686,11 +13684,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLongSupportMessage() *cobra.Co
 
 			err = svcProxy.SetLongSupportMessage(ctx, flagAdmin, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetLongSupportMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13708,7 +13706,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLongSupportMessage() *cobra.Co
 		Use:   "get-long-support-message",
 		Short: "Call GetLongSupportMessage(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13733,11 +13731,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLongSupportMessage() *cobra.Co
 
 			result, err := svcProxy.GetLongSupportMessage(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLongSupportMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13753,7 +13751,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetShortSupportMessageForUser() *
 		Use:   "get-short-support-message-for-user",
 		Short: "Call GetShortSupportMessageForUser(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13778,11 +13776,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetShortSupportMessageForUser() *
 
 			result, err := svcProxy.GetShortSupportMessageForUser(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetShortSupportMessageForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13798,7 +13796,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLongSupportMessageForUser() *c
 		Use:   "get-long-support-message-for-user",
 		Short: "Call GetLongSupportMessageForUser(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13823,11 +13821,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLongSupportMessageForUser() *c
 
 			result, err := svcProxy.GetLongSupportMessageForUser(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLongSupportMessageForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13843,7 +13841,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationColor() *cobra.Com
 		Use:   "set-organization-color",
 		Short: "Call SetOrganizationColor(admin ComponentName, color int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13873,11 +13871,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationColor() *cobra.Com
 
 			err = svcProxy.SetOrganizationColor(ctx, flagAdmin, flagColor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetOrganizationColor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13895,7 +13893,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationColorForUser() *co
 		Use:   "set-organization-color-for-user",
 		Short: "Call SetOrganizationColorForUser(color int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13923,11 +13921,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationColorForUser() *co
 
 			err = svcProxy.SetOrganizationColorForUser(ctx, flagColor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetOrganizationColorForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13945,7 +13943,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearOrganizationIdForUser() *cob
 		Use:   "clear-organization-id-for-user",
 		Short: "Call ClearOrganizationIdForUser()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13968,11 +13966,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearOrganizationIdForUser() *cob
 
 			err = svcProxy.ClearOrganizationIdForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearOrganizationIdForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13988,7 +13986,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationColor() *cobra.Com
 		Use:   "get-organization-color",
 		Short: "Call GetOrganizationColor(admin ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14013,11 +14011,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationColor() *cobra.Com
 
 			result, err := svcProxy.GetOrganizationColor(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOrganizationColor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14033,7 +14031,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationColorForUser() *co
 		Use:   "get-organization-color-for-user",
 		Short: "Call GetOrganizationColorForUser() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14056,11 +14054,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationColorForUser() *co
 
 			result, err := svcProxy.GetOrganizationColorForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOrganizationColorForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14076,7 +14074,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationName() *cobra.Comm
 		Use:   "set-organization-name",
 		Short: "Call SetOrganizationName(admin ComponentName, callerPackageName string, title string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14111,11 +14109,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationName() *cobra.Comm
 
 			err = svcProxy.SetOrganizationName(ctx, flagAdmin, flagCallerPackageName, flagTitle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetOrganizationName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14135,7 +14133,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationName() *cobra.Comm
 		Use:   "get-organization-name",
 		Short: "Call GetOrganizationName(admin ComponentName, callerPackageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14165,11 +14163,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationName() *cobra.Comm
 
 			result, err := svcProxy.GetOrganizationName(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOrganizationName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14187,7 +14185,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerOrganizationName() 
 		Use:   "get-device-owner-organization-name",
 		Short: "Call GetDeviceOwnerOrganizationName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14210,11 +14208,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerOrganizationName() 
 
 			result, err := svcProxy.GetDeviceOwnerOrganizationName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerOrganizationName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14230,7 +14228,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationNameForUser() *cob
 		Use:   "get-organization-name-for-user",
 		Short: "Call GetOrganizationNameForUser() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14253,11 +14251,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOrganizationNameForUser() *cob
 
 			result, err := svcProxy.GetOrganizationNameForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOrganizationNameForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14273,7 +14271,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserProvisioningState() *cobra
 		Use:   "get-user-provisioning-state",
 		Short: "Call GetUserProvisioningState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14296,11 +14294,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserProvisioningState() *cobra
 
 			result, err := svcProxy.GetUserProvisioningState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetUserProvisioningState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14316,7 +14314,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserProvisioningState() *cobra
 		Use:   "set-user-provisioning-state",
 		Short: "Call SetUserProvisioningState(state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14344,11 +14342,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserProvisioningState() *cobra
 
 			err = svcProxy.SetUserProvisioningState(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUserProvisioningState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14366,7 +14364,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAffiliationIds() *cobra.Comman
 		Use:   "set-affiliation-ids",
 		Short: "Call SetAffiliationIds(admin ComponentName, ids []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14400,11 +14398,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAffiliationIds() *cobra.Comman
 
 			err = svcProxy.SetAffiliationIds(ctx, flagAdmin, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAffiliationIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14422,7 +14420,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAffiliationIds() *cobra.Comman
 		Use:   "get-affiliation-ids",
 		Short: "Call GetAffiliationIds(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14447,11 +14445,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAffiliationIds() *cobra.Comman
 
 			result, err := svcProxy.GetAffiliationIds(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAffiliationIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14467,7 +14465,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCallingUserAffiliated() *cobra.
 		Use:   "is-calling-user-affiliated",
 		Short: "Call IsCallingUserAffiliated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14490,11 +14488,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCallingUserAffiliated() *cobra.
 
 			result, err := svcProxy.IsCallingUserAffiliated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsCallingUserAffiliated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14510,7 +14508,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAffiliatedUser() *cobra.Command
 		Use:   "is-affiliated-user",
 		Short: "Call IsAffiliatedUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14533,11 +14531,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAffiliatedUser() *cobra.Command
 
 			result, err := svcProxy.IsAffiliatedUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAffiliatedUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14553,7 +14551,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecurityLoggingEnabled() *cobr
 		Use:   "set-security-logging-enabled",
 		Short: "Call SetSecurityLoggingEnabled(admin ComponentName, packageName string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14588,11 +14586,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetSecurityLoggingEnabled() *cobr
 
 			err = svcProxy.SetSecurityLoggingEnabled(ctx, flagAdmin, flagPackageName, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetSecurityLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14612,7 +14610,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSecurityLoggingEnabled() *cobra
 		Use:   "is-security-logging-enabled",
 		Short: "Call IsSecurityLoggingEnabled(admin ComponentName, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14642,11 +14640,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSecurityLoggingEnabled() *cobra
 
 			result, err := svcProxy.IsSecurityLoggingEnabled(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsSecurityLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14664,7 +14662,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrieveSecurityLogs() *cobra.Com
 		Use:   "retrieve-security-logs",
 		Short: "Call RetrieveSecurityLogs(admin ComponentName, packageName string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14694,11 +14692,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrieveSecurityLogs() *cobra.Com
 
 			result, err := svcProxy.RetrieveSecurityLogs(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RetrieveSecurityLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14716,7 +14714,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrievePreRebootSecurityLogs() *
 		Use:   "retrieve-pre-reboot-security-logs",
 		Short: "Call RetrievePreRebootSecurityLogs(admin ComponentName, packageName string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14746,11 +14744,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrievePreRebootSecurityLogs() *
 
 			result, err := svcProxy.RetrievePreRebootSecurityLogs(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RetrievePreRebootSecurityLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14768,7 +14766,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceNetworkLogs() *cobra.Command
 		Use:   "force-network-logs",
 		Short: "Call ForceNetworkLogs() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14791,11 +14789,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceNetworkLogs() *cobra.Command
 
 			result, err := svcProxy.ForceNetworkLogs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ForceNetworkLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14811,7 +14809,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceSecurityLogs() *cobra.Comman
 		Use:   "force-security-logs",
 		Short: "Call ForceSecurityLogs() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14834,11 +14832,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceSecurityLogs() *cobra.Comman
 
 			result, err := svcProxy.ForceSecurityLogs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ForceSecurityLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14854,7 +14852,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAuditLogEnabled() *cobra.Comma
 		Use:   "set-audit-log-enabled",
 		Short: "Call SetAuditLogEnabled(callerPackage string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14887,11 +14885,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAuditLogEnabled() *cobra.Comma
 
 			err = svcProxy.SetAuditLogEnabled(ctx, flagCallerPackage, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAuditLogEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14911,7 +14909,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAuditLogEnabled() *cobra.Comman
 		Use:   "is-audit-log-enabled",
 		Short: "Call IsAuditLogEnabled(callerPackage string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14939,11 +14937,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsAuditLogEnabled() *cobra.Comman
 
 			result, err := svcProxy.IsAuditLogEnabled(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsAuditLogEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14961,7 +14959,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAuditLogEventsCallback() *cobr
 		Use:   "set-audit-log-events-callback",
 		Short: "Call SetAuditLogEventsCallback(callerPackage string, callback IAuditLogEventsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14999,11 +14997,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetAuditLogEventsCallback() *cobr
 
 			err = svcProxy.SetAuditLogEventsCallback(ctx, flagCallerPackage, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetAuditLogEventsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15023,7 +15021,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUninstallInQueue() *cobra.Comma
 		Use:   "is-uninstall-in-queue",
 		Short: "Call IsUninstallInQueue(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15051,11 +15049,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUninstallInQueue() *cobra.Comma
 
 			result, err := svcProxy.IsUninstallInQueue(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsUninstallInQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15073,7 +15071,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UninstallPackageWithActiveAdmins(
 		Use:   "uninstall-package-with-active-admins",
 		Short: "Call UninstallPackageWithActiveAdmins(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15101,11 +15099,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UninstallPackageWithActiveAdmins(
 
 			err = svcProxy.UninstallPackageWithActiveAdmins(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.UninstallPackageWithActiveAdmins: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15123,7 +15121,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceProvisioned() *cobra.Comm
 		Use:   "is-device-provisioned",
 		Short: "Call IsDeviceProvisioned() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15146,11 +15144,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceProvisioned() *cobra.Comm
 
 			result, err := svcProxy.IsDeviceProvisioned(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsDeviceProvisioned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15166,7 +15164,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceProvisioningConfigApplied
 		Use:   "is-device-provisioning-config-applied",
 		Short: "Call IsDeviceProvisioningConfigApplied() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15189,11 +15187,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceProvisioningConfigApplied
 
 			result, err := svcProxy.IsDeviceProvisioningConfigApplied(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsDeviceProvisioningConfigApplied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15209,7 +15207,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceProvisioningConfigApplie
 		Use:   "set-device-provisioning-config-applied",
 		Short: "Call SetDeviceProvisioningConfigApplied()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15232,11 +15230,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceProvisioningConfigApplie
 
 			err = svcProxy.SetDeviceProvisioningConfigApplied(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDeviceProvisioningConfigApplied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15252,7 +15250,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceUpdateUserSetupComplete() *c
 		Use:   "force-update-user-setup-complete",
 		Short: "Call ForceUpdateUserSetupComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15275,11 +15273,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ForceUpdateUserSetupComplete() *c
 
 			err = svcProxy.ForceUpdateUserSetupComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ForceUpdateUserSetupComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15295,7 +15293,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetBackupServiceEnabled() *cobra.
 		Use:   "set-backup-service-enabled",
 		Short: "Call SetBackupServiceEnabled(admin ComponentName, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15325,11 +15323,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetBackupServiceEnabled() *cobra.
 
 			err = svcProxy.SetBackupServiceEnabled(ctx, flagAdmin, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetBackupServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15347,7 +15345,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsBackupServiceEnabled() *cobra.C
 		Use:   "is-backup-service-enabled",
 		Short: "Call IsBackupServiceEnabled(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15372,11 +15370,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsBackupServiceEnabled() *cobra.C
 
 			result, err := svcProxy.IsBackupServiceEnabled(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsBackupServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15392,7 +15390,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNetworkLoggingEnabled() *cobra
 		Use:   "set-network-logging-enabled",
 		Short: "Call SetNetworkLoggingEnabled(admin ComponentName, packageName string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15427,11 +15425,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNetworkLoggingEnabled() *cobra
 
 			err = svcProxy.SetNetworkLoggingEnabled(ctx, flagAdmin, flagPackageName, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetNetworkLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15451,7 +15449,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNetworkLoggingEnabled() *cobra.
 		Use:   "is-network-logging-enabled",
 		Short: "Call IsNetworkLoggingEnabled(admin ComponentName, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15481,11 +15479,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsNetworkLoggingEnabled() *cobra.
 
 			result, err := svcProxy.IsNetworkLoggingEnabled(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsNetworkLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15503,7 +15501,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrieveNetworkLogs() *cobra.Comm
 		Use:   "retrieve-network-logs",
 		Short: "Call RetrieveNetworkLogs(admin ComponentName, packageName string, batchToken int64) -> []NetworkEvent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15538,11 +15536,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrieveNetworkLogs() *cobra.Comm
 
 			result, err := svcProxy.RetrieveNetworkLogs(ctx, flagAdmin, flagPackageName, flagBatchToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RetrieveNetworkLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15562,7 +15560,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_BindDeviceAdminServiceAsUser() *c
 		Use:   "bind-device-admin-service-as-user",
 		Short: "Call BindDeviceAdminServiceAsUser(admin ComponentName, caller IApplicationThread, token binder.IBinder, service Intent, connection IServiceConnection, flags int64, targetUserId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15628,11 +15626,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_BindDeviceAdminServiceAsUser() *c
 
 			result, err := svcProxy.BindDeviceAdminServiceAsUser(ctx, flagAdmin, flagCaller, flagToken, flagService, flagConnection, flagFlags, flagTargetUserId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.BindDeviceAdminServiceAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15658,7 +15656,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBindDeviceAdminTargetUsers() *
 		Use:   "get-bind-device-admin-target-users",
 		Short: "Call GetBindDeviceAdminTargetUsers(admin ComponentName) -> []UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15683,11 +15681,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetBindDeviceAdminTargetUsers() *
 
 			result, err := svcProxy.GetBindDeviceAdminTargetUsers(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetBindDeviceAdminTargetUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15703,7 +15701,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsEphemeralUser() *cobra.Command 
 		Use:   "is-ephemeral-user",
 		Short: "Call IsEphemeralUser(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15728,11 +15726,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsEphemeralUser() *cobra.Command 
 
 			result, err := svcProxy.IsEphemeralUser(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsEphemeralUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15748,7 +15746,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastSecurityLogRetrievalTime()
 		Use:   "get-last-security-log-retrieval-time",
 		Short: "Call GetLastSecurityLogRetrievalTime() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15771,11 +15769,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastSecurityLogRetrievalTime()
 
 			result, err := svcProxy.GetLastSecurityLogRetrievalTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLastSecurityLogRetrievalTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15791,7 +15789,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastBugReportRequestTime() *co
 		Use:   "get-last-bug-report-request-time",
 		Short: "Call GetLastBugReportRequestTime() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15814,11 +15812,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastBugReportRequestTime() *co
 
 			result, err := svcProxy.GetLastBugReportRequestTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLastBugReportRequestTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15834,7 +15832,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastNetworkLogRetrievalTime() 
 		Use:   "get-last-network-log-retrieval-time",
 		Short: "Call GetLastNetworkLogRetrievalTime() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15857,11 +15855,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetLastNetworkLogRetrievalTime() 
 
 			result, err := svcProxy.GetLastNetworkLogRetrievalTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetLastNetworkLogRetrievalTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15877,7 +15875,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetResetPasswordToken() *cobra.Co
 		Use:   "set-reset-password-token",
 		Short: "Call SetResetPasswordToken(admin ComponentName, callerPackageName string, token []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15916,11 +15914,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetResetPasswordToken() *cobra.Co
 
 			result, err := svcProxy.SetResetPasswordToken(ctx, flagAdmin, flagCallerPackageName, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetResetPasswordToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15940,7 +15938,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearResetPasswordToken() *cobra.
 		Use:   "clear-reset-password-token",
 		Short: "Call ClearResetPasswordToken(admin ComponentName, callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15970,11 +15968,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearResetPasswordToken() *cobra.
 
 			result, err := svcProxy.ClearResetPasswordToken(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearResetPasswordToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15992,7 +15990,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsResetPasswordTokenActive() *cob
 		Use:   "is-reset-password-token-active",
 		Short: "Call IsResetPasswordTokenActive(admin ComponentName, callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16022,11 +16020,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsResetPasswordTokenActive() *cob
 
 			result, err := svcProxy.IsResetPasswordTokenActive(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsResetPasswordTokenActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16044,7 +16042,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetPasswordWithToken() *cobra.C
 		Use:   "reset-password-with-token",
 		Short: "Call ResetPasswordWithToken(admin ComponentName, callerPackageName string, password string, token []byte, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16093,11 +16091,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetPasswordWithToken() *cobra.C
 
 			result, err := svcProxy.ResetPasswordWithToken(ctx, flagAdmin, flagCallerPackageName, flagPassword, flagToken, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetPasswordWithToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16121,7 +16119,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCurrentInputMethodSetByOwner() 
 		Use:   "is-current-input-method-set-by-owner",
 		Short: "Call IsCurrentInputMethodSetByOwner() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16144,11 +16142,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCurrentInputMethodSetByOwner() 
 
 			result, err := svcProxy.IsCurrentInputMethodSetByOwner(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsCurrentInputMethodSetByOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16164,7 +16162,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOwnerInstalledCaCerts() *cobra
 		Use:   "get-owner-installed-ca-certs",
 		Short: "Call GetOwnerInstalledCaCerts(user UserHandle) -> StringParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16189,11 +16187,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOwnerInstalledCaCerts() *cobra
 
 			result, err := svcProxy.GetOwnerInstalledCaCerts(ctx, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOwnerInstalledCaCerts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16209,7 +16207,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearApplicationUserData() *cobra
 		Use:   "clear-application-user-data",
 		Short: "Call ClearApplicationUserData(admin ComponentName, packageName string, callback IPackageDataObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16249,11 +16247,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ClearApplicationUserData() *cobra
 
 			err = svcProxy.ClearApplicationUserData(ctx, flagAdmin, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ClearApplicationUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16273,7 +16271,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLogoutEnabled() *cobra.Command
 		Use:   "set-logout-enabled",
 		Short: "Call SetLogoutEnabled(admin ComponentName, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16303,11 +16301,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetLogoutEnabled() *cobra.Command
 
 			err = svcProxy.SetLogoutEnabled(ctx, flagAdmin, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetLogoutEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16325,7 +16323,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsLogoutEnabled() *cobra.Command 
 		Use:   "is-logout-enabled",
 		Short: "Call IsLogoutEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16348,11 +16346,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsLogoutEnabled() *cobra.Command 
 
 			result, err := svcProxy.IsLogoutEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsLogoutEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16368,7 +16366,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDisallowedSystemApps() *cobra.
 		Use:   "get-disallowed-system-apps",
 		Short: "Call GetDisallowedSystemApps(admin ComponentName, provisioningAction string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16398,11 +16396,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDisallowedSystemApps() *cobra.
 
 			result, err := svcProxy.GetDisallowedSystemApps(ctx, flagAdmin, flagProvisioningAction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDisallowedSystemApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16420,7 +16418,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_TransferOwnership() *cobra.Comman
 		Use:   "transfer-ownership",
 		Short: "Call TransferOwnership(admin ComponentName, target ComponentName, bundle PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16449,11 +16447,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_TransferOwnership() *cobra.Comman
 
 			err = svcProxy.TransferOwnership(ctx, flagAdmin, flagTarget, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.TransferOwnership: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16469,7 +16467,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetTransferOwnershipBundle() *cob
 		Use:   "get-transfer-ownership-bundle",
 		Short: "Call GetTransferOwnershipBundle() -> PersistableBundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16492,11 +16490,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetTransferOwnershipBundle() *cob
 
 			result, err := svcProxy.GetTransferOwnershipBundle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetTransferOwnershipBundle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16512,7 +16510,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStartUserSessionMessage() *cob
 		Use:   "set-start-user-session-message",
 		Short: "Call SetStartUserSessionMessage(admin ComponentName, startUserSessionMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16542,11 +16540,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStartUserSessionMessage() *cob
 
 			err = svcProxy.SetStartUserSessionMessage(ctx, flagAdmin, flagStartUserSessionMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetStartUserSessionMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16564,7 +16562,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetEndUserSessionMessage() *cobra
 		Use:   "set-end-user-session-message",
 		Short: "Call SetEndUserSessionMessage(admin ComponentName, endUserSessionMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16594,11 +16592,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetEndUserSessionMessage() *cobra
 
 			err = svcProxy.SetEndUserSessionMessage(ctx, flagAdmin, flagEndUserSessionMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetEndUserSessionMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16616,7 +16614,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStartUserSessionMessage() *cob
 		Use:   "get-start-user-session-message",
 		Short: "Call GetStartUserSessionMessage(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16641,11 +16639,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetStartUserSessionMessage() *cob
 
 			result, err := svcProxy.GetStartUserSessionMessage(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetStartUserSessionMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16661,7 +16659,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEndUserSessionMessage() *cobra
 		Use:   "get-end-user-session-message",
 		Short: "Call GetEndUserSessionMessage(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16686,11 +16684,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEndUserSessionMessage() *cobra
 
 			result, err := svcProxy.GetEndUserSessionMessage(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetEndUserSessionMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16706,7 +16704,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMeteredDataDisabledPackages() 
 		Use:   "set-metered-data-disabled-packages",
 		Short: "Call SetMeteredDataDisabledPackages(admin ComponentName, packageNames []string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16740,11 +16738,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMeteredDataDisabledPackages() 
 
 			result, err := svcProxy.SetMeteredDataDisabledPackages(ctx, flagAdmin, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMeteredDataDisabledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16762,7 +16760,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMeteredDataDisabledPackages() 
 		Use:   "get-metered-data-disabled-packages",
 		Short: "Call GetMeteredDataDisabledPackages(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16787,11 +16785,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMeteredDataDisabledPackages() 
 
 			result, err := svcProxy.GetMeteredDataDisabledPackages(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMeteredDataDisabledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16807,7 +16805,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddOverrideApn() *cobra.Command {
 		Use:   "add-override-apn",
 		Short: "Call AddOverrideApn(admin ComponentName, apnSetting ApnSetting) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16834,11 +16832,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AddOverrideApn() *cobra.Command {
 
 			result, err := svcProxy.AddOverrideApn(ctx, flagAdmin, flagApnSetting)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AddOverrideApn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16854,7 +16852,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UpdateOverrideApn() *cobra.Comman
 		Use:   "update-override-apn",
 		Short: "Call UpdateOverrideApn(admin ComponentName, apnId int32, apnSetting ApnSetting) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16886,11 +16884,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_UpdateOverrideApn() *cobra.Comman
 
 			result, err := svcProxy.UpdateOverrideApn(ctx, flagAdmin, flagApnId, flagApnSetting)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.UpdateOverrideApn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16908,7 +16906,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveOverrideApn() *cobra.Comman
 		Use:   "remove-override-apn",
 		Short: "Call RemoveOverrideApn(admin ComponentName, apnId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16938,11 +16936,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RemoveOverrideApn() *cobra.Comman
 
 			result, err := svcProxy.RemoveOverrideApn(ctx, flagAdmin, flagApnId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.RemoveOverrideApn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16960,7 +16958,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOverrideApns() *cobra.Command 
 		Use:   "get-override-apns",
 		Short: "Call GetOverrideApns(admin ComponentName) -> []ApnSetting",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16985,11 +16983,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetOverrideApns() *cobra.Command 
 
 			result, err := svcProxy.GetOverrideApns(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetOverrideApns: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17005,7 +17003,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOverrideApnsEnabled() *cobra.C
 		Use:   "set-override-apns-enabled",
 		Short: "Call SetOverrideApnsEnabled(admin ComponentName, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17035,11 +17033,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOverrideApnsEnabled() *cobra.C
 
 			err = svcProxy.SetOverrideApnsEnabled(ctx, flagAdmin, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetOverrideApnsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17057,7 +17055,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsOverrideApnEnabled() *cobra.Com
 		Use:   "is-override-apn-enabled",
 		Short: "Call IsOverrideApnEnabled(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17082,11 +17080,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsOverrideApnEnabled() *cobra.Com
 
 			result, err := svcProxy.IsOverrideApnEnabled(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsOverrideApnEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17102,7 +17100,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsMeteredDataDisabledPackageForUs
 		Use:   "is-metered-data-disabled-package-for-user",
 		Short: "Call IsMeteredDataDisabledPackageForUser(admin ComponentName, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17132,11 +17130,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsMeteredDataDisabledPackageForUs
 
 			result, err := svcProxy.IsMeteredDataDisabledPackageForUser(ctx, flagAdmin, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsMeteredDataDisabledPackageForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17154,7 +17152,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalPrivateDns() *cobra.Comm
 		Use:   "set-global-private-dns",
 		Short: "Call SetGlobalPrivateDns(admin ComponentName, mode int32, privateDnsHost string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17189,11 +17187,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalPrivateDns() *cobra.Comm
 
 			result, err := svcProxy.SetGlobalPrivateDns(ctx, flagAdmin, flagMode, flagPrivateDnsHost)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetGlobalPrivateDns: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17213,7 +17211,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalPrivateDnsMode() *cobra.
 		Use:   "get-global-private-dns-mode",
 		Short: "Call GetGlobalPrivateDnsMode(admin ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17238,11 +17236,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalPrivateDnsMode() *cobra.
 
 			result, err := svcProxy.GetGlobalPrivateDnsMode(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetGlobalPrivateDnsMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17258,7 +17256,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalPrivateDnsHost() *cobra.
 		Use:   "get-global-private-dns-host",
 		Short: "Call GetGlobalPrivateDnsHost(admin ComponentName) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17283,11 +17281,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalPrivateDnsHost() *cobra.
 
 			result, err := svcProxy.GetGlobalPrivateDnsHost(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetGlobalPrivateDnsHost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17303,7 +17301,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileOwnerOnOrganizationOwne
 		Use:   "set-profile-owner-on-organization-owned-device",
 		Short: "Call SetProfileOwnerOnOrganizationOwnedDevice(who ComponentName, isProfileOwnerOnOrganizationOwnedDevice bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17333,11 +17331,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetProfileOwnerOnOrganizationOwne
 
 			err = svcProxy.SetProfileOwnerOnOrganizationOwnedDevice(ctx, flagWho, flagIsProfileOwnerOnOrganizationOwnedDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetProfileOwnerOnOrganizationOwnedDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17355,7 +17353,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallUpdateFromFile() *cobra.Co
 		Use:   "install-update-from-file",
 		Short: "Call InstallUpdateFromFile(admin ComponentName, callerPackageName string, updateFileDescriptor int32, listener StartInstallingUpdateCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17400,11 +17398,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_InstallUpdateFromFile() *cobra.Co
 
 			err = svcProxy.InstallUpdateFromFile(ctx, flagAdmin, flagCallerPackageName, flagUpdateFileDescriptor, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.InstallUpdateFromFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17426,7 +17424,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileCalendarPackages()
 		Use:   "set-cross-profile-calendar-packages",
 		Short: "Call SetCrossProfileCalendarPackages(admin ComponentName, packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17460,11 +17458,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfileCalendarPackages()
 
 			err = svcProxy.SetCrossProfileCalendarPackages(ctx, flagAdmin, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCrossProfileCalendarPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17482,7 +17480,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCalendarPackages()
 		Use:   "get-cross-profile-calendar-packages",
 		Short: "Call GetCrossProfileCalendarPackages(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17507,11 +17505,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCalendarPackages()
 
 			result, err := svcProxy.GetCrossProfileCalendarPackages(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileCalendarPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17527,7 +17525,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPackageAllowedToAccessCalendarF
 		Use:   "is-package-allowed-to-access-calendar-for-user",
 		Short: "Call IsPackageAllowedToAccessCalendarForUser(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17555,11 +17553,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsPackageAllowedToAccessCalendarF
 
 			result, err := svcProxy.IsPackageAllowedToAccessCalendarForUser(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsPackageAllowedToAccessCalendarForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17577,7 +17575,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCalendarPackagesFo
 		Use:   "get-cross-profile-calendar-packages-for-user",
 		Short: "Call GetCrossProfileCalendarPackagesForUser() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17600,11 +17598,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfileCalendarPackagesFo
 
 			result, err := svcProxy.GetCrossProfileCalendarPackagesForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfileCalendarPackagesForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17620,7 +17618,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfilePackages() *cobra.
 		Use:   "set-cross-profile-packages",
 		Short: "Call SetCrossProfilePackages(admin ComponentName, packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17654,11 +17652,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCrossProfilePackages() *cobra.
 
 			err = svcProxy.SetCrossProfilePackages(ctx, flagAdmin, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCrossProfilePackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17676,7 +17674,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfilePackages() *cobra.
 		Use:   "get-cross-profile-packages",
 		Short: "Call GetCrossProfilePackages(admin ComponentName) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17701,11 +17699,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetCrossProfilePackages() *cobra.
 
 			result, err := svcProxy.GetCrossProfilePackages(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetCrossProfilePackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17721,7 +17719,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAllCrossProfilePackages() *cob
 		Use:   "get-all-cross-profile-packages",
 		Short: "Call GetAllCrossProfilePackages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17744,11 +17742,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetAllCrossProfilePackages() *cob
 
 			result, err := svcProxy.GetAllCrossProfilePackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetAllCrossProfilePackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17764,7 +17762,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDefaultCrossProfilePackages() 
 		Use:   "get-default-cross-profile-packages",
 		Short: "Call GetDefaultCrossProfilePackages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17787,11 +17785,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDefaultCrossProfilePackages() 
 
 			result, err := svcProxy.GetDefaultCrossProfilePackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDefaultCrossProfilePackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17807,7 +17805,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsManagedKiosk() *cobra.Command {
 		Use:   "is-managed-kiosk",
 		Short: "Call IsManagedKiosk() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17830,11 +17828,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsManagedKiosk() *cobra.Command {
 
 			result, err := svcProxy.IsManagedKiosk(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsManagedKiosk: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17850,7 +17848,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUnattendedManagedKiosk() *cobra
 		Use:   "is-unattended-managed-kiosk",
 		Short: "Call IsUnattendedManagedKiosk() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17873,11 +17871,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUnattendedManagedKiosk() *cobra
 
 			result, err := svcProxy.IsUnattendedManagedKiosk(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsUnattendedManagedKiosk: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17893,7 +17891,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartViewCalendarEventInManagedPr
 		Use:   "start-view-calendar-event-in-managed-profile",
 		Short: "Call StartViewCalendarEventInManagedProfile(packageName string, eventId int64, start int64, end int64, allDay bool, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17946,11 +17944,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_StartViewCalendarEventInManagedPr
 
 			result, err := svcProxy.StartViewCalendarEventInManagedProfile(ctx, flagPackageName, flagEventId, flagStart, flagEnd, flagAllDay, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.StartViewCalendarEventInManagedProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17978,7 +17976,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyGrantForApp() *cobra.Comman
 		Use:   "set-key-grant-for-app",
 		Short: "Call SetKeyGrantForApp(admin ComponentName, callerPackage string, alias string, packageName string, hasGrant bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18023,11 +18021,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyGrantForApp() *cobra.Comman
 
 			result, err := svcProxy.SetKeyGrantForApp(ctx, flagAdmin, flagCallerPackage, flagAlias, flagPackageName, flagHasGrant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeyGrantForApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18051,7 +18049,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeyPairGrants() *cobra.Command
 		Use:   "get-key-pair-grants",
 		Short: "Call GetKeyPairGrants(callerPackage string, alias string) -> ParcelableGranteeMap",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18084,11 +18082,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetKeyPairGrants() *cobra.Command
 
 			result, err := svcProxy.GetKeyPairGrants(ctx, flagCallerPackage, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetKeyPairGrants: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18108,7 +18106,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyGrantToWifiAuth() *cobra.Co
 		Use:   "set-key-grant-to-wifi-auth",
 		Short: "Call SetKeyGrantToWifiAuth(callerPackage string, alias string, hasGrant bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18146,11 +18144,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetKeyGrantToWifiAuth() *cobra.Co
 
 			result, err := svcProxy.SetKeyGrantToWifiAuth(ctx, flagCallerPackage, flagAlias, flagHasGrant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetKeyGrantToWifiAuth: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18172,7 +18170,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsKeyPairGrantedToWifiAuth() *cob
 		Use:   "is-key-pair-granted-to-wifi-auth",
 		Short: "Call IsKeyPairGrantedToWifiAuth(callerPackage string, alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18205,11 +18203,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsKeyPairGrantedToWifiAuth() *cob
 
 			result, err := svcProxy.IsKeyPairGrantedToWifiAuth(ctx, flagCallerPackage, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsKeyPairGrantedToWifiAuth: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18229,7 +18227,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserControlDisabledPackages() 
 		Use:   "set-user-control-disabled-packages",
 		Short: "Call SetUserControlDisabledPackages(admin ComponentName, callerPackageName string, packages []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18268,11 +18266,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUserControlDisabledPackages() 
 
 			err = svcProxy.SetUserControlDisabledPackages(ctx, flagAdmin, flagCallerPackageName, flagPackages)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUserControlDisabledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18292,7 +18290,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserControlDisabledPackages() 
 		Use:   "get-user-control-disabled-packages",
 		Short: "Call GetUserControlDisabledPackages(admin ComponentName, callerPackageName string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18322,11 +18320,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetUserControlDisabledPackages() 
 
 			result, err := svcProxy.GetUserControlDisabledPackages(ctx, flagAdmin, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetUserControlDisabledPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18344,7 +18342,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCommonCriteriaModeEnabled() *c
 		Use:   "set-common-criteria-mode-enabled",
 		Short: "Call SetCommonCriteriaModeEnabled(admin ComponentName, callerPackageName string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18379,11 +18377,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetCommonCriteriaModeEnabled() *c
 
 			err = svcProxy.SetCommonCriteriaModeEnabled(ctx, flagAdmin, flagCallerPackageName, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetCommonCriteriaModeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18403,7 +18401,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCommonCriteriaModeEnabled() *co
 		Use:   "is-common-criteria-mode-enabled",
 		Short: "Call IsCommonCriteriaModeEnabled(admin ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18428,11 +18426,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsCommonCriteriaModeEnabled() *co
 
 			result, err := svcProxy.IsCommonCriteriaModeEnabled(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsCommonCriteriaModeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18448,7 +18446,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPersonalAppsSuspendedReasons()
 		Use:   "get-personal-apps-suspended-reasons",
 		Short: "Call GetPersonalAppsSuspendedReasons(admin ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18473,11 +18471,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPersonalAppsSuspendedReasons()
 
 			result, err := svcProxy.GetPersonalAppsSuspendedReasons(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPersonalAppsSuspendedReasons: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18493,7 +18491,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPersonalAppsSuspended() *cobra
 		Use:   "set-personal-apps-suspended",
 		Short: "Call SetPersonalAppsSuspended(admin ComponentName, suspended bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18523,11 +18521,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetPersonalAppsSuspended() *cobra
 
 			err = svcProxy.SetPersonalAppsSuspended(ctx, flagAdmin, flagSuspended)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetPersonalAppsSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18545,7 +18543,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileMaximumTimeOff()
 		Use:   "get-managed-profile-maximum-time-off",
 		Short: "Call GetManagedProfileMaximumTimeOff(admin ComponentName) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18570,11 +18568,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedProfileMaximumTimeOff()
 
 			result, err := svcProxy.GetManagedProfileMaximumTimeOff(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetManagedProfileMaximumTimeOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18590,7 +18588,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileMaximumTimeOff()
 		Use:   "set-managed-profile-maximum-time-off",
 		Short: "Call SetManagedProfileMaximumTimeOff(admin ComponentName, timeoutMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18620,11 +18618,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedProfileMaximumTimeOff()
 
 			err = svcProxy.SetManagedProfileMaximumTimeOff(ctx, flagAdmin, flagTimeoutMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetManagedProfileMaximumTimeOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18642,7 +18640,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AcknowledgeDeviceCompliant() *cob
 		Use:   "acknowledge-device-compliant",
 		Short: "Call AcknowledgeDeviceCompliant()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18665,11 +18663,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_AcknowledgeDeviceCompliant() *cob
 
 			err = svcProxy.AcknowledgeDeviceCompliant(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.AcknowledgeDeviceCompliant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18685,7 +18683,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsComplianceAcknowledgementRequir
 		Use:   "is-compliance-acknowledgement-required",
 		Short: "Call IsComplianceAcknowledgementRequired() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18708,11 +18706,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsComplianceAcknowledgementRequir
 
 			result, err := svcProxy.IsComplianceAcknowledgementRequired(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsComplianceAcknowledgementRequired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18728,7 +18726,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanProfileOwnerResetPasswordWhenL
 		Use:   "can-profile-owner-reset-password-when-locked",
 		Short: "Call CanProfileOwnerResetPasswordWhenLocked() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18751,11 +18749,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanProfileOwnerResetPasswordWhenL
 
 			result, err := svcProxy.CanProfileOwnerResetPasswordWhenLocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CanProfileOwnerResetPasswordWhenLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18771,7 +18769,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNextOperationSafety() *cobra.C
 		Use:   "set-next-operation-safety",
 		Short: "Call SetNextOperationSafety(operation int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18804,11 +18802,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetNextOperationSafety() *cobra.C
 
 			err = svcProxy.SetNextOperationSafety(ctx, flagOperation, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetNextOperationSafety: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18828,7 +18826,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSafeOperation() *cobra.Command 
 		Use:   "is-safe-operation",
 		Short: "Call IsSafeOperation(reason int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18856,11 +18854,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsSafeOperation() *cobra.Command 
 
 			result, err := svcProxy.IsSafeOperation(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsSafeOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18878,7 +18876,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnrollmentSpecificId() *cobra.
 		Use:   "get-enrollment-specific-id",
 		Short: "Call GetEnrollmentSpecificId(callerPackage string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18906,11 +18904,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetEnrollmentSpecificId() *cobra.
 
 			result, err := svcProxy.GetEnrollmentSpecificId(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetEnrollmentSpecificId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18928,7 +18926,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationIdForUser() *cobra
 		Use:   "set-organization-id-for-user",
 		Short: "Call SetOrganizationIdForUser(callerPackage string, enterpriseId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18961,11 +18959,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetOrganizationIdForUser() *cobra
 
 			err = svcProxy.SetOrganizationIdForUser(ctx, flagCallerPackage, flagEnterpriseId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetOrganizationIdForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -18985,7 +18983,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAndProvisionManagedProfile(
 		Use:   "create-and-provision-managed-profile",
 		Short: "Call CreateAndProvisionManagedProfile(provisioningParams ManagedProfileProvisioningParams, callerPackage string) -> UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19015,11 +19013,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CreateAndProvisionManagedProfile(
 
 			result, err := svcProxy.CreateAndProvisionManagedProfile(ctx, flagProvisioningParams, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CreateAndProvisionManagedProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19037,7 +19035,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ProvisionFullyManagedDevice() *co
 		Use:   "provision-fully-managed-device",
 		Short: "Call ProvisionFullyManagedDevice(provisioningParams FullyManagedDeviceProvisioningParams, callerPackage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19067,11 +19065,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ProvisionFullyManagedDevice() *co
 
 			err = svcProxy.ProvisionFullyManagedDevice(ctx, flagProvisioningParams, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ProvisionFullyManagedDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19089,7 +19087,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_FinalizeWorkProfileProvisioning()
 		Use:   "finalize-work-profile-provisioning",
 		Short: "Call FinalizeWorkProfileProvisioning(managedProfileUser UserHandle, migratedAccount Account)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19116,11 +19114,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_FinalizeWorkProfileProvisioning()
 
 			err = svcProxy.FinalizeWorkProfileProvisioning(ctx, flagManagedProfileUser, flagMigratedAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.FinalizeWorkProfileProvisioning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19136,7 +19134,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwnerType() *cobra.Comma
 		Use:   "set-device-owner-type",
 		Short: "Call SetDeviceOwnerType(admin ComponentName, deviceOwnerType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19166,11 +19164,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDeviceOwnerType() *cobra.Comma
 
 			err = svcProxy.SetDeviceOwnerType(ctx, flagAdmin, flagDeviceOwnerType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDeviceOwnerType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19188,7 +19186,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerType() *cobra.Comma
 		Use:   "get-device-owner-type",
 		Short: "Call GetDeviceOwnerType(admin ComponentName) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19213,11 +19211,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDeviceOwnerType() *cobra.Comma
 
 			result, err := svcProxy.GetDeviceOwnerType(ctx, flagAdmin)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDeviceOwnerType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19233,7 +19231,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetDefaultCrossProfileIntentFil
 		Use:   "reset-default-cross-profile-intent-filters",
 		Short: "Call ResetDefaultCrossProfileIntentFilters()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19256,11 +19254,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetDefaultCrossProfileIntentFil
 
 			err = svcProxy.ResetDefaultCrossProfileIntentFilters(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetDefaultCrossProfileIntentFilters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19276,7 +19274,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanAdminGrantSensorsPermissions()
 		Use:   "can-admin-grant-sensors-permissions",
 		Short: "Call CanAdminGrantSensorsPermissions() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19299,11 +19297,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanAdminGrantSensorsPermissions()
 
 			result, err := svcProxy.CanAdminGrantSensorsPermissions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CanAdminGrantSensorsPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19319,7 +19317,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUsbDataSignalingEnabled() *cob
 		Use:   "set-usb-data-signaling-enabled",
 		Short: "Call SetUsbDataSignalingEnabled(callerPackage string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19352,11 +19350,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetUsbDataSignalingEnabled() *cob
 
 			err = svcProxy.SetUsbDataSignalingEnabled(ctx, flagCallerPackage, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetUsbDataSignalingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19376,7 +19374,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUsbDataSignalingEnabled() *cobr
 		Use:   "is-usb-data-signaling-enabled",
 		Short: "Call IsUsbDataSignalingEnabled(callerPackage string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19404,11 +19402,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsUsbDataSignalingEnabled() *cobr
 
 			result, err := svcProxy.IsUsbDataSignalingEnabled(ctx, flagCallerPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsUsbDataSignalingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19426,7 +19424,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanUsbDataSignalingBeDisabled() *
 		Use:   "can-usb-data-signaling-be-disabled",
 		Short: "Call CanUsbDataSignalingBeDisabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19449,11 +19447,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CanUsbDataSignalingBeDisabled() *
 
 			result, err := svcProxy.CanUsbDataSignalingBeDisabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CanUsbDataSignalingBeDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19469,7 +19467,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMinimumRequiredWifiSecurityLev
 		Use:   "set-minimum-required-wifi-security-level",
 		Short: "Call SetMinimumRequiredWifiSecurityLevel(callerPackageName string, level int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19502,11 +19500,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMinimumRequiredWifiSecurityLev
 
 			err = svcProxy.SetMinimumRequiredWifiSecurityLevel(ctx, flagCallerPackageName, flagLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMinimumRequiredWifiSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19526,7 +19524,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMinimumRequiredWifiSecurityLev
 		Use:   "get-minimum-required-wifi-security-level",
 		Short: "Call GetMinimumRequiredWifiSecurityLevel() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19549,11 +19547,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMinimumRequiredWifiSecurityLev
 
 			result, err := svcProxy.GetMinimumRequiredWifiSecurityLevel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMinimumRequiredWifiSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19569,7 +19567,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetWifiSsidPolicy() *cobra.Comman
 		Use:   "set-wifi-ssid-policy",
 		Short: "Call SetWifiSsidPolicy(callerPackageName string, policy WifiSsidPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19599,11 +19597,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetWifiSsidPolicy() *cobra.Comman
 
 			err = svcProxy.SetWifiSsidPolicy(ctx, flagCallerPackageName, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetWifiSsidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19621,7 +19619,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetWifiSsidPolicy() *cobra.Comman
 		Use:   "get-wifi-ssid-policy",
 		Short: "Call GetWifiSsidPolicy(callerPackageName string) -> WifiSsidPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19649,11 +19647,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetWifiSsidPolicy() *cobra.Comman
 
 			result, err := svcProxy.GetWifiSsidPolicy(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetWifiSsidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19671,7 +19669,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsTheftDetectionTriggered() *cobr
 		Use:   "is-theft-detection-triggered",
 		Short: "Call IsTheftDetectionTriggered(callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19699,11 +19697,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsTheftDetectionTriggered() *cobr
 
 			result, err := svcProxy.IsTheftDetectionTriggered(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsTheftDetectionTriggered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19721,7 +19719,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ListForegroundAffiliatedUsers() *
 		Use:   "list-foreground-affiliated-users",
 		Short: "Call ListForegroundAffiliatedUsers() -> []UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19744,11 +19742,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ListForegroundAffiliatedUsers() *
 
 			result, err := svcProxy.ListForegroundAffiliatedUsers(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ListForegroundAffiliatedUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19764,7 +19762,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDrawables() *cobra.Command {
 		Use:   "set-drawables",
 		Short: "Call SetDrawables(drawables []DevicePolicyDrawableResource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19798,11 +19796,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDrawables() *cobra.Command {
 
 			err = svcProxy.SetDrawables(ctx, flagDrawables)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDrawables: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19820,7 +19818,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetDrawables() *cobra.Command {
 		Use:   "reset-drawables",
 		Short: "Call ResetDrawables(drawableIds []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19852,11 +19850,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetDrawables() *cobra.Command {
 
 			err = svcProxy.ResetDrawables(ctx, flagDrawableIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetDrawables: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19874,7 +19872,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDrawable() *cobra.Command {
 		Use:   "get-drawable",
 		Short: "Call GetDrawable(drawableId string, drawableStyle string, drawableSource string) -> ParcelableResource",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19912,11 +19910,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDrawable() *cobra.Command {
 
 			result, err := svcProxy.GetDrawable(ctx, flagDrawableId, flagDrawableStyle, flagDrawableSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDrawable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19938,7 +19936,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDpcDownloaded() *cobra.Command 
 		Use:   "is-dpc-downloaded",
 		Short: "Call IsDpcDownloaded() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19961,11 +19959,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDpcDownloaded() *cobra.Command 
 
 			result, err := svcProxy.IsDpcDownloaded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsDpcDownloaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19981,7 +19979,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDpcDownloaded() *cobra.Command
 		Use:   "set-dpc-downloaded",
 		Short: "Call SetDpcDownloaded(downloaded bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20009,11 +20007,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetDpcDownloaded() *cobra.Command
 
 			err = svcProxy.SetDpcDownloaded(ctx, flagDownloaded)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetDpcDownloaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20031,7 +20029,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStrings() *cobra.Command {
 		Use:   "set-strings",
 		Short: "Call SetStrings(strings []DevicePolicyStringResource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20065,11 +20063,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetStrings() *cobra.Command {
 
 			err = svcProxy.SetStrings(ctx, flagStrings)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetStrings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20087,7 +20085,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetStrings() *cobra.Command {
 		Use:   "reset-strings",
 		Short: "Call ResetStrings(stringIds []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20119,11 +20117,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetStrings() *cobra.Command {
 
 			err = svcProxy.ResetStrings(ctx, flagStringIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetStrings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20141,7 +20139,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetString() *cobra.Command {
 		Use:   "get-string",
 		Short: "Call GetString(stringId string) -> ParcelableResource",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20169,11 +20167,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetString() *cobra.Command {
 
 			result, err := svcProxy.GetString(ctx, flagStringId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20191,7 +20189,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetShouldAllowBypassingDevicePo
 		Use:   "reset-should-allow-bypassing-device-policy-management-role-qualification-state",
 		Short: "Call ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20214,11 +20212,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ResetShouldAllowBypassingDevicePo
 
 			err = svcProxy.ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20234,7 +20232,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ShouldAllowBypassingDevicePolicyM
 		Use:   "should-allow-bypassing-device-policy-management-role-qualification",
 		Short: "Call ShouldAllowBypassingDevicePolicyManagementRoleQualification() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20257,11 +20255,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_ShouldAllowBypassingDevicePolicyM
 
 			result, err := svcProxy.ShouldAllowBypassingDevicePolicyManagementRoleQualification(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.ShouldAllowBypassingDevicePolicyManagementRoleQualification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20277,7 +20275,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPolicyManagedProfiles() *cobra
 		Use:   "get-policy-managed-profiles",
 		Short: "Call GetPolicyManagedProfiles(userHandle UserHandle) -> []UserHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20302,11 +20300,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetPolicyManagedProfiles() *cobra
 
 			result, err := svcProxy.GetPolicyManagedProfiles(ctx, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetPolicyManagedProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20322,7 +20320,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationExemptions() *cobra
 		Use:   "set-application-exemptions",
 		Short: "Call SetApplicationExemptions(callerPackage string, packageName string, exemptions []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20370,11 +20368,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetApplicationExemptions() *cobra
 
 			err = svcProxy.SetApplicationExemptions(ctx, flagCallerPackage, flagPackageName, flagExemptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetApplicationExemptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20396,7 +20394,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationExemptions() *cobra
 		Use:   "get-application-exemptions",
 		Short: "Call GetApplicationExemptions(packageName string) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20424,11 +20422,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetApplicationExemptions() *cobra
 
 			result, err := svcProxy.GetApplicationExemptions(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetApplicationExemptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20446,7 +20444,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMtePolicy() *cobra.Command {
 		Use:   "set-mte-policy",
 		Short: "Call SetMtePolicy(flag int32, callerPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20479,11 +20477,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMtePolicy() *cobra.Command {
 
 			err = svcProxy.SetMtePolicy(ctx, flagFlag, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMtePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20503,7 +20501,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMtePolicy() *cobra.Command {
 		Use:   "get-mte-policy",
 		Short: "Call GetMtePolicy(callerPackageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20531,11 +20529,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMtePolicy() *cobra.Command {
 
 			result, err := svcProxy.GetMtePolicy(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMtePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20553,7 +20551,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedSubscriptionsPolicy() *
 		Use:   "set-managed-subscriptions-policy",
 		Short: "Call SetManagedSubscriptionsPolicy(policy ManagedSubscriptionsPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20578,11 +20576,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetManagedSubscriptionsPolicy() *
 
 			err = svcProxy.SetManagedSubscriptionsPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetManagedSubscriptionsPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20598,7 +20596,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedSubscriptionsPolicy() *
 		Use:   "get-managed-subscriptions-policy",
 		Short: "Call GetManagedSubscriptionsPolicy() -> ManagedSubscriptionsPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20621,11 +20619,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetManagedSubscriptionsPolicy() *
 
 			result, err := svcProxy.GetManagedSubscriptionsPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetManagedSubscriptionsPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20641,7 +20639,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDevicePolicyState() *cobra.Com
 		Use:   "get-device-policy-state",
 		Short: "Call GetDevicePolicyState() -> DevicePolicyState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20664,11 +20662,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetDevicePolicyState() *cobra.Com
 
 			result, err := svcProxy.GetDevicePolicyState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetDevicePolicyState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20684,7 +20682,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_TriggerDevicePolicyEngineMigratio
 		Use:   "trigger-device-policy-engine-migration",
 		Short: "Call TriggerDevicePolicyEngineMigration(forceMigration bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20712,11 +20710,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_TriggerDevicePolicyEngineMigratio
 
 			result, err := svcProxy.TriggerDevicePolicyEngineMigration(ctx, flagForceMigration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.TriggerDevicePolicyEngineMigration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20734,7 +20732,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceFinanced() *cobra.Command
 		Use:   "is-device-financed",
 		Short: "Call IsDeviceFinanced(callerPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20762,11 +20760,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_IsDeviceFinanced() *cobra.Command
 
 			result, err := svcProxy.IsDeviceFinanced(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.IsDeviceFinanced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20784,7 +20782,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetFinancedDeviceKioskRoleHolder(
 		Use:   "get-financed-device-kiosk-role-holder",
 		Short: "Call GetFinancedDeviceKioskRoleHolder(callerPackageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20812,11 +20810,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetFinancedDeviceKioskRoleHolder(
 
 			result, err := svcProxy.GetFinancedDeviceKioskRoleHolder(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetFinancedDeviceKioskRoleHolder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20834,7 +20832,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CalculateHasIncompatibleAccounts(
 		Use:   "calculate-has-incompatible-accounts",
 		Short: "Call CalculateHasIncompatibleAccounts()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20857,11 +20855,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_CalculateHasIncompatibleAccounts(
 
 			err = svcProxy.CalculateHasIncompatibleAccounts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.CalculateHasIncompatibleAccounts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20877,7 +20875,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetContentProtectionPolicy() *cob
 		Use:   "set-content-protection-policy",
 		Short: "Call SetContentProtectionPolicy(who ComponentName, callerPackageName string, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20912,11 +20910,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetContentProtectionPolicy() *cob
 
 			err = svcProxy.SetContentProtectionPolicy(ctx, flagWho, flagCallerPackageName, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetContentProtectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20936,7 +20934,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetContentProtectionPolicy() *cob
 		Use:   "get-content-protection-policy",
 		Short: "Call GetContentProtectionPolicy(who ComponentName, callerPackageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20966,11 +20964,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetContentProtectionPolicy() *cob
 
 			result, err := svcProxy.GetContentProtectionPolicy(ctx, flagWho, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetContentProtectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20988,7 +20986,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSubscriptionIds() *cobra.Comma
 		Use:   "get-subscription-ids",
 		Short: "Call GetSubscriptionIds(callerPackageName string) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21016,11 +21014,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetSubscriptionIds() *cobra.Comma
 
 			result, err := svcProxy.GetSubscriptionIds(ctx, flagCallerPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetSubscriptionIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21038,7 +21036,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaxPolicyStorageLimit() *cobra
 		Use:   "set-max-policy-storage-limit",
 		Short: "Call SetMaxPolicyStorageLimit(packageName string, storageLimit int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21071,11 +21069,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_SetMaxPolicyStorageLimit() *cobra
 
 			err = svcProxy.SetMaxPolicyStorageLimit(ctx, flagPackageName, flagStorageLimit)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.SetMaxPolicyStorageLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21095,7 +21093,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaxPolicyStorageLimit() *cobra
 		Use:   "get-max-policy-storage-limit",
 		Short: "Call GetMaxPolicyStorageLimit(packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21123,11 +21121,11 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetMaxPolicyStorageLimit() *cobra
 
 			result, err := svcProxy.GetMaxPolicyStorageLimit(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IDevicePolicyManager.GetMaxPolicyStorageLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21157,7 +21155,7 @@ func newCmdAndroidAppAdminIKeyguardCallback_OnRemoteContentReady() *cobra.Comman
 		Use:   "on-remote-content-ready",
 		Short: "Call OnRemoteContentReady(surfacePackage SurfaceControlViewHostSurfacePackage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21182,11 +21180,11 @@ func newCmdAndroidAppAdminIKeyguardCallback_OnRemoteContentReady() *cobra.Comman
 
 			err = svcProxy.OnRemoteContentReady(ctx, flagSurfacePackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IKeyguardCallback.OnRemoteContentReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21202,7 +21200,7 @@ func newCmdAndroidAppAdminIKeyguardCallback_OnDismiss() *cobra.Command {
 		Use:   "on-dismiss",
 		Short: "Call OnDismiss()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21225,11 +21223,11 @@ func newCmdAndroidAppAdminIKeyguardCallback_OnDismiss() *cobra.Command {
 
 			err = svcProxy.OnDismiss(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IKeyguardCallback.OnDismiss: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21256,7 +21254,7 @@ func newCmdAndroidAppAdminIKeyguardClient_OnCreateKeyguardSurface() *cobra.Comma
 		Use:   "on-create-keyguard-surface",
 		Short: "Call OnCreateKeyguardSurface(hostInputToken binder.IBinder, keyguardCallback IKeyguardCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21298,11 +21296,11 @@ func newCmdAndroidAppAdminIKeyguardClient_OnCreateKeyguardSurface() *cobra.Comma
 
 			err = svcProxy.OnCreateKeyguardSurface(ctx, flagHostInputToken, flagKeyguardCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.IKeyguardClient.OnCreateKeyguardSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21333,7 +21331,7 @@ func newCmdAndroidAppAdminStartInstallingUpdateCallback_OnStartInstallingUpdateE
 		Use:   "on-start-installing-update-error",
 		Short: "Call OnStartInstallingUpdateError(errorCode int32, errorMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21366,11 +21364,11 @@ func newCmdAndroidAppAdminStartInstallingUpdateCallback_OnStartInstallingUpdateE
 
 			err = svcProxy.OnStartInstallingUpdateError(ctx, flagErrorCode, flagErrorMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.admin.StartInstallingUpdateCallback.OnStartInstallingUpdateError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

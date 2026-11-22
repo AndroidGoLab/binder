@@ -5,11 +5,9 @@
 package android_system_keystore2
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -47,7 +45,7 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_UpdateAad() *cobra.Command {
 		Use:   "update-aad",
 		Short: "Call UpdateAad(aadInput []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_UpdateAad() *cobra.Command {
 
 			err = svcProxy.UpdateAad(ctx, flagAadInput)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreOperation.UpdateAad: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Update() *cobra.Command {
 		Use:   "update",
 		Short: "Call Update(input []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Update() *cobra.Command {
 
 			result, err := svcProxy.Update(ctx, flagInput)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreOperation.Update: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -155,7 +153,7 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Finish() *cobra.Command {
 		Use:   "finish",
 		Short: "Call Finish(input []byte, signature []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -196,11 +194,11 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Finish() *cobra.Command {
 
 			result, err := svcProxy.Finish(ctx, flagInput, flagSignature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreOperation.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -220,7 +218,7 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Abort() *cobra.Command {
 		Use:   "abort",
 		Short: "Call Abort()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidSystemKeystore2IKeystoreOperation_Abort() *cobra.Command {
 
 			err = svcProxy.Abort(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreOperation.Abort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -279,7 +277,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_CreateOperation() *cobra
 		Use:   "create-operation",
 		Short: "Call CreateOperation(key KeyDescriptor, operationParameters []KeyParameter, forced bool) -> CreateOperationResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_CreateOperation() *cobra
 
 			result, err := svcProxy.CreateOperation(ctx, flagKey, flagOperationParameters, flagForced)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.CreateOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -359,7 +357,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_GenerateKey() *cobra.Com
 		Use:   "generate-key",
 		Short: "Call GenerateKey(key KeyDescriptor, attestationKey *KeyDescriptor, params []KeyParameter, flags int32, entropy []byte) -> KeyMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -434,11 +432,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_GenerateKey() *cobra.Com
 
 			result, err := svcProxy.GenerateKey(ctx, flagKey, flagAttestationKey, flagParams, flagFlags, flagEntropy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.GenerateKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -468,7 +466,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ImportKey() *cobra.Comma
 		Use:   "import-key",
 		Short: "Call ImportKey(key KeyDescriptor, attestationKey *KeyDescriptor, params []KeyParameter, flags int32, keyData []byte) -> KeyMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ImportKey() *cobra.Comma
 
 			result, err := svcProxy.ImportKey(ctx, flagKey, flagAttestationKey, flagParams, flagFlags, flagKeyData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.ImportKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -577,7 +575,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ImportWrappedKey() *cobr
 		Use:   "import-wrapped-key",
 		Short: "Call ImportWrappedKey(key KeyDescriptor, wrappingKey KeyDescriptor, maskingKey []byte, params []KeyParameter, authenticators []AuthenticatorSpec) -> KeyMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -657,11 +655,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ImportWrappedKey() *cobr
 
 			result, err := svcProxy.ImportWrappedKey(ctx, flagKey, flagWrappingKey, flagMaskingKey, flagParams, flagAuthenticators)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.ImportWrappedKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -691,7 +689,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ConvertStorageKeyToEphem
 		Use:   "convert-storage-key-to-ephemeral",
 		Short: "Call ConvertStorageKeyToEphemeral(storageKey KeyDescriptor) -> EphemeralStorageKeyResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -727,11 +725,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_ConvertStorageKeyToEphem
 
 			result, err := svcProxy.ConvertStorageKeyToEphemeral(ctx, flagStorageKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.ConvertStorageKeyToEphemeral: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -751,7 +749,7 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_DeleteKey() *cobra.Comma
 		Use:   "delete-key",
 		Short: "Call DeleteKey(key KeyDescriptor)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdAndroidSystemKeystore2IKeystoreSecurityLevel_DeleteKey() *cobra.Comma
 
 			err = svcProxy.DeleteKey(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreSecurityLevel.DeleteKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -830,7 +828,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetSecurityLevel() *cobra.Comm
 		Use:   "get-security-level",
 		Short: "Call GetSecurityLevel(securityLevel SecurityLevel) -> IKeystoreSecurityLevel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -859,11 +857,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetSecurityLevel() *cobra.Comm
 
 			result, err := svcProxy.GetSecurityLevel(ctx, flagSecurityLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.GetSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -881,7 +879,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetKeyEntry() *cobra.Command {
 		Use:   "get-key-entry",
 		Short: "Call GetKeyEntry(key KeyDescriptor) -> KeyEntryResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -917,11 +915,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetKeyEntry() *cobra.Command {
 
 			result, err := svcProxy.GetKeyEntry(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.GetKeyEntry: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -941,7 +939,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_UpdateSubcomponent() *cobra.Co
 		Use:   "update-subcomponent",
 		Short: "Call UpdateSubcomponent(key KeyDescriptor, publicCert []byte, certificateChain []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -995,11 +993,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_UpdateSubcomponent() *cobra.Co
 
 			err = svcProxy.UpdateSubcomponent(ctx, flagKey, flagPublicCert, flagCertificateChain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.UpdateSubcomponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1023,7 +1021,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_ListEntries() *cobra.Command {
 		Use:   "list-entries",
 		Short: "Call ListEntries(domain Domain, nspace int64) -> []KeyDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1057,11 +1055,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_ListEntries() *cobra.Command {
 
 			result, err := svcProxy.ListEntries(ctx, flagDomain, flagNspace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.ListEntries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1081,7 +1079,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_DeleteKey() *cobra.Command {
 		Use:   "delete-key",
 		Short: "Call DeleteKey(key KeyDescriptor)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_DeleteKey() *cobra.Command {
 
 			err = svcProxy.DeleteKey(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.DeleteKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1141,7 +1139,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_Grant() *cobra.Command {
 		Use:   "grant",
 		Short: "Call Grant(key KeyDescriptor, granteeUid int32, accessVector int32) -> KeyDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1187,11 +1185,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_Grant() *cobra.Command {
 
 			result, err := svcProxy.Grant(ctx, flagKey, flagGranteeUid, flagAccessVector)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.Grant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1215,7 +1213,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_Ungrant() *cobra.Command {
 		Use:   "ungrant",
 		Short: "Call Ungrant(key KeyDescriptor, granteeUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1256,11 +1254,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_Ungrant() *cobra.Command {
 
 			err = svcProxy.Ungrant(ctx, flagKey, flagGranteeUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.Ungrant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1282,7 +1280,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetNumberOfEntries() *cobra.Co
 		Use:   "get-number-of-entries",
 		Short: "Call GetNumberOfEntries(domain Domain, nspace int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1316,11 +1314,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetNumberOfEntries() *cobra.Co
 
 			result, err := svcProxy.GetNumberOfEntries(ctx, flagDomain, flagNspace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.GetNumberOfEntries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1340,7 +1338,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_ListEntriesBatched() *cobra.Co
 		Use:   "list-entries-batched",
 		Short: "Call ListEntriesBatched(domain Domain, nspace int64, startingPastAlias string) -> []KeyDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1379,11 +1377,11 @@ func newCmdAndroidSystemKeystore2IKeystoreService_ListEntriesBatched() *cobra.Co
 
 			result, err := svcProxy.ListEntriesBatched(ctx, flagDomain, flagNspace, flagStartingPastAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.keystore2.IKeystoreService.ListEntriesBatched: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

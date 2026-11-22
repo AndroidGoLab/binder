@@ -5,9 +5,7 @@
 package android_companion_virtual
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -89,7 +87,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetAssociationId() *cobra.Comma
 		Use:   "get-association-id",
 		Short: "Call GetAssociationId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -112,11 +110,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetAssociationId() *cobra.Comma
 
 			result, err := svcProxy.GetAssociationId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetAssociationId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -132,7 +130,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDeviceId() *cobra.Command {
 		Use:   "get-device-id",
 		Short: "Call GetDeviceId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -155,11 +153,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDeviceId() *cobra.Command {
 
 			result, err := svcProxy.GetDeviceId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -175,7 +173,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetPersistentDeviceId() *cobra.
 		Use:   "get-persistent-device-id",
 		Short: "Call GetPersistentDeviceId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetPersistentDeviceId() *cobra.
 
 			result, err := svcProxy.GetPersistentDeviceId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetPersistentDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -218,7 +216,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDisplayIds() *cobra.Command 
 		Use:   "get-display-ids",
 		Short: "Call GetDisplayIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -241,11 +239,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDisplayIds() *cobra.Command 
 
 			result, err := svcProxy.GetDisplayIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetDisplayIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -261,7 +259,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDevicePolicy() *cobra.Comman
 		Use:   "get-device-policy",
 		Short: "Call GetDevicePolicy(policyType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -289,11 +287,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetDevicePolicy() *cobra.Comman
 
 			result, err := svcProxy.GetDevicePolicy(ctx, flagPolicyType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -311,7 +309,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -334,11 +332,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -354,7 +352,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetDevicePolicy() *cobra.Comman
 		Use:   "set-device-policy",
 		Short: "Call SetDevicePolicy(policyType int32, devicePolicy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -387,11 +385,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetDevicePolicy() *cobra.Comman
 
 			err = svcProxy.SetDevicePolicy(ctx, flagPolicyType, flagDevicePolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SetDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -411,7 +409,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_AddActivityPolicyExemption() *c
 		Use:   "add-activity-policy-exemption",
 		Short: "Call AddActivityPolicyExemption(exemption ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -436,11 +434,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_AddActivityPolicyExemption() *c
 
 			err = svcProxy.AddActivityPolicyExemption(ctx, flagExemption)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.AddActivityPolicyExemption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -456,7 +454,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RemoveActivityPolicyExemption()
 		Use:   "remove-activity-policy-exemption",
 		Short: "Call RemoveActivityPolicyExemption(exemption ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -481,11 +479,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RemoveActivityPolicyExemption()
 
 			err = svcProxy.RemoveActivityPolicyExemption(ctx, flagExemption)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.RemoveActivityPolicyExemption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -501,7 +499,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_OnAudioSessionStarting() *cobra
 		Use:   "on-audio-session-starting",
 		Short: "Call OnAudioSessionStarting(displayId int32, routingCallback IAudioRoutingCallback, configChangedCallback IAudioConfigChangedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -549,11 +547,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_OnAudioSessionStarting() *cobra
 
 			err = svcProxy.OnAudioSessionStarting(ctx, flagDisplayId, flagRoutingCallback, flagConfigChangedCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.OnAudioSessionStarting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -575,7 +573,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_OnAudioSessionEnded() *cobra.Co
 		Use:   "on-audio-session-ended",
 		Short: "Call OnAudioSessionEnded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -598,11 +596,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_OnAudioSessionEnded() *cobra.Co
 
 			err = svcProxy.OnAudioSessionEnded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.OnAudioSessionEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -618,7 +616,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualDpad() *cobra.Comm
 		Use:   "create-virtual-dpad",
 		Short: "Call CreateVirtualDpad(config VirtualDpadConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -652,11 +650,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualDpad() *cobra.Comm
 
 			err = svcProxy.CreateVirtualDpad(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualDpad: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -674,7 +672,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualKeyboard() *cobra.
 		Use:   "create-virtual-keyboard",
 		Short: "Call CreateVirtualKeyboard(config VirtualKeyboardConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -708,11 +706,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualKeyboard() *cobra.
 
 			err = svcProxy.CreateVirtualKeyboard(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualKeyboard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -730,7 +728,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualMouse() *cobra.Com
 		Use:   "create-virtual-mouse",
 		Short: "Call CreateVirtualMouse(config VirtualMouseConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -764,11 +762,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualMouse() *cobra.Com
 
 			err = svcProxy.CreateVirtualMouse(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualMouse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -786,7 +784,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualTouchscreen() *cob
 		Use:   "create-virtual-touchscreen",
 		Short: "Call CreateVirtualTouchscreen(config VirtualTouchscreenConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -820,11 +818,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualTouchscreen() *cob
 
 			err = svcProxy.CreateVirtualTouchscreen(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualTouchscreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -842,7 +840,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualNavigationTouchpad
 		Use:   "create-virtual-navigation-touchpad",
 		Short: "Call CreateVirtualNavigationTouchpad(config VirtualNavigationTouchpadConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -876,11 +874,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualNavigationTouchpad
 
 			err = svcProxy.CreateVirtualNavigationTouchpad(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualNavigationTouchpad: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -898,7 +896,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualStylus() *cobra.Co
 		Use:   "create-virtual-stylus",
 		Short: "Call CreateVirtualStylus(config VirtualStylusConfig, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -932,11 +930,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_CreateVirtualStylus() *cobra.Co
 
 			err = svcProxy.CreateVirtualStylus(ctx, flagConfig, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.CreateVirtualStylus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -954,7 +952,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterInputDevice() *cobra.
 		Use:   "unregister-input-device",
 		Short: "Call UnregisterInputDevice(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -986,11 +984,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterInputDevice() *cobra.
 
 			err = svcProxy.UnregisterInputDevice(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.UnregisterInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1008,7 +1006,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetInputDeviceId() *cobra.Comma
 		Use:   "get-input-device-id",
 		Short: "Call GetInputDeviceId(token binder.IBinder) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1040,11 +1038,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetInputDeviceId() *cobra.Comma
 
 			result, err := svcProxy.GetInputDeviceId(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetInputDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1062,7 +1060,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendDpadKeyEvent() *cobra.Comma
 		Use:   "send-dpad-key-event",
 		Short: "Call SendDpadKeyEvent(token binder.IBinder, event VirtualKeyEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1096,11 +1094,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendDpadKeyEvent() *cobra.Comma
 
 			result, err := svcProxy.SendDpadKeyEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendDpadKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1118,7 +1116,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendKeyEvent() *cobra.Command {
 		Use:   "send-key-event",
 		Short: "Call SendKeyEvent(token binder.IBinder, event VirtualKeyEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1152,11 +1150,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendKeyEvent() *cobra.Command {
 
 			result, err := svcProxy.SendKeyEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1174,7 +1172,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendButtonEvent() *cobra.Comman
 		Use:   "send-button-event",
 		Short: "Call SendButtonEvent(token binder.IBinder, event VirtualMouseButtonEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1208,11 +1206,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendButtonEvent() *cobra.Comman
 
 			result, err := svcProxy.SendButtonEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendButtonEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1230,7 +1228,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendRelativeEvent() *cobra.Comm
 		Use:   "send-relative-event",
 		Short: "Call SendRelativeEvent(token binder.IBinder, event VirtualMouseRelativeEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1264,11 +1262,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendRelativeEvent() *cobra.Comm
 
 			result, err := svcProxy.SendRelativeEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendRelativeEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1286,7 +1284,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendScrollEvent() *cobra.Comman
 		Use:   "send-scroll-event",
 		Short: "Call SendScrollEvent(token binder.IBinder, event VirtualMouseScrollEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1320,11 +1318,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendScrollEvent() *cobra.Comman
 
 			result, err := svcProxy.SendScrollEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendScrollEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1342,7 +1340,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendTouchEvent() *cobra.Command
 		Use:   "send-touch-event",
 		Short: "Call SendTouchEvent(token binder.IBinder, event VirtualTouchEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1376,11 +1374,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendTouchEvent() *cobra.Command
 
 			result, err := svcProxy.SendTouchEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendTouchEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1398,7 +1396,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendStylusMotionEvent() *cobra.
 		Use:   "send-stylus-motion-event",
 		Short: "Call SendStylusMotionEvent(token binder.IBinder, event VirtualStylusMotionEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1432,11 +1430,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendStylusMotionEvent() *cobra.
 
 			result, err := svcProxy.SendStylusMotionEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendStylusMotionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1454,7 +1452,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendStylusButtonEvent() *cobra.
 		Use:   "send-stylus-button-event",
 		Short: "Call SendStylusButtonEvent(token binder.IBinder, event VirtualStylusButtonEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1488,11 +1486,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendStylusButtonEvent() *cobra.
 
 			result, err := svcProxy.SendStylusButtonEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendStylusButtonEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1510,7 +1508,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualSensorList() *cobra.C
 		Use:   "get-virtual-sensor-list",
 		Short: "Call GetVirtualSensorList() -> []VirtualSensor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1533,11 +1531,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualSensorList() *cobra.C
 
 			result, err := svcProxy.GetVirtualSensorList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetVirtualSensorList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1553,7 +1551,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendSensorEvent() *cobra.Comman
 		Use:   "send-sensor-event",
 		Short: "Call SendSensorEvent(token binder.IBinder, event VirtualSensorEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1587,11 +1585,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SendSensorEvent() *cobra.Comman
 
 			result, err := svcProxy.SendSensorEvent(ctx, flagToken, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SendSensorEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1609,7 +1607,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_LaunchPendingIntent() *cobra.Co
 		Use:   "launch-pending-intent",
 		Short: "Call LaunchPendingIntent(displayId int32, pendingIntent PendingIntent, resultReceiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1641,11 +1639,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_LaunchPendingIntent() *cobra.Co
 
 			err = svcProxy.LaunchPendingIntent(ctx, flagDisplayId, flagPendingIntent, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.LaunchPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1663,7 +1661,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetCursorPosition() *cobra.Comm
 		Use:   "get-cursor-position",
 		Short: "Call GetCursorPosition(token binder.IBinder) -> PointF",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1695,11 +1693,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetCursorPosition() *cobra.Comm
 
 			result, err := svcProxy.GetCursorPosition(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetCursorPosition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1717,7 +1715,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetShowPointerIcon() *cobra.Com
 		Use:   "set-show-pointer-icon",
 		Short: "Call SetShowPointerIcon(showPointerIcon bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1745,11 +1743,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetShowPointerIcon() *cobra.Com
 
 			err = svcProxy.SetShowPointerIcon(ctx, flagShowPointerIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SetShowPointerIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1767,7 +1765,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetDisplayImePolicy() *cobra.Co
 		Use:   "set-display-ime-policy",
 		Short: "Call SetDisplayImePolicy(displayId int32, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1800,11 +1798,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_SetDisplayImePolicy() *cobra.Co
 
 			err = svcProxy.SetDisplayImePolicy(ctx, flagDisplayId, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.SetDisplayImePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1824,7 +1822,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RegisterIntentInterceptor() *co
 		Use:   "register-intent-interceptor",
 		Short: "Call RegisterIntentInterceptor(intentInterceptor IVirtualDeviceIntentInterceptor, filter IntentFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1859,11 +1857,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RegisterIntentInterceptor() *co
 
 			err = svcProxy.RegisterIntentInterceptor(ctx, flagIntentInterceptor, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.RegisterIntentInterceptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1881,7 +1879,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterIntentInterceptor() *
 		Use:   "unregister-intent-interceptor",
 		Short: "Call UnregisterIntentInterceptor(intentInterceptor IVirtualDeviceIntentInterceptor)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1914,11 +1912,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterIntentInterceptor() *
 
 			err = svcProxy.UnregisterIntentInterceptor(ctx, flagIntentInterceptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.UnregisterIntentInterceptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1936,7 +1934,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RegisterVirtualCamera() *cobra.
 		Use:   "register-virtual-camera",
 		Short: "Call RegisterVirtualCamera(camera VirtualCameraConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1961,11 +1959,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_RegisterVirtualCamera() *cobra.
 
 			err = svcProxy.RegisterVirtualCamera(ctx, flagCamera)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.RegisterVirtualCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1981,7 +1979,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterVirtualCamera() *cobr
 		Use:   "unregister-virtual-camera",
 		Short: "Call UnregisterVirtualCamera(camera VirtualCameraConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2006,11 +2004,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterVirtualCamera() *cobr
 
 			err = svcProxy.UnregisterVirtualCamera(ctx, flagCamera)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.UnregisterVirtualCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2026,7 +2024,7 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualCameraId() *cobra.Com
 		Use:   "get-virtual-camera-id",
 		Short: "Call GetVirtualCameraId(camera VirtualCameraConfig) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2051,11 +2049,11 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualCameraId() *cobra.Com
 
 			result, err := svcProxy.GetVirtualCameraId(ctx, flagCamera)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDevice.GetVirtualCameraId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2083,7 +2081,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceActivityListener_OnTopActivityCh
 		Use:   "on-top-activity-changed",
 		Short: "Call OnTopActivityChanged(displayId int32, topActivity ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2113,11 +2111,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceActivityListener_OnTopActivityCh
 
 			err = svcProxy.OnTopActivityChanged(ctx, flagDisplayId, flagTopActivity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceActivityListener.OnTopActivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2135,7 +2133,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceActivityListener_OnDisplayEmpty(
 		Use:   "on-display-empty",
 		Short: "Call OnDisplayEmpty(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2163,11 +2161,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceActivityListener_OnDisplayEmpty(
 
 			err = svcProxy.OnDisplayEmpty(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceActivityListener.OnDisplayEmpty: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2196,7 +2194,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceIntentInterceptor_OnIntentInterc
 		Use:   "on-intent-intercepted",
 		Short: "Call OnIntentIntercepted(intent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2221,11 +2219,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceIntentInterceptor_OnIntentInterc
 
 			err = svcProxy.OnIntentIntercepted(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceIntentInterceptor.OnIntentIntercepted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2253,7 +2251,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceListener_OnVirtualDeviceCreated(
 		Use:   "on-virtual-device-created",
 		Short: "Call OnVirtualDeviceCreated(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2281,11 +2279,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceListener_OnVirtualDeviceCreated(
 
 			err = svcProxy.OnVirtualDeviceCreated(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceListener.OnVirtualDeviceCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2303,7 +2301,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceListener_OnVirtualDeviceClosed()
 		Use:   "on-virtual-device-closed",
 		Short: "Call OnVirtualDeviceClosed(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2331,11 +2329,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceListener_OnVirtualDeviceClosed()
 
 			err = svcProxy.OnVirtualDeviceClosed(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceListener.OnVirtualDeviceClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2378,7 +2376,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_CreateVirtualDevice() *c
 		Use:   "create-virtual-device",
 		Short: "Call CreateVirtualDevice(token binder.IBinder, attributionSource AttributionSource, associationId int32, params VirtualDeviceParams, activityListener IVirtualDeviceActivityListener, soundEffectListener IVirtualDeviceSoundEffectListener) -> IVirtualDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2439,11 +2437,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_CreateVirtualDevice() *c
 
 			result, err := svcProxy.CreateVirtualDevice(ctx, flagToken, flagAttributionSource, flagAssociationId, flagParams, flagActivityListener, flagSoundEffectListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.CreateVirtualDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2467,7 +2465,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetVirtualDevices() *cob
 		Use:   "get-virtual-devices",
 		Short: "Call GetVirtualDevices() -> []VirtualDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2490,11 +2488,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetVirtualDevices() *cob
 
 			result, err := svcProxy.GetVirtualDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetVirtualDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2510,7 +2508,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetVirtualDevice() *cobr
 		Use:   "get-virtual-device",
 		Short: "Call GetVirtualDevice(deviceId int32) -> VirtualDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2538,11 +2536,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetVirtualDevice() *cobr
 
 			result, err := svcProxy.GetVirtualDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetVirtualDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2560,7 +2558,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_RegisterVirtualDeviceLis
 		Use:   "register-virtual-device-listener",
 		Short: "Call RegisterVirtualDeviceListener(listener IVirtualDeviceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2593,11 +2591,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_RegisterVirtualDeviceLis
 
 			err = svcProxy.RegisterVirtualDeviceListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.RegisterVirtualDeviceListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2615,7 +2613,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_UnregisterVirtualDeviceL
 		Use:   "unregister-virtual-device-listener",
 		Short: "Call UnregisterVirtualDeviceListener(listener IVirtualDeviceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2648,11 +2646,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_UnregisterVirtualDeviceL
 
 			err = svcProxy.UnregisterVirtualDeviceListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.UnregisterVirtualDeviceListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2670,7 +2668,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDeviceIdForDisplayId(
 		Use:   "get-device-id-for-display-id",
 		Short: "Call GetDeviceIdForDisplayId(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2698,11 +2696,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDeviceIdForDisplayId(
 
 			result, err := svcProxy.GetDeviceIdForDisplayId(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetDeviceIdForDisplayId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2720,7 +2718,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDisplayNameForPersist
 		Use:   "get-display-name-for-persistent-device-id",
 		Short: "Call GetDisplayNameForPersistentDeviceId(persistentDeviceId string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2748,11 +2746,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDisplayNameForPersist
 
 			result, err := svcProxy.GetDisplayNameForPersistentDeviceId(ctx, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetDisplayNameForPersistentDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2770,7 +2768,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_IsValidVirtualDeviceId()
 		Use:   "is-valid-virtual-device-id",
 		Short: "Call IsValidVirtualDeviceId(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2798,11 +2796,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_IsValidVirtualDeviceId()
 
 			result, err := svcProxy.IsValidVirtualDeviceId(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.IsValidVirtualDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2820,7 +2818,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDevicePolicy() *cobra
 		Use:   "get-device-policy",
 		Short: "Call GetDevicePolicy(deviceId int32, policyType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2853,11 +2851,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetDevicePolicy() *cobra
 
 			result, err := svcProxy.GetDevicePolicy(ctx, flagDeviceId, flagPolicyType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2877,7 +2875,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_CreateVirtualDisplay() *
 		Use:   "create-virtual-display",
 		Short: "Call CreateVirtualDisplay(virtualDisplayConfig VirtualDisplayConfig, callback IVirtualDisplayCallback, virtualDevice IVirtualDevice, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2927,11 +2925,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_CreateVirtualDisplay() *
 
 			result, err := svcProxy.CreateVirtualDisplay(ctx, flagVirtualDisplayConfig, flagCallback, flagVirtualDevice, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.CreateVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2953,7 +2951,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAudioPlaybackSessionI
 		Use:   "get-audio-playback-session-id",
 		Short: "Call GetAudioPlaybackSessionId(deviceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2981,11 +2979,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAudioPlaybackSessionI
 
 			result, err := svcProxy.GetAudioPlaybackSessionId(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetAudioPlaybackSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3003,7 +3001,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAudioRecordingSession
 		Use:   "get-audio-recording-session-id",
 		Short: "Call GetAudioRecordingSessionId(deviceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3031,11 +3029,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAudioRecordingSession
 
 			result, err := svcProxy.GetAudioRecordingSessionId(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetAudioRecordingSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3053,7 +3051,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_PlaySoundEffect() *cobra
 		Use:   "play-sound-effect",
 		Short: "Call PlaySoundEffect(deviceId int32, effectType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3086,11 +3084,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_PlaySoundEffect() *cobra
 
 			err = svcProxy.PlaySoundEffect(ctx, flagDeviceId, flagEffectType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.PlaySoundEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3110,7 +3108,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_IsVirtualDeviceOwnedMirr
 		Use:   "is-virtual-device-owned-mirror-display",
 		Short: "Call IsVirtualDeviceOwnedMirrorDisplay(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3138,11 +3136,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_IsVirtualDeviceOwnedMirr
 
 			result, err := svcProxy.IsVirtualDeviceOwnedMirrorDisplay(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.IsVirtualDeviceOwnedMirrorDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3160,7 +3158,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAllPersistentDeviceId
 		Use:   "get-all-persistent-device-ids",
 		Short: "Call GetAllPersistentDeviceIds() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3183,11 +3181,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceManager_GetAllPersistentDeviceId
 
 			result, err := svcProxy.GetAllPersistentDeviceIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceManager.GetAllPersistentDeviceIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3214,7 +3212,7 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceSoundEffectListener_OnPlaySoundE
 		Use:   "on-play-sound-effect",
 		Short: "Call OnPlaySoundEffect(effectType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3242,11 +3240,11 @@ func newCmdAndroidCompanionVirtualIVirtualDeviceSoundEffectListener_OnPlaySoundE
 
 			err = svcProxy.OnPlaySoundEffect(ctx, flagEffectType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.IVirtualDeviceSoundEffectListener.OnPlaySoundEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

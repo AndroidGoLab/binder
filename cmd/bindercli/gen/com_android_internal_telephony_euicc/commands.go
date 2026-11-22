@@ -5,11 +5,9 @@
 package com_android_internal_telephony_euicc
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -71,7 +69,7 @@ func newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback_OnComplet
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, response []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -108,11 +106,11 @@ func newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback_OnComplet
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IAuthenticateServerCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -143,7 +141,7 @@ func newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback_OnComplete() *
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, response []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -180,11 +178,11 @@ func newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback_OnComplete() *
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.ICancelSessionCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdComAndroidInternalTelephonyEuiccIDeleteProfileCallback_OnComplete() *
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdComAndroidInternalTelephonyEuiccIDeleteProfileCallback_OnComplete() *
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IDeleteProfileCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdComAndroidInternalTelephonyEuiccIDisableProfileCallback_OnComplete() 
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -304,11 +302,11 @@ func newCmdComAndroidInternalTelephonyEuiccIDisableProfileCallback_OnComplete() 
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IDisableProfileCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -359,7 +357,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetAllProfiles()
 		Use:   "get-all-profiles",
 		Short: "Call GetAllProfiles(cardId string, callback IGetAllProfilesCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -397,11 +395,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetAllProfiles()
 
 			err = svcProxy.GetAllProfiles(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetAllProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -421,7 +419,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetProfile() *co
 		Use:   "get-profile",
 		Short: "Call GetProfile(cardId string, iccid string, callback IGetProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -464,11 +462,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetProfile() *co
 
 			err = svcProxy.GetProfile(ctx, flagCardId, flagIccid, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -490,7 +488,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEnabledProfil
 		Use:   "get-enabled-profile",
 		Short: "Call GetEnabledProfile(cardId string, portIndex int32, callback IGetProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -533,11 +531,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEnabledProfil
 
 			err = svcProxy.GetEnabledProfile(ctx, flagCardId, flagPortIndex, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetEnabledProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -559,7 +557,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_DisableProfile()
 		Use:   "disable-profile",
 		Short: "Call DisableProfile(cardId string, iccid string, refresh bool, callback IDisableProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -607,11 +605,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_DisableProfile()
 
 			err = svcProxy.DisableProfile(ctx, flagCardId, flagIccid, flagRefresh, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.DisableProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -635,7 +633,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SwitchToProfile(
 		Use:   "switch-to-profile",
 		Short: "Call SwitchToProfile(cardId string, iccid string, portIndex int32, refresh bool, callback ISwitchToProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -688,11 +686,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SwitchToProfile(
 
 			err = svcProxy.SwitchToProfile(ctx, flagCardId, flagIccid, flagPortIndex, flagRefresh, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.SwitchToProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -718,7 +716,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SetNickname() *c
 		Use:   "set-nickname",
 		Short: "Call SetNickname(cardId string, iccid string, nickname string, callback ISetNicknameCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SetNickname() *c
 
 			err = svcProxy.SetNickname(ctx, flagCardId, flagIccid, flagNickname, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.SetNickname: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -794,7 +792,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_DeleteProfile() 
 		Use:   "delete-profile",
 		Short: "Call DeleteProfile(cardId string, iccid string, callback IDeleteProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -837,11 +835,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_DeleteProfile() 
 
 			err = svcProxy.DeleteProfile(ctx, flagCardId, flagIccid, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.DeleteProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -863,7 +861,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_ResetMemory() *c
 		Use:   "reset-memory",
 		Short: "Call ResetMemory(cardId string, options int32, callback IResetMemoryCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -906,11 +904,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_ResetMemory() *c
 
 			err = svcProxy.ResetMemory(ctx, flagCardId, flagOptions, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.ResetMemory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -932,7 +930,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetDefaultSmdpAd
 		Use:   "get-default-smdp-address",
 		Short: "Call GetDefaultSmdpAddress(cardId string, callback IGetDefaultSmdpAddressCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -970,11 +968,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetDefaultSmdpAd
 
 			err = svcProxy.GetDefaultSmdpAddress(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetDefaultSmdpAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -994,7 +992,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetSmdsAddress()
 		Use:   "get-smds-address",
 		Short: "Call GetSmdsAddress(cardId string, callback IGetSmdsAddressCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1032,11 +1030,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetSmdsAddress()
 
 			err = svcProxy.GetSmdsAddress(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetSmdsAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1056,7 +1054,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SetDefaultSmdpAd
 		Use:   "set-default-smdp-address",
 		Short: "Call SetDefaultSmdpAddress(cardId string, address string, callback ISetDefaultSmdpAddressCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1099,11 +1097,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_SetDefaultSmdpAd
 
 			err = svcProxy.SetDefaultSmdpAddress(ctx, flagCardId, flagAddress, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.SetDefaultSmdpAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1125,7 +1123,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetRulesAuthTabl
 		Use:   "get-rules-auth-table",
 		Short: "Call GetRulesAuthTable(cardId string, callback IGetRulesAuthTableCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1163,11 +1161,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetRulesAuthTabl
 
 			err = svcProxy.GetRulesAuthTable(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetRulesAuthTable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1187,7 +1185,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccChalleng
 		Use:   "get-euicc-challenge",
 		Short: "Call GetEuiccChallenge(cardId string, callback IGetEuiccChallengeCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1225,11 +1223,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccChalleng
 
 			err = svcProxy.GetEuiccChallenge(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetEuiccChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1249,7 +1247,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccInfo1() 
 		Use:   "get-euicc-info1",
 		Short: "Call GetEuiccInfo1(cardId string, callback IGetEuiccInfo1Callback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1287,11 +1285,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccInfo1() 
 
 			err = svcProxy.GetEuiccInfo1(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetEuiccInfo1: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1311,7 +1309,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccInfo2() 
 		Use:   "get-euicc-info2",
 		Short: "Call GetEuiccInfo2(cardId string, callback IGetEuiccInfo2Callback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1349,11 +1347,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_GetEuiccInfo2() 
 
 			err = svcProxy.GetEuiccInfo2(ctx, flagCardId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.GetEuiccInfo2: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1373,7 +1371,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_AuthenticateServ
 		Use:   "authenticate-server",
 		Short: "Call AuthenticateServer(cardId string, matchingId string, serverSigned1 []byte, serverSignature1 []byte, euiccCiPkIdToBeUsed []byte, serverCertificatein []byte, callback IAuthenticateServerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1452,11 +1450,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_AuthenticateServ
 
 			err = svcProxy.AuthenticateServer(ctx, flagCardId, flagMatchingId, flagServerSigned1, flagServerSignature1, flagEuiccCiPkIdToBeUsed, flagServerCertificatein, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.AuthenticateServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1486,7 +1484,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_PrepareDownload(
 		Use:   "prepare-download",
 		Short: "Call PrepareDownload(cardId string, hashCc []byte, smdpSigned2 []byte, smdpSignature2 []byte, smdpCertificate []byte, callback IPrepareDownloadCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1560,11 +1558,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_PrepareDownload(
 
 			err = svcProxy.PrepareDownload(ctx, flagCardId, flagHashCc, flagSmdpSigned2, flagSmdpSignature2, flagSmdpCertificate, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.PrepareDownload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1592,7 +1590,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_LoadBoundProfile
 		Use:   "load-bound-profile-package",
 		Short: "Call LoadBoundProfilePackage(cardId string, boundProfilePackage []byte, callback ILoadBoundProfilePackageCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1639,11 +1637,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_LoadBoundProfile
 
 			err = svcProxy.LoadBoundProfilePackage(ctx, flagCardId, flagBoundProfilePackage, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.LoadBoundProfilePackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1665,7 +1663,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_CancelSession() 
 		Use:   "cancel-session",
 		Short: "Call CancelSession(cardId string, transactionId []byte, reason int32, callback ICancelSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1717,11 +1715,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_CancelSession() 
 
 			err = svcProxy.CancelSession(ctx, flagCardId, flagTransactionId, flagReason, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.CancelSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1745,7 +1743,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_ListNotification
 		Use:   "list-notifications",
 		Short: "Call ListNotifications(cardId string, events int32, callback IListNotificationsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1788,11 +1786,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_ListNotification
 
 			err = svcProxy.ListNotifications(ctx, flagCardId, flagEvents, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.ListNotifications: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1814,7 +1812,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RetrieveNotifica
 		Use:   "retrieve-notification-list",
 		Short: "Call RetrieveNotificationList(cardId string, events int32, callback IRetrieveNotificationListCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1857,11 +1855,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RetrieveNotifica
 
 			err = svcProxy.RetrieveNotificationList(ctx, flagCardId, flagEvents, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.RetrieveNotificationList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1883,7 +1881,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RetrieveNotifica
 		Use:   "retrieve-notification",
 		Short: "Call RetrieveNotification(cardId string, seqNumber int32, callback IRetrieveNotificationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1926,11 +1924,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RetrieveNotifica
 
 			err = svcProxy.RetrieveNotification(ctx, flagCardId, flagSeqNumber, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.RetrieveNotification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1952,7 +1950,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RemoveNotificati
 		Use:   "remove-notification-from-list",
 		Short: "Call RemoveNotificationFromList(cardId string, seqNumber int32, callback IRemoveNotificationFromListCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1995,11 +1993,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccCardController_RemoveNotificati
 
 			err = svcProxy.RemoveNotificationFromList(ctx, flagCardId, flagSeqNumber, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccCardController.RemoveNotificationFromList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2054,7 +2052,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_ContinueOperation() 
 		Use:   "continue-operation",
 		Short: "Call ContinueOperation(cardId int32, resolutionIntent Intent, resolutionExtras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2086,11 +2084,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_ContinueOperation() 
 
 			err = svcProxy.ContinueOperation(ctx, flagCardId, flagResolutionIntent, flagResolutionExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.ContinueOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2108,7 +2106,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDownloadableSubsc
 		Use:   "get-downloadable-subscription-metadata",
 		Short: "Call GetDownloadableSubscriptionMetadata(cardId int32, subscription DownloadableSubscription, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2140,11 +2138,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDownloadableSubsc
 
 			err = svcProxy.GetDownloadableSubscriptionMetadata(ctx, flagCardId, flagSubscription, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetDownloadableSubscriptionMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2162,7 +2160,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDefaultDownloadab
 		Use:   "get-default-downloadable-subscription-list",
 		Short: "Call GetDefaultDownloadableSubscriptionList(cardId int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2192,11 +2190,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDefaultDownloadab
 
 			err = svcProxy.GetDefaultDownloadableSubscriptionList(ctx, flagCardId, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetDefaultDownloadableSubscriptionList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2214,7 +2212,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEid() *cobra.Comm
 		Use:   "get-eid",
 		Short: "Call GetEid(cardId int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2242,11 +2240,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEid() *cobra.Comm
 
 			result, err := svcProxy.GetEid(ctx, flagCardId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetEid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2264,7 +2262,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetOtaStatus() *cobr
 		Use:   "get-ota-status",
 		Short: "Call GetOtaStatus(cardId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2292,11 +2290,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetOtaStatus() *cobr
 
 			result, err := svcProxy.GetOtaStatus(ctx, flagCardId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetOtaStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2314,7 +2312,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_DownloadSubscription
 		Use:   "download-subscription",
 		Short: "Call DownloadSubscription(cardId int32, subscription DownloadableSubscription, switchAfterDownload bool, resolvedBundle Bundle, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2353,11 +2351,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_DownloadSubscription
 
 			err = svcProxy.DownloadSubscription(ctx, flagCardId, flagSubscription, flagSwitchAfterDownload, flagResolvedBundle, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.DownloadSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2377,7 +2375,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEuiccInfo() *cobr
 		Use:   "get-euicc-info",
 		Short: "Call GetEuiccInfo(cardId int32) -> EuiccInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2405,11 +2403,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEuiccInfo() *cobr
 
 			result, err := svcProxy.GetEuiccInfo(ctx, flagCardId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetEuiccInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2427,7 +2425,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_DeleteSubscription()
 		Use:   "delete-subscription",
 		Short: "Call DeleteSubscription(cardId int32, subscriptionId int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2462,11 +2460,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_DeleteSubscription()
 
 			err = svcProxy.DeleteSubscription(ctx, flagCardId, flagSubscriptionId, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.DeleteSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2486,7 +2484,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SwitchToSubscription
 		Use:   "switch-to-subscription",
 		Short: "Call SwitchToSubscription(cardId int32, subscriptionId int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2521,11 +2519,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SwitchToSubscription
 
 			err = svcProxy.SwitchToSubscription(ctx, flagCardId, flagSubscriptionId, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.SwitchToSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2545,7 +2543,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SwitchToSubscription
 		Use:   "switch-to-subscription-with-port",
 		Short: "Call SwitchToSubscriptionWithPort(cardId int32, subscriptionId int32, portIndex int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2585,11 +2583,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SwitchToSubscription
 
 			err = svcProxy.SwitchToSubscriptionWithPort(ctx, flagCardId, flagSubscriptionId, flagPortIndex, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.SwitchToSubscriptionWithPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2611,7 +2609,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_UpdateSubscriptionNi
 		Use:   "update-subscription-nickname",
 		Short: "Call UpdateSubscriptionNickname(cardId int32, subscriptionId int32, nickname string, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2651,11 +2649,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_UpdateSubscriptionNi
 
 			err = svcProxy.UpdateSubscriptionNickname(ctx, flagCardId, flagSubscriptionId, flagNickname, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.UpdateSubscriptionNickname: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2677,7 +2675,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_EraseSubscriptions()
 		Use:   "erase-subscriptions",
 		Short: "Call EraseSubscriptions(cardId int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2707,11 +2705,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_EraseSubscriptions()
 
 			err = svcProxy.EraseSubscriptions(ctx, flagCardId, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.EraseSubscriptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2729,7 +2727,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_EraseSubscriptionsWi
 		Use:   "erase-subscriptions-with-options",
 		Short: "Call EraseSubscriptionsWithOptions(cardId int32, options int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2764,11 +2762,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_EraseSubscriptionsWi
 
 			err = svcProxy.EraseSubscriptionsWithOptions(ctx, flagCardId, flagOptions, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.EraseSubscriptionsWithOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2788,7 +2786,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_RetainSubscriptionsF
 		Use:   "retain-subscriptions-for-factory-reset",
 		Short: "Call RetainSubscriptionsForFactoryReset(cardId int32, callbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2818,11 +2816,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_RetainSubscriptionsF
 
 			err = svcProxy.RetainSubscriptionsForFactoryReset(ctx, flagCardId, flagCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.RetainSubscriptionsForFactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2840,7 +2838,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SetSupportedCountrie
 		Use:   "set-supported-countries",
 		Short: "Call SetSupportedCountries(isSupported bool, countriesList []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2877,11 +2875,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SetSupportedCountrie
 
 			err = svcProxy.SetSupportedCountries(ctx, flagIsSupported, flagCountriesList)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.SetSupportedCountries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2901,7 +2899,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetSupportedCountrie
 		Use:   "get-supported-countries",
 		Short: "Call GetSupportedCountries(isSupported bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2929,11 +2927,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetSupportedCountrie
 
 			result, err := svcProxy.GetSupportedCountries(ctx, flagIsSupported)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetSupportedCountries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2951,7 +2949,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsSupportedCountry()
 		Use:   "is-supported-country",
 		Short: "Call IsSupportedCountry(countryIso string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2979,11 +2977,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsSupportedCountry()
 
 			result, err := svcProxy.IsSupportedCountry(ctx, flagCountryIso)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.IsSupportedCountry: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3001,7 +2999,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsSimPortAvailable()
 		Use:   "is-sim-port-available",
 		Short: "Call IsSimPortAvailable(cardId int32, portIndex int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3034,11 +3032,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsSimPortAvailable()
 
 			result, err := svcProxy.IsSimPortAvailable(ctx, flagCardId, flagPortIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.IsSimPortAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3058,7 +3056,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_HasCarrierPrivileges
 		Use:   "has-carrier-privileges-for-package-on-any-phone",
 		Short: "Call HasCarrierPrivilegesForPackageOnAnyPhone() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3081,11 +3079,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_HasCarrierPrivileges
 
 			result, err := svcProxy.HasCarrierPrivilegesForPackageOnAnyPhone(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.HasCarrierPrivilegesForPackageOnAnyPhone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3101,7 +3099,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsCompatChangeEnable
 		Use:   "is-compat-change-enabled",
 		Short: "Call IsCompatChangeEnabled(changeId int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3129,11 +3127,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsCompatChangeEnable
 
 			result, err := svcProxy.IsCompatChangeEnabled(ctx, flagChangeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.IsCompatChangeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3151,7 +3149,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SetPsimConversionSup
 		Use:   "set-psim-conversion-supported-carriers",
 		Short: "Call SetPsimConversionSupportedCarriers(carrierIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3189,11 +3187,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_SetPsimConversionSup
 
 			err = svcProxy.SetPsimConversionSupportedCarriers(ctx, flagCarrierIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.SetPsimConversionSupportedCarriers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3211,7 +3209,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsPsimConversionSupp
 		Use:   "is-psim-conversion-supported",
 		Short: "Call IsPsimConversionSupported(carrierId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3239,11 +3237,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_IsPsimConversionSupp
 
 			result, err := svcProxy.IsPsimConversionSupported(ctx, flagCarrierId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.IsPsimConversionSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3261,7 +3259,7 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetAvailableMemoryIn
 		Use:   "get-available-memory-in-bytes",
 		Short: "Call GetAvailableMemoryInBytes(cardId int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3289,11 +3287,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetAvailableMemoryIn
 
 			result, err := svcProxy.GetAvailableMemoryInBytes(ctx, flagCardId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IEuiccController.GetAvailableMemoryInBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3322,7 +3320,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback_OnComplete() 
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, profiles []EuiccProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3361,11 +3359,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback_OnComplete() 
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfiles)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetAllProfilesCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3396,7 +3394,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback_OnComp
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3429,11 +3427,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback_OnComp
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetDefaultSmdpAddressCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3464,7 +3462,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback_OnComplete
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, challenge []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3501,11 +3499,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback_OnComplete
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetEuiccChallengeCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3536,7 +3534,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback_OnComplete() *
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, info []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3573,11 +3571,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback_OnComplete() *
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetEuiccInfo1Callback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3608,7 +3606,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback_OnComplete() *
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, info []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3645,11 +3643,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback_OnComplete() *
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetEuiccInfo2Callback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3680,7 +3678,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback_OnComplete() *cob
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, profile EuiccProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3710,11 +3708,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback_OnComplete() *cob
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetProfileCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3743,7 +3741,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback_OnComplete
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, rat EuiccRulesAuthTable)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3773,11 +3771,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback_OnComplete
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagRat)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetRulesAuthTableCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3806,7 +3804,7 @@ func newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback_OnComplete() 
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3839,11 +3837,11 @@ func newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback_OnComplete() 
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IGetSmdsAddressCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3874,7 +3872,7 @@ func newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback_OnComplete
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, notifications []EuiccNotification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3913,11 +3911,11 @@ func newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback_OnComplete
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotifications)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IListNotificationsCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3948,7 +3946,7 @@ func newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback_OnCo
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, response []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3985,11 +3983,11 @@ func newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback_OnCo
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.ILoadBoundProfilePackageCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4020,7 +4018,7 @@ func newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback_OnComplete()
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, response []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4057,11 +4055,11 @@ func newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback_OnComplete()
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IPrepareDownloadCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4092,7 +4090,7 @@ func newCmdComAndroidInternalTelephonyEuiccIRemoveNotificationFromListCallback_O
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4120,11 +4118,11 @@ func newCmdComAndroidInternalTelephonyEuiccIRemoveNotificationFromListCallback_O
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IRemoveNotificationFromListCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4153,7 +4151,7 @@ func newCmdComAndroidInternalTelephonyEuiccIResetMemoryCallback_OnComplete() *co
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4181,11 +4179,11 @@ func newCmdComAndroidInternalTelephonyEuiccIResetMemoryCallback_OnComplete() *co
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IResetMemoryCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4214,7 +4212,7 @@ func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback_OnCompl
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, notification EuiccNotification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4244,11 +4242,11 @@ func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback_OnCompl
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotification)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IRetrieveNotificationCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4277,7 +4275,7 @@ func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback_OnC
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, notifications []EuiccNotification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4316,11 +4314,11 @@ func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback_OnC
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotifications)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.IRetrieveNotificationListCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4351,7 +4349,7 @@ func newCmdComAndroidInternalTelephonyEuiccISetDefaultSmdpAddressCallback_OnComp
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4379,11 +4377,11 @@ func newCmdComAndroidInternalTelephonyEuiccISetDefaultSmdpAddressCallback_OnComp
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.ISetDefaultSmdpAddressCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4412,7 +4410,7 @@ func newCmdComAndroidInternalTelephonyEuiccISetNicknameCallback_OnComplete() *co
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4440,11 +4438,11 @@ func newCmdComAndroidInternalTelephonyEuiccISetNicknameCallback_OnComplete() *co
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.ISetNicknameCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4473,7 +4471,7 @@ func newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback_OnComplete()
 		Use:   "on-complete",
 		Short: "Call OnComplete(resultCode int32, profile EuiccProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4503,11 +4501,11 @@ func newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback_OnComplete()
 
 			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.telephony.euicc.ISwitchToProfileCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

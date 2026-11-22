@@ -5,9 +5,7 @@
 package android_frameworks_automotive_powerpolicy_internal
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -42,7 +40,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 		Use:   "notify-car-service-ready",
 		Short: "Call NotifyCarServiceReady() -> PolicyState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 
 			result, err := svcProxy.NotifyCarServiceReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.internal.ICarPowerPolicySystemNotification.NotifyCarServiceReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +83,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 		Use:   "notify-power-policy-change",
 		Short: "Call NotifyPowerPolicyChange(policyId string, force bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 
 			err = svcProxy.NotifyPowerPolicyChange(ctx, flagPolicyId, flagForce)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.internal.ICarPowerPolicySystemNotification.NotifyPowerPolicyChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 		Use:   "notify-power-policy-definition",
 		Short: "Call NotifyPowerPolicyDefinition(policyId string, enabledComponents []string, disabledComponents []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -188,11 +186,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyInternalICarPowerPolicySystemNo
 
 			err = svcProxy.NotifyPowerPolicyDefinition(ctx, flagPolicyId, flagEnabledComponents, flagDisabledComponents)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.internal.ICarPowerPolicySystemNotification.NotifyPowerPolicyDefinition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

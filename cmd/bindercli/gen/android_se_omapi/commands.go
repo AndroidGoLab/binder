@@ -5,10 +5,8 @@
 package android_se_omapi
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -49,7 +47,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_IsClosed() *cobra.Command {
 		Use:   "is-closed",
 		Short: "Call IsClosed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_IsClosed() *cobra.Command {
 
 			result, err := svcProxy.IsClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.IsClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -135,7 +133,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_IsBasicChannel() *cobra.Command {
 		Use:   "is-basic-channel",
 		Short: "Call IsBasicChannel() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -158,11 +156,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_IsBasicChannel() *cobra.Command {
 
 			result, err := svcProxy.IsBasicChannel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.IsBasicChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -178,7 +176,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_GetSelectResponse() *cobra.Comman
 		Use:   "get-select-response",
 		Short: "Call GetSelectResponse() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_GetSelectResponse() *cobra.Comman
 
 			result, err := svcProxy.GetSelectResponse(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.GetSelectResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_Transmit() *cobra.Command {
 		Use:   "transmit",
 		Short: "Call Transmit(command []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -253,11 +251,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_Transmit() *cobra.Command {
 
 			result, err := svcProxy.Transmit(ctx, flagCommand)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.Transmit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -275,7 +273,7 @@ func newCmdAndroidSeOmapiISecureElementChannel_SelectNext() *cobra.Command {
 		Use:   "select-next",
 		Short: "Call SelectNext() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -298,11 +296,11 @@ func newCmdAndroidSeOmapiISecureElementChannel_SelectNext() *cobra.Command {
 
 			result, err := svcProxy.SelectNext(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementChannel.SelectNext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidSeOmapiISecureElementReader_IsSecureElementPresent() *cobra.Co
 		Use:   "is-secure-element-present",
 		Short: "Call IsSecureElementPresent() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdAndroidSeOmapiISecureElementReader_IsSecureElementPresent() *cobra.Co
 
 			result, err := svcProxy.IsSecureElementPresent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementReader.IsSecureElementPresent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -375,7 +373,7 @@ func newCmdAndroidSeOmapiISecureElementReader_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession() -> ISecureElementSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -398,11 +396,11 @@ func newCmdAndroidSeOmapiISecureElementReader_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementReader.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -418,7 +416,7 @@ func newCmdAndroidSeOmapiISecureElementReader_CloseSessions() *cobra.Command {
 		Use:   "close-sessions",
 		Short: "Call CloseSessions()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -441,11 +439,11 @@ func newCmdAndroidSeOmapiISecureElementReader_CloseSessions() *cobra.Command {
 
 			err = svcProxy.CloseSessions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementReader.CloseSessions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -461,7 +459,7 @@ func newCmdAndroidSeOmapiISecureElementReader_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -484,11 +482,11 @@ func newCmdAndroidSeOmapiISecureElementReader_Reset() *cobra.Command {
 
 			result, err := svcProxy.Reset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementReader.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -517,7 +515,7 @@ func newCmdAndroidSeOmapiISecureElementService_GetReaders() *cobra.Command {
 		Use:   "get-readers",
 		Short: "Call GetReaders() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -540,11 +538,11 @@ func newCmdAndroidSeOmapiISecureElementService_GetReaders() *cobra.Command {
 
 			result, err := svcProxy.GetReaders(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementService.GetReaders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -560,7 +558,7 @@ func newCmdAndroidSeOmapiISecureElementService_GetReader() *cobra.Command {
 		Use:   "get-reader",
 		Short: "Call GetReader(reader string) -> ISecureElementReader",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -588,11 +586,11 @@ func newCmdAndroidSeOmapiISecureElementService_GetReader() *cobra.Command {
 
 			result, err := svcProxy.GetReader(ctx, flagReader)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementService.GetReader: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -610,7 +608,7 @@ func newCmdAndroidSeOmapiISecureElementService_IsNfcEventAllowed() *cobra.Comman
 		Use:   "is-nfc-event-allowed",
 		Short: "Call IsNfcEventAllowed(reader string, aid []byte, packageNames []string) -> []bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -656,11 +654,11 @@ func newCmdAndroidSeOmapiISecureElementService_IsNfcEventAllowed() *cobra.Comman
 
 			result, err := svcProxy.IsNfcEventAllowed(ctx, flagReader, flagAid, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementService.IsNfcEventAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -698,7 +696,7 @@ func newCmdAndroidSeOmapiISecureElementSession_GetAtr() *cobra.Command {
 		Use:   "get-atr",
 		Short: "Call GetAtr() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -721,11 +719,11 @@ func newCmdAndroidSeOmapiISecureElementSession_GetAtr() *cobra.Command {
 
 			result, err := svcProxy.GetAtr(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.GetAtr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -741,7 +739,7 @@ func newCmdAndroidSeOmapiISecureElementSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -764,11 +762,11 @@ func newCmdAndroidSeOmapiISecureElementSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -784,7 +782,7 @@ func newCmdAndroidSeOmapiISecureElementSession_CloseChannels() *cobra.Command {
 		Use:   "close-channels",
 		Short: "Call CloseChannels()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -807,11 +805,11 @@ func newCmdAndroidSeOmapiISecureElementSession_CloseChannels() *cobra.Command {
 
 			err = svcProxy.CloseChannels(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.CloseChannels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -827,7 +825,7 @@ func newCmdAndroidSeOmapiISecureElementSession_IsClosed() *cobra.Command {
 		Use:   "is-closed",
 		Short: "Call IsClosed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -850,11 +848,11 @@ func newCmdAndroidSeOmapiISecureElementSession_IsClosed() *cobra.Command {
 
 			result, err := svcProxy.IsClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.IsClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -870,7 +868,7 @@ func newCmdAndroidSeOmapiISecureElementSession_OpenBasicChannel() *cobra.Command
 		Use:   "open-basic-channel",
 		Short: "Call OpenBasicChannel(aid []byte, p2 byte, listener ISecureElementListener) -> ISecureElementChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -917,11 +915,11 @@ func newCmdAndroidSeOmapiISecureElementSession_OpenBasicChannel() *cobra.Command
 
 			result, err := svcProxy.OpenBasicChannel(ctx, flagAid, flagP2, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.OpenBasicChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -943,7 +941,7 @@ func newCmdAndroidSeOmapiISecureElementSession_OpenLogicalChannel() *cobra.Comma
 		Use:   "open-logical-channel",
 		Short: "Call OpenLogicalChannel(aid []byte, p2 byte, listener ISecureElementListener) -> ISecureElementChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -990,11 +988,11 @@ func newCmdAndroidSeOmapiISecureElementSession_OpenLogicalChannel() *cobra.Comma
 
 			result, err := svcProxy.OpenLogicalChannel(ctx, flagAid, flagP2, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.se.omapi.ISecureElementSession.OpenLogicalChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

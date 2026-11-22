@@ -5,11 +5,9 @@
 package android_hardware_audio_core
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -57,7 +55,7 @@ func newCmdAndroidHardwareAudioCoreIBluetooth_SetScoConfig() *cobra.Command {
 		Use:   "set-sco-config",
 		Short: "Call SetScoConfig(config IBluetoothScoConfig) -> IBluetoothScoConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdAndroidHardwareAudioCoreIBluetooth_SetScoConfig() *cobra.Command {
 
 			result, err := svcProxy.SetScoConfig(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetooth.SetScoConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidHardwareAudioCoreIBluetooth_SetHfpConfig() *cobra.Command {
 		Use:   "set-hfp-config",
 		Short: "Call SetHfpConfig(config IBluetoothHfpConfig) -> IBluetoothHfpConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidHardwareAudioCoreIBluetooth_SetHfpConfig() *cobra.Command {
 
 			result, err := svcProxy.SetHfpConfig(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetooth.SetHfpConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -176,7 +174,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_IsEnabled() *cobra.Command {
 		Use:   "is-enabled",
 		Short: "Call IsEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -199,11 +197,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_IsEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothA2dp.IsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -219,7 +217,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_SetEnabled() *cobra.Command {
 		Use:   "set-enabled",
 		Short: "Call SetEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_SetEnabled() *cobra.Command {
 
 			err = svcProxy.SetEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothA2dp.SetEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_SupportsOffloadReconfiguration
 		Use:   "supports-offload-reconfiguration",
 		Short: "Call SupportsOffloadReconfiguration() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -292,11 +290,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_SupportsOffloadReconfiguration
 
 			result, err := svcProxy.SupportsOffloadReconfiguration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothA2dp.SupportsOffloadReconfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -312,7 +310,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_ReconfigureOffload() *cobra.Co
 		Use:   "reconfigure-offload",
 		Short: "Call ReconfigureOffload(parameters []VendorParameter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -346,11 +344,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothA2dp_ReconfigureOffload() *cobra.Co
 
 			err = svcProxy.ReconfigureOffload(ctx, flagParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothA2dp.ReconfigureOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_IsEnabled() *cobra.Command {
 		Use:   "is-enabled",
 		Short: "Call IsEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_IsEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothLe.IsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -425,7 +423,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_SetEnabled() *cobra.Command {
 		Use:   "set-enabled",
 		Short: "Call SetEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -453,11 +451,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_SetEnabled() *cobra.Command {
 
 			err = svcProxy.SetEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothLe.SetEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -475,7 +473,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_SupportsOffloadReconfiguration()
 		Use:   "supports-offload-reconfiguration",
 		Short: "Call SupportsOffloadReconfiguration() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_SupportsOffloadReconfiguration()
 
 			result, err := svcProxy.SupportsOffloadReconfiguration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothLe.SupportsOffloadReconfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -518,7 +516,7 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_ReconfigureOffload() *cobra.Comm
 		Use:   "reconfigure-offload",
 		Short: "Call ReconfigureOffload(parameters []VendorParameter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -552,11 +550,11 @@ func newCmdAndroidHardwareAudioCoreIBluetoothLe_ReconfigureOffload() *cobra.Comm
 
 			err = svcProxy.ReconfigureOffload(ctx, flagParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IBluetoothLe.ReconfigureOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -586,7 +584,7 @@ func newCmdAndroidHardwareAudioCoreIConfig_GetSurroundSoundConfig() *cobra.Comma
 		Use:   "get-surround-sound-config",
 		Short: "Call GetSurroundSoundConfig() -> SurroundSoundConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -609,11 +607,11 @@ func newCmdAndroidHardwareAudioCoreIConfig_GetSurroundSoundConfig() *cobra.Comma
 
 			result, err := svcProxy.GetSurroundSoundConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IConfig.GetSurroundSoundConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -629,7 +627,7 @@ func newCmdAndroidHardwareAudioCoreIConfig_GetEngineConfig() *cobra.Command {
 		Use:   "get-engine-config",
 		Short: "Call GetEngineConfig() -> AudioHalEngineConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -652,11 +650,11 @@ func newCmdAndroidHardwareAudioCoreIConfig_GetEngineConfig() *cobra.Command {
 
 			result, err := svcProxy.GetEngineConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IConfig.GetEngineConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -723,7 +721,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetModuleDebug() *cobra.Command {
 		Use:   "set-module-debug",
 		Short: "Call SetModuleDebug(debug ModuleDebug)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetModuleDebug() *cobra.Command {
 
 			err = svcProxy.SetModuleDebug(ctx, flagDebug)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetModuleDebug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -772,7 +770,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetTelephony() *cobra.Command {
 		Use:   "get-telephony",
 		Short: "Call GetTelephony() -> ITelephony",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -795,11 +793,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetTelephony() *cobra.Command {
 
 			result, err := svcProxy.GetTelephony(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetTelephony: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -815,7 +813,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetooth() *cobra.Command {
 		Use:   "get-bluetooth",
 		Short: "Call GetBluetooth() -> IBluetooth",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -838,11 +836,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetooth() *cobra.Command {
 
 			result, err := svcProxy.GetBluetooth(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetBluetooth: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -858,7 +856,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetoothA2dp() *cobra.Command {
 		Use:   "get-bluetooth-a2dp",
 		Short: "Call GetBluetoothA2dp() -> IBluetoothA2dp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -881,11 +879,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetoothA2dp() *cobra.Command {
 
 			result, err := svcProxy.GetBluetoothA2dp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetBluetoothA2dp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -901,7 +899,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetoothLe() *cobra.Command {
 		Use:   "get-bluetooth-le",
 		Short: "Call GetBluetoothLe() -> IBluetoothLe",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -924,11 +922,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetBluetoothLe() *cobra.Command {
 
 			result, err := svcProxy.GetBluetoothLe(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetBluetoothLe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -944,7 +942,7 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 		Use:   "connect-external-device",
 		Short: "Call ConnectExternalDevice(templateIdAndAdditionalData AudioPort) -> AudioPort",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1023,11 +1021,11 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 
 			result, err := svcProxy.ConnectExternalDevice(ctx, flagTemplateIdAndAdditionalData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.ConnectExternalDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1068,7 +1066,7 @@ func newCmdAndroidHardwareAudioCoreIModule_DisconnectExternalDevice() *cobra.Com
 		Use:   "disconnect-external-device",
 		Short: "Call DisconnectExternalDevice(portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1096,11 +1094,11 @@ func newCmdAndroidHardwareAudioCoreIModule_DisconnectExternalDevice() *cobra.Com
 
 			err = svcProxy.DisconnectExternalDevice(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.DisconnectExternalDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1118,7 +1116,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPatches() *cobra.Command {
 		Use:   "get-audio-patches",
 		Short: "Call GetAudioPatches() -> []AudioPatch",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1141,11 +1139,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPatches() *cobra.Command {
 
 			result, err := svcProxy.GetAudioPatches(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioPatches: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1161,7 +1159,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPort() *cobra.Command {
 		Use:   "get-audio-port",
 		Short: "Call GetAudioPort(portId int32) -> AudioPort",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1189,11 +1187,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPort() *cobra.Command {
 
 			result, err := svcProxy.GetAudioPort(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1211,7 +1209,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPortConfigs() *cobra.Command 
 		Use:   "get-audio-port-configs",
 		Short: "Call GetAudioPortConfigs() -> []AudioPortConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1234,11 +1232,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPortConfigs() *cobra.Command 
 
 			result, err := svcProxy.GetAudioPortConfigs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioPortConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1254,7 +1252,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPorts() *cobra.Command {
 		Use:   "get-audio-ports",
 		Short: "Call GetAudioPorts() -> []AudioPort",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1277,11 +1275,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioPorts() *cobra.Command {
 
 			result, err := svcProxy.GetAudioPorts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioPorts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1297,7 +1295,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutes() *cobra.Command {
 		Use:   "get-audio-routes",
 		Short: "Call GetAudioRoutes() -> []AudioRoute",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1320,11 +1318,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutes() *cobra.Command {
 
 			result, err := svcProxy.GetAudioRoutes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioRoutes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1340,7 +1338,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutesForAudioPort() *cobra.C
 		Use:   "get-audio-routes-for-audio-port",
 		Short: "Call GetAudioRoutesForAudioPort(portId int32) -> []AudioRoute",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1368,11 +1366,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutesForAudioPort() *cobra.C
 
 			result, err := svcProxy.GetAudioRoutesForAudioPort(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAudioRoutesForAudioPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1390,7 +1388,7 @@ func newCmdAndroidHardwareAudioCoreIModule_OpenInputStream() *cobra.Command {
 		Use:   "open-input-stream",
 		Short: "Call OpenInputStream(args IModuleOpenInputStreamArguments) -> IModuleOpenInputStreamReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1422,11 +1420,11 @@ func newCmdAndroidHardwareAudioCoreIModule_OpenInputStream() *cobra.Command {
 
 			result, err := svcProxy.OpenInputStream(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.OpenInputStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1445,7 +1443,7 @@ func newCmdAndroidHardwareAudioCoreIModule_OpenOutputStream() *cobra.Command {
 		Use:   "open-output-stream",
 		Short: "Call OpenOutputStream(args IModuleOpenOutputStreamArguments) -> IModuleOpenOutputStreamReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1514,11 +1512,11 @@ func newCmdAndroidHardwareAudioCoreIModule_OpenOutputStream() *cobra.Command {
 
 			result, err := svcProxy.OpenOutputStream(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.OpenOutputStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1560,7 +1558,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetSupportedPlaybackRateFactors() *co
 		Use:   "get-supported-playback-rate-factors",
 		Short: "Call GetSupportedPlaybackRateFactors() -> IModuleSupportedPlaybackRateFactors",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1583,11 +1581,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetSupportedPlaybackRateFactors() *co
 
 			result, err := svcProxy.GetSupportedPlaybackRateFactors(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetSupportedPlaybackRateFactors: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1603,7 +1601,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPatch() *cobra.Command {
 		Use:   "set-audio-patch",
 		Short: "Call SetAudioPatch(requested AudioPatch) -> AudioPatch",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1657,11 +1655,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPatch() *cobra.Command {
 
 			result, err := svcProxy.SetAudioPatch(ctx, flagRequested)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetAudioPatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1682,7 +1680,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 		Use:   "set-audio-port-config",
 		Short: "Call SetAudioPortConfig(requested AudioPortConfig, suggested AudioPortConfig) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1779,11 +1777,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 			var flagSuggested common.AudioPortConfig
 			result, err := svcProxy.SetAudioPortConfig(ctx, flagRequested, flagSuggested)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetAudioPortConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1841,7 +1839,7 @@ func newCmdAndroidHardwareAudioCoreIModule_ResetAudioPatch() *cobra.Command {
 		Use:   "reset-audio-patch",
 		Short: "Call ResetAudioPatch(patchId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1869,11 +1867,11 @@ func newCmdAndroidHardwareAudioCoreIModule_ResetAudioPatch() *cobra.Command {
 
 			err = svcProxy.ResetAudioPatch(ctx, flagPatchId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.ResetAudioPatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1891,7 +1889,7 @@ func newCmdAndroidHardwareAudioCoreIModule_ResetAudioPortConfig() *cobra.Command
 		Use:   "reset-audio-port-config",
 		Short: "Call ResetAudioPortConfig(portConfigId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1919,11 +1917,11 @@ func newCmdAndroidHardwareAudioCoreIModule_ResetAudioPortConfig() *cobra.Command
 
 			err = svcProxy.ResetAudioPortConfig(ctx, flagPortConfigId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.ResetAudioPortConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1941,7 +1939,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMasterMute() *cobra.Command {
 		Use:   "get-master-mute",
 		Short: "Call GetMasterMute() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1964,11 +1962,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMasterMute() *cobra.Command {
 
 			result, err := svcProxy.GetMasterMute(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetMasterMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1984,7 +1982,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMasterMute() *cobra.Command {
 		Use:   "set-master-mute",
 		Short: "Call SetMasterMute(mute bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2012,11 +2010,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMasterMute() *cobra.Command {
 
 			err = svcProxy.SetMasterMute(ctx, flagMute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetMasterMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2034,7 +2032,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMasterVolume() *cobra.Command {
 		Use:   "get-master-volume",
 		Short: "Call GetMasterVolume() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2057,11 +2055,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMasterVolume() *cobra.Command {
 
 			result, err := svcProxy.GetMasterVolume(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetMasterVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2077,7 +2075,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMasterVolume() *cobra.Command {
 		Use:   "set-master-volume",
 		Short: "Call SetMasterVolume(volume float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2105,11 +2103,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMasterVolume() *cobra.Command {
 
 			err = svcProxy.SetMasterVolume(ctx, flagVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetMasterVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2127,7 +2125,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMicMute() *cobra.Command {
 		Use:   "get-mic-mute",
 		Short: "Call GetMicMute() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2150,11 +2148,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMicMute() *cobra.Command {
 
 			result, err := svcProxy.GetMicMute(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetMicMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2170,7 +2168,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMicMute() *cobra.Command {
 		Use:   "set-mic-mute",
 		Short: "Call SetMicMute(mute bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2198,11 +2196,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetMicMute() *cobra.Command {
 
 			err = svcProxy.SetMicMute(ctx, flagMute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetMicMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2220,7 +2218,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMicrophones() *cobra.Command {
 		Use:   "get-microphones",
 		Short: "Call GetMicrophones() -> []MicrophoneInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2243,11 +2241,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMicrophones() *cobra.Command {
 
 			result, err := svcProxy.GetMicrophones(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetMicrophones: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2263,7 +2261,7 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateAudioMode() *cobra.Command {
 		Use:   "update-audio-mode",
 		Short: "Call UpdateAudioMode(mode AudioMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2292,11 +2290,11 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateAudioMode() *cobra.Command {
 
 			err = svcProxy.UpdateAudioMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.UpdateAudioMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2314,7 +2312,7 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenRotation() *cobra.Command
 		Use:   "update-screen-rotation",
 		Short: "Call UpdateScreenRotation(rotation IModuleScreenRotation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2343,11 +2341,11 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenRotation() *cobra.Command
 
 			err = svcProxy.UpdateScreenRotation(ctx, flagRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.UpdateScreenRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2365,7 +2363,7 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenState() *cobra.Command {
 		Use:   "update-screen-state",
 		Short: "Call UpdateScreenState(isTurnedOn bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2393,11 +2391,11 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenState() *cobra.Command {
 
 			err = svcProxy.UpdateScreenState(ctx, flagIsTurnedOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.UpdateScreenState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2415,7 +2413,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetSoundDose() *cobra.Command {
 		Use:   "get-sound-dose",
 		Short: "Call GetSoundDose() -> ISoundDose",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2438,11 +2436,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetSoundDose() *cobra.Command {
 
 			result, err := svcProxy.GetSoundDose(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetSoundDose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2458,7 +2456,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GenerateHwAvSyncId() *cobra.Command {
 		Use:   "generate-hw-av-sync-id",
 		Short: "Call GenerateHwAvSyncId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2481,11 +2479,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GenerateHwAvSyncId() *cobra.Command {
 
 			result, err := svcProxy.GenerateHwAvSyncId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GenerateHwAvSyncId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2501,7 +2499,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetVendorParameters() *cobra.Command 
 		Use:   "get-vendor-parameters",
 		Short: "Call GetVendorParameters(ids []string) -> []VendorParameter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2533,11 +2531,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetVendorParameters() *cobra.Command 
 
 			result, err := svcProxy.GetVendorParameters(ctx, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2555,7 +2553,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetVendorParameters() *cobra.Command 
 		Use:   "set-vendor-parameters",
 		Short: "Call SetVendorParameters(parameters []VendorParameter, async bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2594,11 +2592,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SetVendorParameters() *cobra.Command 
 
 			err = svcProxy.SetVendorParameters(ctx, flagParameters, flagAsync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SetVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2618,7 +2616,7 @@ func newCmdAndroidHardwareAudioCoreIModule_AddDeviceEffect() *cobra.Command {
 		Use:   "add-device-effect",
 		Short: "Call AddDeviceEffect(portConfigId int32, effect IEffect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2656,11 +2654,11 @@ func newCmdAndroidHardwareAudioCoreIModule_AddDeviceEffect() *cobra.Command {
 
 			err = svcProxy.AddDeviceEffect(ctx, flagPortConfigId, flagEffect)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.AddDeviceEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2680,7 +2678,7 @@ func newCmdAndroidHardwareAudioCoreIModule_RemoveDeviceEffect() *cobra.Command {
 		Use:   "remove-device-effect",
 		Short: "Call RemoveDeviceEffect(portConfigId int32, effect IEffect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2718,11 +2716,11 @@ func newCmdAndroidHardwareAudioCoreIModule_RemoveDeviceEffect() *cobra.Command {
 
 			err = svcProxy.RemoveDeviceEffect(ctx, flagPortConfigId, flagEffect)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.RemoveDeviceEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2742,7 +2740,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMmapPolicyInfos() *cobra.Command {
 		Use:   "get-mmap-policy-infos",
 		Short: "Call GetMmapPolicyInfos(mmapPolicyType AudioMMapPolicyType) -> []AudioMMapPolicyInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2771,11 +2769,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetMmapPolicyInfos() *cobra.Command {
 
 			result, err := svcProxy.GetMmapPolicyInfos(ctx, flagMmapPolicyType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetMmapPolicyInfos: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2793,7 +2791,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SupportsVariableLatency() *cobra.Comm
 		Use:   "supports-variable-latency",
 		Short: "Call SupportsVariableLatency() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2816,11 +2814,11 @@ func newCmdAndroidHardwareAudioCoreIModule_SupportsVariableLatency() *cobra.Comm
 
 			result, err := svcProxy.SupportsVariableLatency(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.SupportsVariableLatency: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2836,7 +2834,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAAudioMixerBurstCount() *cobra.Com
 		Use:   "get-a-audio-mixer-burst-count",
 		Short: "Call GetAAudioMixerBurstCount() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2859,11 +2857,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAAudioMixerBurstCount() *cobra.Com
 
 			result, err := svcProxy.GetAAudioMixerBurstCount(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAAudioMixerBurstCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2879,7 +2877,7 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAAudioHardwareBurstMinUsec() *cobr
 		Use:   "get-a-audio-hardware-burst-min-usec",
 		Short: "Call GetAAudioHardwareBurstMinUsec() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2902,11 +2900,11 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAAudioHardwareBurstMinUsec() *cobr
 
 			result, err := svcProxy.GetAAudioHardwareBurstMinUsec(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.GetAAudioHardwareBurstMinUsec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2922,7 +2920,7 @@ func newCmdAndroidHardwareAudioCoreIModule_PrepareToDisconnectExternalDevice() *
 		Use:   "prepare-to-disconnect-external-device",
 		Short: "Call PrepareToDisconnectExternalDevice(portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2950,11 +2948,11 @@ func newCmdAndroidHardwareAudioCoreIModule_PrepareToDisconnectExternalDevice() *
 
 			err = svcProxy.PrepareToDisconnectExternalDevice(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IModule.PrepareToDisconnectExternalDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2985,7 +2983,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnTransferReady() *cobra.Comm
 		Use:   "on-transfer-ready",
 		Short: "Call OnTransferReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3008,11 +3006,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnTransferReady() *cobra.Comm
 
 			err = svcProxy.OnTransferReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCallback.OnTransferReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3028,7 +3026,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3051,11 +3049,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3071,7 +3069,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnDrainReady() *cobra.Command
 		Use:   "on-drain-ready",
 		Short: "Call OnDrainReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3094,11 +3092,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCallback_OnDrainReady() *cobra.Command
 
 			err = svcProxy.OnDrainReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCallback.OnDrainReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3131,7 +3129,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3154,11 +3152,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3174,7 +3172,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_PrepareToClose() *cobra.Command
 		Use:   "prepare-to-close",
 		Short: "Call PrepareToClose()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3197,11 +3195,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_PrepareToClose() *cobra.Command
 
 			err = svcProxy.PrepareToClose(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.PrepareToClose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3217,7 +3215,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_UpdateHwAvSyncId() *cobra.Comma
 		Use:   "update-hw-av-sync-id",
 		Short: "Call UpdateHwAvSyncId(hwAvSyncId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3245,11 +3243,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_UpdateHwAvSyncId() *cobra.Comma
 
 			err = svcProxy.UpdateHwAvSyncId(ctx, flagHwAvSyncId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.UpdateHwAvSyncId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3267,7 +3265,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_GetVendorParameters() *cobra.Co
 		Use:   "get-vendor-parameters",
 		Short: "Call GetVendorParameters(ids []string) -> []VendorParameter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3299,11 +3297,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_GetVendorParameters() *cobra.Co
 
 			result, err := svcProxy.GetVendorParameters(ctx, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.GetVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3321,7 +3319,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_SetVendorParameters() *cobra.Co
 		Use:   "set-vendor-parameters",
 		Short: "Call SetVendorParameters(parameters []VendorParameter, async bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3360,11 +3358,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_SetVendorParameters() *cobra.Co
 
 			err = svcProxy.SetVendorParameters(ctx, flagParameters, flagAsync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.SetVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3384,7 +3382,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_AddEffect() *cobra.Command {
 		Use:   "add-effect",
 		Short: "Call AddEffect(effect IEffect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3417,11 +3415,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_AddEffect() *cobra.Command {
 
 			err = svcProxy.AddEffect(ctx, flagEffect)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.AddEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3439,7 +3437,7 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_RemoveEffect() *cobra.Command {
 		Use:   "remove-effect",
 		Short: "Call RemoveEffect(effect IEffect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3472,11 +3470,11 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_RemoveEffect() *cobra.Command {
 
 			err = svcProxy.RemoveEffect(ctx, flagEffect)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamCommon.RemoveEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3513,7 +3511,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetStreamCommon() *cobra.Command {
 		Use:   "get-stream-common",
 		Short: "Call GetStreamCommon() -> IStreamCommon",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3536,11 +3534,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetStreamCommon() *cobra.Command {
 
 			result, err := svcProxy.GetStreamCommon(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.GetStreamCommon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3556,7 +3554,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetActiveMicrophones() *cobra.Comma
 		Use:   "get-active-microphones",
 		Short: "Call GetActiveMicrophones() -> []MicrophoneDynamicInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3579,11 +3577,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetActiveMicrophones() *cobra.Comma
 
 			result, err := svcProxy.GetActiveMicrophones(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.GetActiveMicrophones: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3599,7 +3597,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneDirection() *cobra.Com
 		Use:   "get-microphone-direction",
 		Short: "Call GetMicrophoneDirection() -> IStreamInMicrophoneDirection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3622,11 +3620,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneDirection() *cobra.Com
 
 			result, err := svcProxy.GetMicrophoneDirection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.GetMicrophoneDirection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3642,7 +3640,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneDirection() *cobra.Com
 		Use:   "set-microphone-direction",
 		Short: "Call SetMicrophoneDirection(direction IStreamInMicrophoneDirection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3671,11 +3669,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneDirection() *cobra.Com
 
 			err = svcProxy.SetMicrophoneDirection(ctx, flagDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.SetMicrophoneDirection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3693,7 +3691,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneFieldDimension() *cobr
 		Use:   "get-microphone-field-dimension",
 		Short: "Call GetMicrophoneFieldDimension() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3716,11 +3714,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneFieldDimension() *cobr
 
 			result, err := svcProxy.GetMicrophoneFieldDimension(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.GetMicrophoneFieldDimension: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3736,7 +3734,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneFieldDimension() *cobr
 		Use:   "set-microphone-field-dimension",
 		Short: "Call SetMicrophoneFieldDimension(zoom float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3764,11 +3762,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneFieldDimension() *cobr
 
 			err = svcProxy.SetMicrophoneFieldDimension(ctx, flagZoom)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.SetMicrophoneFieldDimension: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3786,7 +3784,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_UpdateMetadata() *cobra.Command {
 		Use:   "update-metadata",
 		Short: "Call UpdateMetadata(sinkMetadata SinkMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3816,11 +3814,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_UpdateMetadata() *cobra.Command {
 
 			err = svcProxy.UpdateMetadata(ctx, flagSinkMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.UpdateMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3837,7 +3835,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetHwGain() *cobra.Command {
 		Use:   "get-hw-gain",
 		Short: "Call GetHwGain() -> []float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3860,11 +3858,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetHwGain() *cobra.Command {
 
 			result, err := svcProxy.GetHwGain(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.GetHwGain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3880,7 +3878,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetHwGain() *cobra.Command {
 		Use:   "set-hw-gain",
 		Short: "Call SetHwGain(channelGains []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3918,11 +3916,11 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetHwGain() *cobra.Command {
 
 			err = svcProxy.SetHwGain(ctx, flagChannelGains)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamIn.SetHwGain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3964,7 +3962,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetStreamCommon() *cobra.Command {
 		Use:   "get-stream-common",
 		Short: "Call GetStreamCommon() -> IStreamCommon",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3987,11 +3985,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetStreamCommon() *cobra.Command {
 
 			result, err := svcProxy.GetStreamCommon(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetStreamCommon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4007,7 +4005,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateMetadata() *cobra.Command {
 		Use:   "update-metadata",
 		Short: "Call UpdateMetadata(sourceMetadata SourceMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4037,11 +4035,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateMetadata() *cobra.Command {
 
 			err = svcProxy.UpdateMetadata(ctx, flagSourceMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.UpdateMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4058,7 +4056,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateOffloadMetadata() *cobra.Com
 		Use:   "update-offload-metadata",
 		Short: "Call UpdateOffloadMetadata(offloadMetadata AudioOffloadMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4094,11 +4092,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateOffloadMetadata() *cobra.Com
 
 			err = svcProxy.UpdateOffloadMetadata(ctx, flagOffloadMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.UpdateOffloadMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4124,7 +4122,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetHwVolume() *cobra.Command {
 		Use:   "get-hw-volume",
 		Short: "Call GetHwVolume() -> []float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4147,11 +4145,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetHwVolume() *cobra.Command {
 
 			result, err := svcProxy.GetHwVolume(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetHwVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4167,7 +4165,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetHwVolume() *cobra.Command {
 		Use:   "set-hw-volume",
 		Short: "Call SetHwVolume(channelVolumes []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4205,11 +4203,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetHwVolume() *cobra.Command {
 
 			err = svcProxy.SetHwVolume(ctx, flagChannelVolumes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SetHwVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4227,7 +4225,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetAudioDescriptionMixLevel() *cob
 		Use:   "get-audio-description-mix-level",
 		Short: "Call GetAudioDescriptionMixLevel() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4250,11 +4248,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetAudioDescriptionMixLevel() *cob
 
 			result, err := svcProxy.GetAudioDescriptionMixLevel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetAudioDescriptionMixLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4270,7 +4268,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetAudioDescriptionMixLevel() *cob
 		Use:   "set-audio-description-mix-level",
 		Short: "Call SetAudioDescriptionMixLevel(leveldB float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4298,11 +4296,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetAudioDescriptionMixLevel() *cob
 
 			err = svcProxy.SetAudioDescriptionMixLevel(ctx, flagLeveldB)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SetAudioDescriptionMixLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4320,7 +4318,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetDualMonoMode() *cobra.Command {
 		Use:   "get-dual-mono-mode",
 		Short: "Call GetDualMonoMode() -> AudioDualMonoMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4343,11 +4341,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetDualMonoMode() *cobra.Command {
 
 			result, err := svcProxy.GetDualMonoMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetDualMonoMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4363,7 +4361,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetDualMonoMode() *cobra.Command {
 		Use:   "set-dual-mono-mode",
 		Short: "Call SetDualMonoMode(mode AudioDualMonoMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4392,11 +4390,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetDualMonoMode() *cobra.Command {
 
 			err = svcProxy.SetDualMonoMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SetDualMonoMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4414,7 +4412,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetRecommendedLatencyModes() *cobr
 		Use:   "get-recommended-latency-modes",
 		Short: "Call GetRecommendedLatencyModes() -> []AudioLatencyMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4437,11 +4435,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetRecommendedLatencyModes() *cobr
 
 			result, err := svcProxy.GetRecommendedLatencyModes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetRecommendedLatencyModes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4457,7 +4455,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetLatencyMode() *cobra.Command {
 		Use:   "set-latency-mode",
 		Short: "Call SetLatencyMode(mode AudioLatencyMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4486,11 +4484,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetLatencyMode() *cobra.Command {
 
 			err = svcProxy.SetLatencyMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SetLatencyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4508,7 +4506,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetPlaybackRateParameters() *cobra
 		Use:   "get-playback-rate-parameters",
 		Short: "Call GetPlaybackRateParameters() -> AudioPlaybackRate",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4531,11 +4529,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetPlaybackRateParameters() *cobra
 
 			result, err := svcProxy.GetPlaybackRateParameters(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.GetPlaybackRateParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4551,7 +4549,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetPlaybackRateParameters() *cobra
 		Use:   "set-playback-rate-parameters",
 		Short: "Call SetPlaybackRateParameters(playbackRate AudioPlaybackRate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4582,11 +4580,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SetPlaybackRateParameters() *cobra
 
 			err = svcProxy.SetPlaybackRateParameters(ctx, flagPlaybackRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SetPlaybackRateParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4606,7 +4604,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SelectPresentation() *cobra.Comman
 		Use:   "select-presentation",
 		Short: "Call SelectPresentation(presentationId int32, programId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4639,11 +4637,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_SelectPresentation() *cobra.Comman
 
 			err = svcProxy.SelectPresentation(ctx, flagPresentationId, flagProgramId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOut.SelectPresentation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4675,7 +4673,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOutEventCallback_OnCodecFormatChanged(
 		Use:   "on-codec-format-changed",
 		Short: "Call OnCodecFormatChanged(audioMetadata []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4707,11 +4705,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOutEventCallback_OnCodecFormatChanged(
 
 			err = svcProxy.OnCodecFormatChanged(ctx, flagAudioMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOutEventCallback.OnCodecFormatChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4729,7 +4727,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOutEventCallback_OnRecommendedLatencyM
 		Use:   "on-recommended-latency-mode-changed",
 		Short: "Call OnRecommendedLatencyModeChanged(modes []AudioLatencyMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4763,11 +4761,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOutEventCallback_OnRecommendedLatencyM
 
 			err = svcProxy.OnRecommendedLatencyModeChanged(ctx, flagModes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.IStreamOutEventCallback.OnRecommendedLatencyModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4798,7 +4796,7 @@ func newCmdAndroidHardwareAudioCoreITelephony_GetSupportedAudioModes() *cobra.Co
 		Use:   "get-supported-audio-modes",
 		Short: "Call GetSupportedAudioModes() -> []AudioMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4821,11 +4819,11 @@ func newCmdAndroidHardwareAudioCoreITelephony_GetSupportedAudioModes() *cobra.Co
 
 			result, err := svcProxy.GetSupportedAudioModes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.ITelephony.GetSupportedAudioModes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4841,7 +4839,7 @@ func newCmdAndroidHardwareAudioCoreITelephony_SwitchAudioMode() *cobra.Command {
 		Use:   "switch-audio-mode",
 		Short: "Call SwitchAudioMode(mode AudioMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4870,11 +4868,11 @@ func newCmdAndroidHardwareAudioCoreITelephony_SwitchAudioMode() *cobra.Command {
 
 			err = svcProxy.SwitchAudioMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.ITelephony.SwitchAudioMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4892,7 +4890,7 @@ func newCmdAndroidHardwareAudioCoreITelephony_SetTelecomConfig() *cobra.Command 
 		Use:   "set-telecom-config",
 		Short: "Call SetTelecomConfig(config ITelephonyTelecomConfig) -> ITelephonyTelecomConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4921,11 +4919,11 @@ func newCmdAndroidHardwareAudioCoreITelephony_SetTelecomConfig() *cobra.Command 
 
 			result, err := svcProxy.SetTelecomConfig(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.ITelephony.SetTelecomConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

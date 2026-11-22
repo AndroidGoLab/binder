@@ -2,7 +2,7 @@ package types
 
 import (
 	"context"
-	appTypes "github.com/AndroidGoLab/binder/android/app/types"
+	windowconfiguration "github.com/AndroidGoLab/binder/android/app/windowconfiguration"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,7 +21,7 @@ type RemoteAnimationTarget struct {
 	ShowBackdrop        bool
 	WillShowImeOnTarget bool
 	RotationChange      int32
-	WindowConfiguration *appTypes.WindowConfiguration
+	WindowConfiguration *windowconfiguration.WindowConfiguration
 }
 
 var _ parcel.Parcelable = (*RemoteAnimationTarget)(nil)
@@ -152,7 +152,7 @@ func (s *RemoteAnimationTarget) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.WindowConfiguration = &appTypes.WindowConfiguration{}
+			s.WindowConfiguration = &windowconfiguration.WindowConfiguration{}
 			if _err = s.WindowConfiguration.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

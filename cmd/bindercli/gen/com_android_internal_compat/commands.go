@@ -5,9 +5,7 @@
 package com_android_internal_compat
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdComAndroidInternalCompatIOverrideValidator_GetOverrideAllowedState() 
 		Use:   "get-override-allowed-state",
 		Short: "Call GetOverrideAllowedState(changeId int64, packageName string) -> OverrideAllowedState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdComAndroidInternalCompatIOverrideValidator_GetOverrideAllowedState() 
 
 			result, err := svcProxy.GetOverrideAllowedState(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IOverrideValidator.GetOverrideAllowedState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -131,7 +129,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChange() *cobra.Command
 		Use:   "report-change",
 		Short: "Call ReportChange(changeId int64, appInfo ApplicationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChange() *cobra.Command
 
 			err = svcProxy.ReportChange(ctx, flagChangeId, flagAppInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ReportChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChangeByPackageName() *
 		Use:   "report-change-by-package-name",
 		Short: "Call ReportChangeByPackageName(changeId int64, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -216,11 +214,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChangeByPackageName() *
 
 			err = svcProxy.ReportChangeByPackageName(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ReportChangeByPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChangeByUid() *cobra.Co
 		Use:   "report-change-by-uid",
 		Short: "Call ReportChangeByUid(changeId int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -273,11 +271,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ReportChangeByUid() *cobra.Co
 
 			err = svcProxy.ReportChangeByUid(ctx, flagChangeId, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ReportChangeByUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -297,7 +295,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabled() *cobra.Comm
 		Use:   "is-change-enabled",
 		Short: "Call IsChangeEnabled(changeId int64, appInfo ApplicationInfo) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -327,11 +325,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabled() *cobra.Comm
 
 			result, err := svcProxy.IsChangeEnabled(ctx, flagChangeId, flagAppInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.IsChangeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -349,7 +347,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabledByPackageName(
 		Use:   "is-change-enabled-by-package-name",
 		Short: "Call IsChangeEnabledByPackageName(changeId int64, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -382,11 +380,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabledByPackageName(
 
 			result, err := svcProxy.IsChangeEnabledByPackageName(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.IsChangeEnabledByPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -406,7 +404,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabledByUid() *cobra
 		Use:   "is-change-enabled-by-uid",
 		Short: "Call IsChangeEnabledByUid(changeId int64, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -439,11 +437,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_IsChangeEnabledByUid() *cobra
 
 			result, err := svcProxy.IsChangeEnabledByUid(ctx, flagChangeId, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.IsChangeEnabledByUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -463,7 +461,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_SetOverrides() *cobra.Command
 		Use:   "set-overrides",
 		Short: "Call SetOverrides(overrides CompatibilityChangeConfig, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -493,11 +491,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_SetOverrides() *cobra.Command
 
 			err = svcProxy.SetOverrides(ctx, flagOverrides, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.SetOverrides: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -515,7 +513,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_PutAllOverridesOnReleaseBuild
 		Use:   "put-all-overrides-on-release-builds",
 		Short: "Call PutAllOverridesOnReleaseBuilds(overridesByPackage CompatibilityOverridesByPackageConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -540,11 +538,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_PutAllOverridesOnReleaseBuild
 
 			err = svcProxy.PutAllOverridesOnReleaseBuilds(ctx, flagOverridesByPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.PutAllOverridesOnReleaseBuilds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -560,7 +558,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_PutOverridesOnReleaseBuilds()
 		Use:   "put-overrides-on-release-builds",
 		Short: "Call PutOverridesOnReleaseBuilds(overrides CompatibilityOverrideConfig, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -590,11 +588,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_PutOverridesOnReleaseBuilds()
 
 			err = svcProxy.PutOverridesOnReleaseBuilds(ctx, flagOverrides, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.PutOverridesOnReleaseBuilds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -612,7 +610,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_SetOverridesForTest() *cobra.
 		Use:   "set-overrides-for-test",
 		Short: "Call SetOverridesForTest(overrides CompatibilityChangeConfig, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -642,11 +640,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_SetOverridesForTest() *cobra.
 
 			err = svcProxy.SetOverridesForTest(ctx, flagOverrides, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.SetOverridesForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -664,7 +662,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverride() *cobra.Comman
 		Use:   "clear-override",
 		Short: "Call ClearOverride(changeId int64, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -697,11 +695,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverride() *cobra.Comman
 
 			result, err := svcProxy.ClearOverride(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ClearOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverrideForTest() *cobra
 		Use:   "clear-override-for-test",
 		Short: "Call ClearOverrideForTest(changeId int64, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -754,11 +752,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverrideForTest() *cobra
 
 			result, err := svcProxy.ClearOverrideForTest(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ClearOverrideForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -778,7 +776,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_RemoveAllOverridesOnReleaseBu
 		Use:   "remove-all-overrides-on-release-builds",
 		Short: "Call RemoveAllOverridesOnReleaseBuilds(overridesToRemoveByPackage CompatibilityOverridesToRemoveByPackageConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -803,11 +801,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_RemoveAllOverridesOnReleaseBu
 
 			err = svcProxy.RemoveAllOverridesOnReleaseBuilds(ctx, flagOverridesToRemoveByPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.RemoveAllOverridesOnReleaseBuilds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -823,7 +821,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_RemoveOverridesOnReleaseBuild
 		Use:   "remove-overrides-on-release-builds",
 		Short: "Call RemoveOverridesOnReleaseBuilds(overridesToRemove CompatibilityOverridesToRemoveConfig, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_RemoveOverridesOnReleaseBuild
 
 			err = svcProxy.RemoveOverridesOnReleaseBuilds(ctx, flagOverridesToRemove, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.RemoveOverridesOnReleaseBuilds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -875,7 +873,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_EnableTargetSdkChanges() *cob
 		Use:   "enable-target-sdk-changes",
 		Short: "Call EnableTargetSdkChanges(packageName string, targetSdkVersion int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -908,11 +906,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_EnableTargetSdkChanges() *cob
 
 			result, err := svcProxy.EnableTargetSdkChanges(ctx, flagPackageName, flagTargetSdkVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.EnableTargetSdkChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -932,7 +930,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_DisableTargetSdkChanges() *co
 		Use:   "disable-target-sdk-changes",
 		Short: "Call DisableTargetSdkChanges(packageName string, targetSdkVersion int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -965,11 +963,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_DisableTargetSdkChanges() *co
 
 			result, err := svcProxy.DisableTargetSdkChanges(ctx, flagPackageName, flagTargetSdkVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.DisableTargetSdkChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -989,7 +987,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverrides() *cobra.Comma
 		Use:   "clear-overrides",
 		Short: "Call ClearOverrides(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1017,11 +1015,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverrides() *cobra.Comma
 
 			err = svcProxy.ClearOverrides(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ClearOverrides: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1039,7 +1037,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverridesForTest() *cobr
 		Use:   "clear-overrides-for-test",
 		Short: "Call ClearOverridesForTest(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1067,11 +1065,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ClearOverridesForTest() *cobr
 
 			err = svcProxy.ClearOverridesForTest(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ClearOverridesForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1089,7 +1087,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_GetAppConfig() *cobra.Command
 		Use:   "get-app-config",
 		Short: "Call GetAppConfig(appInfo ApplicationInfo) -> CompatibilityChangeConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1114,11 +1112,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_GetAppConfig() *cobra.Command
 
 			result, err := svcProxy.GetAppConfig(ctx, flagAppInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.GetAppConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1134,7 +1132,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ListAllChanges() *cobra.Comma
 		Use:   "list-all-changes",
 		Short: "Call ListAllChanges() -> []CompatibilityChangeInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1157,11 +1155,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ListAllChanges() *cobra.Comma
 
 			result, err := svcProxy.ListAllChanges(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ListAllChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1177,7 +1175,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ListUIChanges() *cobra.Comman
 		Use:   "list-u-i-changes",
 		Short: "Call ListUIChanges() -> []CompatibilityChangeInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1200,11 +1198,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_ListUIChanges() *cobra.Comman
 
 			result, err := svcProxy.ListUIChanges(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.ListUIChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1220,7 +1218,7 @@ func newCmdComAndroidInternalCompatIPlatformCompat_GetOverrideValidator() *cobra
 		Use:   "get-override-validator",
 		Short: "Call GetOverrideValidator() -> IOverrideValidator",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1243,11 +1241,11 @@ func newCmdComAndroidInternalCompatIPlatformCompat_GetOverrideValidator() *cobra
 
 			result, err := svcProxy.GetOverrideValidator(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompat.GetOverrideValidator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1277,7 +1275,7 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_ReportChangeByPackageNa
 		Use:   "report-change-by-package-name",
 		Short: "Call ReportChangeByPackageName(changeId int64, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1310,11 +1308,11 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_ReportChangeByPackageNa
 
 			err = svcProxy.ReportChangeByPackageName(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompatNative.ReportChangeByPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1334,7 +1332,7 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_ReportChangeByUid() *co
 		Use:   "report-change-by-uid",
 		Short: "Call ReportChangeByUid(changeId int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1367,11 +1365,11 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_ReportChangeByUid() *co
 
 			err = svcProxy.ReportChangeByUid(ctx, flagChangeId, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompatNative.ReportChangeByUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1391,7 +1389,7 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_IsChangeEnabledByPackag
 		Use:   "is-change-enabled-by-package-name",
 		Short: "Call IsChangeEnabledByPackageName(changeId int64, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1424,11 +1422,11 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_IsChangeEnabledByPackag
 
 			result, err := svcProxy.IsChangeEnabledByPackageName(ctx, flagChangeId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompatNative.IsChangeEnabledByPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1448,7 +1446,7 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_IsChangeEnabledByUid() 
 		Use:   "is-change-enabled-by-uid",
 		Short: "Call IsChangeEnabledByUid(changeId int64, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1481,11 +1479,11 @@ func newCmdComAndroidInternalCompatIPlatformCompatNative_IsChangeEnabledByUid() 
 
 			result, err := svcProxy.IsChangeEnabledByUid(ctx, flagChangeId, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.compat.IPlatformCompatNative.IsChangeEnabledByUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,9 +5,7 @@
 package com_android_internal_policy
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissError() *co
 		Use:   "on-dismiss-error",
 		Short: "Call OnDismissError()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissError() *co
 
 			err = svcProxy.OnDismissError(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardDismissCallback.OnDismissError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissSucceeded()
 		Use:   "on-dismiss-succeeded",
 		Short: "Call OnDismissSucceeded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissSucceeded()
 
 			err = svcProxy.OnDismissSucceeded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardDismissCallback.OnDismissSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -135,7 +133,7 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissCancelled()
 		Use:   "on-dismiss-cancelled",
 		Short: "Call OnDismissCancelled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -158,11 +156,11 @@ func newCmdComAndroidInternalPolicyIKeyguardDismissCallback_OnDismissCancelled()
 
 			err = svcProxy.OnDismissCancelled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardDismissCallback.OnDismissCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -189,7 +187,7 @@ func newCmdComAndroidInternalPolicyIKeyguardDrawnCallback_OnDrawn() *cobra.Comma
 		Use:   "on-drawn",
 		Short: "Call OnDrawn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -212,11 +210,11 @@ func newCmdComAndroidInternalPolicyIKeyguardDrawnCallback_OnDrawn() *cobra.Comma
 
 			err = svcProxy.OnDrawn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardDrawnCallback.OnDrawn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdComAndroidInternalPolicyIKeyguardExitCallback_OnKeyguardExitResult() 
 		Use:   "on-keyguard-exit-result",
 		Short: "Call OnKeyguardExitResult(success bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdComAndroidInternalPolicyIKeyguardExitCallback_OnKeyguardExitResult() 
 
 			err = svcProxy.OnKeyguardExitResult(ctx, flagSuccess)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardExitCallback.OnKeyguardExitResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -304,7 +302,7 @@ func newCmdComAndroidInternalPolicyIKeyguardLockedStateListener_OnKeyguardLocked
 		Use:   "on-keyguard-locked-state-changed",
 		Short: "Call OnKeyguardLockedStateChanged(isKeyguardLocked bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdComAndroidInternalPolicyIKeyguardLockedStateListener_OnKeyguardLocked
 
 			err = svcProxy.OnKeyguardLockedStateChanged(ctx, flagIsKeyguardLocked)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardLockedStateListener.OnKeyguardLockedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetOccluded() *cobra.Command
 		Use:   "set-occluded",
 		Short: "Call SetOccluded(isOccluded bool, animate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -422,11 +420,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetOccluded() *cobra.Command
 
 			err = svcProxy.SetOccluded(ctx, flagIsOccluded, flagAnimate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.SetOccluded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_AddStateMonitorCallback() *c
 		Use:   "add-state-monitor-callback",
 		Short: "Call AddStateMonitorCallback(callback IKeyguardStateCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -479,11 +477,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_AddStateMonitorCallback() *c
 
 			err = svcProxy.AddStateMonitorCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.AddStateMonitorCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -501,7 +499,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_VerifyUnlock() *cobra.Comman
 		Use:   "verify-unlock",
 		Short: "Call VerifyUnlock(callback IKeyguardExitCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -534,11 +532,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_VerifyUnlock() *cobra.Comman
 
 			err = svcProxy.VerifyUnlock(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.VerifyUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -556,7 +554,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_Dismiss() *cobra.Command {
 		Use:   "dismiss",
 		Short: "Call Dismiss(callback IKeyguardDismissCallback, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -594,11 +592,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_Dismiss() *cobra.Command {
 
 			err = svcProxy.Dismiss(ctx, flagCallback, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.Dismiss: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -618,7 +616,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnDreamingStarted() *cobra.C
 		Use:   "on-dreaming-started",
 		Short: "Call OnDreamingStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -641,11 +639,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnDreamingStarted() *cobra.C
 
 			err = svcProxy.OnDreamingStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnDreamingStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -661,7 +659,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnDreamingStopped() *cobra.C
 		Use:   "on-dreaming-stopped",
 		Short: "Call OnDreamingStopped()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnDreamingStopped() *cobra.C
 
 			err = svcProxy.OnDreamingStopped(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnDreamingStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -704,7 +702,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnStartedGoingToSleep() *cob
 		Use:   "on-started-going-to-sleep",
 		Short: "Call OnStartedGoingToSleep(pmSleepReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +730,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnStartedGoingToSleep() *cob
 
 			err = svcProxy.OnStartedGoingToSleep(ctx, flagPmSleepReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnStartedGoingToSleep: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -754,7 +752,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnFinishedGoingToSleep() *co
 		Use:   "on-finished-going-to-sleep",
 		Short: "Call OnFinishedGoingToSleep(pmSleepReason int32, cameraGestureTriggered bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnFinishedGoingToSleep() *co
 
 			err = svcProxy.OnFinishedGoingToSleep(ctx, flagPmSleepReason, flagCameraGestureTriggered)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnFinishedGoingToSleep: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -811,7 +809,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnStartedWakingUp() *cobra.C
 		Use:   "on-started-waking-up",
 		Short: "Call OnStartedWakingUp(pmWakeReason int32, cameraGestureTriggered bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -844,11 +842,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnStartedWakingUp() *cobra.C
 
 			err = svcProxy.OnStartedWakingUp(ctx, flagPmWakeReason, flagCameraGestureTriggered)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnStartedWakingUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -868,7 +866,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnFinishedWakingUp() *cobra.
 		Use:   "on-finished-waking-up",
 		Short: "Call OnFinishedWakingUp()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -891,11 +889,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnFinishedWakingUp() *cobra.
 
 			err = svcProxy.OnFinishedWakingUp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnFinishedWakingUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -911,7 +909,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurningOn() *cobra.C
 		Use:   "on-screen-turning-on",
 		Short: "Call OnScreenTurningOn(callback IKeyguardDrawnCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -944,11 +942,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurningOn() *cobra.C
 
 			err = svcProxy.OnScreenTurningOn(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnScreenTurningOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -966,7 +964,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurnedOn() *cobra.Co
 		Use:   "on-screen-turned-on",
 		Short: "Call OnScreenTurnedOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -989,11 +987,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurnedOn() *cobra.Co
 
 			err = svcProxy.OnScreenTurnedOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnScreenTurnedOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1009,7 +1007,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurningOff() *cobra.
 		Use:   "on-screen-turning-off",
 		Short: "Call OnScreenTurningOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1032,11 +1030,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurningOff() *cobra.
 
 			err = svcProxy.OnScreenTurningOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnScreenTurningOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1052,7 +1050,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurnedOff() *cobra.C
 		Use:   "on-screen-turned-off",
 		Short: "Call OnScreenTurnedOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1075,11 +1073,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnScreenTurnedOff() *cobra.C
 
 			err = svcProxy.OnScreenTurnedOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnScreenTurnedOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1095,7 +1093,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetKeyguardEnabled() *cobra.
 		Use:   "set-keyguard-enabled",
 		Short: "Call SetKeyguardEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1123,11 +1121,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetKeyguardEnabled() *cobra.
 
 			err = svcProxy.SetKeyguardEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.SetKeyguardEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1145,7 +1143,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnSystemReady() *cobra.Comma
 		Use:   "on-system-ready",
 		Short: "Call OnSystemReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1168,11 +1166,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnSystemReady() *cobra.Comma
 
 			err = svcProxy.OnSystemReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnSystemReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1188,7 +1186,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DoKeyguardTimeout() *cobra.C
 		Use:   "do-keyguard-timeout",
 		Short: "Call DoKeyguardTimeout(options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1213,11 +1211,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DoKeyguardTimeout() *cobra.C
 
 			err = svcProxy.DoKeyguardTimeout(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.DoKeyguardTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1233,7 +1231,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetSwitchingUser() *cobra.Co
 		Use:   "set-switching-user",
 		Short: "Call SetSwitchingUser(switching bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1261,11 +1259,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetSwitchingUser() *cobra.Co
 
 			err = svcProxy.SetSwitchingUser(ctx, flagSwitching)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.SetSwitchingUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1283,7 +1281,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetCurrentUser() *cobra.Comm
 		Use:   "set-current-user",
 		Short: "Call SetCurrentUser()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1306,11 +1304,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_SetCurrentUser() *cobra.Comm
 
 			err = svcProxy.SetCurrentUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.SetCurrentUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1326,7 +1324,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnBootCompleted() *cobra.Com
 		Use:   "on-boot-completed",
 		Short: "Call OnBootCompleted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1349,11 +1347,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnBootCompleted() *cobra.Com
 
 			err = svcProxy.OnBootCompleted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnBootCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1369,7 +1367,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_StartKeyguardExitAnimation()
 		Use:   "start-keyguard-exit-animation",
 		Short: "Call StartKeyguardExitAnimation(startTime int64, fadeoutDuration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1402,11 +1400,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_StartKeyguardExitAnimation()
 
 			err = svcProxy.StartKeyguardExitAnimation(ctx, flagStartTime, flagFadeoutDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.StartKeyguardExitAnimation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1426,7 +1424,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnShortPowerPressedGoHome() 
 		Use:   "on-short-power-pressed-go-home",
 		Short: "Call OnShortPowerPressedGoHome()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1449,11 +1447,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnShortPowerPressedGoHome() 
 
 			err = svcProxy.OnShortPowerPressedGoHome(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnShortPowerPressedGoHome: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1469,7 +1467,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DismissKeyguardToLaunch() *c
 		Use:   "dismiss-keyguard-to-launch",
 		Short: "Call DismissKeyguardToLaunch(intentToLaunch Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1494,11 +1492,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DismissKeyguardToLaunch() *c
 
 			err = svcProxy.DismissKeyguardToLaunch(ctx, flagIntentToLaunch)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.DismissKeyguardToLaunch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1514,7 +1512,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnSystemKeyPressed() *cobra.
 		Use:   "on-system-key-pressed",
 		Short: "Call OnSystemKeyPressed(keycode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1542,11 +1540,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_OnSystemKeyPressed() *cobra.
 
 			err = svcProxy.OnSystemKeyPressed(ctx, flagKeycode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.OnSystemKeyPressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1564,7 +1562,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_ShowDismissibleKeyguard() *c
 		Use:   "show-dismissible-keyguard",
 		Short: "Call ShowDismissibleKeyguard()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1587,11 +1585,11 @@ func newCmdComAndroidInternalPolicyIKeyguardService_ShowDismissibleKeyguard() *c
 
 			err = svcProxy.ShowDismissibleKeyguard(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardService.ShowDismissibleKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1621,7 +1619,7 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnShowingStateChanged(
 		Use:   "on-showing-state-changed",
 		Short: "Call OnShowingStateChanged(showing bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1649,11 +1647,11 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnShowingStateChanged(
 
 			err = svcProxy.OnShowingStateChanged(ctx, flagShowing)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardStateCallback.OnShowingStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1671,7 +1669,7 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnSimSecureStateChange
 		Use:   "on-sim-secure-state-changed",
 		Short: "Call OnSimSecureStateChanged(simSecure bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1699,11 +1697,11 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnSimSecureStateChange
 
 			err = svcProxy.OnSimSecureStateChanged(ctx, flagSimSecure)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardStateCallback.OnSimSecureStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1721,7 +1719,7 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnInputRestrictedState
 		Use:   "on-input-restricted-state-changed",
 		Short: "Call OnInputRestrictedStateChanged(inputRestricted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1749,11 +1747,11 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnInputRestrictedState
 
 			err = svcProxy.OnInputRestrictedStateChanged(ctx, flagInputRestricted)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardStateCallback.OnInputRestrictedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1771,7 +1769,7 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnTrustedChanged() *co
 		Use:   "on-trusted-changed",
 		Short: "Call OnTrustedChanged(trusted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1799,11 +1797,11 @@ func newCmdComAndroidInternalPolicyIKeyguardStateCallback_OnTrustedChanged() *co
 
 			err = svcProxy.OnTrustedChanged(ctx, flagTrusted)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IKeyguardStateCallback.OnTrustedChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1832,7 +1830,7 @@ func newCmdComAndroidInternalPolicyIShortcutService_NotifyShortcutKeyPressed() *
 		Use:   "notify-shortcut-key-pressed",
 		Short: "Call NotifyShortcutKeyPressed(shortcutCode int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1860,11 +1858,11 @@ func newCmdComAndroidInternalPolicyIShortcutService_NotifyShortcutKeyPressed() *
 
 			err = svcProxy.NotifyShortcutKeyPressed(ctx, flagShortcutCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.policy.IShortcutService.NotifyShortcutKeyPressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

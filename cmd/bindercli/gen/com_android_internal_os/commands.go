@@ -5,10 +5,8 @@
 package com_android_internal_os
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_GetSignedImageInfo() *
 		Use:   "get-signed-image-info",
 		Short: "Call GetSignedImageInfo() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_GetSignedImageInfo() *
 
 			result, err := svcProxy.GetSignedImageInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.GetSignedImageInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_RecordMeasurementsForA
 		Use:   "record-measurements-for-all-packages",
 		Short: "Call RecordMeasurementsForAllPackages()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_RecordMeasurementsForA
 
 			err = svcProxy.RecordMeasurementsForAllPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.RecordMeasurementsForAllPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -135,7 +133,7 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllApexInfo() *
 		Use:   "collect-all-apex-info",
 		Short: "Call CollectAllApexInfo(includeTestOnly bool) -> []IBinaryTransparencyServiceApexInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -163,11 +161,11 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllApexInfo() *
 
 			result, err := svcProxy.CollectAllApexInfo(ctx, flagIncludeTestOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.CollectAllApexInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -185,7 +183,7 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllUpdatedPrelo
 		Use:   "collect-all-updated-preload-info",
 		Short: "Call CollectAllUpdatedPreloadInfo(packagesToSkip Bundle) -> []IBinaryTransparencyServiceAppInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -210,11 +208,11 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllUpdatedPrelo
 
 			result, err := svcProxy.CollectAllUpdatedPreloadInfo(ctx, flagPackagesToSkip)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.CollectAllUpdatedPreloadInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -230,7 +228,7 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllSilentInstal
 		Use:   "collect-all-silent-installed-mba-info",
 		Short: "Call CollectAllSilentInstalledMbaInfo(packagesToSkip Bundle) -> []IBinaryTransparencyServiceAppInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -255,11 +253,11 @@ func newCmdComAndroidInternalOsIBinaryTransparencyService_CollectAllSilentInstal
 
 			result, err := svcProxy.CollectAllSilentInstalledMbaInfo(ctx, flagPackagesToSkip)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IBinaryTransparencyService.CollectAllSilentInstalledMbaInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_AddData() *cobra.Command {
 		Use:   "add-data",
 		Short: "Call AddData(tag string, data []byte, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_AddData() *cobra.Command {
 
 			err = svcProxy.AddData(ctx, flagTag, flagData, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IDropBoxManagerService.AddData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -358,7 +356,7 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_AddFile() *cobra.Command {
 		Use:   "add-file",
 		Short: "Call AddFile(tag string, fd int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -396,11 +394,11 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_AddFile() *cobra.Command {
 
 			err = svcProxy.AddFile(ctx, flagTag, flagFd, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IDropBoxManagerService.AddFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -422,7 +420,7 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_IsTagEnabled() *cobra.Comm
 		Use:   "is-tag-enabled",
 		Short: "Call IsTagEnabled(tag string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -450,11 +448,11 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_IsTagEnabled() *cobra.Comm
 
 			result, err := svcProxy.IsTagEnabled(ctx, flagTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IDropBoxManagerService.IsTagEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -472,7 +470,7 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_GetNextEntry() *cobra.Comm
 		Use:   "get-next-entry",
 		Short: "Call GetNextEntry(tag string, millis int64, packageName string) -> DropBoxManagerEntry",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -510,11 +508,11 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_GetNextEntry() *cobra.Comm
 
 			result, err := svcProxy.GetNextEntry(ctx, flagTag, flagMillis, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IDropBoxManagerService.GetNextEntry: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -536,7 +534,7 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_GetNextEntryWithAttributio
 		Use:   "get-next-entry-with-attribution",
 		Short: "Call GetNextEntryWithAttribution(tag string, millis int64, packageName string) -> DropBoxManagerEntry",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -574,11 +572,11 @@ func newCmdComAndroidInternalOsIDropBoxManagerService_GetNextEntryWithAttributio
 
 			result, err := svcProxy.GetNextEntryWithAttribution(ctx, flagTag, flagMillis, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IDropBoxManagerService.GetNextEntryWithAttribution: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -611,7 +609,7 @@ func newCmdComAndroidInternalOsIParcelFileDescriptorFactory_Open() *cobra.Comman
 		Use:   "open",
 		Short: "Call Open(name string, mode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -644,11 +642,11 @@ func newCmdComAndroidInternalOsIParcelFileDescriptorFactory_Open() *cobra.Comman
 
 			result, err := svcProxy.Open(ctx, flagName, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IParcelFileDescriptorFactory.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -679,7 +677,7 @@ func newCmdComAndroidInternalOsIResultReceiver_Send() *cobra.Command {
 		Use:   "send",
 		Short: "Call Send(resultCode int32, resultData Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -709,11 +707,11 @@ func newCmdComAndroidInternalOsIResultReceiver_Send() *cobra.Command {
 
 			err = svcProxy.Send(ctx, flagResultCode, flagResultData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IResultReceiver.Send: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -742,7 +740,7 @@ func newCmdComAndroidInternalOsIShellCallback_OpenFile() *cobra.Command {
 		Use:   "open-file",
 		Short: "Call OpenFile(path string, seLinuxContext string, mode string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -780,11 +778,11 @@ func newCmdComAndroidInternalOsIShellCallback_OpenFile() *cobra.Command {
 
 			result, err := svcProxy.OpenFile(ctx, flagPath, flagSeLinuxContext, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.os.IShellCallback.OpenFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

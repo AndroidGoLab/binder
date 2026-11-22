@@ -5,9 +5,7 @@
 package com_example
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdComExampleIPingService_Ping() *cobra.Command {
 		Use:   "ping",
 		Short: "Call Ping() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +61,11 @@ func newCmdComExampleIPingService_Ping() *cobra.Command {
 
 			result, err := svcProxy.Ping(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.example.IPingService.Ping: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -83,7 +81,7 @@ func newCmdComExampleIPingService_Echo() *cobra.Command {
 		Use:   "echo",
 		Short: "Call Echo(message string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -111,11 +109,11 @@ func newCmdComExampleIPingService_Echo() *cobra.Command {
 
 			result, err := svcProxy.Echo(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.example.IPingService.Echo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

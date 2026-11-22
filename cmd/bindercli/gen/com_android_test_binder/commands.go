@@ -5,8 +5,7 @@
 package com_android_test_binder
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +39,7 @@ func newCmdComAndroidTestBinderIFooProvider_CreateFoo() *cobra.Command {
 		Use:   "create-foo",
 		Short: "Call CreateFoo() -> IFoo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +62,11 @@ func newCmdComAndroidTestBinderIFooProvider_CreateFoo() *cobra.Command {
 
 			result, err := svcProxy.CreateFoo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.binder.IFooProvider.CreateFoo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -83,7 +82,7 @@ func newCmdComAndroidTestBinderIFooProvider_IsFooGarbageCollected() *cobra.Comma
 		Use:   "is-foo-garbage-collected",
 		Short: "Call IsFooGarbageCollected() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -106,11 +105,11 @@ func newCmdComAndroidTestBinderIFooProvider_IsFooGarbageCollected() *cobra.Comma
 
 			result, err := svcProxy.IsFooGarbageCollected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.binder.IFooProvider.IsFooGarbageCollected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -126,7 +125,7 @@ func newCmdComAndroidTestBinderIFooProvider_KillProcess() *cobra.Command {
 		Use:   "kill-process",
 		Short: "Call KillProcess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -149,11 +148,11 @@ func newCmdComAndroidTestBinderIFooProvider_KillProcess() *cobra.Command {
 
 			err = svcProxy.KillProcess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.binder.IFooProvider.KillProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

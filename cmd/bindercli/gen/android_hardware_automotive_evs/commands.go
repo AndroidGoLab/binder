@@ -5,11 +5,9 @@
 package android_hardware_automotive_evs
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -67,7 +65,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_DoneWithFrame() *cobra.Command
 		Use:   "done-with-frame",
 		Short: "Call DoneWithFrame(buffer []BufferDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -101,11 +99,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_DoneWithFrame() *cobra.Command
 
 			err = svcProxy.DoneWithFrame(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.DoneWithFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -123,7 +121,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ForcePrimaryClient() *cobra.Co
 		Use:   "force-primary-client",
 		Short: "Call ForcePrimaryClient(display IEvsDisplay)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -156,11 +154,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ForcePrimaryClient() *cobra.Co
 
 			err = svcProxy.ForcePrimaryClient(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.ForcePrimaryClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -178,7 +176,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetCameraInfo() *cobra.Command
 		Use:   "get-camera-info",
 		Short: "Call GetCameraInfo() -> CameraDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetCameraInfo() *cobra.Command
 
 			result, err := svcProxy.GetCameraInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetCameraInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetExtendedInfo() *cobra.Comma
 		Use:   "get-extended-info",
 		Short: "Call GetExtendedInfo(opaqueIdentifier int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetExtendedInfo() *cobra.Comma
 
 			result, err := svcProxy.GetExtendedInfo(ctx, flagOpaqueIdentifier)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetExtendedInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -271,7 +269,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetIntParameter() *cobra.Comma
 		Use:   "get-int-parameter",
 		Short: "Call GetIntParameter(id CameraParam) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -300,11 +298,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetIntParameter() *cobra.Comma
 
 			result, err := svcProxy.GetIntParameter(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetIntParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -322,7 +320,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetIntParameterRange() *cobra.
 		Use:   "get-int-parameter-range",
 		Short: "Call GetIntParameterRange(id CameraParam) -> ParameterRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -351,11 +349,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetIntParameterRange() *cobra.
 
 			result, err := svcProxy.GetIntParameterRange(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetIntParameterRange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -373,7 +371,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetParameterList() *cobra.Comm
 		Use:   "get-parameter-list",
 		Short: "Call GetParameterList() -> []CameraParam",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -396,11 +394,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetParameterList() *cobra.Comm
 
 			result, err := svcProxy.GetParameterList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetParameterList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -416,7 +414,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetPhysicalCameraInfo() *cobra
 		Use:   "get-physical-camera-info",
 		Short: "Call GetPhysicalCameraInfo(deviceId string) -> CameraDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -444,11 +442,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_GetPhysicalCameraInfo() *cobra
 
 			result, err := svcProxy.GetPhysicalCameraInfo(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.GetPhysicalCameraInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -466,7 +464,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ImportExternalBuffers() *cobra
 		Use:   "import-external-buffers",
 		Short: "Call ImportExternalBuffers(buffers []BufferDesc) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -500,11 +498,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ImportExternalBuffers() *cobra
 
 			result, err := svcProxy.ImportExternalBuffers(ctx, flagBuffers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.ImportExternalBuffers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -522,7 +520,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_PauseVideoStream() *cobra.Comm
 		Use:   "pause-video-stream",
 		Short: "Call PauseVideoStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -545,11 +543,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_PauseVideoStream() *cobra.Comm
 
 			err = svcProxy.PauseVideoStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.PauseVideoStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -565,7 +563,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ResumeVideoStream() *cobra.Com
 		Use:   "resume-video-stream",
 		Short: "Call ResumeVideoStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -588,11 +586,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_ResumeVideoStream() *cobra.Com
 
 			err = svcProxy.ResumeVideoStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.ResumeVideoStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -608,7 +606,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetExtendedInfo() *cobra.Comma
 		Use:   "set-extended-info",
 		Short: "Call SetExtendedInfo(opaqueIdentifier int32, opaqueValue []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -645,11 +643,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetExtendedInfo() *cobra.Comma
 
 			err = svcProxy.SetExtendedInfo(ctx, flagOpaqueIdentifier, flagOpaqueValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.SetExtendedInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetIntParameter() *cobra.Comma
 		Use:   "set-int-parameter",
 		Short: "Call SetIntParameter(id CameraParam, value int32) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -703,11 +701,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetIntParameter() *cobra.Comma
 
 			result, err := svcProxy.SetIntParameter(ctx, flagId, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.SetIntParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -727,7 +725,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetPrimaryClient() *cobra.Comm
 		Use:   "set-primary-client",
 		Short: "Call SetPrimaryClient()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetPrimaryClient() *cobra.Comm
 
 			err = svcProxy.SetPrimaryClient(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.SetPrimaryClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -770,7 +768,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetMaxFramesInFlight() *cobra.
 		Use:   "set-max-frames-in-flight",
 		Short: "Call SetMaxFramesInFlight(bufferCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -798,11 +796,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_SetMaxFramesInFlight() *cobra.
 
 			err = svcProxy.SetMaxFramesInFlight(ctx, flagBufferCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.SetMaxFramesInFlight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -820,7 +818,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_StartVideoStream() *cobra.Comm
 		Use:   "start-video-stream",
 		Short: "Call StartVideoStream(receiver IEvsCameraStream)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_StartVideoStream() *cobra.Comm
 
 			err = svcProxy.StartVideoStream(ctx, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.StartVideoStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -875,7 +873,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_StopVideoStream() *cobra.Comma
 		Use:   "stop-video-stream",
 		Short: "Call StopVideoStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -898,11 +896,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_StopVideoStream() *cobra.Comma
 
 			err = svcProxy.StopVideoStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.StopVideoStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -918,7 +916,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_UnsetPrimaryClient() *cobra.Co
 		Use:   "unset-primary-client",
 		Short: "Call UnsetPrimaryClient()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -941,11 +939,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCamera_UnsetPrimaryClient() *cobra.Co
 
 			err = svcProxy.UnsetPrimaryClient(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCamera.UnsetPrimaryClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -973,7 +971,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCameraStream_DeliverFrame() *cobra.Co
 		Use:   "deliver-frame",
 		Short: "Call DeliverFrame(buffer []BufferDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1007,11 +1005,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCameraStream_DeliverFrame() *cobra.Co
 
 			err = svcProxy.DeliverFrame(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCameraStream.DeliverFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1029,7 +1027,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCameraStream_Notify() *cobra.Command 
 		Use:   "notify",
 		Short: "Call Notify(event EvsEventDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1066,11 +1064,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsCameraStream_Notify() *cobra.Command 
 
 			err = svcProxy.Notify(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsCameraStream.Notify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1104,7 +1102,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetDisplayInfo() *cobra.Comma
 		Use:   "get-display-info",
 		Short: "Call GetDisplayInfo() -> DisplayDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1127,11 +1125,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetDisplayInfo() *cobra.Comma
 
 			result, err := svcProxy.GetDisplayInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsDisplay.GetDisplayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1147,7 +1145,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetDisplayState() *cobra.Comm
 		Use:   "get-display-state",
 		Short: "Call GetDisplayState() -> DisplayState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1170,11 +1168,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetDisplayState() *cobra.Comm
 
 			result, err := svcProxy.GetDisplayState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsDisplay.GetDisplayState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1190,7 +1188,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetTargetBuffer() *cobra.Comm
 		Use:   "get-target-buffer",
 		Short: "Call GetTargetBuffer() -> BufferDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1213,11 +1211,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_GetTargetBuffer() *cobra.Comm
 
 			result, err := svcProxy.GetTargetBuffer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsDisplay.GetTargetBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1233,7 +1231,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_ReturnTargetBufferForDisplay(
 		Use:   "return-target-buffer-for-display",
 		Short: "Call ReturnTargetBufferForDisplay(buffer BufferDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1314,11 +1312,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_ReturnTargetBufferForDisplay(
 
 			err = svcProxy.ReturnTargetBufferForDisplay(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsDisplay.ReturnTargetBufferForDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1354,7 +1352,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_SetDisplayState() *cobra.Comm
 		Use:   "set-display-state",
 		Short: "Call SetDisplayState(state DisplayState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1383,11 +1381,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsDisplay_SetDisplayState() *cobra.Comm
 
 			err = svcProxy.SetDisplayState(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsDisplay.SetDisplayState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1429,7 +1427,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseCamera() *cobra.Comma
 		Use:   "close-camera",
 		Short: "Call CloseCamera(carCamera IEvsCamera)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1462,11 +1460,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseCamera() *cobra.Comma
 
 			err = svcProxy.CloseCamera(ctx, flagCarCamera)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.CloseCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1484,7 +1482,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseDisplay() *cobra.Comm
 		Use:   "close-display",
 		Short: "Call CloseDisplay(display IEvsDisplay)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1517,11 +1515,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseDisplay() *cobra.Comm
 
 			err = svcProxy.CloseDisplay(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.CloseDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1539,7 +1537,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseUltrasonicsArray() *c
 		Use:   "close-ultrasonics-array",
 		Short: "Call CloseUltrasonicsArray(evsUltrasonicsArray IEvsUltrasonicsArray)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1572,11 +1570,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_CloseUltrasonicsArray() *c
 
 			err = svcProxy.CloseUltrasonicsArray(ctx, flagEvsUltrasonicsArray)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.CloseUltrasonicsArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1594,7 +1592,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetCameraList() *cobra.Com
 		Use:   "get-camera-list",
 		Short: "Call GetCameraList() -> []CameraDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1617,11 +1615,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetCameraList() *cobra.Com
 
 			result, err := svcProxy.GetCameraList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetCameraList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1637,7 +1635,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayIdList() *cobra.
 		Use:   "get-display-id-list",
 		Short: "Call GetDisplayIdList() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1660,11 +1658,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayIdList() *cobra.
 
 			result, err := svcProxy.GetDisplayIdList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetDisplayIdList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1680,7 +1678,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayState() *cobra.C
 		Use:   "get-display-state",
 		Short: "Call GetDisplayState() -> DisplayState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1703,11 +1701,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayState() *cobra.C
 
 			result, err := svcProxy.GetDisplayState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetDisplayState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1723,7 +1721,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetStreamList() *cobra.Com
 		Use:   "get-stream-list",
 		Short: "Call GetStreamList(description CameraDesc) -> []Stream",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1757,11 +1755,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetStreamList() *cobra.Com
 
 			result, err := svcProxy.GetStreamList(ctx, flagDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetStreamList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1780,7 +1778,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetUltrasonicsArrayList() 
 		Use:   "get-ultrasonics-array-list",
 		Short: "Call GetUltrasonicsArrayList() -> []UltrasonicsArrayDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1803,11 +1801,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetUltrasonicsArrayList() 
 
 			result, err := svcProxy.GetUltrasonicsArrayList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetUltrasonicsArrayList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1823,7 +1821,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_IsHardware() *cobra.Comman
 		Use:   "is-hardware",
 		Short: "Call IsHardware() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1846,11 +1844,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_IsHardware() *cobra.Comman
 
 			result, err := svcProxy.IsHardware(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.IsHardware: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1866,7 +1864,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenCamera() *cobra.Comman
 		Use:   "open-camera",
 		Short: "Call OpenCamera(cameraId string, streamCfg Stream) -> IEvsCamera",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1908,11 +1906,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenCamera() *cobra.Comman
 
 			result, err := svcProxy.OpenCamera(ctx, flagCameraId, flagStreamCfg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.OpenCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1938,7 +1936,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenDisplay() *cobra.Comma
 		Use:   "open-display",
 		Short: "Call OpenDisplay(id int32) -> IEvsDisplay",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1966,11 +1964,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenDisplay() *cobra.Comma
 
 			result, err := svcProxy.OpenDisplay(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.OpenDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1988,7 +1986,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenUltrasonicsArray() *co
 		Use:   "open-ultrasonics-array",
 		Short: "Call OpenUltrasonicsArray(ultrasonicsArrayId string) -> IEvsUltrasonicsArray",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2016,11 +2014,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_OpenUltrasonicsArray() *co
 
 			result, err := svcProxy.OpenUltrasonicsArray(ctx, flagUltrasonicsArrayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.OpenUltrasonicsArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2038,7 +2036,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_RegisterStatusCallback() *
 		Use:   "register-status-callback",
 		Short: "Call RegisterStatusCallback(callback IEvsEnumeratorStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2071,11 +2069,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_RegisterStatusCallback() *
 
 			err = svcProxy.RegisterStatusCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.RegisterStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2093,7 +2091,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayStateById() *cob
 		Use:   "get-display-state-by-id",
 		Short: "Call GetDisplayStateById(id int32) -> DisplayState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2121,11 +2119,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumerator_GetDisplayStateById() *cob
 
 			result, err := svcProxy.GetDisplayStateById(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumerator.GetDisplayStateById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2154,7 +2152,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumeratorStatusCallback_DeviceStatus
 		Use:   "device-status-changed",
 		Short: "Call DeviceStatusChanged(status []DeviceStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2188,11 +2186,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsEnumeratorStatusCallback_DeviceStatus
 
 			err = svcProxy.DeviceStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsEnumeratorStatusCallback.DeviceStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2225,7 +2223,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_DoneWithDataFrame() 
 		Use:   "done-with-data-frame",
 		Short: "Call DoneWithDataFrame(dataFrameDesc UltrasonicsDataFrameDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2277,11 +2275,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_DoneWithDataFrame() 
 
 			err = svcProxy.DoneWithDataFrame(ctx, flagDataFrameDesc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArray.DoneWithDataFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2304,7 +2302,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_GetUltrasonicArrayIn
 		Use:   "get-ultrasonic-array-info",
 		Short: "Call GetUltrasonicArrayInfo() -> UltrasonicsArrayDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2327,11 +2325,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_GetUltrasonicArrayIn
 
 			result, err := svcProxy.GetUltrasonicArrayInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArray.GetUltrasonicArrayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2347,7 +2345,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_SetMaxFramesInFlight
 		Use:   "set-max-frames-in-flight",
 		Short: "Call SetMaxFramesInFlight(bufferCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2375,11 +2373,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_SetMaxFramesInFlight
 
 			err = svcProxy.SetMaxFramesInFlight(ctx, flagBufferCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArray.SetMaxFramesInFlight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2397,7 +2395,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_StartStream() *cobra
 		Use:   "start-stream",
 		Short: "Call StartStream(stream IEvsUltrasonicsArrayStream)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2430,11 +2428,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_StartStream() *cobra
 
 			err = svcProxy.StartStream(ctx, flagStream)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArray.StartStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2452,7 +2450,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_StopStream() *cobra.
 		Use:   "stop-stream",
 		Short: "Call StopStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2475,11 +2473,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArray_StopStream() *cobra.
 
 			err = svcProxy.StopStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArray.StopStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2507,7 +2505,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArrayStream_DeliverDataFra
 		Use:   "deliver-data-frame",
 		Short: "Call DeliverDataFrame(dataFrameDesc UltrasonicsDataFrameDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2559,11 +2557,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArrayStream_DeliverDataFra
 
 			err = svcProxy.DeliverDataFrame(ctx, flagDataFrameDesc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArrayStream.DeliverDataFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2586,7 +2584,7 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArrayStream_Notify() *cobr
 		Use:   "notify",
 		Short: "Call Notify(event EvsEventDesc)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2623,11 +2621,11 @@ func newCmdAndroidHardwareAutomotiveEvsIEvsUltrasonicsArrayStream_Notify() *cobr
 
 			err = svcProxy.Notify(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.evs.IEvsUltrasonicsArrayStream.Notify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

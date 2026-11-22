@@ -5,10 +5,8 @@
 package android_security_rkp
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(key RemotelyProvisionedKey)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -85,11 +83,11 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetKeyCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -107,7 +105,7 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnCancel() *cobra.Command {
 		Use:   "on-cancel",
 		Short: "Call OnCancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnCancel() *cobra.Command {
 
 			err = svcProxy.OnCancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetKeyCallback.OnCancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ IGetKeyCallbackErrorCode, description string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_, flagDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetKeyCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnSuccess() *cobra.Command
 		Use:   "on-success",
 		Short: "Call OnSuccess(registration IRegistration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnSuccess() *cobra.Command
 
 			err = svcProxy.OnSuccess(ctx, flagRegistration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetRegistrationCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnCancel() *cobra.Command 
 		Use:   "on-cancel",
 		Short: "Call OnCancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -299,11 +297,11 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnCancel() *cobra.Command 
 
 			err = svcProxy.OnCancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetRegistrationCallback.OnCancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -347,11 +345,11 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IGetRegistrationCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidSecurityRkpIRegistration_GetKey() *cobra.Command {
 		Use:   "get-key",
 		Short: "Call GetKey(keyId int32, callback IGetKeyCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdAndroidSecurityRkpIRegistration_GetKey() *cobra.Command {
 
 			err = svcProxy.GetKey(ctx, flagKeyId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IRegistration.GetKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -444,7 +442,7 @@ func newCmdAndroidSecurityRkpIRegistration_CancelGetKey() *cobra.Command {
 		Use:   "cancel-get-key",
 		Short: "Call CancelGetKey(callback IGetKeyCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -477,11 +475,11 @@ func newCmdAndroidSecurityRkpIRegistration_CancelGetKey() *cobra.Command {
 
 			err = svcProxy.CancelGetKey(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IRegistration.CancelGetKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -499,7 +497,7 @@ func newCmdAndroidSecurityRkpIRegistration_StoreUpgradedKeyAsync() *cobra.Comman
 		Use:   "store-upgraded-key-async",
 		Short: "Call StoreUpgradedKeyAsync(oldKeyBlob []byte, newKeyBlob []byte, callback IStoreUpgradedKeyCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -550,11 +548,11 @@ func newCmdAndroidSecurityRkpIRegistration_StoreUpgradedKeyAsync() *cobra.Comman
 
 			err = svcProxy.StoreUpgradedKeyAsync(ctx, flagOldKeyBlob, flagNewKeyBlob, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IRegistration.StoreUpgradedKeyAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -587,7 +585,7 @@ func newCmdAndroidSecurityRkpIRemoteProvisioning_GetRegistration() *cobra.Comman
 		Use:   "get-registration",
 		Short: "Call GetRegistration(irpcName string, callback IGetRegistrationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -625,11 +623,11 @@ func newCmdAndroidSecurityRkpIRemoteProvisioning_GetRegistration() *cobra.Comman
 
 			err = svcProxy.GetRegistration(ctx, flagIrpcName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IRemoteProvisioning.GetRegistration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -661,7 +659,7 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnSuccess() *cobra.Comman
 		Use:   "on-success",
 		Short: "Call OnSuccess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnSuccess() *cobra.Comman
 
 			err = svcProxy.OnSuccess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IStoreUpgradedKeyCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -704,7 +702,7 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnError() *cobra.Command 
 		Use:   "on-error",
 		Short: "Call OnError(error_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +730,11 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnError() *cobra.Command 
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.rkp.IStoreUpgradedKeyCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

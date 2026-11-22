@@ -5,9 +5,7 @@
 package android_hardware_audio_sounddose
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -39,7 +37,7 @@ func newCmdAndroidHardwareAudioSounddoseISoundDoseFactory_GetSoundDose() *cobra.
 		Use:   "get-sound-dose",
 		Short: "Call GetSoundDose(module string) -> ISoundDose",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareAudioSounddoseISoundDoseFactory_GetSoundDose() *cobra.
 
 			result, err := svcProxy.GetSoundDose(ctx, flagModule)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.sounddose.ISoundDoseFactory.GetSoundDose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

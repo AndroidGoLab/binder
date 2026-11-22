@@ -5,10 +5,8 @@
 package android_window
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -68,7 +66,7 @@ func newCmdAndroidWindowIBackAnimationFinishedCallback_OnAnimationFinished() *co
 		Use:   "on-animation-finished",
 		Short: "Call OnAnimationFinished(triggerBack bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -96,11 +94,11 @@ func newCmdAndroidWindowIBackAnimationFinishedCallback_OnAnimationFinished() *co
 
 			err = svcProxy.OnAnimationFinished(ctx, flagTriggerBack)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IBackAnimationFinishedCallback.OnAnimationFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -130,7 +128,7 @@ func newCmdAndroidWindowIBackAnimationRunner_OnAnimationCancelled() *cobra.Comma
 		Use:   "on-animation-cancelled",
 		Short: "Call OnAnimationCancelled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -153,11 +151,11 @@ func newCmdAndroidWindowIBackAnimationRunner_OnAnimationCancelled() *cobra.Comma
 
 			err = svcProxy.OnAnimationCancelled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IBackAnimationRunner.OnAnimationCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -173,7 +171,7 @@ func newCmdAndroidWindowIBackAnimationRunner_OnAnimationStart() *cobra.Command {
 		Use:   "on-animation-start",
 		Short: "Call OnAnimationStart(apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, nonApps []RemoteAnimationTarget, finishedCallback IBackAnimationFinishedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdAndroidWindowIBackAnimationRunner_OnAnimationStart() *cobra.Command {
 
 			err = svcProxy.OnAnimationStart(ctx, flagApps, flagWallpapers, flagNonApps, flagFinishedCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IBackAnimationRunner.OnAnimationStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaAppeared() *cobra.Com
 		Use:   "on-display-area-appeared",
 		Short: "Call OnDisplayAreaAppeared(displayAreaInfo DisplayAreaInfo, leash SurfaceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -307,11 +305,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaAppeared() *cobra.Com
 
 			err = svcProxy.OnDisplayAreaAppeared(ctx, flagDisplayAreaInfo, flagLeash)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizer.OnDisplayAreaAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaVanished() *cobra.Com
 		Use:   "on-display-area-vanished",
 		Short: "Call OnDisplayAreaVanished(displayAreaInfo DisplayAreaInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -352,11 +350,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaVanished() *cobra.Com
 
 			err = svcProxy.OnDisplayAreaVanished(ctx, flagDisplayAreaInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizer.OnDisplayAreaVanished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -372,7 +370,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaInfoChanged() *cobra.
 		Use:   "on-display-area-info-changed",
 		Short: "Call OnDisplayAreaInfoChanged(displayAreaInfo DisplayAreaInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -397,11 +395,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaInfoChanged() *cobra.
 
 			err = svcProxy.OnDisplayAreaInfoChanged(ctx, flagDisplayAreaInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizer.OnDisplayAreaInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -431,7 +429,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_RegisterOrganizer() *cob
 		Use:   "register-organizer",
 		Short: "Call RegisterOrganizer(organizer IDisplayAreaOrganizer, displayAreaFeature int32) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -469,11 +467,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_RegisterOrganizer() *cob
 
 			result, err := svcProxy.RegisterOrganizer(ctx, flagOrganizer, flagDisplayAreaFeature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizerController.RegisterOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -493,7 +491,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_UnregisterOrganizer() *c
 		Use:   "unregister-organizer",
 		Short: "Call UnregisterOrganizer(organizer IDisplayAreaOrganizer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -526,11 +524,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_UnregisterOrganizer() *c
 
 			err = svcProxy.UnregisterOrganizer(ctx, flagOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizerController.UnregisterOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -548,7 +546,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_CreateTaskDisplayArea() 
 		Use:   "create-task-display-area",
 		Short: "Call CreateTaskDisplayArea(organizer IDisplayAreaOrganizer, displayId int32, parentFeatureId int32, name string) -> DisplayAreaAppearedInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -596,11 +594,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_CreateTaskDisplayArea() 
 
 			result, err := svcProxy.CreateTaskDisplayArea(ctx, flagOrganizer, flagDisplayId, flagParentFeatureId, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizerController.CreateTaskDisplayArea: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -624,7 +622,7 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_DeleteTaskDisplayArea() 
 		Use:   "delete-task-display-area",
 		Short: "Call DeleteTaskDisplayArea(taskDisplayArea WindowContainerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -649,11 +647,11 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController_DeleteTaskDisplayArea() 
 
 			err = svcProxy.DeleteTaskDisplayArea(ctx, flagTaskDisplayArea)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDisplayAreaOrganizerController.DeleteTaskDisplayArea: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -680,7 +678,7 @@ func newCmdAndroidWindowIDumpCallback_OnDump() *cobra.Command {
 		Use:   "on-dump",
 		Short: "Call OnDump(outFd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -708,11 +706,11 @@ func newCmdAndroidWindowIDumpCallback_OnDump() *cobra.Command {
 
 			err = svcProxy.OnDump(ctx, flagOutFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IDumpCallback.OnDump: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -742,7 +740,7 @@ func newCmdAndroidWindowIGlobalDragListener_OnCrossWindowDrop() *cobra.Command {
 		Use:   "on-cross-window-drop",
 		Short: "Call OnCrossWindowDrop(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -767,11 +765,11 @@ func newCmdAndroidWindowIGlobalDragListener_OnCrossWindowDrop() *cobra.Command {
 
 			err = svcProxy.OnCrossWindowDrop(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IGlobalDragListener.OnCrossWindowDrop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -787,7 +785,7 @@ func newCmdAndroidWindowIGlobalDragListener_OnUnhandledDrop() *cobra.Command {
 		Use:   "on-unhandled-drop",
 		Short: "Call OnUnhandledDrop(event DragEvent, callback IUnhandledDragCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -822,11 +820,11 @@ func newCmdAndroidWindowIGlobalDragListener_OnUnhandledDrop() *cobra.Command {
 
 			err = svcProxy.OnUnhandledDrop(ctx, flagEvent, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IGlobalDragListener.OnUnhandledDrop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -858,7 +856,7 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackStarted() *cobra.Command {
 		Use:   "on-back-started",
 		Short: "Call OnBackStarted(backMotionEvent BackMotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -883,11 +881,11 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackStarted() *cobra.Command {
 
 			err = svcProxy.OnBackStarted(ctx, flagBackMotionEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IOnBackInvokedCallback.OnBackStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -903,7 +901,7 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackProgressed() *cobra.Command
 		Use:   "on-back-progressed",
 		Short: "Call OnBackProgressed(backMotionEvent BackMotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -928,11 +926,11 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackProgressed() *cobra.Command
 
 			err = svcProxy.OnBackProgressed(ctx, flagBackMotionEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IOnBackInvokedCallback.OnBackProgressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -948,7 +946,7 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackCancelled() *cobra.Command 
 		Use:   "on-back-cancelled",
 		Short: "Call OnBackCancelled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -971,11 +969,11 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackCancelled() *cobra.Command 
 
 			err = svcProxy.OnBackCancelled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IOnBackInvokedCallback.OnBackCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -991,7 +989,7 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackInvoked() *cobra.Command {
 		Use:   "on-back-invoked",
 		Short: "Call OnBackInvoked()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1014,11 +1012,11 @@ func newCmdAndroidWindowIOnBackInvokedCallback_OnBackInvoked() *cobra.Command {
 
 			err = svcProxy.OnBackInvoked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IOnBackInvokedCallback.OnBackInvoked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1047,7 +1045,7 @@ func newCmdAndroidWindowIRemoteTransition_StartAnimation() *cobra.Command {
 		Use:   "start-animation",
 		Short: "Call StartAnimation(token binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, finishCallback IRemoteTransitionFinishedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1093,11 +1091,11 @@ func newCmdAndroidWindowIRemoteTransition_StartAnimation() *cobra.Command {
 
 			err = svcProxy.StartAnimation(ctx, flagToken, flagInfo, flagT, flagFinishCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IRemoteTransition.StartAnimation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1117,7 +1115,7 @@ func newCmdAndroidWindowIRemoteTransition_MergeAnimation() *cobra.Command {
 		Use:   "merge-animation",
 		Short: "Call MergeAnimation(transition binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, mergeTarget binder.IBinder, finishCallback IRemoteTransitionFinishedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1172,11 +1170,11 @@ func newCmdAndroidWindowIRemoteTransition_MergeAnimation() *cobra.Command {
 
 			err = svcProxy.MergeAnimation(ctx, flagTransition, flagInfo, flagT, flagMergeTarget, flagFinishCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IRemoteTransition.MergeAnimation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1198,7 +1196,7 @@ func newCmdAndroidWindowIRemoteTransition_OnTransitionConsumed() *cobra.Command 
 		Use:   "on-transition-consumed",
 		Short: "Call OnTransitionConsumed(transition binder.IBinder, aborted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1235,11 +1233,11 @@ func newCmdAndroidWindowIRemoteTransition_OnTransitionConsumed() *cobra.Command 
 
 			err = svcProxy.OnTransitionConsumed(ctx, flagTransition, flagAborted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IRemoteTransition.OnTransitionConsumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1270,7 +1268,7 @@ func newCmdAndroidWindowIRemoteTransitionFinishedCallback_OnTransitionFinished()
 		Use:   "on-transition-finished",
 		Short: "Call OnTransitionFinished(wct WindowContainerTransaction, sct SurfaceControlTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1297,11 +1295,11 @@ func newCmdAndroidWindowIRemoteTransitionFinishedCallback_OnTransitionFinished()
 
 			err = svcProxy.OnTransitionFinished(ctx, flagWct, flagSct)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IRemoteTransitionFinishedCallback.OnTransitionFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1328,7 +1326,7 @@ func newCmdAndroidWindowIScreenRecordingCallback_OnScreenRecordingStateChanged()
 		Use:   "on-screen-recording-state-changed",
 		Short: "Call OnScreenRecordingStateChanged(visibleInScreenRecording bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1356,11 +1354,11 @@ func newCmdAndroidWindowIScreenRecordingCallback_OnScreenRecordingStateChanged()
 
 			err = svcProxy.OnScreenRecordingStateChanged(ctx, flagVisibleInScreenRecording)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IScreenRecordingCallback.OnScreenRecordingStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1390,7 +1388,7 @@ func newCmdAndroidWindowISurfaceSyncGroup_OnAddedToSyncGroup() *cobra.Command {
 		Use:   "on-added-to-sync-group",
 		Short: "Call OnAddedToSyncGroup(parentSyncGroupToken binder.IBinder, parentSyncGroupMerge bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1427,11 +1425,11 @@ func newCmdAndroidWindowISurfaceSyncGroup_OnAddedToSyncGroup() *cobra.Command {
 
 			result, err := svcProxy.OnAddedToSyncGroup(ctx, flagParentSyncGroupToken, flagParentSyncGroupMerge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ISurfaceSyncGroup.OnAddedToSyncGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1451,7 +1449,7 @@ func newCmdAndroidWindowISurfaceSyncGroup_AddToSync() *cobra.Command {
 		Use:   "add-to-sync",
 		Short: "Call AddToSync(surfaceSyncGroup ISurfaceSyncGroup, parentSyncGroupMerge bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1489,11 +1487,11 @@ func newCmdAndroidWindowISurfaceSyncGroup_AddToSync() *cobra.Command {
 
 			result, err := svcProxy.AddToSync(ctx, flagSurfaceSyncGroup, flagParentSyncGroupMerge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ISurfaceSyncGroup.AddToSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1524,7 +1522,7 @@ func newCmdAndroidWindowISurfaceSyncGroupCompletedListener_OnSurfaceSyncGroupCom
 		Use:   "on-surface-sync-group-complete",
 		Short: "Call OnSurfaceSyncGroupComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1547,11 +1545,11 @@ func newCmdAndroidWindowISurfaceSyncGroupCompletedListener_OnSurfaceSyncGroupCom
 
 			err = svcProxy.OnSurfaceSyncGroupComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ISurfaceSyncGroupCompletedListener.OnSurfaceSyncGroupComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1578,7 +1576,7 @@ func newCmdAndroidWindowITaskFpsCallback_OnFpsReported() *cobra.Command {
 		Use:   "on-fps-reported",
 		Short: "Call OnFpsReported(fps float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1606,11 +1604,11 @@ func newCmdAndroidWindowITaskFpsCallback_OnFpsReported() *cobra.Command {
 
 			err = svcProxy.OnFpsReported(ctx, flagFps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFpsCallback.OnFpsReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1639,7 +1637,7 @@ func newCmdAndroidWindowITaskFragmentOrganizer_OnTransactionReady() *cobra.Comma
 		Use:   "on-transaction-ready",
 		Short: "Call OnTransactionReady(transaction TaskFragmentTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1664,11 +1662,11 @@ func newCmdAndroidWindowITaskFragmentOrganizer_OnTransactionReady() *cobra.Comma
 
 			err = svcProxy.OnTransactionReady(ctx, flagTransaction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizer.OnTransactionReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1701,7 +1699,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_RegisterOrganizer() *co
 		Use:   "register-organizer",
 		Short: "Call RegisterOrganizer(organizer ITaskFragmentOrganizer, isSystemOrganizer bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1739,11 +1737,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_RegisterOrganizer() *co
 
 			err = svcProxy.RegisterOrganizer(ctx, flagOrganizer, flagIsSystemOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.RegisterOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1763,7 +1761,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterOrganizer() *
 		Use:   "unregister-organizer",
 		Short: "Call UnregisterOrganizer(organizer ITaskFragmentOrganizer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1796,11 +1794,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterOrganizer() *
 
 			err = svcProxy.UnregisterOrganizer(ctx, flagOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.UnregisterOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1818,7 +1816,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_RegisterRemoteAnimation
 		Use:   "register-remote-animations",
 		Short: "Call RegisterRemoteAnimations(organizer ITaskFragmentOrganizer, definition RemoteAnimationDefinition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1853,11 +1851,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_RegisterRemoteAnimation
 
 			err = svcProxy.RegisterRemoteAnimations(ctx, flagOrganizer, flagDefinition)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.RegisterRemoteAnimations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1875,7 +1873,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterRemoteAnimati
 		Use:   "unregister-remote-animations",
 		Short: "Call UnregisterRemoteAnimations(organizer ITaskFragmentOrganizer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1908,11 +1906,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterRemoteAnimati
 
 			err = svcProxy.UnregisterRemoteAnimations(ctx, flagOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.UnregisterRemoteAnimations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1930,7 +1928,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_IsActivityEmbedded() *c
 		Use:   "is-activity-embedded",
 		Short: "Call IsActivityEmbedded(activityToken binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1962,11 +1960,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_IsActivityEmbedded() *c
 
 			result, err := svcProxy.IsActivityEmbedded(ctx, flagActivityToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.IsActivityEmbedded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1984,7 +1982,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_OnTransactionHandled() 
 		Use:   "on-transaction-handled",
 		Short: "Call OnTransactionHandled(transactionToken binder.IBinder, wct WindowContainerTransaction, transitionType int32, shouldApplyIndependently bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2028,11 +2026,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_OnTransactionHandled() 
 
 			err = svcProxy.OnTransactionHandled(ctx, flagTransactionToken, flagWct, flagTransitionType, flagShouldApplyIndependently)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.OnTransactionHandled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2054,7 +2052,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_ApplyTransaction() *cob
 		Use:   "apply-transaction",
 		Short: "Call ApplyTransaction(wct WindowContainerTransaction, transitionType int32, shouldApplyIndependently bool, remoteTransition RemoteTransition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2091,11 +2089,11 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_ApplyTransaction() *cob
 
 			err = svcProxy.ApplyTransaction(ctx, flagWct, flagTransitionType, flagShouldApplyIndependently, flagRemoteTransition)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskFragmentOrganizerController.ApplyTransaction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2134,7 +2132,7 @@ func newCmdAndroidWindowITaskOrganizer_AddStartingWindow() *cobra.Command {
 		Use:   "add-starting-window",
 		Short: "Call AddStartingWindow(info StartingWindowInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2159,11 +2157,11 @@ func newCmdAndroidWindowITaskOrganizer_AddStartingWindow() *cobra.Command {
 
 			err = svcProxy.AddStartingWindow(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.AddStartingWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2179,7 +2177,7 @@ func newCmdAndroidWindowITaskOrganizer_RemoveStartingWindow() *cobra.Command {
 		Use:   "remove-starting-window",
 		Short: "Call RemoveStartingWindow(removalInfo StartingWindowRemovalInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2204,11 +2202,11 @@ func newCmdAndroidWindowITaskOrganizer_RemoveStartingWindow() *cobra.Command {
 
 			err = svcProxy.RemoveStartingWindow(ctx, flagRemovalInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.RemoveStartingWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2224,7 +2222,7 @@ func newCmdAndroidWindowITaskOrganizer_CopySplashScreenView() *cobra.Command {
 		Use:   "copy-splash-screen-view",
 		Short: "Call CopySplashScreenView(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2252,11 +2250,11 @@ func newCmdAndroidWindowITaskOrganizer_CopySplashScreenView() *cobra.Command {
 
 			err = svcProxy.CopySplashScreenView(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.CopySplashScreenView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2274,7 +2272,7 @@ func newCmdAndroidWindowITaskOrganizer_OnAppSplashScreenViewRemoved() *cobra.Com
 		Use:   "on-app-splash-screen-view-removed",
 		Short: "Call OnAppSplashScreenViewRemoved(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2302,11 +2300,11 @@ func newCmdAndroidWindowITaskOrganizer_OnAppSplashScreenViewRemoved() *cobra.Com
 
 			err = svcProxy.OnAppSplashScreenViewRemoved(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnAppSplashScreenViewRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2324,7 +2322,7 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskAppeared() *cobra.Command {
 		Use:   "on-task-appeared",
 		Short: "Call OnTaskAppeared(taskInfo ActivityManagerRunningTaskInfo, leash SurfaceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2351,11 +2349,11 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskAppeared() *cobra.Command {
 
 			err = svcProxy.OnTaskAppeared(ctx, flagTaskInfo, flagLeash)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnTaskAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2371,7 +2369,7 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskVanished() *cobra.Command {
 		Use:   "on-task-vanished",
 		Short: "Call OnTaskVanished(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2396,11 +2394,11 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskVanished() *cobra.Command {
 
 			err = svcProxy.OnTaskVanished(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnTaskVanished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2416,7 +2414,7 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskInfoChanged() *cobra.Command {
 		Use:   "on-task-info-changed",
 		Short: "Call OnTaskInfoChanged(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2441,11 +2439,11 @@ func newCmdAndroidWindowITaskOrganizer_OnTaskInfoChanged() *cobra.Command {
 
 			err = svcProxy.OnTaskInfoChanged(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnTaskInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2461,7 +2459,7 @@ func newCmdAndroidWindowITaskOrganizer_OnBackPressedOnTaskRoot() *cobra.Command 
 		Use:   "on-back-pressed-on-task-root",
 		Short: "Call OnBackPressedOnTaskRoot(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2486,11 +2484,11 @@ func newCmdAndroidWindowITaskOrganizer_OnBackPressedOnTaskRoot() *cobra.Command 
 
 			err = svcProxy.OnBackPressedOnTaskRoot(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnBackPressedOnTaskRoot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2506,7 +2504,7 @@ func newCmdAndroidWindowITaskOrganizer_OnImeDrawnOnTask() *cobra.Command {
 		Use:   "on-ime-drawn-on-task",
 		Short: "Call OnImeDrawnOnTask(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2534,11 +2532,11 @@ func newCmdAndroidWindowITaskOrganizer_OnImeDrawnOnTask() *cobra.Command {
 
 			err = svcProxy.OnImeDrawnOnTask(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizer.OnImeDrawnOnTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2576,7 +2574,7 @@ func newCmdAndroidWindowITaskOrganizerController_RegisterTaskOrganizer() *cobra.
 		Use:   "register-task-organizer",
 		Short: "Call RegisterTaskOrganizer(organizer ITaskOrganizer) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2609,11 +2607,11 @@ func newCmdAndroidWindowITaskOrganizerController_RegisterTaskOrganizer() *cobra.
 
 			result, err := svcProxy.RegisterTaskOrganizer(ctx, flagOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.RegisterTaskOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2631,7 +2629,7 @@ func newCmdAndroidWindowITaskOrganizerController_UnregisterTaskOrganizer() *cobr
 		Use:   "unregister-task-organizer",
 		Short: "Call UnregisterTaskOrganizer(organizer ITaskOrganizer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2664,11 +2662,11 @@ func newCmdAndroidWindowITaskOrganizerController_UnregisterTaskOrganizer() *cobr
 
 			err = svcProxy.UnregisterTaskOrganizer(ctx, flagOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.UnregisterTaskOrganizer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2686,7 +2684,7 @@ func newCmdAndroidWindowITaskOrganizerController_CreateRootTask() *cobra.Command
 		Use:   "create-root-task",
 		Short: "Call CreateRootTask(displayId int32, windowingMode int32, launchCookie binder.IBinder, removeWithTaskOrganizer bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2733,11 +2731,11 @@ func newCmdAndroidWindowITaskOrganizerController_CreateRootTask() *cobra.Command
 
 			err = svcProxy.CreateRootTask(ctx, flagDisplayId, flagWindowingMode, flagLaunchCookie, flagRemoveWithTaskOrganizer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.CreateRootTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2761,7 +2759,7 @@ func newCmdAndroidWindowITaskOrganizerController_DeleteRootTask() *cobra.Command
 		Use:   "delete-root-task",
 		Short: "Call DeleteRootTask(task WindowContainerToken) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2786,11 +2784,11 @@ func newCmdAndroidWindowITaskOrganizerController_DeleteRootTask() *cobra.Command
 
 			result, err := svcProxy.DeleteRootTask(ctx, flagTask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.DeleteRootTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2806,7 +2804,7 @@ func newCmdAndroidWindowITaskOrganizerController_GetChildTasks() *cobra.Command 
 		Use:   "get-child-tasks",
 		Short: "Call GetChildTasks(parent WindowContainerToken, activityTypes []int32) -> []ActivityManagerRunningTaskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2846,11 +2844,11 @@ func newCmdAndroidWindowITaskOrganizerController_GetChildTasks() *cobra.Command 
 
 			result, err := svcProxy.GetChildTasks(ctx, flagParent, flagActivityTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.GetChildTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2868,7 +2866,7 @@ func newCmdAndroidWindowITaskOrganizerController_GetRootTasks() *cobra.Command {
 		Use:   "get-root-tasks",
 		Short: "Call GetRootTasks(displayId int32, activityTypes []int32) -> []ActivityManagerRunningTaskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2911,11 +2909,11 @@ func newCmdAndroidWindowITaskOrganizerController_GetRootTasks() *cobra.Command {
 
 			result, err := svcProxy.GetRootTasks(ctx, flagDisplayId, flagActivityTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.GetRootTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2935,7 +2933,7 @@ func newCmdAndroidWindowITaskOrganizerController_GetImeTarget() *cobra.Command {
 		Use:   "get-ime-target",
 		Short: "Call GetImeTarget(display int32) -> WindowContainerToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2963,11 +2961,11 @@ func newCmdAndroidWindowITaskOrganizerController_GetImeTarget() *cobra.Command {
 
 			result, err := svcProxy.GetImeTarget(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.GetImeTarget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2985,7 +2983,7 @@ func newCmdAndroidWindowITaskOrganizerController_SetInterceptBackPressedOnTaskRo
 		Use:   "set-intercept-back-pressed-on-task-root",
 		Short: "Call SetInterceptBackPressedOnTaskRoot(task WindowContainerToken, interceptBackPressed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3015,11 +3013,11 @@ func newCmdAndroidWindowITaskOrganizerController_SetInterceptBackPressedOnTaskRo
 
 			err = svcProxy.SetInterceptBackPressedOnTaskRoot(ctx, flagTask, flagInterceptBackPressed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.SetInterceptBackPressedOnTaskRoot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3037,7 +3035,7 @@ func newCmdAndroidWindowITaskOrganizerController_RestartTaskTopActivityProcessIf
 		Use:   "restart-task-top-activity-process-if-visible",
 		Short: "Call RestartTaskTopActivityProcessIfVisible(task WindowContainerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3062,11 +3060,11 @@ func newCmdAndroidWindowITaskOrganizerController_RestartTaskTopActivityProcessIf
 
 			err = svcProxy.RestartTaskTopActivityProcessIfVisible(ctx, flagTask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.RestartTaskTopActivityProcessIfVisible: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3082,7 +3080,7 @@ func newCmdAndroidWindowITaskOrganizerController_UpdateCameraCompatControlState(
 		Use:   "update-camera-compat-control-state",
 		Short: "Call UpdateCameraCompatControlState(task WindowContainerToken, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3112,11 +3110,11 @@ func newCmdAndroidWindowITaskOrganizerController_UpdateCameraCompatControlState(
 
 			err = svcProxy.UpdateCameraCompatControlState(ctx, flagTask, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITaskOrganizerController.UpdateCameraCompatControlState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3145,7 +3143,7 @@ func newCmdAndroidWindowITransactionReadyCallback_OnTransactionReady() *cobra.Co
 		Use:   "on-transaction-ready",
 		Short: "Call OnTransactionReady(t *SurfaceControlTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3171,11 +3169,11 @@ func newCmdAndroidWindowITransactionReadyCallback_OnTransactionReady() *cobra.Co
 
 			err = svcProxy.OnTransactionReady(ctx, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITransactionReadyCallback.OnTransactionReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3202,7 +3200,7 @@ func newCmdAndroidWindowITransitionMetricsReporter_ReportAnimationStart() *cobra
 		Use:   "report-animation-start",
 		Short: "Call ReportAnimationStart(transitionToken binder.IBinder, startTime int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3239,11 +3237,11 @@ func newCmdAndroidWindowITransitionMetricsReporter_ReportAnimationStart() *cobra
 
 			err = svcProxy.ReportAnimationStart(ctx, flagTransitionToken, flagStartTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITransitionMetricsReporter.ReportAnimationStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3275,7 +3273,7 @@ func newCmdAndroidWindowITransitionPlayer_OnTransitionReady() *cobra.Command {
 		Use:   "on-transition-ready",
 		Short: "Call OnTransitionReady(transitionToken binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, finishT SurfaceControlTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3313,11 +3311,11 @@ func newCmdAndroidWindowITransitionPlayer_OnTransitionReady() *cobra.Command {
 
 			err = svcProxy.OnTransitionReady(ctx, flagTransitionToken, flagInfo, flagT, flagFinishT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITransitionPlayer.OnTransitionReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3335,7 +3333,7 @@ func newCmdAndroidWindowITransitionPlayer_RequestStartTransition() *cobra.Comman
 		Use:   "request-start-transition",
 		Short: "Call RequestStartTransition(transitionToken binder.IBinder, request TransitionRequestInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3369,11 +3367,11 @@ func newCmdAndroidWindowITransitionPlayer_RequestStartTransition() *cobra.Comman
 
 			err = svcProxy.RequestStartTransition(ctx, flagTransitionToken, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITransitionPlayer.RequestStartTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3402,7 +3400,7 @@ func newCmdAndroidWindowITrustedPresentationListener_OnTrustedPresentationChange
 		Use:   "on-trusted-presentation-changed",
 		Short: "Call OnTrustedPresentationChanged(enteredTrustedStateIds []int32, exitedTrustedStateIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3455,11 +3453,11 @@ func newCmdAndroidWindowITrustedPresentationListener_OnTrustedPresentationChange
 
 			err = svcProxy.OnTrustedPresentationChanged(ctx, flagEnteredTrustedStateIds, flagExitedTrustedStateIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.ITrustedPresentationListener.OnTrustedPresentationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3490,7 +3488,7 @@ func newCmdAndroidWindowIUnhandledDragCallback_NotifyUnhandledDropComplete() *co
 		Use:   "notify-unhandled-drop-complete",
 		Short: "Call NotifyUnhandledDropComplete(handled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3518,11 +3516,11 @@ func newCmdAndroidWindowIUnhandledDragCallback_NotifyUnhandledDropComplete() *co
 
 			err = svcProxy.NotifyUnhandledDropComplete(ctx, flagHandled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IUnhandledDragCallback.NotifyUnhandledDropComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3551,7 +3549,7 @@ func newCmdAndroidWindowIWindowContainerTransactionCallback_OnTransactionReady()
 		Use:   "on-transaction-ready",
 		Short: "Call OnTransactionReady(id int32, t SurfaceControlTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3581,11 +3579,11 @@ func newCmdAndroidWindowIWindowContainerTransactionCallback_OnTransactionReady()
 
 			err = svcProxy.OnTransactionReady(ctx, flagId, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowContainerTransactionCallback.OnTransactionReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3625,7 +3623,7 @@ func newCmdAndroidWindowIWindowOrganizerController_ApplyTransaction() *cobra.Com
 		Use:   "apply-transaction",
 		Short: "Call ApplyTransaction(t WindowContainerTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3650,11 +3648,11 @@ func newCmdAndroidWindowIWindowOrganizerController_ApplyTransaction() *cobra.Com
 
 			err = svcProxy.ApplyTransaction(ctx, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.ApplyTransaction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3670,7 +3668,7 @@ func newCmdAndroidWindowIWindowOrganizerController_ApplySyncTransaction() *cobra
 		Use:   "apply-sync-transaction",
 		Short: "Call ApplySyncTransaction(t WindowContainerTransaction, callback IWindowContainerTransactionCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3705,11 +3703,11 @@ func newCmdAndroidWindowIWindowOrganizerController_ApplySyncTransaction() *cobra
 
 			result, err := svcProxy.ApplySyncTransaction(ctx, flagT, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.ApplySyncTransaction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3727,7 +3725,7 @@ func newCmdAndroidWindowIWindowOrganizerController_StartNewTransition() *cobra.C
 		Use:   "start-new-transition",
 		Short: "Call StartNewTransition(type_ int32, t *WindowContainerTransaction) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3758,11 +3756,11 @@ func newCmdAndroidWindowIWindowOrganizerController_StartNewTransition() *cobra.C
 
 			result, err := svcProxy.StartNewTransition(ctx, flagType_, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.StartNewTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3780,7 +3778,7 @@ func newCmdAndroidWindowIWindowOrganizerController_StartTransition() *cobra.Comm
 		Use:   "start-transition",
 		Short: "Call StartTransition(transitionToken binder.IBinder, t *WindowContainerTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3815,11 +3813,11 @@ func newCmdAndroidWindowIWindowOrganizerController_StartTransition() *cobra.Comm
 
 			err = svcProxy.StartTransition(ctx, flagTransitionToken, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.StartTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3837,7 +3835,7 @@ func newCmdAndroidWindowIWindowOrganizerController_StartLegacyTransition() *cobr
 		Use:   "start-legacy-transition",
 		Short: "Call StartLegacyTransition(type_ int32, adapter RemoteAnimationAdapter, syncCallback IWindowContainerTransactionCallback, t WindowContainerTransaction) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3879,11 +3877,11 @@ func newCmdAndroidWindowIWindowOrganizerController_StartLegacyTransition() *cobr
 
 			result, err := svcProxy.StartLegacyTransition(ctx, flagType_, flagAdapter, flagSyncCallback, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.StartLegacyTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3903,7 +3901,7 @@ func newCmdAndroidWindowIWindowOrganizerController_FinishTransition() *cobra.Com
 		Use:   "finish-transition",
 		Short: "Call FinishTransition(transitionToken binder.IBinder, t *WindowContainerTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3938,11 +3936,11 @@ func newCmdAndroidWindowIWindowOrganizerController_FinishTransition() *cobra.Com
 
 			err = svcProxy.FinishTransition(ctx, flagTransitionToken, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.FinishTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3960,7 +3958,7 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTaskOrganizerController() 
 		Use:   "get-task-organizer-controller",
 		Short: "Call GetTaskOrganizerController() -> ITaskOrganizerController",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3983,11 +3981,11 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTaskOrganizerController() 
 
 			result, err := svcProxy.GetTaskOrganizerController(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.GetTaskOrganizerController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4003,7 +4001,7 @@ func newCmdAndroidWindowIWindowOrganizerController_GetDisplayAreaOrganizerContro
 		Use:   "get-display-area-organizer-controller",
 		Short: "Call GetDisplayAreaOrganizerController() -> IDisplayAreaOrganizerController",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4026,11 +4024,11 @@ func newCmdAndroidWindowIWindowOrganizerController_GetDisplayAreaOrganizerContro
 
 			result, err := svcProxy.GetDisplayAreaOrganizerController(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.GetDisplayAreaOrganizerController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4046,7 +4044,7 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTaskFragmentOrganizerContr
 		Use:   "get-task-fragment-organizer-controller",
 		Short: "Call GetTaskFragmentOrganizerController() -> ITaskFragmentOrganizerController",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4069,11 +4067,11 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTaskFragmentOrganizerContr
 
 			result, err := svcProxy.GetTaskFragmentOrganizerController(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.GetTaskFragmentOrganizerController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4089,7 +4087,7 @@ func newCmdAndroidWindowIWindowOrganizerController_RegisterTransitionPlayer() *c
 		Use:   "register-transition-player",
 		Short: "Call RegisterTransitionPlayer(player ITransitionPlayer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4122,11 +4120,11 @@ func newCmdAndroidWindowIWindowOrganizerController_RegisterTransitionPlayer() *c
 
 			err = svcProxy.RegisterTransitionPlayer(ctx, flagPlayer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.RegisterTransitionPlayer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4144,7 +4142,7 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTransitionMetricsReporter(
 		Use:   "get-transition-metrics-reporter",
 		Short: "Call GetTransitionMetricsReporter() -> ITransitionMetricsReporter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4167,11 +4165,11 @@ func newCmdAndroidWindowIWindowOrganizerController_GetTransitionMetricsReporter(
 
 			result, err := svcProxy.GetTransitionMetricsReporter(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.GetTransitionMetricsReporter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4187,7 +4185,7 @@ func newCmdAndroidWindowIWindowOrganizerController_GetApplyToken() *cobra.Comman
 		Use:   "get-apply-token",
 		Short: "Call GetApplyToken() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4210,11 +4208,11 @@ func newCmdAndroidWindowIWindowOrganizerController_GetApplyToken() *cobra.Comman
 
 			result, err := svcProxy.GetApplyToken(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowOrganizerController.GetApplyToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4241,7 +4239,7 @@ func newCmdAndroidWindowIWindowlessStartingSurfaceCallback_OnSurfaceAdded() *cob
 		Use:   "on-surface-added",
 		Short: "Call OnSurfaceAdded(addedSurface SurfaceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4266,11 +4264,11 @@ func newCmdAndroidWindowIWindowlessStartingSurfaceCallback_OnSurfaceAdded() *cob
 
 			err = svcProxy.OnSurfaceAdded(ctx, flagAddedSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.window.IWindowlessStartingSurfaceCallback.OnSurfaceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

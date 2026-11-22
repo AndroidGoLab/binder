@@ -5,10 +5,8 @@
 package android_hardware_input_processor
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_Classify() *cobra.Comman
 		Use:   "classify",
 		Short: "Call Classify(event MotionEvent) -> Classification",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -107,11 +105,11 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_Classify() *cobra.Comman
 
 			result, err := svcProxy.Classify(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.processor.IInputProcessor.Classify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -169,11 +167,11 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_Reset() *cobra.Command {
 
 			err = svcProxy.Reset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.processor.IInputProcessor.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -189,7 +187,7 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_ResetDevice() *cobra.Com
 		Use:   "reset-device",
 		Short: "Call ResetDevice(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor_ResetDevice() *cobra.Com
 
 			err = svcProxy.ResetDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.processor.IInputProcessor.ResetDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

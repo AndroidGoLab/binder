@@ -5,11 +5,9 @@
 package android_hardware_identity
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -61,7 +59,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_DeleteCredential() *cobra.
 		Use:   "delete-credential",
 		Short: "Call DeleteCredential() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_DeleteCredential() *cobra.
 
 			result, err := svcProxy.DeleteCredential(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.DeleteCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_CreateEphemeralKeyPair() *
 		Use:   "create-ephemeral-key-pair",
 		Short: "Call CreateEphemeralKeyPair() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_CreateEphemeralKeyPair() *
 
 			result, err := svcProxy.CreateEphemeralKeyPair(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.CreateEphemeralKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -147,7 +145,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetReaderEphemeralPublicKe
 		Use:   "set-reader-ephemeral-public-key",
 		Short: "Call SetReaderEphemeralPublicKey(publicKey []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetReaderEphemeralPublicKe
 
 			err = svcProxy.SetReaderEphemeralPublicKey(ctx, flagPublicKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.SetReaderEphemeralPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -201,7 +199,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_CreateAuthChallenge() *cob
 		Use:   "create-auth-challenge",
 		Short: "Call CreateAuthChallenge() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -224,11 +222,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_CreateAuthChallenge() *cob
 
 			result, err := svcProxy.CreateAuthChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.CreateAuthChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -244,7 +242,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_StartRetrieval() *cobra.Co
 		Use:   "start-retrieval",
 		Short: "Call StartRetrieval(accessControlProfiles []SecureAccessControlProfile, authToken HardwareAuthToken, itemsRequest []byte, signingKeyBlob []byte, sessionTranscript []byte, readerSignature []byte, requestCounts []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -344,11 +342,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_StartRetrieval() *cobra.Co
 
 			err = svcProxy.StartRetrieval(ctx, flagAccessControlProfiles, flagAuthToken, flagItemsRequest, flagSigningKeyBlob, flagSessionTranscript, flagReaderSignature, flagRequestCounts)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.StartRetrieval: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_StartRetrieveEntryValue() 
 		Use:   "start-retrieve-entry-value",
 		Short: "Call StartRetrieveEntryValue(nameSpace string, name string, entrySize int32, accessControlProfileIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -435,11 +433,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_StartRetrieveEntryValue() 
 
 			err = svcProxy.StartRetrieveEntryValue(ctx, flagNameSpace, flagName, flagEntrySize, flagAccessControlProfileIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.StartRetrieveEntryValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -463,7 +461,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_RetrieveEntryValue() *cobr
 		Use:   "retrieve-entry-value",
 		Short: "Call RetrieveEntryValue(encryptedContent []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -495,11 +493,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_RetrieveEntryValue() *cobr
 
 			result, err := svcProxy.RetrieveEntryValue(ctx, flagEncryptedContent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.RetrieveEntryValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -517,7 +515,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrieval() *cobra.C
 		Use:   "finish-retrieval",
 		Short: "Call FinishRetrieval(mac []byte, deviceNameSpaces []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -542,11 +540,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrieval() *cobra.C
 			var flagDeviceNameSpaces []byte
 			err = svcProxy.FinishRetrieval(ctx, flagMac, flagDeviceNameSpaces)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrieval: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -562,7 +560,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_GenerateSigningKeyPair() *
 		Use:   "generate-signing-key-pair",
 		Short: "Call GenerateSigningKeyPair(signingKeyBlob []byte) -> Certificate",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -586,11 +584,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_GenerateSigningKeyPair() *
 			var flagSigningKeyBlob []byte
 			result, err := svcProxy.GenerateSigningKeyPair(ctx, flagSigningKeyBlob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.GenerateSigningKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -606,7 +604,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetRequestedNamespaces() *
 		Use:   "set-requested-namespaces",
 		Short: "Call SetRequestedNamespaces(requestNamespaces []RequestNamespace)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -640,11 +638,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetRequestedNamespaces() *
 
 			err = svcProxy.SetRequestedNamespaces(ctx, flagRequestNamespaces)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.SetRequestedNamespaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -662,7 +660,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetVerificationToken() *co
 		Use:   "set-verification-token",
 		Short: "Call SetVerificationToken(verificationToken VerificationToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -698,11 +696,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_SetVerificationToken() *co
 
 			err = svcProxy.SetVerificationToken(ctx, flagVerificationToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.SetVerificationToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -722,7 +720,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_DeleteCredentialWithChalle
 		Use:   "delete-credential-with-challenge",
 		Short: "Call DeleteCredentialWithChallenge(challenge []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -754,11 +752,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_DeleteCredentialWithChalle
 
 			result, err := svcProxy.DeleteCredentialWithChallenge(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.DeleteCredentialWithChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -776,7 +774,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_ProveOwnership() *cobra.Co
 		Use:   "prove-ownership",
 		Short: "Call ProveOwnership(challenge []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -808,11 +806,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_ProveOwnership() *cobra.Co
 
 			result, err := svcProxy.ProveOwnership(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.ProveOwnership: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -830,7 +828,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_UpdateCredential() *cobra.
 		Use:   "update-credential",
 		Short: "Call UpdateCredential() -> IWritableIdentityCredential",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_UpdateCredential() *cobra.
 
 			result, err := svcProxy.UpdateCredential(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.UpdateCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -873,7 +871,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrievalWithSignatu
 		Use:   "finish-retrieval-with-signature",
 		Short: "Call FinishRetrievalWithSignature(mac []byte, deviceNameSpaces []byte, ecdsaSignature []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -899,11 +897,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrievalWithSignatu
 			var flagEcdsaSignature []byte
 			err = svcProxy.FinishRetrievalWithSignature(ctx, flagMac, flagDeviceNameSpaces, flagEcdsaSignature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrievalWithSignature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -934,7 +932,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetHardwareInformatio
 		Use:   "get-hardware-information",
 		Short: "Call GetHardwareInformation() -> HardwareInformation",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -957,11 +955,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetHardwareInformatio
 
 			result, err := svcProxy.GetHardwareInformation(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredentialStore.GetHardwareInformation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -977,7 +975,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_CreateCredential() *c
 		Use:   "create-credential",
 		Short: "Call CreateCredential(docType string, testCredential bool) -> IWritableIdentityCredential",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1010,11 +1008,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_CreateCredential() *c
 
 			result, err := svcProxy.CreateCredential(ctx, flagDocType, flagTestCredential)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredentialStore.CreateCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1034,7 +1032,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetCredential() *cobr
 		Use:   "get-credential",
 		Short: "Call GetCredential(cipherSuite CipherSuite, credentialData []byte) -> IIdentityCredential",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1072,11 +1070,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetCredential() *cobr
 
 			result, err := svcProxy.GetCredential(ctx, flagCipherSuite, flagCredentialData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredentialStore.GetCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1096,7 +1094,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_CreatePresentationSes
 		Use:   "create-presentation-session",
 		Short: "Call CreatePresentationSession(cipherSuite CipherSuite) -> IPresentationSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1125,11 +1123,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_CreatePresentationSes
 
 			result, err := svcProxy.CreatePresentationSession(ctx, flagCipherSuite)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredentialStore.CreatePresentationSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1147,7 +1145,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetRemotelyProvisione
 		Use:   "get-remotely-provisioned-component",
 		Short: "Call GetRemotelyProvisionedComponent() -> IRemotelyProvisionedComponent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1170,11 +1168,11 @@ func newCmdAndroidHardwareIdentityIIdentityCredentialStore_GetRemotelyProvisione
 
 			result, err := svcProxy.GetRemotelyProvisionedComponent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IIdentityCredentialStore.GetRemotelyProvisionedComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1205,7 +1203,7 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetEphemeralKeyPair() *co
 		Use:   "get-ephemeral-key-pair",
 		Short: "Call GetEphemeralKeyPair() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1228,11 +1226,11 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetEphemeralKeyPair() *co
 
 			result, err := svcProxy.GetEphemeralKeyPair(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IPresentationSession.GetEphemeralKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1248,7 +1246,7 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetAuthChallenge() *cobra
 		Use:   "get-auth-challenge",
 		Short: "Call GetAuthChallenge() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1271,11 +1269,11 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetAuthChallenge() *cobra
 
 			result, err := svcProxy.GetAuthChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IPresentationSession.GetAuthChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1291,7 +1289,7 @@ func newCmdAndroidHardwareIdentityIPresentationSession_SetReaderEphemeralPublicK
 		Use:   "set-reader-ephemeral-public-key",
 		Short: "Call SetReaderEphemeralPublicKey(publicKey []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1323,11 +1321,11 @@ func newCmdAndroidHardwareIdentityIPresentationSession_SetReaderEphemeralPublicK
 
 			err = svcProxy.SetReaderEphemeralPublicKey(ctx, flagPublicKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IPresentationSession.SetReaderEphemeralPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1345,7 +1343,7 @@ func newCmdAndroidHardwareIdentityIPresentationSession_SetSessionTranscript() *c
 		Use:   "set-session-transcript",
 		Short: "Call SetSessionTranscript(sessionTranscript []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1377,11 +1375,11 @@ func newCmdAndroidHardwareIdentityIPresentationSession_SetSessionTranscript() *c
 
 			err = svcProxy.SetSessionTranscript(ctx, flagSessionTranscript)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IPresentationSession.SetSessionTranscript: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1399,7 +1397,7 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetCredential() *cobra.Co
 		Use:   "get-credential",
 		Short: "Call GetCredential(credentialData []byte) -> IIdentityCredential",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1431,11 +1429,11 @@ func newCmdAndroidHardwareIdentityIPresentationSession_GetCredential() *cobra.Co
 
 			result, err := svcProxy.GetCredential(ctx, flagCredentialData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IPresentationSession.GetCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1471,7 +1469,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_GetAttestationCert
 		Use:   "get-attestation-certificate",
 		Short: "Call GetAttestationCertificate(attestationApplicationId []byte, attestationChallenge []byte) -> []Certificate",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1512,11 +1510,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_GetAttestationCert
 
 			result, err := svcProxy.GetAttestationCertificate(ctx, flagAttestationApplicationId, flagAttestationChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.GetAttestationCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1536,7 +1534,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_StartPersonalizati
 		Use:   "start-personalization",
 		Short: "Call StartPersonalization(accessControlProfileCount int32, entryCounts []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1579,11 +1577,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_StartPersonalizati
 
 			err = svcProxy.StartPersonalization(ctx, flagAccessControlProfileCount, flagEntryCounts)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.StartPersonalization: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1603,7 +1601,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_AddAccessControlPr
 		Use:   "add-access-control-profile",
 		Short: "Call AddAccessControlProfile(id int32, readerCertificate Certificate, userAuthenticationRequired bool, timeoutMillis int64, secureUserId int64) -> SecureAccessControlProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1655,11 +1653,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_AddAccessControlPr
 
 			result, err := svcProxy.AddAccessControlProfile(ctx, flagId, flagReaderCertificate, flagUserAuthenticationRequired, flagTimeoutMillis, flagSecureUserId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.AddAccessControlProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1684,7 +1682,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_BeginAddEntry() *c
 		Use:   "begin-add-entry",
 		Short: "Call BeginAddEntry(accessControlProfileIds []int32, nameSpace string, name string, entrySize int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1737,11 +1735,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_BeginAddEntry() *c
 
 			err = svcProxy.BeginAddEntry(ctx, flagAccessControlProfileIds, flagNameSpace, flagName, flagEntrySize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.BeginAddEntry: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1765,7 +1763,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_AddEntryValue() *c
 		Use:   "add-entry-value",
 		Short: "Call AddEntryValue(content []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1797,11 +1795,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_AddEntryValue() *c
 
 			result, err := svcProxy.AddEntryValue(ctx, flagContent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.AddEntryValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1819,7 +1817,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_FinishAddingEntrie
 		Use:   "finish-adding-entries",
 		Short: "Call FinishAddingEntries(credentialData []byte, proofOfProvisioningSignature []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1844,11 +1842,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_FinishAddingEntrie
 			var flagProofOfProvisioningSignature []byte
 			err = svcProxy.FinishAddingEntries(ctx, flagCredentialData, flagProofOfProvisioningSignature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.FinishAddingEntries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1864,7 +1862,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_SetExpectedProofOf
 		Use:   "set-expected-proof-of-provisioning-size",
 		Short: "Call SetExpectedProofOfProvisioningSize(expectedProofOfProvisioningSize int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1892,11 +1890,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_SetExpectedProofOf
 
 			err = svcProxy.SetExpectedProofOfProvisioningSize(ctx, flagExpectedProofOfProvisioningSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.SetExpectedProofOfProvisioningSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1914,7 +1912,7 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_SetRemotelyProvisi
 		Use:   "set-remotely-provisioned-attestation-key",
 		Short: "Call SetRemotelyProvisionedAttestationKey(attestationKeyBlob []byte, attestationCertificate []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1955,11 +1953,11 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_SetRemotelyProvisi
 
 			err = svcProxy.SetRemotelyProvisionedAttestationKey(ctx, flagAttestationKeyBlob, flagAttestationCertificate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.SetRemotelyProvisionedAttestationKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

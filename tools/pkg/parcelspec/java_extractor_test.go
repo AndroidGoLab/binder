@@ -29,6 +29,26 @@ class Bar {
 	require.Empty(t, layouts[1].Notes)
 }
 
+// TestExtractSpecsNotesUnprovedParcelEffects checks sideband-only diagnostics.
+//
+// Example: initializer helpers and writes to a different Parcel are not proof of a codec.
+func TestExtractSpecsNotesUnprovedParcelEffects(t *testing.T) {
+	t.Parallel()
+	layouts := NewJavaExtractor().ExtractSpecsWithNotes(`
+package android.example;
+class Value {
+	void writeToParcel(Parcel dest, int flags) {
+		int ignored = helper(dest);
+		dest.writeInt(mValue);
+		other.writeInt(mValue);
+	}
+}`)
+	require.Len(t, layouts, 1)
+	require.Len(t, layouts[0].Fields, 2)
+	require.Contains(t, layouts[0].Notes, "unproved initializer intignored=helper(dest)")
+	require.Contains(t, layouts[0].Notes, "unproved Parcel destination other.writeInt(mValue)")
+}
+
 func TestExtractSpecs_SimpleWriteToParcel(t *testing.T) {
 	src := `
 package com.example;

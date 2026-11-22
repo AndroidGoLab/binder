@@ -5,10 +5,8 @@
 package android_printservice_recommendation
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationService_RegisterCallb
 		Use:   "register-callbacks",
 		Short: "Call RegisterCallbacks(callbacks IRecommendationServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationService_RegisterCallb
 
 			err = svcProxy.RegisterCallbacks(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.printservice.recommendation.IRecommendationService.RegisterCallbacks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -108,7 +106,7 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationServiceCallbacks_OnRe
 		Use:   "on-recommendations-updated",
 		Short: "Call OnRecommendationsUpdated(recommendations []RecommendationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -142,11 +140,11 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationServiceCallbacks_OnRe
 
 			err = svcProxy.OnRecommendationsUpdated(ctx, flagRecommendations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.printservice.recommendation.IRecommendationServiceCallbacks.OnRecommendationsUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -175,7 +173,7 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationsChangeListener_OnRec
 		Use:   "on-recommendations-changed",
 		Short: "Call OnRecommendationsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidPrintserviceRecommendationIRecommendationsChangeListener_OnRec
 
 			err = svcProxy.OnRecommendationsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.printservice.recommendation.IRecommendationsChangeListener.OnRecommendationsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

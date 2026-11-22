@@ -5,11 +5,9 @@
 package android_hardware_bluetooth_audio
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_GetPresentationPosit
 		Use:   "get-presentation-position",
 		Short: "Call GetPresentationPosition() -> PresentationPosition",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_GetPresentationPosit
 
 			result, err := svcProxy.GetPresentationPosition(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.GetPresentationPosition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -93,7 +91,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_StartStream() *cobra
 		Use:   "start-stream",
 		Short: "Call StartStream(isLowLatency bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -121,11 +119,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_StartStream() *cobra
 
 			err = svcProxy.StartStream(ctx, flagIsLowLatency)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.StartStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -143,7 +141,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_StopStream() *cobra.
 		Use:   "stop-stream",
 		Short: "Call StopStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -166,11 +164,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_StopStream() *cobra.
 
 			err = svcProxy.StopStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.StopStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -186,7 +184,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_SuspendStream() *cob
 		Use:   "suspend-stream",
 		Short: "Call SuspendStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -209,11 +207,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_SuspendStream() *cob
 
 			err = svcProxy.SuspendStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.SuspendStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -229,7 +227,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_UpdateSourceMetadata
 		Use:   "update-source-metadata",
 		Short: "Call UpdateSourceMetadata(sourceMetadata SourceMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -259,11 +257,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_UpdateSourceMetadata
 
 			err = svcProxy.UpdateSourceMetadata(ctx, flagSourceMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.UpdateSourceMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_UpdateSinkMetadata()
 		Use:   "update-sink-metadata",
 		Short: "Call UpdateSinkMetadata(sinkMetadata SinkMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_UpdateSinkMetadata()
 
 			err = svcProxy.UpdateSinkMetadata(ctx, flagSinkMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.UpdateSinkMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -331,7 +329,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_SetLatencyMode() *co
 		Use:   "set-latency-mode",
 		Short: "Call SetLatencyMode(latencyMode LatencyMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -360,11 +358,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioPort_SetLatencyMode() *co
 
 			err = svcProxy.SetLatencyMode(ctx, flagLatencyMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioPort.SetLatencyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -408,7 +406,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_EndSession() *co
 		Use:   "end-session",
 		Short: "Call EndSession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -431,11 +429,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_EndSession() *co
 
 			err = svcProxy.EndSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.EndSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -451,7 +449,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 		Use:   "start-session",
 		Short: "Call StartSession(hostIf IBluetoothAudioPort, audioConfig AudioConfiguration, supportedLatencyModes []LatencyMode) -> MQDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -662,11 +660,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 
 			result, err := svcProxy.StartSession(ctx, flagHostIf, flagAudioConfig, flagSupportedLatencyModes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -777,7 +775,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StreamStarted() 
 		Use:   "stream-started",
 		Short: "Call StreamStarted(status BluetoothAudioStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -806,11 +804,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StreamStarted() 
 
 			err = svcProxy.StreamStarted(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.StreamStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -828,7 +826,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StreamSuspended(
 		Use:   "stream-suspended",
 		Short: "Call StreamSuspended(status BluetoothAudioStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -857,11 +855,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StreamSuspended(
 
 			err = svcProxy.StreamSuspended(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.StreamSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -879,7 +877,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 		Use:   "update-audio-configuration",
 		Short: "Call UpdateAudioConfiguration(audioConfig AudioConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1069,11 +1067,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 
 			err = svcProxy.UpdateAudioConfiguration(ctx, flagAudioConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.UpdateAudioConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1180,7 +1178,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetLowLatencyMod
 		Use:   "set-low-latency-mode-allowed",
 		Short: "Call SetLowLatencyModeAllowed(allowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1208,11 +1206,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetLowLatencyMod
 
 			err = svcProxy.SetLowLatencyModeAllowed(ctx, flagAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.SetLowLatencyModeAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1230,7 +1228,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 		Use:   "parse-a2dp-configuration",
 		Short: "Call ParseA2dpConfiguration(codecId CodecId, configuration []byte, codecParameters CodecParameters) -> A2dpStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1273,11 +1271,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 			var flagCodecParameters audio.CodecParameters
 			result, err := svcProxy.ParseA2dpConfiguration(ctx, flagCodecId, flagConfiguration, flagCodecParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.ParseA2dpConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1300,7 +1298,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetA2dpConfigura
 		Use:   "get-a2dp-configuration",
 		Short: "Call GetA2dpConfiguration(remoteA2dpCapabilities []A2dpRemoteCapabilities, hint A2dpConfigurationHint) -> A2dpConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1367,11 +1365,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetA2dpConfigura
 
 			result, err := svcProxy.GetA2dpConfiguration(ctx, flagRemoteA2dpCapabilities, flagHint)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetA2dpConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1404,7 +1402,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetCodecPriority
 		Use:   "set-codec-priority",
 		Short: "Call SetCodecPriority(codecId CodecId, priority int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1442,11 +1440,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetCodecPriority
 
 			err = svcProxy.SetCodecPriority(ctx, flagCodecId, flagPriority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.SetCodecPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1469,7 +1467,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseCon
 		Use:   "get-le-audio-ase-configuration",
 		Short: "Call GetLeAudioAseConfiguration(remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) -> []IBluetoothAudioProviderLeAudioAseConfigurationSetting",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1525,11 +1523,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseCon
 
 			result, err := svcProxy.GetLeAudioAseConfiguration(ctx, flagRemoteSinkAudioCapabilities, flagRemoteSourceAudioCapabilities, flagRequirements)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetLeAudioAseConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1551,7 +1549,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseQos
 		Use:   "get-le-audio-ase-qos-configuration",
 		Short: "Call GetLeAudioAseQosConfiguration(qosRequirement IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement) -> IBluetoothAudioProviderLeAudioAseQosConfigurationPair",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1668,11 +1666,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseQos
 
 			result, err := svcProxy.GetLeAudioAseQosConfiguration(ctx, flagQosRequirement)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetLeAudioAseQosConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1724,7 +1722,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseDat
 		Use:   "get-le-audio-ase-datapath-configuration",
 		Short: "Call GetLeAudioAseDatapathConfiguration(sinkConfig *IBluetoothAudioProviderStreamConfig, sourceConfig *IBluetoothAudioProviderStreamConfig) -> IBluetoothAudioProviderLeAudioDataPathConfigurationPair",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1765,11 +1763,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseDat
 
 			result, err := svcProxy.GetLeAudioAseDatapathConfiguration(ctx, flagSinkConfig, flagSourceConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetLeAudioAseDatapathConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1789,7 +1787,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSinkAseMetadat
 		Use:   "on-sink-ase-metadata-changed",
 		Short: "Call OnSinkAseMetadataChanged(state IBluetoothAudioProviderAseState, cigId int32, cisId int32, metadata []MetadataLtv)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1839,11 +1837,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSinkAseMetadat
 
 			err = svcProxy.OnSinkAseMetadataChanged(ctx, flagState, flagCigId, flagCisId, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.OnSinkAseMetadataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1867,7 +1865,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSourceAseMetad
 		Use:   "on-source-ase-metadata-changed",
 		Short: "Call OnSourceAseMetadataChanged(state IBluetoothAudioProviderAseState, cigId int32, cisId int32, metadata []MetadataLtv)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1917,11 +1915,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSourceAseMetad
 
 			err = svcProxy.OnSourceAseMetadataChanged(ctx, flagState, flagCigId, flagCisId, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.OnSourceAseMetadataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1945,7 +1943,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadc
 		Use:   "get-le-audio-broadcast-configuration",
 		Short: "Call GetLeAudioBroadcastConfiguration(remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirement IBluetoothAudioProviderLeAudioBroadcastConfigurationRequirement) -> IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1986,11 +1984,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadc
 
 			result, err := svcProxy.GetLeAudioBroadcastConfiguration(ctx, flagRemoteSinkAudioCapabilities, flagRequirement)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetLeAudioBroadcastConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2009,7 +2007,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadc
 		Use:   "get-le-audio-broadcast-datapath-configuration",
 		Short: "Call GetLeAudioBroadcastDatapathConfiguration(audioContext AudioContext, streamMap []LeAudioBroadcastConfigurationBroadcastStreamMap) -> IBluetoothAudioProviderLeAudioDataPathConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2046,11 +2044,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadc
 
 			result, err := svcProxy.GetLeAudioBroadcastDatapathConfiguration(ctx, flagAudioContext, flagStreamMap)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProvider.GetLeAudioBroadcastDatapathConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2082,7 +2080,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_GetProvid
 		Use:   "get-provider-capabilities",
 		Short: "Call GetProviderCapabilities(sessionType SessionType) -> []AudioCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2111,11 +2109,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_GetProvid
 
 			result, err := svcProxy.GetProviderCapabilities(ctx, flagSessionType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory.GetProviderCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2133,7 +2131,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_OpenProvi
 		Use:   "open-provider",
 		Short: "Call OpenProvider(sessionType SessionType) -> IBluetoothAudioProvider",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2162,11 +2160,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_OpenProvi
 
 			result, err := svcProxy.OpenProvider(ctx, flagSessionType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory.OpenProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2184,7 +2182,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_GetProvid
 		Use:   "get-provider-info",
 		Short: "Call GetProviderInfo(sessionType SessionType) -> IBluetoothAudioProviderFactoryProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2213,11 +2211,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_GetProvid
 
 			result, err := svcProxy.GetProviderInfo(ctx, flagSessionType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory.GetProviderInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

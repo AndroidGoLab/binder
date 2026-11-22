@@ -5,10 +5,8 @@
 package android_service_chooser
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidServiceChooserIChooserTargetResult_SendResult() *cobra.Command
 		Use:   "send-result",
 		Short: "Call SendResult(targets []ChooserTarget)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidServiceChooserIChooserTargetResult_SendResult() *cobra.Command
 
 			err = svcProxy.SendResult(ctx, flagTargets)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.chooser.IChooserTargetResult.SendResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -109,7 +107,7 @@ func newCmdAndroidServiceChooserIChooserTargetService_GetChooserTargets() *cobra
 		Use:   "get-chooser-targets",
 		Short: "Call GetChooserTargets(targetComponentName ComponentName, matchedFilter IntentFilter, result IChooserTargetResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidServiceChooserIChooserTargetService_GetChooserTargets() *cobra
 
 			err = svcProxy.GetChooserTargets(ctx, flagTargetComponentName, flagMatchedFilter, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.chooser.IChooserTargetService.GetChooserTargets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

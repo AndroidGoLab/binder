@@ -5,9 +5,7 @@
 package android_hardware_ir
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareIrIConsumerIr_GetCarrierFreqs() *cobra.Command {
 		Use:   "get-carrier-freqs",
 		Short: "Call GetCarrierFreqs() -> []ConsumerIrFreqRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidHardwareIrIConsumerIr_GetCarrierFreqs() *cobra.Command {
 
 			result, err := svcProxy.GetCarrierFreqs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.ir.IConsumerIr.GetCarrierFreqs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +83,7 @@ func newCmdAndroidHardwareIrIConsumerIr_Transmit() *cobra.Command {
 		Use:   "transmit",
 		Short: "Call Transmit(carrierFreqHz int32, pattern []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -128,11 +126,11 @@ func newCmdAndroidHardwareIrIConsumerIr_Transmit() *cobra.Command {
 
 			err = svcProxy.Transmit(ctx, flagCarrierFreqHz, flagPattern)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.ir.IConsumerIr.Transmit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

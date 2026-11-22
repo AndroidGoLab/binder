@@ -5,9 +5,7 @@
 package android_service_games
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidServiceGamesIGameService_Connected() *cobra.Command {
 		Use:   "connected",
 		Short: "Call Connected(gameServiceController IGameServiceController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidServiceGamesIGameService_Connected() *cobra.Command {
 
 			err = svcProxy.Connected(ctx, flagGameServiceController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameService.Connected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidServiceGamesIGameService_Disconnected() *cobra.Command {
 		Use:   "disconnected",
 		Short: "Call Disconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -124,11 +122,11 @@ func newCmdAndroidServiceGamesIGameService_Disconnected() *cobra.Command {
 
 			err = svcProxy.Disconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameService.Disconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -144,7 +142,7 @@ func newCmdAndroidServiceGamesIGameService_GameStarted() *cobra.Command {
 		Use:   "game-started",
 		Short: "Call GameStarted(gameStartedEvent GameStartedEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -169,11 +167,11 @@ func newCmdAndroidServiceGamesIGameService_GameStarted() *cobra.Command {
 
 			err = svcProxy.GameStarted(ctx, flagGameStartedEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameService.GameStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -200,7 +198,7 @@ func newCmdAndroidServiceGamesIGameServiceController_CreateGameSession() *cobra.
 		Use:   "create-game-session",
 		Short: "Call CreateGameSession(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -228,11 +226,11 @@ func newCmdAndroidServiceGamesIGameServiceController_CreateGameSession() *cobra.
 
 			err = svcProxy.CreateGameSession(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameServiceController.CreateGameSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -263,7 +261,7 @@ func newCmdAndroidServiceGamesIGameSession_OnDestroyed() *cobra.Command {
 		Use:   "on-destroyed",
 		Short: "Call OnDestroyed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -286,11 +284,11 @@ func newCmdAndroidServiceGamesIGameSession_OnDestroyed() *cobra.Command {
 
 			err = svcProxy.OnDestroyed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSession.OnDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -306,7 +304,7 @@ func newCmdAndroidServiceGamesIGameSession_OnTransientSystemBarVisibilityFromRev
 		Use:   "on-transient-system-bar-visibility-from-reveal-gesture-changed",
 		Short: "Call OnTransientSystemBarVisibilityFromRevealGestureChanged(visibleDueToGesture bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -334,11 +332,11 @@ func newCmdAndroidServiceGamesIGameSession_OnTransientSystemBarVisibilityFromRev
 
 			err = svcProxy.OnTransientSystemBarVisibilityFromRevealGestureChanged(ctx, flagVisibleDueToGesture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSession.OnTransientSystemBarVisibilityFromRevealGestureChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -356,7 +354,7 @@ func newCmdAndroidServiceGamesIGameSession_OnTaskFocusChanged() *cobra.Command {
 		Use:   "on-task-focus-changed",
 		Short: "Call OnTaskFocusChanged(focused bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -384,11 +382,11 @@ func newCmdAndroidServiceGamesIGameSession_OnTaskFocusChanged() *cobra.Command {
 
 			err = svcProxy.OnTaskFocusChanged(ctx, flagFocused)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSession.OnTaskFocusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -418,7 +416,7 @@ func newCmdAndroidServiceGamesIGameSessionController_TakeScreenshot() *cobra.Com
 		Use:   "take-screenshot",
 		Short: "Call TakeScreenshot(taskId int32, gameScreenshotResultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -448,11 +446,11 @@ func newCmdAndroidServiceGamesIGameSessionController_TakeScreenshot() *cobra.Com
 
 			err = svcProxy.TakeScreenshot(ctx, flagTaskId, flagGameScreenshotResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSessionController.TakeScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -470,7 +468,7 @@ func newCmdAndroidServiceGamesIGameSessionController_RestartGame() *cobra.Comman
 		Use:   "restart-game",
 		Short: "Call RestartGame(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidServiceGamesIGameSessionController_RestartGame() *cobra.Comman
 
 			err = svcProxy.RestartGame(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSessionController.RestartGame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -531,7 +529,7 @@ func newCmdAndroidServiceGamesIGameSessionService_Create() *cobra.Command {
 		Use:   "create",
 		Short: "Call Create(gameSessionController IGameSessionController, createGameSessionRequest CreateGameSessionRequest, gameSessionViewHostConfiguration GameSessionViewHostConfiguration, createGameSessionResultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -570,11 +568,11 @@ func newCmdAndroidServiceGamesIGameSessionService_Create() *cobra.Command {
 
 			err = svcProxy.Create(ctx, flagGameSessionController, flagCreateGameSessionRequest, flagGameSessionViewHostConfiguration, flagCreateGameSessionResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.games.IGameSessionService.Create: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

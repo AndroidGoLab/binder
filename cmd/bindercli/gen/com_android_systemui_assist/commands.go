@@ -5,8 +5,7 @@
 package com_android_systemui_assist
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdComAndroidSystemuiAssistIAssistHandleService_RequestAssistHandles() *
 		Use:   "request-assist-handles",
 		Short: "Call RequestAssistHandles()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdComAndroidSystemuiAssistIAssistHandleService_RequestAssistHandles() *
 
 			err = svcProxy.RequestAssistHandles(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.assist.IAssistHandleService.RequestAssistHandles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

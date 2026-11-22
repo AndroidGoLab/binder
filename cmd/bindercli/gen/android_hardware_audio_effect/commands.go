@@ -5,11 +5,9 @@
 package android_hardware_audio_effect
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -52,7 +50,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(common ParameterCommon, specific *ParameterSpecific) -> IEffectOpenEffectReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -457,11 +455,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 
 			result, err := svcProxy.Open(ctx, flagCommon, flagSpecific)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -639,7 +637,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -662,11 +660,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -682,7 +680,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetDescriptor() *cobra.Command {
 		Use:   "get-descriptor",
 		Short: "Call GetDescriptor() -> Descriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetDescriptor() *cobra.Command {
 
 			result, err := svcProxy.GetDescriptor(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.GetDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -725,7 +723,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Command() *cobra.Command {
 		Use:   "command",
 		Short: "Call Command(commandId CommandId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -754,11 +752,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_Command() *cobra.Command {
 
 			err = svcProxy.Command(ctx, flagCommandId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.Command: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -776,7 +774,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState() -> State",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -799,11 +797,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -819,7 +817,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_SetParameter() *cobra.Command {
 		Use:   "set-parameter",
 		Short: "Call SetParameter(param Parameter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1238,11 +1236,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_SetParameter() *cobra.Command {
 
 			err = svcProxy.SetParameter(ctx, flagParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.SetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1408,7 +1406,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetParameter() *cobra.Command {
 		Use:   "get-parameter",
 		Short: "Call GetParameter(paramId ParameterId) -> Parameter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1596,11 +1594,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetParameter() *cobra.Command {
 
 			result, err := svcProxy.GetParameter(ctx, flagParamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.GetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1675,7 +1673,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Reopen() *cobra.Command {
 		Use:   "reopen",
 		Short: "Call Reopen() -> IEffectOpenEffectReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1698,11 +1696,11 @@ func newCmdAndroidHardwareAudioEffectIEffect_Reopen() *cobra.Command {
 
 			result, err := svcProxy.Reopen(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IEffect.Reopen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1732,7 +1730,7 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryEffects() *cobra.Command {
 		Use:   "query-effects",
 		Short: "Call QueryEffects(type_ *AudioUuid, implementation *AudioUuid, proxy *AudioUuid) -> []Descriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1797,11 +1795,11 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryEffects() *cobra.Command {
 
 			result, err := svcProxy.QueryEffects(ctx, flagType_, flagImplementation, flagProxy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IFactory.QueryEffects: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1832,7 +1830,7 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryProcessing() *cobra.Command {
 		Use:   "query-processing",
 		Short: "Call QueryProcessing(type_ *ProcessingType) -> []Processing",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1864,11 +1862,11 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryProcessing() *cobra.Command {
 
 			result, err := svcProxy.QueryProcessing(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IFactory.QueryProcessing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1887,7 +1885,7 @@ func newCmdAndroidHardwareAudioEffectIFactory_CreateEffect() *cobra.Command {
 		Use:   "create-effect",
 		Short: "Call CreateEffect(implUuid AudioUuid) -> IEffect",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1923,11 +1921,11 @@ func newCmdAndroidHardwareAudioEffectIFactory_CreateEffect() *cobra.Command {
 
 			result, err := svcProxy.CreateEffect(ctx, flagImplUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IFactory.CreateEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1948,7 +1946,7 @@ func newCmdAndroidHardwareAudioEffectIFactory_DestroyEffect() *cobra.Command {
 		Use:   "destroy-effect",
 		Short: "Call DestroyEffect(handle IEffect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1981,11 +1979,11 @@ func newCmdAndroidHardwareAudioEffectIFactory_DestroyEffect() *cobra.Command {
 
 			err = svcProxy.DestroyEffect(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.effect.IFactory.DestroyEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

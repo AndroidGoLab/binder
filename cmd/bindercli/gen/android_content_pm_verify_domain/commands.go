@@ -5,9 +5,7 @@
 package android_content_pm_verify_domain
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -49,7 +47,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_QueryValidVeri
 		Use:   "query-valid-verification-package-names",
 		Short: "Call QueryValidVerificationPackageNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_QueryValidVeri
 
 			result, err := svcProxy.QueryValidVerificationPackageNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.QueryValidVerificationPackageNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetDomainVerif
 		Use:   "get-domain-verification-info",
 		Short: "Call GetDomainVerificationInfo(packageName string) -> DomainVerificationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -120,11 +118,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetDomainVerif
 
 			result, err := svcProxy.GetDomainVerificationInfo(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.GetDomainVerificationInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetDomainVerif
 		Use:   "get-domain-verification-user-state",
 		Short: "Call GetDomainVerificationUserState(packageName string) -> DomainVerificationUserState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -170,11 +168,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetDomainVerif
 
 			result, err := svcProxy.GetDomainVerificationUserState(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.GetDomainVerificationUserState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetOwnersForDo
 		Use:   "get-owners-for-domain",
 		Short: "Call GetOwnersForDomain(domain string) -> []DomainOwner",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetOwnersForDo
 
 			result, err := svcProxy.GetOwnersForDomain(ctx, flagDomain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.GetOwnersForDomain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -242,7 +240,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 		Use:   "set-domain-verification-status",
 		Short: "Call SetDomainVerificationStatus(domainSetId string, domains DomainSet, state int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -277,11 +275,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 
 			result, err := svcProxy.SetDomainVerificationStatus(ctx, flagDomainSetId, flagDomains, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.SetDomainVerificationStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -301,7 +299,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 		Use:   "set-domain-verification-link-handling-allowed",
 		Short: "Call SetDomainVerificationLinkHandlingAllowed(packageName string, allowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -334,11 +332,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 
 			err = svcProxy.SetDomainVerificationLinkHandlingAllowed(ctx, flagPackageName, flagAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.SetDomainVerificationLinkHandlingAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -358,7 +356,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 		Use:   "set-domain-verification-user-selection",
 		Short: "Call SetDomainVerificationUserSelection(domainSetId string, domains DomainSet, enabled bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -393,11 +391,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetDomainVerif
 
 			result, err := svcProxy.SetDomainVerificationUserSelection(ctx, flagDomainSetId, flagDomains, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.SetDomainVerificationUserSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -417,7 +415,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetUriRelative
 		Use:   "set-uri-relative-filter-groups",
 		Short: "Call SetUriRelativeFilterGroups(packageName string, domainToGroupsBundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -447,11 +445,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_SetUriRelative
 
 			err = svcProxy.SetUriRelativeFilterGroups(ctx, flagPackageName, flagDomainToGroupsBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.SetUriRelativeFilterGroups: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -469,7 +467,7 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetUriRelative
 		Use:   "get-uri-relative-filter-groups",
 		Short: "Call GetUriRelativeFilterGroups(packageName string, domains []string) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -506,11 +504,11 @@ func newCmdAndroidContentPmVerifyDomainIDomainVerificationManager_GetUriRelative
 
 			result, err := svcProxy.GetUriRelativeFilterGroups(ctx, flagPackageName, flagDomains)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.verify.domain.IDomainVerificationManager.GetUriRelativeFilterGroups: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

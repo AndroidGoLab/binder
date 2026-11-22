@@ -5,10 +5,8 @@
 package android_flags
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidFlagsIFeatureFlags_SyncFlags() *cobra.Command {
 		Use:   "sync-flags",
 		Short: "Call SyncFlags(flagList []SyncableFlag) -> []SyncableFlag",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidFlagsIFeatureFlags_SyncFlags() *cobra.Command {
 
 			result, err := svcProxy.SyncFlags(ctx, flagFlagList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.SyncFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdAndroidFlagsIFeatureFlags_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IFeatureFlagsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -135,11 +133,11 @@ func newCmdAndroidFlagsIFeatureFlags_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -157,7 +155,7 @@ func newCmdAndroidFlagsIFeatureFlags_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IFeatureFlagsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -190,11 +188,11 @@ func newCmdAndroidFlagsIFeatureFlags_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -212,7 +210,7 @@ func newCmdAndroidFlagsIFeatureFlags_QueryFlags() *cobra.Command {
 		Use:   "query-flags",
 		Short: "Call QueryFlags(flagList []SyncableFlag) -> []SyncableFlag",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -246,11 +244,11 @@ func newCmdAndroidFlagsIFeatureFlags_QueryFlags() *cobra.Command {
 
 			result, err := svcProxy.QueryFlags(ctx, flagFlagList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.QueryFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -268,7 +266,7 @@ func newCmdAndroidFlagsIFeatureFlags_OverrideFlag() *cobra.Command {
 		Use:   "override-flag",
 		Short: "Call OverrideFlag(flag SyncableFlag)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdAndroidFlagsIFeatureFlags_OverrideFlag() *cobra.Command {
 
 			err = svcProxy.OverrideFlag(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.OverrideFlag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -313,7 +311,7 @@ func newCmdAndroidFlagsIFeatureFlags_ResetFlag() *cobra.Command {
 		Use:   "reset-flag",
 		Short: "Call ResetFlag(flag SyncableFlag)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -338,11 +336,11 @@ func newCmdAndroidFlagsIFeatureFlags_ResetFlag() *cobra.Command {
 
 			err = svcProxy.ResetFlag(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlags.ResetFlag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -369,7 +367,7 @@ func newCmdAndroidFlagsIFeatureFlagsCallback_OnFlagChange() *cobra.Command {
 		Use:   "on-flag-change",
 		Short: "Call OnFlagChange(flag SyncableFlag)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidFlagsIFeatureFlagsCallback_OnFlagChange() *cobra.Command {
 
 			err = svcProxy.OnFlagChange(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.flags.IFeatureFlagsCallback.OnFlagChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

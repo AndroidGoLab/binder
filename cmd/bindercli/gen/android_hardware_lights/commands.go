@@ -5,10 +5,8 @@
 package android_hardware_lights
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -46,7 +44,7 @@ func newCmdAndroidHardwareLightsILightsManager_GetLights() *cobra.Command {
 		Use:   "get-lights",
 		Short: "Call GetLights() -> []Light",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareLightsILightsManager_GetLights() *cobra.Command {
 
 			result, err := svcProxy.GetLights(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.lights.ILightsManager.GetLights: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdAndroidHardwareLightsILightsManager_GetLightState() *cobra.Command {
 		Use:   "get-light-state",
 		Short: "Call GetLightState(lightId int32) -> LightState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -117,11 +115,11 @@ func newCmdAndroidHardwareLightsILightsManager_GetLightState() *cobra.Command {
 
 			result, err := svcProxy.GetLightState(ctx, flagLightId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.lights.ILightsManager.GetLightState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -139,7 +137,7 @@ func newCmdAndroidHardwareLightsILightsManager_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(sessionToken binder.IBinder, priority int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidHardwareLightsILightsManager_OpenSession() *cobra.Command {
 
 			err = svcProxy.OpenSession(ctx, flagSessionToken, flagPriority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.lights.ILightsManager.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -200,7 +198,7 @@ func newCmdAndroidHardwareLightsILightsManager_CloseSession() *cobra.Command {
 		Use:   "close-session",
 		Short: "Call CloseSession(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdAndroidHardwareLightsILightsManager_CloseSession() *cobra.Command {
 
 			err = svcProxy.CloseSession(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.lights.ILightsManager.CloseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -254,7 +252,7 @@ func newCmdAndroidHardwareLightsILightsManager_SetLightStates() *cobra.Command {
 		Use:   "set-light-states",
 		Short: "Call SetLightStates(sessionToken binder.IBinder, lightIds []int32, states []LightState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -312,11 +310,11 @@ func newCmdAndroidHardwareLightsILightsManager_SetLightStates() *cobra.Command {
 
 			err = svcProxy.SetLightStates(ctx, flagSessionToken, flagLightIds, flagStates)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.lights.ILightsManager.SetLightStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

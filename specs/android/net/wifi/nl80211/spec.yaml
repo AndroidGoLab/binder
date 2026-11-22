@@ -796,6 +796,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - ternary mIsHidden?1:0
+      native_parcelable: true
     - name: PnoSettings
       java_wire_format:
         - name: IntervalMs
@@ -815,6 +816,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeTypedList(mPnoNetworks)
+      native_parcelable: true
     - name: SingleScanSettings
       java_wire_format:
         - name: ScanType
@@ -834,3 +836,14 @@ parcelables:
         - skipped if(!isValidScanType(scanType)){Log.wtf(TAG,"Invalid scan type "+scanType);}
         - uncertain out.writeTypedList(channelSettings)
         - uncertain out.writeTypedList(hiddenNetworks)
+      native_parcelable: true
+    - name: ChannelSettings
+      java_wire_format:
+        - name: Frequency
+          write_method: int32
+      native_parcelable: true
+    - name: HiddenNetwork
+      java_wire_format:
+        - name: Ssid
+          write_method: byte_array
+      native_parcelable: true

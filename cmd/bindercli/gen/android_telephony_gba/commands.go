@@ -5,8 +5,7 @@
 package android_telephony_gba
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdAndroidTelephonyGbaIGbaService_AuthenticationRequest() *cobra.Command
 		Use:   "authentication-request",
 		Short: "Call AuthenticationRequest(request GbaAuthRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +62,11 @@ func newCmdAndroidTelephonyGbaIGbaService_AuthenticationRequest() *cobra.Command
 
 			err = svcProxy.AuthenticationRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.gba.IGbaService.AuthenticationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

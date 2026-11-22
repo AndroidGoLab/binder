@@ -171,3 +171,28 @@ parcelables:
 	require.Contains(t, err.Error(), "Items")
 	require.Contains(t, err.Error(), "Value")
 }
+
+// TestCompleteClipItemRequiresTypedProjection rejects loss of an available codec.
+//
+// Example: a complete ClipData Intent cannot be silently written as null.
+func TestCompleteClipItemRequiresTypedProjection(t *testing.T) {
+	t.Parallel()
+	specs := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(`package: android.content
+go_package: android/content
+parcelables:
+  - name: Intent
+    java_wire_format:
+      - name: Number
+        write_method: int32
+  - name: ClipData
+    java_wire_format:
+      - name: Items
+        write_method: repeated
+        elements:
+          - name: Intent
+            write_method: typed_object
+`), 0o644))
+	err := run(specs, t.TempDir(), "", false, "", 36)
+	require.ErrorContains(t, err, "repeated field Items element Intent")
+}

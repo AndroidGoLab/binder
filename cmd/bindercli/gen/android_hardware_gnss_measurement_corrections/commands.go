@@ -5,10 +5,8 @@
 package android_hardware_gnss_measurement_corrections
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsCall
 		Use:   "set-capabilities-cb",
 		Short: "Call SetCapabilitiesCb(capabilities int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsCall
 
 			err = svcProxy.SetCapabilitiesCb(ctx, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsCallback.SetCapabilitiesCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsInte
 		Use:   "set-corrections",
 		Short: "Call SetCorrections(corrections MeasurementCorrections)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -142,11 +140,11 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsInte
 
 			err = svcProxy.SetCorrections(ctx, flagCorrections)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsInterface.SetCorrections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsInte
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IMeasurementCorrectionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -205,11 +203,11 @@ func newCmdAndroidHardwareGnssMeasurement_correctionsIMeasurementCorrectionsInte
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsInterface.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

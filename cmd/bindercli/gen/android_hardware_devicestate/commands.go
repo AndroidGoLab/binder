@@ -5,9 +5,7 @@
 package android_hardware_devicestate
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_GetDeviceStateInfo() *c
 		Use:   "get-device-state-info",
 		Short: "Call GetDeviceStateInfo() -> DeviceStateInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_GetDeviceStateInfo() *c
 
 			result, err := svcProxy.GetDeviceStateInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.GetDeviceStateInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RegisterCallback() *cob
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IDeviceStateManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RegisterCallback() *cob
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -144,7 +142,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RequestState() *cobra.C
 		Use:   "request-state",
 		Short: "Call RequestState(token binder.IBinder, state int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -186,11 +184,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RequestState() *cobra.C
 
 			err = svcProxy.RequestState(ctx, flagToken, flagState, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.RequestState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -212,7 +210,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_CancelStateRequest() *c
 		Use:   "cancel-state-request",
 		Short: "Call CancelStateRequest()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_CancelStateRequest() *c
 
 			err = svcProxy.CancelStateRequest(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.CancelStateRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -255,7 +253,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RequestBaseStateOverrid
 		Use:   "request-base-state-override",
 		Short: "Call RequestBaseStateOverride(token binder.IBinder, state int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -297,11 +295,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_RequestBaseStateOverrid
 
 			err = svcProxy.RequestBaseStateOverride(ctx, flagToken, flagState, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.RequestBaseStateOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -323,7 +321,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_CancelBaseStateOverride
 		Use:   "cancel-base-state-override",
 		Short: "Call CancelBaseStateOverride()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -346,11 +344,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_CancelBaseStateOverride
 
 			err = svcProxy.CancelBaseStateOverride(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.CancelBaseStateOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -366,7 +364,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_OnStateRequestOverlayDi
 		Use:   "on-state-request-overlay-dismissed",
 		Short: "Call OnStateRequestOverlayDismissed(shouldCancelRequest bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManager_OnStateRequestOverlayDi
 
 			err = svcProxy.OnStateRequestOverlayDismissed(ctx, flagShouldCancelRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManager.OnStateRequestOverlayDismissed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnDeviceStateIn
 		Use:   "on-device-state-info-changed",
 		Short: "Call OnDeviceStateInfoChanged(info DeviceStateInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -454,11 +452,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnDeviceStateIn
 
 			err = svcProxy.OnDeviceStateInfoChanged(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManagerCallback.OnDeviceStateInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -474,7 +472,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnRequestActive
 		Use:   "on-request-active",
 		Short: "Call OnRequestActive(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -506,11 +504,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnRequestActive
 
 			err = svcProxy.OnRequestActive(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManagerCallback.OnRequestActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -528,7 +526,7 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnRequestCancel
 		Use:   "on-request-canceled",
 		Short: "Call OnRequestCanceled(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -560,11 +558,11 @@ func newCmdAndroidHardwareDevicestateIDeviceStateManagerCallback_OnRequestCancel
 
 			err = svcProxy.OnRequestCanceled(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.devicestate.IDeviceStateManagerCallback.OnRequestCanceled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

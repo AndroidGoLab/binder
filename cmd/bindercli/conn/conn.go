@@ -23,6 +23,18 @@ type Conn struct {
 	SM        *servicemanager.ServiceManager
 }
 
+// transportKey indexes a caller-owned Binder transport in a command context.
+//
+// Example: an embedded CLI can reuse its existing connection.
+type transportKey struct{}
+
+// WithTransport gives CLI commands a borrowed transport instead of a new driver.
+//
+// Example: an embedded caller can run a command through its Binder session.
+func WithTransport(ctx context.Context, transport binder.VersionAwareTransport) context.Context {
+	return context.WithValue(ctx, transportKey{}, transport)
+}
+
 // Open opens a binder driver connection and creates a service manager client.
 func Open(
 	ctx context.Context,
@@ -30,6 +42,10 @@ func Open(
 ) (_conn *Conn, _err error) {
 	logger.Tracef(ctx, "Open")
 	defer func() { logger.Tracef(ctx, "/Open: %v", _err) }()
+
+	if transport, ok := ctx.Value(transportKey{}).(binder.VersionAwareTransport); ok {
+		return &Conn{Transport: transport, SM: servicemanager.New(transport)}, nil
+	}
 
 	mapSize, err := cmd.Root().PersistentFlags().GetInt("map-size")
 	if err != nil {
@@ -77,6 +93,9 @@ func (c *Conn) Close(
 	logger.Tracef(ctx, "Conn.Close")
 	defer func() { logger.Tracef(ctx, "/Conn.Close: %v", _err) }()
 
+	if c.Driver == nil {
+		return nil // The caller retains ownership of a borrowed transport.
+	}
 	return c.Driver.Close(ctx)
 }
 

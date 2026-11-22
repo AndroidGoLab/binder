@@ -5,9 +5,7 @@
 package android_webkit
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_NotifyRelroCreationCompleted() *co
 		Use:   "notify-relro-creation-completed",
 		Short: "Call NotifyRelroCreationCompleted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_NotifyRelroCreationCompleted() *co
 
 			err = svcProxy.NotifyRelroCreationCompleted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.NotifyRelroCreationCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_WaitForAndGetProvider() *cobra.Com
 		Use:   "wait-for-and-get-provider",
 		Short: "Call WaitForAndGetProvider() -> WebViewProviderResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_WaitForAndGetProvider() *cobra.Com
 
 			result, err := svcProxy.WaitForAndGetProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.WaitForAndGetProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -134,7 +132,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_ChangeProviderAndSetting() *cobra.
 		Use:   "change-provider-and-setting",
 		Short: "Call ChangeProviderAndSetting(newProvider string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -162,11 +160,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_ChangeProviderAndSetting() *cobra.
 
 			result, err := svcProxy.ChangeProviderAndSetting(ctx, flagNewProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.ChangeProviderAndSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -184,7 +182,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetValidWebViewPackages() *cobra.C
 		Use:   "get-valid-web-view-packages",
 		Short: "Call GetValidWebViewPackages() -> []WebViewProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -207,11 +205,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetValidWebViewPackages() *cobra.C
 
 			result, err := svcProxy.GetValidWebViewPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.GetValidWebViewPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -227,7 +225,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetAllWebViewPackages() *cobra.Com
 		Use:   "get-all-web-view-packages",
 		Short: "Call GetAllWebViewPackages() -> []WebViewProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -250,11 +248,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetAllWebViewPackages() *cobra.Com
 
 			result, err := svcProxy.GetAllWebViewPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.GetAllWebViewPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -270,7 +268,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetCurrentWebViewPackageName() *co
 		Use:   "get-current-web-view-package-name",
 		Short: "Call GetCurrentWebViewPackageName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetCurrentWebViewPackageName() *co
 
 			result, err := svcProxy.GetCurrentWebViewPackageName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.GetCurrentWebViewPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -313,7 +311,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetCurrentWebViewPackage() *cobra.
 		Use:   "get-current-web-view-package",
 		Short: "Call GetCurrentWebViewPackage() -> PackageInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -336,11 +334,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetCurrentWebViewPackage() *cobra.
 
 			result, err := svcProxy.GetCurrentWebViewPackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.GetCurrentWebViewPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -356,7 +354,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_IsMultiProcessEnabled() *cobra.Com
 		Use:   "is-multi-process-enabled",
 		Short: "Call IsMultiProcessEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -379,11 +377,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_IsMultiProcessEnabled() *cobra.Com
 
 			result, err := svcProxy.IsMultiProcessEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.IsMultiProcessEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -399,7 +397,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_EnableMultiProcess() *cobra.Comman
 		Use:   "enable-multi-process",
 		Short: "Call EnableMultiProcess(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -427,11 +425,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_EnableMultiProcess() *cobra.Comman
 
 			err = svcProxy.EnableMultiProcess(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.EnableMultiProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -449,7 +447,7 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetDefaultWebViewPackage() *cobra.
 		Use:   "get-default-web-view-package",
 		Short: "Call GetDefaultWebViewPackage() -> WebViewProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -472,11 +470,11 @@ func newCmdAndroidWebkitIWebViewUpdateService_GetDefaultWebViewPackage() *cobra.
 
 			result, err := svcProxy.GetDefaultWebViewPackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.webkit.IWebViewUpdateService.GetDefaultWebViewPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

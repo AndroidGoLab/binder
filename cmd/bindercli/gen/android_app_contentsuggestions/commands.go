@@ -5,10 +5,8 @@
 package android_app_contentsuggestions
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidAppContentsuggestionsIClassificationsCallback_OnContentClassif
 		Use:   "on-content-classifications-available",
 		Short: "Call OnContentClassificationsAvailable(statusCode int32, classifications []ContentClassification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidAppContentsuggestionsIClassificationsCallback_OnContentClassif
 
 			err = svcProxy.OnContentClassificationsAvailable(ctx, flagStatusCode, flagClassifications)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IClassificationsCallback.OnContentClassificationsAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -127,7 +125,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ProvideContext
 		Use:   "provide-context-image",
 		Short: "Call ProvideContextImage(taskId int32, imageContextRequestExtras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ProvideContext
 
 			err = svcProxy.ProvideContextImage(ctx, flagTaskId, flagImageContextRequestExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.ProvideContextImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ProvideContext
 		Use:   "provide-context-bitmap",
 		Short: "Call ProvideContextBitmap(bitmap Bitmap, imageContextRequestExtras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ProvideContext
 
 			err = svcProxy.ProvideContextBitmap(ctx, flagBitmap, flagImageContextRequestExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.ProvideContextBitmap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SuggestContent
 		Use:   "suggest-content-selections",
 		Short: "Call SuggestContentSelections(request SelectionsRequest, callback ISelectionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -261,11 +259,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SuggestContent
 
 			err = svcProxy.SuggestContentSelections(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.SuggestContentSelections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -283,7 +281,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ClassifyConten
 		Use:   "classify-content-selections",
 		Short: "Call ClassifyContentSelections(request ClassificationsRequest, callback IClassificationsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -318,11 +316,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ClassifyConten
 
 			err = svcProxy.ClassifyContentSelections(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.ClassifyContentSelections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -340,7 +338,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_NotifyInteract
 		Use:   "notify-interaction",
 		Short: "Call NotifyInteraction(requestId string, interaction Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -370,11 +368,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_NotifyInteract
 
 			err = svcProxy.NotifyInteraction(ctx, flagRequestId, flagInteraction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.NotifyInteraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -392,7 +390,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_IsEnabled() *c
 		Use:   "is-enabled",
 		Short: "Call IsEnabled(receiver IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -425,11 +423,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_IsEnabled() *c
 
 			err = svcProxy.IsEnabled(ctx, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.IsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -447,7 +445,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ResetTemporary
 		Use:   "reset-temporary-service",
 		Short: "Call ResetTemporaryService()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -470,11 +468,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ResetTemporary
 
 			err = svcProxy.ResetTemporaryService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.ResetTemporaryService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -490,7 +488,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetTemporarySe
 		Use:   "set-temporary-service",
 		Short: "Call SetTemporaryService(serviceName string, duration int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetTemporarySe
 
 			err = svcProxy.SetTemporaryService(ctx, flagServiceName, flagDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.SetTemporaryService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -547,7 +545,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetDefaultServ
 		Use:   "set-default-service-enabled",
 		Short: "Call SetDefaultServiceEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -575,11 +573,11 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetDefaultServ
 
 			err = svcProxy.SetDefaultServiceEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.IContentSuggestionsManager.SetDefaultServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -608,7 +606,7 @@ func newCmdAndroidAppContentsuggestionsISelectionsCallback_OnContentSelectionsAv
 		Use:   "on-content-selections-available",
 		Short: "Call OnContentSelectionsAvailable(statusCode int32, selections []ContentSelection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -647,11 +645,11 @@ func newCmdAndroidAppContentsuggestionsISelectionsCallback_OnContentSelectionsAv
 
 			err = svcProxy.OnContentSelectionsAvailable(ctx, flagStatusCode, flagSelections)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.contentsuggestions.ISelectionsCallback.OnContentSelectionsAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

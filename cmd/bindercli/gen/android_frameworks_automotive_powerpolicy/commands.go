@@ -5,10 +5,8 @@
 package android_frameworks_automotive_powerpolicy
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -43,7 +41,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyChangeCallback_O
 		Use:   "on-policy-changed",
 		Short: "Call OnPolicyChanged(policy CarPowerPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -97,11 +95,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyChangeCallback_O
 
 			err = svcProxy.OnPolicyChanged(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyChangeCallback.OnPolicyChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -138,7 +136,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_GetCurren
 		Use:   "get-current-power-policy",
 		Short: "Call GetCurrentPowerPolicy() -> CarPowerPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_GetCurren
 
 			result, err := svcProxy.GetCurrentPowerPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.GetCurrentPowerPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_GetPowerC
 		Use:   "get-power-component-state",
 		Short: "Call GetPowerComponentState(componentId PowerComponent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -210,11 +208,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_GetPowerC
 
 			result, err := svcProxy.GetPowerComponentState(ctx, flagComponentId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.GetPowerComponentState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -232,7 +230,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_RegisterP
 		Use:   "register-power-policy-change-callback",
 		Short: "Call RegisterPowerPolicyChangeCallback(callback ICarPowerPolicyChangeCallback, filter CarPowerPolicyFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -281,11 +279,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_RegisterP
 
 			err = svcProxy.RegisterPowerPolicyChangeCallback(ctx, flagCallback, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.RegisterPowerPolicyChangeCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -305,7 +303,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_Unregiste
 		Use:   "unregister-power-policy-change-callback",
 		Short: "Call UnregisterPowerPolicyChangeCallback(callback ICarPowerPolicyChangeCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -338,11 +336,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_Unregiste
 
 			err = svcProxy.UnregisterPowerPolicyChangeCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.UnregisterPowerPolicyChangeCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -360,7 +358,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_ApplyPowe
 		Use:   "apply-power-policy",
 		Short: "Call ApplyPowerPolicy(policyId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -388,11 +386,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_ApplyPowe
 
 			err = svcProxy.ApplyPowerPolicy(ctx, flagPolicyId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.ApplyPowerPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -410,7 +408,7 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_SetPowerP
 		Use:   "set-power-policy-group",
 		Short: "Call SetPowerPolicyGroup(policyGroupId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -438,11 +436,11 @@ func newCmdAndroidFrameworksAutomotivePowerpolicyICarPowerPolicyServer_SetPowerP
 
 			err = svcProxy.SetPowerPolicyGroup(ctx, flagPolicyGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer.SetPowerPolicyGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

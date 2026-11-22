@@ -5,9 +5,7 @@
 package android_service_appprediction
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_OnCreatePredictionSessi
 		Use:   "on-create-prediction-session",
 		Short: "Call OnCreatePredictionSession(context_ AppPredictionContext, sessionId AppPredictionSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_OnCreatePredictionSessi
 
 			err = svcProxy.OnCreatePredictionSession(ctx, flagContext_, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.OnCreatePredictionSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -97,7 +95,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_NotifyAppTargetEvent() 
 		Use:   "notify-app-target-event",
 		Short: "Call NotifyAppTargetEvent(sessionId AppPredictionSessionId, event AppTargetEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -124,11 +122,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_NotifyAppTargetEvent() 
 
 			err = svcProxy.NotifyAppTargetEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.NotifyAppTargetEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -144,7 +142,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_NotifyLaunchLocationSho
 		Use:   "notify-launch-location-shown",
 		Short: "Call NotifyLaunchLocationShown(sessionId AppPredictionSessionId, launchLocation string, targetIds ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_NotifyLaunchLocationSho
 
 			err = svcProxy.NotifyLaunchLocationShown(ctx, flagSessionId, flagLaunchLocation, flagTargetIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.NotifyLaunchLocationShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -198,7 +196,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_SortAppTargets() *cobra
 		Use:   "sort-app-targets",
 		Short: "Call SortAppTargets(sessionId AppPredictionSessionId, targets ParceledListSlice, callback IPredictionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_SortAppTargets() *cobra
 
 			err = svcProxy.SortAppTargets(ctx, flagSessionId, flagTargets, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.SortAppTargets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_RegisterPredictionUpdat
 		Use:   "register-prediction-updates",
 		Short: "Call RegisterPredictionUpdates(sessionId AppPredictionSessionId, callback IPredictionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -292,11 +290,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_RegisterPredictionUpdat
 
 			err = svcProxy.RegisterPredictionUpdates(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.RegisterPredictionUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -314,7 +312,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_UnregisterPredictionUpd
 		Use:   "unregister-prediction-updates",
 		Short: "Call UnregisterPredictionUpdates(sessionId AppPredictionSessionId, callback IPredictionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -349,11 +347,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_UnregisterPredictionUpd
 
 			err = svcProxy.UnregisterPredictionUpdates(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.UnregisterPredictionUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_RequestPredictionUpdate
 		Use:   "request-prediction-update",
 		Short: "Call RequestPredictionUpdate(sessionId AppPredictionSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -396,11 +394,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_RequestPredictionUpdate
 
 			err = svcProxy.RequestPredictionUpdate(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.RequestPredictionUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -416,7 +414,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_OnDestroyPredictionSess
 		Use:   "on-destroy-prediction-session",
 		Short: "Call OnDestroyPredictionSession(sessionId AppPredictionSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -441,11 +439,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_OnDestroyPredictionSess
 
 			err = svcProxy.OnDestroyPredictionSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.OnDestroyPredictionSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -461,7 +459,7 @@ func newCmdAndroidServiceApppredictionIPredictionService_RequestServiceFeatures(
 		Use:   "request-service-features",
 		Short: "Call RequestServiceFeatures(sessionId AppPredictionSessionId, callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -496,11 +494,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_RequestServiceFeatures(
 
 			err = svcProxy.RequestServiceFeatures(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.appprediction.IPredictionService.RequestServiceFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

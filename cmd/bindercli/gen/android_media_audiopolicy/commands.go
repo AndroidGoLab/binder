@@ -5,9 +5,7 @@
 package android_media_audiopolicy
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusGrant() *
 		Use:   "notify-audio-focus-grant",
 		Short: "Call NotifyAudioFocusGrant(afi AudioFocusInfo, requestResult int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusGrant() *
 
 			err = svcProxy.NotifyAudioFocusGrant(ctx, flagAfi, flagRequestResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyAudioFocusGrant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusLoss() *c
 		Use:   "notify-audio-focus-loss",
 		Short: "Call NotifyAudioFocusLoss(afi AudioFocusInfo, wasNotified bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -128,11 +126,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusLoss() *c
 
 			err = svcProxy.NotifyAudioFocusLoss(ctx, flagAfi, flagWasNotified)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyAudioFocusLoss: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusRequest()
 		Use:   "notify-audio-focus-request",
 		Short: "Call NotifyAudioFocusRequest(afi AudioFocusInfo, requestResult int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -180,11 +178,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusRequest()
 
 			err = svcProxy.NotifyAudioFocusRequest(ctx, flagAfi, flagRequestResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyAudioFocusRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -202,7 +200,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusAbandon()
 		Use:   "notify-audio-focus-abandon",
 		Short: "Call NotifyAudioFocusAbandon(afi AudioFocusInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -227,11 +225,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyAudioFocusAbandon()
 
 			err = svcProxy.NotifyAudioFocusAbandon(ctx, flagAfi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyAudioFocusAbandon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -247,7 +245,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyMixStateUpdate() *c
 		Use:   "notify-mix-state-update",
 		Short: "Call NotifyMixStateUpdate(regId string, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyMixStateUpdate() *c
 
 			err = svcProxy.NotifyMixStateUpdate(ctx, flagRegId, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyMixStateUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -304,7 +302,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyVolumeAdjust() *cob
 		Use:   "notify-volume-adjust",
 		Short: "Call NotifyVolumeAdjust(adjustment int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyVolumeAdjust() *cob
 
 			err = svcProxy.NotifyVolumeAdjust(ctx, flagAdjustment)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyVolumeAdjust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -354,7 +352,7 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyUnregistration() *c
 		Use:   "notify-unregistration",
 		Short: "Call NotifyUnregistration()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -377,11 +375,11 @@ func newCmdAndroidMediaAudiopolicyIAudioPolicyCallback_NotifyUnregistration() *c
 
 			err = svcProxy.NotifyUnregistration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audiopolicy.IAudioPolicyCallback.NotifyUnregistration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

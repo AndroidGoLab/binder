@@ -5,9 +5,7 @@
 package android_service_ambientcontext
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -45,7 +43,7 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StartDete
 		Use:   "start-detection",
 		Short: "Call StartDetection(request AmbientContextEventRequest, packageName string, detectionResultCallback RemoteCallback, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StartDete
 
 			err = svcProxy.StartDetection(ctx, flagRequest, flagPackageName, flagDetectionResultCallback, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ambientcontext.IAmbientContextDetectionService.StartDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StopDetec
 		Use:   "stop-detection",
 		Short: "Call StopDetection(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StopDetec
 
 			err = svcProxy.StopDetection(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ambientcontext.IAmbientContextDetectionService.StopDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_QueryServ
 		Use:   "query-service-status",
 		Short: "Call QueryServiceStatus(eventTypes []int32, packageName string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -196,11 +194,11 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_QueryServ
 
 			err = svcProxy.QueryServiceStatus(ctx, flagEventTypes, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ambientcontext.IAmbientContextDetectionService.QueryServiceStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

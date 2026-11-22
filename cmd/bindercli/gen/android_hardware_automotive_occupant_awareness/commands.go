@@ -5,10 +5,8 @@
 package android_hardware_automotive_occupant_awareness
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_StartDe
 		Use:   "start-detection",
 		Short: "Call StartDetection() -> OccupantAwarenessStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_StartDe
 
 			result, err := svcProxy.StartDetection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.StartDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_StopDet
 		Use:   "stop-detection",
 		Short: "Call StopDetection() -> OccupantAwarenessStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -112,11 +110,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_StopDet
 
 			result, err := svcProxy.StopDetection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.StopDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -132,7 +130,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetCapa
 		Use:   "get-capability-for-role",
 		Short: "Call GetCapabilityForRole(occupantRole Role) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetCapa
 
 			result, err := svcProxy.GetCapabilityForRole(ctx, flagOccupantRole)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.GetCapabilityForRole: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetStat
 		Use:   "get-state",
 		Short: "Call GetState(occupantRole Role, detectionCapability int32) -> OccupantAwarenessStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetStat
 
 			result, err := svcProxy.GetState(ctx, flagOccupantRole, flagDetectionCapability)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_SetCall
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IOccupantAwarenessClientCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_SetCall
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -296,7 +294,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetLate
 		Use:   "get-latest-detection",
 		Short: "Call GetLatestDetection(detections OccupantDetections)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -320,11 +318,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwareness_GetLate
 			var flagDetections occupant_awareness.OccupantDetections
 			err = svcProxy.GetLatestDetection(ctx, flagDetections)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwareness.GetLatestDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -352,7 +350,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwarenessClientCa
 		Use:   "on-system-status-changed",
 		Short: "Call OnSystemStatusChanged(detectionFlags int32, status OccupantAwarenessStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -386,11 +384,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwarenessClientCa
 
 			err = svcProxy.OnSystemStatusChanged(ctx, flagDetectionFlags, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwarenessClientCallback.OnSystemStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -410,7 +408,7 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwarenessClientCa
 		Use:   "on-detection-event",
 		Short: "Call OnDetectionEvent(detections OccupantDetections)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -441,11 +439,11 @@ func newCmdAndroidHardwareAutomotiveOccupant_awarenessIOccupantAwarenessClientCa
 
 			err = svcProxy.OnDetectionEvent(ctx, flagDetections)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.occupant_awareness.IOccupantAwarenessClientCallback.OnDetectionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

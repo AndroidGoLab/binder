@@ -5,10 +5,8 @@
 package android_hardware_broadcastradio
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareBroadcastradioIAnnouncementListener_OnListUpdated() *c
 		Use:   "on-list-updated",
 		Short: "Call OnListUpdated(announcements []Announcement)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidHardwareBroadcastradioIAnnouncementListener_OnListUpdated() *c
 
 			err = svcProxy.OnListUpdated(ctx, flagAnnouncements)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IAnnouncementListener.OnListUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -127,7 +125,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetProperties() *cobra.C
 		Use:   "get-properties",
 		Short: "Call GetProperties() -> Properties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetProperties() *cobra.C
 
 			result, err := svcProxy.GetProperties(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.GetProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -170,7 +168,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetAmFmRegionConfig() *c
 		Use:   "get-am-fm-region-config",
 		Short: "Call GetAmFmRegionConfig(full bool) -> AmFmRegionConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetAmFmRegionConfig() *c
 
 			result, err := svcProxy.GetAmFmRegionConfig(ctx, flagFull)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.GetAmFmRegionConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -220,7 +218,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetDabRegionConfig() *co
 		Use:   "get-dab-region-config",
 		Short: "Call GetDabRegionConfig() -> []DabTableEntry",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetDabRegionConfig() *co
 
 			result, err := svcProxy.GetDabRegionConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.GetDabRegionConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -263,7 +261,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetTunerCallback() *cobr
 		Use:   "set-tuner-callback",
 		Short: "Call SetTunerCallback(callback ITunerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -296,11 +294,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetTunerCallback() *cobr
 
 			err = svcProxy.SetTunerCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.SetTunerCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -318,7 +316,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_UnsetTunerCallback() *co
 		Use:   "unset-tuner-callback",
 		Short: "Call UnsetTunerCallback()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -341,11 +339,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_UnsetTunerCallback() *co
 
 			err = svcProxy.UnsetTunerCallback(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.UnsetTunerCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -361,7 +359,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Tune() *cobra.Command {
 		Use:   "tune",
 		Short: "Call Tune(program ProgramSelector)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Tune() *cobra.Command {
 
 			err = svcProxy.Tune(ctx, flagProgram)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.Tune: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -417,7 +415,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Seek() *cobra.Command {
 		Use:   "seek",
 		Short: "Call Seek(directionUp bool, skipSubChannel bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -450,11 +448,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Seek() *cobra.Command {
 
 			err = svcProxy.Seek(ctx, flagDirectionUp, flagSkipSubChannel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.Seek: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -474,7 +472,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Step() *cobra.Command {
 		Use:   "step",
 		Short: "Call Step(directionUp bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -502,11 +500,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Step() *cobra.Command {
 
 			err = svcProxy.Step(ctx, flagDirectionUp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.Step: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -524,7 +522,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Cancel() *cobra.Command 
 		Use:   "cancel",
 		Short: "Call Cancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -547,11 +545,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_Cancel() *cobra.Command 
 
 			err = svcProxy.Cancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -567,7 +565,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_StartProgramListUpdates(
 		Use:   "start-program-list-updates",
 		Short: "Call StartProgramListUpdates(filter ProgramFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -604,11 +602,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_StartProgramListUpdates(
 
 			err = svcProxy.StartProgramListUpdates(ctx, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.StartProgramListUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -628,7 +626,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_StopProgramListUpdates()
 		Use:   "stop-program-list-updates",
 		Short: "Call StopProgramListUpdates()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -651,11 +649,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_StopProgramListUpdates()
 
 			err = svcProxy.StopProgramListUpdates(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.StopProgramListUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -671,7 +669,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_IsConfigFlagSet() *cobra
 		Use:   "is-config-flag-set",
 		Short: "Call IsConfigFlagSet(flag ConfigFlag) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -700,11 +698,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_IsConfigFlagSet() *cobra
 
 			result, err := svcProxy.IsConfigFlagSet(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.IsConfigFlagSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -722,7 +720,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetConfigFlag() *cobra.C
 		Use:   "set-config-flag",
 		Short: "Call SetConfigFlag(flag ConfigFlag, value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -756,11 +754,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetConfigFlag() *cobra.C
 
 			err = svcProxy.SetConfigFlag(ctx, flagFlag, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.SetConfigFlag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -780,7 +778,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetParameters() *cobra.C
 		Use:   "set-parameters",
 		Short: "Call SetParameters(parameters []VendorKeyValue) -> []VendorKeyValue",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -814,11 +812,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_SetParameters() *cobra.C
 
 			result, err := svcProxy.SetParameters(ctx, flagParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.SetParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -836,7 +834,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetParameters() *cobra.C
 		Use:   "get-parameters",
 		Short: "Call GetParameters(keys []string) -> []VendorKeyValue",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -868,11 +866,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetParameters() *cobra.C
 
 			result, err := svcProxy.GetParameters(ctx, flagKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.GetParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -890,7 +888,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetImage() *cobra.Comman
 		Use:   "get-image",
 		Short: "Call GetImage(id int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -918,11 +916,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_GetImage() *cobra.Comman
 
 			result, err := svcProxy.GetImage(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.GetImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -940,7 +938,7 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_RegisterAnnouncementList
 		Use:   "register-announcement-listener",
 		Short: "Call RegisterAnnouncementListener(listener IAnnouncementListener, enabled []AnnouncementType) -> ICloseHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -984,11 +982,11 @@ func newCmdAndroidHardwareBroadcastradioIBroadcastRadio_RegisterAnnouncementList
 
 			result, err := svcProxy.RegisterAnnouncementListener(ctx, flagListener, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.IBroadcastRadio.RegisterAnnouncementListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1019,7 +1017,7 @@ func newCmdAndroidHardwareBroadcastradioICloseHandle_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdAndroidHardwareBroadcastradioICloseHandle_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ICloseHandle.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1078,7 +1076,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnTuneFailed() *cobra.Com
 		Use:   "on-tune-failed",
 		Short: "Call OnTuneFailed(result Result, selector ProgramSelector)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnTuneFailed() *cobra.Com
 
 			err = svcProxy.OnTuneFailed(ctx, flagResult, flagSelector)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnTuneFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1142,7 +1140,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnCurrentProgramInfoChang
 		Use:   "on-current-program-info-changed",
 		Short: "Call OnCurrentProgramInfoChanged(info ProgramInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1198,11 +1196,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnCurrentProgramInfoChang
 
 			err = svcProxy.OnCurrentProgramInfoChanged(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnCurrentProgramInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1230,7 +1228,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnProgramListUpdated() *c
 		Use:   "on-program-list-updated",
 		Short: "Call OnProgramListUpdated(chunk ProgramListChunk)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1267,11 +1265,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnProgramListUpdated() *c
 
 			err = svcProxy.OnProgramListUpdated(ctx, flagChunk)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnProgramListUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1291,7 +1289,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnAntennaStateChange() *c
 		Use:   "on-antenna-state-change",
 		Short: "Call OnAntennaStateChange(connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1319,11 +1317,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnAntennaStateChange() *c
 
 			err = svcProxy.OnAntennaStateChange(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnAntennaStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1341,7 +1339,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnConfigFlagUpdated() *co
 		Use:   "on-config-flag-updated",
 		Short: "Call OnConfigFlagUpdated(flag ConfigFlag, value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1375,11 +1373,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnConfigFlagUpdated() *co
 
 			err = svcProxy.OnConfigFlagUpdated(ctx, flagFlag, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnConfigFlagUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1399,7 +1397,7 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnParametersUpdated() *co
 		Use:   "on-parameters-updated",
 		Short: "Call OnParametersUpdated(parameters []VendorKeyValue)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1433,11 +1431,11 @@ func newCmdAndroidHardwareBroadcastradioITunerCallback_OnParametersUpdated() *co
 
 			err = svcProxy.OnParametersUpdated(ctx, flagParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.broadcastradio.ITunerCallback.OnParametersUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package android_app_wearable
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideConnection() *cobra.
 		Use:   "provide-connection",
 		Short: "Call ProvideConnection(parcelFileDescriptor int32, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideConnection() *cobra.
 
 			err = svcProxy.ProvideConnection(ctx, flagParcelFileDescriptor, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.ProvideConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideDataStream() *cobra.
 		Use:   "provide-data-stream",
 		Short: "Call ProvideDataStream(parcelFileDescriptor int32, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideDataStream() *cobra.
 
 			err = svcProxy.ProvideDataStream(ctx, flagParcelFileDescriptor, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.ProvideDataStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideData() *cobra.Comman
 		Use:   "provide-data",
 		Short: "Call ProvideData(data PersistableBundle, sharedMemory SharedMemory, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -181,11 +179,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideData() *cobra.Comman
 
 			err = svcProxy.ProvideData(ctx, flagData, flagSharedMemory, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.ProvideData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -201,7 +199,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_RegisterDataRequestObserver
 		Use:   "register-data-request-observer",
 		Short: "Call RegisterDataRequestObserver(dataType int32, dataRequestPendingIntent PendingIntent, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -233,11 +231,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_RegisterDataRequestObserver
 
 			err = svcProxy.RegisterDataRequestObserver(ctx, flagDataType, flagDataRequestPendingIntent, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.RegisterDataRequestObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -255,7 +253,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_UnregisterDataRequestObserv
 		Use:   "unregister-data-request-observer",
 		Short: "Call UnregisterDataRequestObserver(dataType int32, dataRequestPendingIntent PendingIntent, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -287,11 +285,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_UnregisterDataRequestObserv
 
 			err = svcProxy.UnregisterDataRequestObserver(ctx, flagDataType, flagDataRequestPendingIntent, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.UnregisterDataRequestObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -309,7 +307,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_StartHotwordRecognition() *
 		Use:   "start-hotword-recognition",
 		Short: "Call StartHotwordRecognition(targetVisComponentName ComponentName, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -336,11 +334,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_StartHotwordRecognition() *
 
 			err = svcProxy.StartHotwordRecognition(ctx, flagTargetVisComponentName, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.StartHotwordRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -356,7 +354,7 @@ func newCmdAndroidAppWearableIWearableSensingManager_StopHotwordRecognition() *c
 		Use:   "stop-hotword-recognition",
 		Short: "Call StopHotwordRecognition(statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -381,11 +379,11 @@ func newCmdAndroidAppWearableIWearableSensingManager_StopHotwordRecognition() *c
 
 			err = svcProxy.StopHotwordRecognition(ctx, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wearable.IWearableSensingManager.StopHotwordRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

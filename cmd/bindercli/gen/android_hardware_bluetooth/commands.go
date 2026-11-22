@@ -5,10 +5,8 @@
 package android_hardware_bluetooth
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_Initialize() *cobra.Command {
 		Use:   "initialize",
 		Short: "Call Initialize(callback IBluetoothHciCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_Initialize() *cobra.Command {
 
 			err = svcProxy.Initialize(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.Initialize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -144,7 +142,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendAclData() *cobra.Command {
 		Use:   "send-acl-data",
 		Short: "Call SendAclData(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendAclData() *cobra.Command {
 
 			err = svcProxy.SendAclData(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.SendAclData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -198,7 +196,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendHciCommand() *cobra.Command
 		Use:   "send-hci-command",
 		Short: "Call SendHciCommand(command []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -230,11 +228,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendHciCommand() *cobra.Command
 
 			err = svcProxy.SendHciCommand(ctx, flagCommand)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.SendHciCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -252,7 +250,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendIsoData() *cobra.Command {
 		Use:   "send-iso-data",
 		Short: "Call SendIsoData(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -284,11 +282,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendIsoData() *cobra.Command {
 
 			err = svcProxy.SendIsoData(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.SendIsoData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -306,7 +304,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendScoData() *cobra.Command {
 		Use:   "send-sco-data",
 		Short: "Call SendScoData(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -338,11 +336,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHci_SendScoData() *cobra.Command {
 
 			err = svcProxy.SendScoData(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHci.SendScoData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -375,7 +373,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_AclDataReceived() *cob
 		Use:   "acl-data-received",
 		Short: "Call AclDataReceived(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -407,11 +405,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_AclDataReceived() *cob
 
 			err = svcProxy.AclDataReceived(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHciCallbacks.AclDataReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_HciEventReceived() *co
 		Use:   "hci-event-received",
 		Short: "Call HciEventReceived(event []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -461,11 +459,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_HciEventReceived() *co
 
 			err = svcProxy.HciEventReceived(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHciCallbacks.HciEventReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -483,7 +481,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_InitializationComplete
 		Use:   "initialization-complete",
 		Short: "Call InitializationComplete(status Status)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -512,11 +510,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_InitializationComplete
 
 			err = svcProxy.InitializationComplete(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHciCallbacks.InitializationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -534,7 +532,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_IsoDataReceived() *cob
 		Use:   "iso-data-received",
 		Short: "Call IsoDataReceived(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -566,11 +564,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_IsoDataReceived() *cob
 
 			err = svcProxy.IsoDataReceived(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHciCallbacks.IsoDataReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_ScoDataReceived() *cob
 		Use:   "sco-data-received",
 		Short: "Call ScoDataReceived(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -620,11 +618,11 @@ func newCmdAndroidHardwareBluetoothIBluetoothHciCallbacks_ScoDataReceived() *cob
 
 			err = svcProxy.ScoDataReceived(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.IBluetoothHciCallbacks.ScoDataReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

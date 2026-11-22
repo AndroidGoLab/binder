@@ -5,9 +5,7 @@
 package android_os_logcat
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidOsLogcatILogcatManagerService_StartThread() *cobra.Command {
 		Use:   "start-thread",
 		Short: "Call StartThread(uid int32, gid int32, pid int32, fd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidOsLogcatILogcatManagerService_StartThread() *cobra.Command {
 
 			err = svcProxy.StartThread(ctx, flagUid, flagGid, flagPid, flagFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.logcat.ILogcatManagerService.StartThread: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidOsLogcatILogcatManagerService_FinishThread() *cobra.Command {
 		Use:   "finish-thread",
 		Short: "Call FinishThread(uid int32, gid int32, pid int32, fd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -154,11 +152,11 @@ func newCmdAndroidOsLogcatILogcatManagerService_FinishThread() *cobra.Command {
 
 			err = svcProxy.FinishThread(ctx, flagUid, flagGid, flagPid, flagFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.logcat.ILogcatManagerService.FinishThread: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

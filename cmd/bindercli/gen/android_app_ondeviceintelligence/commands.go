@@ -5,10 +5,8 @@
 package android_app_ondeviceintelligence
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadStarted() *
 		Use:   "on-download-started",
 		Short: "Call OnDownloadStarted(bytesToDownload int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadStarted() *
 
 			err = svcProxy.OnDownloadStarted(ctx, flagBytesToDownload)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IDownloadCallback.OnDownloadStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadProgress() 
 		Use:   "on-download-progress",
 		Short: "Call OnDownloadProgress(bytesDownloaded int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadProgress() 
 
 			err = svcProxy.OnDownloadProgress(ctx, flagBytesDownloaded)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IDownloadCallback.OnDownloadProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadFailed() *c
 		Use:   "on-download-failed",
 		Short: "Call OnDownloadFailed(failureStatus int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -187,11 +185,11 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadFailed() *c
 
 			err = svcProxy.OnDownloadFailed(ctx, flagFailureStatus, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IDownloadCallback.OnDownloadFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -211,7 +209,7 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadCompleted()
 		Use:   "on-download-completed",
 		Short: "Call OnDownloadCompleted(downloadParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -236,11 +234,11 @@ func newCmdAndroidAppOndeviceintelligenceIDownloadCallback_OnDownloadCompleted()
 
 			err = svcProxy.OnDownloadCompleted(ctx, flagDownloadParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IDownloadCallback.OnDownloadCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -268,7 +266,7 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureCallback_OnSuccess() *cobra.Com
 		Use:   "on-success",
 		Short: "Call OnSuccess(result Feature)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureCallback_OnSuccess() *cobra.Com
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IFeatureCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -313,7 +311,7 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureCallback_OnFailure() *cobra.Com
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -348,11 +346,11 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureCallback_OnFailure() *cobra.Com
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IFeatureCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureDetailsCallback_OnSuccess() *co
 		Use:   "on-success",
 		Short: "Call OnSuccess(result FeatureDetails)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -409,11 +407,11 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureDetailsCallback_OnSuccess() *co
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IFeatureDetailsCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureDetailsCallback_OnFailure() *co
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -464,11 +462,11 @@ func newCmdAndroidAppOndeviceintelligenceIFeatureDetailsCallback_OnFailure() *co
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IFeatureDetailsCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -500,7 +498,7 @@ func newCmdAndroidAppOndeviceintelligenceIListFeaturesCallback_OnSuccess() *cobr
 		Use:   "on-success",
 		Short: "Call OnSuccess(result []Feature)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -534,11 +532,11 @@ func newCmdAndroidAppOndeviceintelligenceIListFeaturesCallback_OnSuccess() *cobr
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IListFeaturesCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -556,7 +554,7 @@ func newCmdAndroidAppOndeviceintelligenceIListFeaturesCallback_OnFailure() *cobr
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -591,11 +589,11 @@ func newCmdAndroidAppOndeviceintelligenceIListFeaturesCallback_OnFailure() *cobr
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IListFeaturesCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -633,7 +631,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetVersion
 		Use:   "get-version",
 		Short: "Call GetVersion(remoteCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -658,11 +656,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetVersion
 
 			err = svcProxy.GetVersion(ctx, flagRemoteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.GetVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -678,7 +676,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetFeature
 		Use:   "get-feature",
 		Short: "Call GetFeature(featureId int32, remoteCallback IFeatureCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -716,11 +714,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetFeature
 
 			err = svcProxy.GetFeature(ctx, flagFeatureId, flagRemoteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.GetFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -740,7 +738,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ListFeatur
 		Use:   "list-features",
 		Short: "Call ListFeatures(listFeaturesCallback IListFeaturesCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -773,11 +771,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ListFeatur
 
 			err = svcProxy.ListFeatures(ctx, flagListFeaturesCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.ListFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -795,7 +793,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetFeature
 		Use:   "get-feature-details",
 		Short: "Call GetFeatureDetails(feature Feature, featureDetailsCallback IFeatureDetailsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -830,11 +828,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_GetFeature
 
 			err = svcProxy.GetFeatureDetails(ctx, flagFeature, flagFeatureDetailsCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.GetFeatureDetails: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -852,7 +850,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_RequestFea
 		Use:   "request-feature-download",
 		Short: "Call RequestFeatureDownload(feature Feature, signal ICancellationSignal, callback IDownloadCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -897,11 +895,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_RequestFea
 
 			err = svcProxy.RequestFeatureDownload(ctx, flagFeature, flagSignal, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.RequestFeatureDownload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -921,7 +919,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_RequestTok
 		Use:   "request-token-count",
 		Short: "Call RequestTokenCount(feature Feature, request Content, signal ICancellationSignal, tokenCountcallback ITokenCountCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -968,11 +966,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_RequestTok
 
 			err = svcProxy.RequestTokenCount(ctx, flagFeature, flagRequest, flagSignal, flagTokenCountcallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.RequestTokenCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -992,7 +990,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ProcessReq
 		Use:   "process-request",
 		Short: "Call ProcessRequest(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, signal IProcessingSignal, responseCallback IResponseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1054,11 +1052,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ProcessReq
 
 			err = svcProxy.ProcessRequest(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagSignal, flagResponseCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.ProcessRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1082,7 +1080,7 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ProcessReq
 		Use:   "process-request-streaming",
 		Short: "Call ProcessRequestStreaming(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, signal IProcessingSignal, streamingCallback IStreamingResponseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1144,11 +1142,11 @@ func newCmdAndroidAppOndeviceintelligenceIOnDeviceIntelligenceManager_ProcessReq
 
 			err = svcProxy.ProcessRequestStreaming(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagSignal, flagStreamingCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IOnDeviceIntelligenceManager.ProcessRequestStreaming: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1183,7 +1181,7 @@ func newCmdAndroidAppOndeviceintelligenceIProcessingSignal_SendSignal() *cobra.C
 		Use:   "send-signal",
 		Short: "Call SendSignal(actionParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1208,11 +1206,11 @@ func newCmdAndroidAppOndeviceintelligenceIProcessingSignal_SendSignal() *cobra.C
 
 			err = svcProxy.SendSignal(ctx, flagActionParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IProcessingSignal.SendSignal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1240,7 +1238,7 @@ func newCmdAndroidAppOndeviceintelligenceIResponseCallback_OnSuccess() *cobra.Co
 		Use:   "on-success",
 		Short: "Call OnSuccess(result Content)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1265,11 +1263,11 @@ func newCmdAndroidAppOndeviceintelligenceIResponseCallback_OnSuccess() *cobra.Co
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IResponseCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1285,7 +1283,7 @@ func newCmdAndroidAppOndeviceintelligenceIResponseCallback_OnFailure() *cobra.Co
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1320,11 +1318,11 @@ func newCmdAndroidAppOndeviceintelligenceIResponseCallback_OnFailure() *cobra.Co
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IResponseCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1357,7 +1355,7 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnNewContent
 		Use:   "on-new-content",
 		Short: "Call OnNewContent(result Content)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1382,11 +1380,11 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnNewContent
 
 			err = svcProxy.OnNewContent(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IStreamingResponseCallback.OnNewContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1402,7 +1400,7 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnSuccess() 
 		Use:   "on-success",
 		Short: "Call OnSuccess(result Content)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1427,11 +1425,11 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnSuccess() 
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IStreamingResponseCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1447,7 +1445,7 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnFailure() 
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1482,11 +1480,11 @@ func newCmdAndroidAppOndeviceintelligenceIStreamingResponseCallback_OnFailure() 
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.IStreamingResponseCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1518,7 +1516,7 @@ func newCmdAndroidAppOndeviceintelligenceITokenCountCallback_OnSuccess() *cobra.
 		Use:   "on-success",
 		Short: "Call OnSuccess(tokenCount int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1546,11 +1544,11 @@ func newCmdAndroidAppOndeviceintelligenceITokenCountCallback_OnSuccess() *cobra.
 
 			err = svcProxy.OnSuccess(ctx, flagTokenCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.ITokenCountCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1568,7 +1566,7 @@ func newCmdAndroidAppOndeviceintelligenceITokenCountCallback_OnFailure() *cobra.
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string, errorParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1603,11 +1601,11 @@ func newCmdAndroidAppOndeviceintelligenceITokenCountCallback_OnFailure() *cobra.
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage, flagErrorParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ondeviceintelligence.ITokenCountCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

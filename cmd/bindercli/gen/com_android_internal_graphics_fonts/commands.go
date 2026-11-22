@@ -5,10 +5,8 @@
 package com_android_internal_graphics_fonts
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager_GetFontConfig() *cobra.Co
 		Use:   "get-font-config",
 		Short: "Call GetFontConfig() -> FontConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager_GetFontConfig() *cobra.Co
 
 			result, err := svcProxy.GetFontConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.graphics.fonts.IFontManager.GetFontConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +83,7 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager_UpdateFontFamily() *cobra
 		Use:   "update-font-family",
 		Short: "Call UpdateFontFamily(request []FontUpdateRequest, baseVersion int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -124,11 +122,11 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager_UpdateFontFamily() *cobra
 
 			result, err := svcProxy.UpdateFontFamily(ctx, flagRequest, flagBaseVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.graphics.fonts.IFontManager.UpdateFontFamily: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

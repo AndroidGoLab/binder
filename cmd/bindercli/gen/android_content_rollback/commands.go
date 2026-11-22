@@ -5,9 +5,7 @@
 package android_content_rollback
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -50,7 +48,7 @@ func newCmdAndroidContentRollbackIRollbackManager_GetAvailableRollbacks() *cobra
 		Use:   "get-available-rollbacks",
 		Short: "Call GetAvailableRollbacks() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidContentRollbackIRollbackManager_GetAvailableRollbacks() *cobra
 
 			result, err := svcProxy.GetAvailableRollbacks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.GetAvailableRollbacks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -93,7 +91,7 @@ func newCmdAndroidContentRollbackIRollbackManager_GetRecentlyCommittedRollbacks(
 		Use:   "get-recently-committed-rollbacks",
 		Short: "Call GetRecentlyCommittedRollbacks() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -116,11 +114,11 @@ func newCmdAndroidContentRollbackIRollbackManager_GetRecentlyCommittedRollbacks(
 
 			result, err := svcProxy.GetRecentlyCommittedRollbacks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.GetRecentlyCommittedRollbacks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -136,7 +134,7 @@ func newCmdAndroidContentRollbackIRollbackManager_CommitRollback() *cobra.Comman
 		Use:   "commit-rollback",
 		Short: "Call CommitRollback(rollbackId int32, causePackages ParceledListSlice, callerPackageName string, statusReceiver IntentSender)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -173,11 +171,11 @@ func newCmdAndroidContentRollbackIRollbackManager_CommitRollback() *cobra.Comman
 
 			err = svcProxy.CommitRollback(ctx, flagRollbackId, flagCausePackages, flagCallerPackageName, flagStatusReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.CommitRollback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -197,7 +195,7 @@ func newCmdAndroidContentRollbackIRollbackManager_SnapshotAndRestoreUserData() *
 		Use:   "snapshot-and-restore-user-data",
 		Short: "Call SnapshotAndRestoreUserData(packageName string, userIds []int32, appId int32, ceDataInode int64, seInfo string, token int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidContentRollbackIRollbackManager_SnapshotAndRestoreUserData() *
 
 			err = svcProxy.SnapshotAndRestoreUserData(ctx, flagPackageName, flagUserIds, flagAppId, flagCeDataInode, flagSeInfo, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.SnapshotAndRestoreUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -292,7 +290,7 @@ func newCmdAndroidContentRollbackIRollbackManager_ReloadPersistedData() *cobra.C
 		Use:   "reload-persisted-data",
 		Short: "Call ReloadPersistedData()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -315,11 +313,11 @@ func newCmdAndroidContentRollbackIRollbackManager_ReloadPersistedData() *cobra.C
 
 			err = svcProxy.ReloadPersistedData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.ReloadPersistedData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -335,7 +333,7 @@ func newCmdAndroidContentRollbackIRollbackManager_ExpireRollbackForPackage() *co
 		Use:   "expire-rollback-for-package",
 		Short: "Call ExpireRollbackForPackage(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -363,11 +361,11 @@ func newCmdAndroidContentRollbackIRollbackManager_ExpireRollbackForPackage() *co
 
 			err = svcProxy.ExpireRollbackForPackage(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.ExpireRollbackForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -385,7 +383,7 @@ func newCmdAndroidContentRollbackIRollbackManager_NotifyStagedSession() *cobra.C
 		Use:   "notify-staged-session",
 		Short: "Call NotifyStagedSession(sessionId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -413,11 +411,11 @@ func newCmdAndroidContentRollbackIRollbackManager_NotifyStagedSession() *cobra.C
 
 			result, err := svcProxy.NotifyStagedSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.NotifyStagedSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -435,7 +433,7 @@ func newCmdAndroidContentRollbackIRollbackManager_BlockRollbackManager() *cobra.
 		Use:   "block-rollback-manager",
 		Short: "Call BlockRollbackManager(millis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -463,11 +461,11 @@ func newCmdAndroidContentRollbackIRollbackManager_BlockRollbackManager() *cobra.
 
 			err = svcProxy.BlockRollbackManager(ctx, flagMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.rollback.IRollbackManager.BlockRollbackManager: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

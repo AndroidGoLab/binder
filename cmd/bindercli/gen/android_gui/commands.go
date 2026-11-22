@@ -5,9 +5,7 @@
 package android_gui
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -55,7 +53,7 @@ func newCmdAndroidGuiIDisplayEventConnection_StealReceiveChannel() *cobra.Comman
 		Use:   "steal-receive-channel",
 		Short: "Call StealReceiveChannel(outChannel BitTube)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidGuiIDisplayEventConnection_StealReceiveChannel() *cobra.Comman
 			var flagOutChannel gui.BitTube
 			err = svcProxy.StealReceiveChannel(ctx, flagOutChannel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IDisplayEventConnection.StealReceiveChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -99,7 +97,7 @@ func newCmdAndroidGuiIDisplayEventConnection_SetVsyncRate() *cobra.Command {
 		Use:   "set-vsync-rate",
 		Short: "Call SetVsyncRate(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidGuiIDisplayEventConnection_SetVsyncRate() *cobra.Command {
 
 			err = svcProxy.SetVsyncRate(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IDisplayEventConnection.SetVsyncRate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdAndroidGuiIDisplayEventConnection_RequestNextVsync() *cobra.Command {
 		Use:   "request-next-vsync",
 		Short: "Call RequestNextVsync()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -172,11 +170,11 @@ func newCmdAndroidGuiIDisplayEventConnection_RequestNextVsync() *cobra.Command {
 
 			err = svcProxy.RequestNextVsync(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IDisplayEventConnection.RequestNextVsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidGuiIDisplayEventConnection_GetLatestVsyncEventData() *cobra.Co
 		Use:   "get-latest-vsync-event-data",
 		Short: "Call GetLatestVsyncEventData() -> ParcelableVsyncEventData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidGuiIDisplayEventConnection_GetLatestVsyncEventData() *cobra.Co
 
 			result, err := svcProxy.GetLatestVsyncEventData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IDisplayEventConnection.GetLatestVsyncEventData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdAndroidGuiIDisplayEventConnection_GetSchedulingPolicy() *cobra.Comman
 		Use:   "get-scheduling-policy",
 		Short: "Call GetSchedulingPolicy() -> SchedulingPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidGuiIDisplayEventConnection_GetSchedulingPolicy() *cobra.Comman
 
 			result, err := svcProxy.GetSchedulingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IDisplayEventConnection.GetSchedulingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -289,7 +287,7 @@ func newCmdAndroidGuiIFpsListener_OnFpsReported() *cobra.Command {
 		Use:   "on-fps-reported",
 		Short: "Call OnFpsReported(fps float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidGuiIFpsListener_OnFpsReported() *cobra.Command {
 
 			err = svcProxy.OnFpsReported(ctx, flagFps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IFpsListener.OnFpsReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -350,7 +348,7 @@ func newCmdAndroidGuiIHdrLayerInfoListener_OnHdrLayerInfoChanged() *cobra.Comman
 		Use:   "on-hdr-layer-info-changed",
 		Short: "Call OnHdrLayerInfoChanged(numberOfHdrLayers int32, maxW int32, maxH int32, flags int32, maxDesiredHdrSdrRatio float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -398,11 +396,11 @@ func newCmdAndroidGuiIHdrLayerInfoListener_OnHdrLayerInfoChanged() *cobra.Comman
 
 			err = svcProxy.OnHdrLayerInfoChanged(ctx, flagNumberOfHdrLayers, flagMaxW, flagMaxH, flagFlags, flagMaxDesiredHdrSdrRatio)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IHdrLayerInfoListener.OnHdrLayerInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -439,7 +437,7 @@ func newCmdAndroidGuiIRegionSamplingListener_OnSampleCollected() *cobra.Command 
 		Use:   "on-sample-collected",
 		Short: "Call OnSampleCollected(medianLuma float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -467,11 +465,11 @@ func newCmdAndroidGuiIRegionSamplingListener_OnSampleCollected() *cobra.Command 
 
 			err = svcProxy.OnSampleCollected(ctx, flagMedianLuma)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IRegionSamplingListener.OnSampleCollected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -500,7 +498,7 @@ func newCmdAndroidGuiIScreenCaptureListener_OnScreenCaptureCompleted() *cobra.Co
 		Use:   "on-screen-capture-completed",
 		Short: "Call OnScreenCaptureCompleted(captureResults ScreenCaptureResults)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -525,11 +523,11 @@ func newCmdAndroidGuiIScreenCaptureListener_OnScreenCaptureCompleted() *cobra.Co
 
 			err = svcProxy.OnScreenCaptureCompleted(ctx, flagCaptureResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IScreenCaptureListener.OnScreenCaptureCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -625,7 +623,7 @@ func newCmdAndroidGuiISurfaceComposer_BootFinished() *cobra.Command {
 		Use:   "boot-finished",
 		Short: "Call BootFinished()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -648,11 +646,11 @@ func newCmdAndroidGuiISurfaceComposer_BootFinished() *cobra.Command {
 
 			err = svcProxy.BootFinished(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.BootFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -668,7 +666,7 @@ func newCmdAndroidGuiISurfaceComposer_CreateDisplayEventConnection() *cobra.Comm
 		Use:   "create-display-event-connection",
 		Short: "Call CreateDisplayEventConnection(vsyncSource ISurfaceComposerVsyncSource, eventRegistration ISurfaceComposerEventRegistration, layerHandle binder.IBinder) -> IDisplayEventConnection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidGuiISurfaceComposer_CreateDisplayEventConnection() *cobra.Comm
 
 			result, err := svcProxy.CreateDisplayEventConnection(ctx, flagVsyncSource, flagEventRegistration, flagLayerHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CreateDisplayEventConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -738,7 +736,7 @@ func newCmdAndroidGuiISurfaceComposer_CreateConnection() *cobra.Command {
 		Use:   "create-connection",
 		Short: "Call CreateConnection() -> ISurfaceComposerClient",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -761,11 +759,11 @@ func newCmdAndroidGuiISurfaceComposer_CreateConnection() *cobra.Command {
 
 			result, err := svcProxy.CreateConnection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CreateConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -781,7 +779,7 @@ func newCmdAndroidGuiISurfaceComposer_CreateDisplay() *cobra.Command {
 		Use:   "create-display",
 		Short: "Call CreateDisplay(displayName string, secure bool, requestedRefreshRate float32) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -819,11 +817,11 @@ func newCmdAndroidGuiISurfaceComposer_CreateDisplay() *cobra.Command {
 
 			result, err := svcProxy.CreateDisplay(ctx, flagDisplayName, flagSecure, flagRequestedRefreshRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CreateDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -845,7 +843,7 @@ func newCmdAndroidGuiISurfaceComposer_DestroyDisplay() *cobra.Command {
 		Use:   "destroy-display",
 		Short: "Call DestroyDisplay(display binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -877,11 +875,11 @@ func newCmdAndroidGuiISurfaceComposer_DestroyDisplay() *cobra.Command {
 
 			err = svcProxy.DestroyDisplay(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.DestroyDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -899,7 +897,7 @@ func newCmdAndroidGuiISurfaceComposer_GetPhysicalDisplayIds() *cobra.Command {
 		Use:   "get-physical-display-ids",
 		Short: "Call GetPhysicalDisplayIds() -> []int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -922,11 +920,11 @@ func newCmdAndroidGuiISurfaceComposer_GetPhysicalDisplayIds() *cobra.Command {
 
 			result, err := svcProxy.GetPhysicalDisplayIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetPhysicalDisplayIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -942,7 +940,7 @@ func newCmdAndroidGuiISurfaceComposer_GetPhysicalDisplayToken() *cobra.Command {
 		Use:   "get-physical-display-token",
 		Short: "Call GetPhysicalDisplayToken(displayId int64) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -970,11 +968,11 @@ func newCmdAndroidGuiISurfaceComposer_GetPhysicalDisplayToken() *cobra.Command {
 
 			result, err := svcProxy.GetPhysicalDisplayToken(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetPhysicalDisplayToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -992,7 +990,7 @@ func newCmdAndroidGuiISurfaceComposer_GetSupportedFrameTimestamps() *cobra.Comma
 		Use:   "get-supported-frame-timestamps",
 		Short: "Call GetSupportedFrameTimestamps() -> []FrameEvent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1015,11 +1013,11 @@ func newCmdAndroidGuiISurfaceComposer_GetSupportedFrameTimestamps() *cobra.Comma
 
 			result, err := svcProxy.GetSupportedFrameTimestamps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetSupportedFrameTimestamps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1035,7 +1033,7 @@ func newCmdAndroidGuiISurfaceComposer_SetPowerMode() *cobra.Command {
 		Use:   "set-power-mode",
 		Short: "Call SetPowerMode(display binder.IBinder, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1072,11 +1070,11 @@ func newCmdAndroidGuiISurfaceComposer_SetPowerMode() *cobra.Command {
 
 			err = svcProxy.SetPowerMode(ctx, flagDisplay, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetPowerMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1096,7 +1094,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayStats() *cobra.Command {
 		Use:   "get-display-stats",
 		Short: "Call GetDisplayStats(display binder.IBinder) -> DisplayStatInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1128,11 +1126,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayStats() *cobra.Command {
 
 			result, err := svcProxy.GetDisplayStats(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1150,7 +1148,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayState() *cobra.Command {
 		Use:   "get-display-state",
 		Short: "Call GetDisplayState(display binder.IBinder) -> DisplayState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1182,11 +1180,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayState() *cobra.Command {
 
 			result, err := svcProxy.GetDisplayState(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1204,7 +1202,7 @@ func newCmdAndroidGuiISurfaceComposer_GetStaticDisplayInfo() *cobra.Command {
 		Use:   "get-static-display-info",
 		Short: "Call GetStaticDisplayInfo(displayId int64) -> StaticDisplayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1232,11 +1230,11 @@ func newCmdAndroidGuiISurfaceComposer_GetStaticDisplayInfo() *cobra.Command {
 
 			result, err := svcProxy.GetStaticDisplayInfo(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetStaticDisplayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1254,7 +1252,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDynamicDisplayInfoFromId() *cobra.Comma
 		Use:   "get-dynamic-display-info-from-id",
 		Short: "Call GetDynamicDisplayInfoFromId(displayId int64) -> DynamicDisplayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1282,11 +1280,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDynamicDisplayInfoFromId() *cobra.Comma
 
 			result, err := svcProxy.GetDynamicDisplayInfoFromId(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDynamicDisplayInfoFromId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1304,7 +1302,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDynamicDisplayInfoFromToken() *cobra.Co
 		Use:   "get-dynamic-display-info-from-token",
 		Short: "Call GetDynamicDisplayInfoFromToken(display binder.IBinder) -> DynamicDisplayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1336,11 +1334,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDynamicDisplayInfoFromToken() *cobra.Co
 
 			result, err := svcProxy.GetDynamicDisplayInfoFromToken(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDynamicDisplayInfoFromToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1358,7 +1356,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayNativePrimaries() *cobra.Command
 		Use:   "get-display-native-primaries",
 		Short: "Call GetDisplayNativePrimaries(display binder.IBinder) -> DisplayPrimaries",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1390,11 +1388,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayNativePrimaries() *cobra.Command
 
 			result, err := svcProxy.GetDisplayNativePrimaries(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayNativePrimaries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1412,7 +1410,7 @@ func newCmdAndroidGuiISurfaceComposer_SetActiveColorMode() *cobra.Command {
 		Use:   "set-active-color-mode",
 		Short: "Call SetActiveColorMode(display binder.IBinder, colorMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1449,11 +1447,11 @@ func newCmdAndroidGuiISurfaceComposer_SetActiveColorMode() *cobra.Command {
 
 			err = svcProxy.SetActiveColorMode(ctx, flagDisplay, flagColorMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetActiveColorMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1473,7 +1471,7 @@ func newCmdAndroidGuiISurfaceComposer_SetBootDisplayMode() *cobra.Command {
 		Use:   "set-boot-display-mode",
 		Short: "Call SetBootDisplayMode(display binder.IBinder, displayModeId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1510,11 +1508,11 @@ func newCmdAndroidGuiISurfaceComposer_SetBootDisplayMode() *cobra.Command {
 
 			err = svcProxy.SetBootDisplayMode(ctx, flagDisplay, flagDisplayModeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetBootDisplayMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1534,7 +1532,7 @@ func newCmdAndroidGuiISurfaceComposer_ClearBootDisplayMode() *cobra.Command {
 		Use:   "clear-boot-display-mode",
 		Short: "Call ClearBootDisplayMode(display binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1566,11 +1564,11 @@ func newCmdAndroidGuiISurfaceComposer_ClearBootDisplayMode() *cobra.Command {
 
 			err = svcProxy.ClearBootDisplayMode(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.ClearBootDisplayMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1588,7 +1586,7 @@ func newCmdAndroidGuiISurfaceComposer_GetBootDisplayModeSupport() *cobra.Command
 		Use:   "get-boot-display-mode-support",
 		Short: "Call GetBootDisplayModeSupport() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1611,11 +1609,11 @@ func newCmdAndroidGuiISurfaceComposer_GetBootDisplayModeSupport() *cobra.Command
 
 			result, err := svcProxy.GetBootDisplayModeSupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetBootDisplayModeSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1631,7 +1629,7 @@ func newCmdAndroidGuiISurfaceComposer_GetHdrConversionCapabilities() *cobra.Comm
 		Use:   "get-hdr-conversion-capabilities",
 		Short: "Call GetHdrConversionCapabilities() -> []HdrConversionCapability",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1654,11 +1652,11 @@ func newCmdAndroidGuiISurfaceComposer_GetHdrConversionCapabilities() *cobra.Comm
 
 			result, err := svcProxy.GetHdrConversionCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetHdrConversionCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1674,7 +1672,7 @@ func newCmdAndroidGuiISurfaceComposer_SetHdrConversionStrategy() *cobra.Command 
 		Use:   "set-hdr-conversion-strategy",
 		Short: "Call SetHdrConversionStrategy(hdrConversionStrategy HdrConversionStrategy) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1712,11 +1710,11 @@ func newCmdAndroidGuiISurfaceComposer_SetHdrConversionStrategy() *cobra.Command 
 
 			result, err := svcProxy.SetHdrConversionStrategy(ctx, flagHdrConversionStrategy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetHdrConversionStrategy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1736,7 +1734,7 @@ func newCmdAndroidGuiISurfaceComposer_GetHdrOutputConversionSupport() *cobra.Com
 		Use:   "get-hdr-output-conversion-support",
 		Short: "Call GetHdrOutputConversionSupport() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1759,11 +1757,11 @@ func newCmdAndroidGuiISurfaceComposer_GetHdrOutputConversionSupport() *cobra.Com
 
 			result, err := svcProxy.GetHdrOutputConversionSupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetHdrOutputConversionSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1779,7 +1777,7 @@ func newCmdAndroidGuiISurfaceComposer_SetAutoLowLatencyMode() *cobra.Command {
 		Use:   "set-auto-low-latency-mode",
 		Short: "Call SetAutoLowLatencyMode(display binder.IBinder, on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1816,11 +1814,11 @@ func newCmdAndroidGuiISurfaceComposer_SetAutoLowLatencyMode() *cobra.Command {
 
 			err = svcProxy.SetAutoLowLatencyMode(ctx, flagDisplay, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetAutoLowLatencyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1840,7 +1838,7 @@ func newCmdAndroidGuiISurfaceComposer_SetGameContentType() *cobra.Command {
 		Use:   "set-game-content-type",
 		Short: "Call SetGameContentType(display binder.IBinder, on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1877,11 +1875,11 @@ func newCmdAndroidGuiISurfaceComposer_SetGameContentType() *cobra.Command {
 
 			err = svcProxy.SetGameContentType(ctx, flagDisplay, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetGameContentType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1901,7 +1899,7 @@ func newCmdAndroidGuiISurfaceComposer_CaptureDisplay() *cobra.Command {
 		Use:   "capture-display",
 		Short: "Call CaptureDisplay(args DisplayCaptureArgs, listener IScreenCaptureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1936,11 +1934,11 @@ func newCmdAndroidGuiISurfaceComposer_CaptureDisplay() *cobra.Command {
 
 			err = svcProxy.CaptureDisplay(ctx, flagArgs, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CaptureDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1958,7 +1956,7 @@ func newCmdAndroidGuiISurfaceComposer_CaptureDisplayById() *cobra.Command {
 		Use:   "capture-display-by-id",
 		Short: "Call CaptureDisplayById(displayId int64, args CaptureArgs, listener IScreenCaptureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1998,11 +1996,11 @@ func newCmdAndroidGuiISurfaceComposer_CaptureDisplayById() *cobra.Command {
 
 			err = svcProxy.CaptureDisplayById(ctx, flagDisplayId, flagArgs, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CaptureDisplayById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2022,7 +2020,7 @@ func newCmdAndroidGuiISurfaceComposer_CaptureLayersSync() *cobra.Command {
 		Use:   "capture-layers-sync",
 		Short: "Call CaptureLayersSync(args LayerCaptureArgs) -> ScreenCaptureResults",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2047,11 +2045,11 @@ func newCmdAndroidGuiISurfaceComposer_CaptureLayersSync() *cobra.Command {
 
 			result, err := svcProxy.CaptureLayersSync(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CaptureLayersSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2067,7 +2065,7 @@ func newCmdAndroidGuiISurfaceComposer_CaptureLayers() *cobra.Command {
 		Use:   "capture-layers",
 		Short: "Call CaptureLayers(args LayerCaptureArgs, listener IScreenCaptureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2102,11 +2100,11 @@ func newCmdAndroidGuiISurfaceComposer_CaptureLayers() *cobra.Command {
 
 			err = svcProxy.CaptureLayers(ctx, flagArgs, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.CaptureLayers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2124,7 +2122,7 @@ func newCmdAndroidGuiISurfaceComposer_ClearAnimationFrameStats() *cobra.Command 
 		Use:   "clear-animation-frame-stats",
 		Short: "Call ClearAnimationFrameStats()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2147,11 +2145,11 @@ func newCmdAndroidGuiISurfaceComposer_ClearAnimationFrameStats() *cobra.Command 
 
 			err = svcProxy.ClearAnimationFrameStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.ClearAnimationFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2167,7 +2165,7 @@ func newCmdAndroidGuiISurfaceComposer_GetAnimationFrameStats() *cobra.Command {
 		Use:   "get-animation-frame-stats",
 		Short: "Call GetAnimationFrameStats() -> FrameStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2190,11 +2188,11 @@ func newCmdAndroidGuiISurfaceComposer_GetAnimationFrameStats() *cobra.Command {
 
 			result, err := svcProxy.GetAnimationFrameStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetAnimationFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2210,7 +2208,7 @@ func newCmdAndroidGuiISurfaceComposer_OverrideHdrTypes() *cobra.Command {
 		Use:   "override-hdr-types",
 		Short: "Call OverrideHdrTypes(display binder.IBinder, hdrTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2257,11 +2255,11 @@ func newCmdAndroidGuiISurfaceComposer_OverrideHdrTypes() *cobra.Command {
 
 			err = svcProxy.OverrideHdrTypes(ctx, flagDisplay, flagHdrTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.OverrideHdrTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2281,7 +2279,7 @@ func newCmdAndroidGuiISurfaceComposer_OnPullAtom() *cobra.Command {
 		Use:   "on-pull-atom",
 		Short: "Call OnPullAtom(atomId int32) -> PullAtomData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2309,11 +2307,11 @@ func newCmdAndroidGuiISurfaceComposer_OnPullAtom() *cobra.Command {
 
 			result, err := svcProxy.OnPullAtom(ctx, flagAtomId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.OnPullAtom: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2331,7 +2329,7 @@ func newCmdAndroidGuiISurfaceComposer_GetLayerDebugInfo() *cobra.Command {
 		Use:   "get-layer-debug-info",
 		Short: "Call GetLayerDebugInfo() -> []LayerDebugInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2354,11 +2352,11 @@ func newCmdAndroidGuiISurfaceComposer_GetLayerDebugInfo() *cobra.Command {
 
 			result, err := svcProxy.GetLayerDebugInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetLayerDebugInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2374,7 +2372,7 @@ func newCmdAndroidGuiISurfaceComposer_GetCompositionPreference() *cobra.Command 
 		Use:   "get-composition-preference",
 		Short: "Call GetCompositionPreference() -> CompositionPreference",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2397,11 +2395,11 @@ func newCmdAndroidGuiISurfaceComposer_GetCompositionPreference() *cobra.Command 
 
 			result, err := svcProxy.GetCompositionPreference(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetCompositionPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2417,7 +2415,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayedContentSamplingAttributes() *c
 		Use:   "get-displayed-content-sampling-attributes",
 		Short: "Call GetDisplayedContentSamplingAttributes(display binder.IBinder) -> ContentSamplingAttributes",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2449,11 +2447,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayedContentSamplingAttributes() *c
 
 			result, err := svcProxy.GetDisplayedContentSamplingAttributes(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayedContentSamplingAttributes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2471,7 +2469,7 @@ func newCmdAndroidGuiISurfaceComposer_SetDisplayContentSamplingEnabled() *cobra.
 		Use:   "set-display-content-sampling-enabled",
 		Short: "Call SetDisplayContentSamplingEnabled(display binder.IBinder, enable bool, componentMask byte, maxFrames int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2518,11 +2516,11 @@ func newCmdAndroidGuiISurfaceComposer_SetDisplayContentSamplingEnabled() *cobra.
 
 			err = svcProxy.SetDisplayContentSamplingEnabled(ctx, flagDisplay, flagEnable, flagComponentMask, flagMaxFrames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetDisplayContentSamplingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2546,7 +2544,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayedContentSample() *cobra.Command
 		Use:   "get-displayed-content-sample",
 		Short: "Call GetDisplayedContentSample(display binder.IBinder, maxFrames int64, timestamp int64) -> DisplayedFrameStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2588,11 +2586,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayedContentSample() *cobra.Command
 
 			result, err := svcProxy.GetDisplayedContentSample(ctx, flagDisplay, flagMaxFrames, flagTimestamp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayedContentSample: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2614,7 +2612,7 @@ func newCmdAndroidGuiISurfaceComposer_GetProtectedContentSupport() *cobra.Comman
 		Use:   "get-protected-content-support",
 		Short: "Call GetProtectedContentSupport() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2637,11 +2635,11 @@ func newCmdAndroidGuiISurfaceComposer_GetProtectedContentSupport() *cobra.Comman
 
 			result, err := svcProxy.GetProtectedContentSupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetProtectedContentSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2657,7 +2655,7 @@ func newCmdAndroidGuiISurfaceComposer_IsWideColorDisplay() *cobra.Command {
 		Use:   "is-wide-color-display",
 		Short: "Call IsWideColorDisplay(token binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2689,11 +2687,11 @@ func newCmdAndroidGuiISurfaceComposer_IsWideColorDisplay() *cobra.Command {
 
 			result, err := svcProxy.IsWideColorDisplay(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.IsWideColorDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2711,7 +2709,7 @@ func newCmdAndroidGuiISurfaceComposer_AddRegionSamplingListener() *cobra.Command
 		Use:   "add-region-sampling-listener",
 		Short: "Call AddRegionSamplingListener(samplingArea ARect, stopLayerHandle binder.IBinder, listener IRegionSamplingListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2759,11 +2757,11 @@ func newCmdAndroidGuiISurfaceComposer_AddRegionSamplingListener() *cobra.Command
 
 			err = svcProxy.AddRegionSamplingListener(ctx, flagSamplingArea, flagStopLayerHandle, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.AddRegionSamplingListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2787,7 +2785,7 @@ func newCmdAndroidGuiISurfaceComposer_RemoveRegionSamplingListener() *cobra.Comm
 		Use:   "remove-region-sampling-listener",
 		Short: "Call RemoveRegionSamplingListener(listener IRegionSamplingListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2820,11 +2818,11 @@ func newCmdAndroidGuiISurfaceComposer_RemoveRegionSamplingListener() *cobra.Comm
 
 			err = svcProxy.RemoveRegionSamplingListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.RemoveRegionSamplingListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2842,7 +2840,7 @@ func newCmdAndroidGuiISurfaceComposer_AddFpsListener() *cobra.Command {
 		Use:   "add-fps-listener",
 		Short: "Call AddFpsListener(taskId int32, listener IFpsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2880,11 +2878,11 @@ func newCmdAndroidGuiISurfaceComposer_AddFpsListener() *cobra.Command {
 
 			err = svcProxy.AddFpsListener(ctx, flagTaskId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.AddFpsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2904,7 +2902,7 @@ func newCmdAndroidGuiISurfaceComposer_RemoveFpsListener() *cobra.Command {
 		Use:   "remove-fps-listener",
 		Short: "Call RemoveFpsListener(listener IFpsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2937,11 +2935,11 @@ func newCmdAndroidGuiISurfaceComposer_RemoveFpsListener() *cobra.Command {
 
 			err = svcProxy.RemoveFpsListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.RemoveFpsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2959,7 +2957,7 @@ func newCmdAndroidGuiISurfaceComposer_AddTunnelModeEnabledListener() *cobra.Comm
 		Use:   "add-tunnel-mode-enabled-listener",
 		Short: "Call AddTunnelModeEnabledListener(listener ITunnelModeEnabledListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2992,11 +2990,11 @@ func newCmdAndroidGuiISurfaceComposer_AddTunnelModeEnabledListener() *cobra.Comm
 
 			err = svcProxy.AddTunnelModeEnabledListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.AddTunnelModeEnabledListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3014,7 +3012,7 @@ func newCmdAndroidGuiISurfaceComposer_RemoveTunnelModeEnabledListener() *cobra.C
 		Use:   "remove-tunnel-mode-enabled-listener",
 		Short: "Call RemoveTunnelModeEnabledListener(listener ITunnelModeEnabledListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3047,11 +3045,11 @@ func newCmdAndroidGuiISurfaceComposer_RemoveTunnelModeEnabledListener() *cobra.C
 
 			err = svcProxy.RemoveTunnelModeEnabledListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.RemoveTunnelModeEnabledListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3069,7 +3067,7 @@ func newCmdAndroidGuiISurfaceComposer_SetDesiredDisplayModeSpecs() *cobra.Comman
 		Use:   "set-desired-display-mode-specs",
 		Short: "Call SetDesiredDisplayModeSpecs(displayToken binder.IBinder, specs DisplayModeSpecs)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3113,11 +3111,11 @@ func newCmdAndroidGuiISurfaceComposer_SetDesiredDisplayModeSpecs() *cobra.Comman
 
 			err = svcProxy.SetDesiredDisplayModeSpecs(ctx, flagDisplayToken, flagSpecs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetDesiredDisplayModeSpecs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3145,7 +3143,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDesiredDisplayModeSpecs() *cobra.Comman
 		Use:   "get-desired-display-mode-specs",
 		Short: "Call GetDesiredDisplayModeSpecs(displayToken binder.IBinder) -> DisplayModeSpecs",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3177,11 +3175,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDesiredDisplayModeSpecs() *cobra.Comman
 
 			result, err := svcProxy.GetDesiredDisplayModeSpecs(ctx, flagDisplayToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDesiredDisplayModeSpecs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3199,7 +3197,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayBrightnessSupport() *cobra.Comma
 		Use:   "get-display-brightness-support",
 		Short: "Call GetDisplayBrightnessSupport(displayToken binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3231,11 +3229,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayBrightnessSupport() *cobra.Comma
 
 			result, err := svcProxy.GetDisplayBrightnessSupport(ctx, flagDisplayToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayBrightnessSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3253,7 +3251,7 @@ func newCmdAndroidGuiISurfaceComposer_SetDisplayBrightness() *cobra.Command {
 		Use:   "set-display-brightness",
 		Short: "Call SetDisplayBrightness(displayToken binder.IBinder, brightness DisplayBrightness)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3291,11 +3289,11 @@ func newCmdAndroidGuiISurfaceComposer_SetDisplayBrightness() *cobra.Command {
 
 			err = svcProxy.SetDisplayBrightness(ctx, flagDisplayToken, flagBrightness)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetDisplayBrightness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3317,7 +3315,7 @@ func newCmdAndroidGuiISurfaceComposer_AddHdrLayerInfoListener() *cobra.Command {
 		Use:   "add-hdr-layer-info-listener",
 		Short: "Call AddHdrLayerInfoListener(displayToken binder.IBinder, listener IHdrLayerInfoListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3359,11 +3357,11 @@ func newCmdAndroidGuiISurfaceComposer_AddHdrLayerInfoListener() *cobra.Command {
 
 			err = svcProxy.AddHdrLayerInfoListener(ctx, flagDisplayToken, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.AddHdrLayerInfoListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3383,7 +3381,7 @@ func newCmdAndroidGuiISurfaceComposer_RemoveHdrLayerInfoListener() *cobra.Comman
 		Use:   "remove-hdr-layer-info-listener",
 		Short: "Call RemoveHdrLayerInfoListener(displayToken binder.IBinder, listener IHdrLayerInfoListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3425,11 +3423,11 @@ func newCmdAndroidGuiISurfaceComposer_RemoveHdrLayerInfoListener() *cobra.Comman
 
 			err = svcProxy.RemoveHdrLayerInfoListener(ctx, flagDisplayToken, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.RemoveHdrLayerInfoListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3449,7 +3447,7 @@ func newCmdAndroidGuiISurfaceComposer_NotifyPowerBoost() *cobra.Command {
 		Use:   "notify-power-boost",
 		Short: "Call NotifyPowerBoost(boostId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3477,11 +3475,11 @@ func newCmdAndroidGuiISurfaceComposer_NotifyPowerBoost() *cobra.Command {
 
 			err = svcProxy.NotifyPowerBoost(ctx, flagBoostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.NotifyPowerBoost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3499,7 +3497,7 @@ func newCmdAndroidGuiISurfaceComposer_SetGlobalShadowSettings() *cobra.Command {
 		Use:   "set-global-shadow-settings",
 		Short: "Call SetGlobalShadowSettings(ambientColor Color, spotColor Color, lightPosY float32, lightPosZ float32, lightRadius float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3549,11 +3547,11 @@ func newCmdAndroidGuiISurfaceComposer_SetGlobalShadowSettings() *cobra.Command {
 
 			err = svcProxy.SetGlobalShadowSettings(ctx, flagAmbientColor, flagSpotColor, flagLightPosY, flagLightPosZ, flagLightRadius)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetGlobalShadowSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3583,7 +3581,7 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayDecorationSupport() *cobra.Comma
 		Use:   "get-display-decoration-support",
 		Short: "Call GetDisplayDecorationSupport(displayToken binder.IBinder) -> DisplayDecorationSupport",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3615,11 +3613,11 @@ func newCmdAndroidGuiISurfaceComposer_GetDisplayDecorationSupport() *cobra.Comma
 
 			result, err := svcProxy.GetDisplayDecorationSupport(ctx, flagDisplayToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetDisplayDecorationSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3637,7 +3635,7 @@ func newCmdAndroidGuiISurfaceComposer_SetGameModeFrameRateOverride() *cobra.Comm
 		Use:   "set-game-mode-frame-rate-override",
 		Short: "Call SetGameModeFrameRateOverride(uid int32, frameRate float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3670,11 +3668,11 @@ func newCmdAndroidGuiISurfaceComposer_SetGameModeFrameRateOverride() *cobra.Comm
 
 			err = svcProxy.SetGameModeFrameRateOverride(ctx, flagUid, flagFrameRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetGameModeFrameRateOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3694,7 +3692,7 @@ func newCmdAndroidGuiISurfaceComposer_SetGameDefaultFrameRateOverride() *cobra.C
 		Use:   "set-game-default-frame-rate-override",
 		Short: "Call SetGameDefaultFrameRateOverride(uid int32, frameRate float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3727,11 +3725,11 @@ func newCmdAndroidGuiISurfaceComposer_SetGameDefaultFrameRateOverride() *cobra.C
 
 			err = svcProxy.SetGameDefaultFrameRateOverride(ctx, flagUid, flagFrameRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetGameDefaultFrameRateOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3751,7 +3749,7 @@ func newCmdAndroidGuiISurfaceComposer_UpdateSmallAreaDetection() *cobra.Command 
 		Use:   "update-small-area-detection",
 		Short: "Call UpdateSmallAreaDetection(appIds []int32, thresholds []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3804,11 +3802,11 @@ func newCmdAndroidGuiISurfaceComposer_UpdateSmallAreaDetection() *cobra.Command 
 
 			err = svcProxy.UpdateSmallAreaDetection(ctx, flagAppIds, flagThresholds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.UpdateSmallAreaDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3828,7 +3826,7 @@ func newCmdAndroidGuiISurfaceComposer_SetSmallAreaDetectionThreshold() *cobra.Co
 		Use:   "set-small-area-detection-threshold",
 		Short: "Call SetSmallAreaDetectionThreshold(appId int32, threshold float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3861,11 +3859,11 @@ func newCmdAndroidGuiISurfaceComposer_SetSmallAreaDetectionThreshold() *cobra.Co
 
 			err = svcProxy.SetSmallAreaDetectionThreshold(ctx, flagAppId, flagThreshold)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetSmallAreaDetectionThreshold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3885,7 +3883,7 @@ func newCmdAndroidGuiISurfaceComposer_EnableRefreshRateOverlay() *cobra.Command 
 		Use:   "enable-refresh-rate-overlay",
 		Short: "Call EnableRefreshRateOverlay(active bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3913,11 +3911,11 @@ func newCmdAndroidGuiISurfaceComposer_EnableRefreshRateOverlay() *cobra.Command 
 
 			err = svcProxy.EnableRefreshRateOverlay(ctx, flagActive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.EnableRefreshRateOverlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3935,7 +3933,7 @@ func newCmdAndroidGuiISurfaceComposer_SetDebugFlash() *cobra.Command {
 		Use:   "set-debug-flash",
 		Short: "Call SetDebugFlash(delay int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3963,11 +3961,11 @@ func newCmdAndroidGuiISurfaceComposer_SetDebugFlash() *cobra.Command {
 
 			err = svcProxy.SetDebugFlash(ctx, flagDelay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.SetDebugFlash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3985,7 +3983,7 @@ func newCmdAndroidGuiISurfaceComposer_ScheduleComposite() *cobra.Command {
 		Use:   "schedule-composite",
 		Short: "Call ScheduleComposite()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4008,11 +4006,11 @@ func newCmdAndroidGuiISurfaceComposer_ScheduleComposite() *cobra.Command {
 
 			err = svcProxy.ScheduleComposite(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.ScheduleComposite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4028,7 +4026,7 @@ func newCmdAndroidGuiISurfaceComposer_ScheduleCommit() *cobra.Command {
 		Use:   "schedule-commit",
 		Short: "Call ScheduleCommit()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4051,11 +4049,11 @@ func newCmdAndroidGuiISurfaceComposer_ScheduleCommit() *cobra.Command {
 
 			err = svcProxy.ScheduleCommit(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.ScheduleCommit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4071,7 +4069,7 @@ func newCmdAndroidGuiISurfaceComposer_ForceClientComposition() *cobra.Command {
 		Use:   "force-client-composition",
 		Short: "Call ForceClientComposition(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4099,11 +4097,11 @@ func newCmdAndroidGuiISurfaceComposer_ForceClientComposition() *cobra.Command {
 
 			err = svcProxy.ForceClientComposition(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.ForceClientComposition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4121,7 +4119,7 @@ func newCmdAndroidGuiISurfaceComposer_GetGpuContextPriority() *cobra.Command {
 		Use:   "get-gpu-context-priority",
 		Short: "Call GetGpuContextPriority() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4144,11 +4142,11 @@ func newCmdAndroidGuiISurfaceComposer_GetGpuContextPriority() *cobra.Command {
 
 			result, err := svcProxy.GetGpuContextPriority(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetGpuContextPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4164,7 +4162,7 @@ func newCmdAndroidGuiISurfaceComposer_GetMaxAcquiredBufferCount() *cobra.Command
 		Use:   "get-max-acquired-buffer-count",
 		Short: "Call GetMaxAcquiredBufferCount() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4187,11 +4185,11 @@ func newCmdAndroidGuiISurfaceComposer_GetMaxAcquiredBufferCount() *cobra.Command
 
 			result, err := svcProxy.GetMaxAcquiredBufferCount(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetMaxAcquiredBufferCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4207,7 +4205,7 @@ func newCmdAndroidGuiISurfaceComposer_AddWindowInfosListener() *cobra.Command {
 		Use:   "add-window-infos-listener",
 		Short: "Call AddWindowInfosListener(windowInfosListener IWindowInfosListener) -> WindowInfosListenerInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4240,11 +4238,11 @@ func newCmdAndroidGuiISurfaceComposer_AddWindowInfosListener() *cobra.Command {
 
 			result, err := svcProxy.AddWindowInfosListener(ctx, flagWindowInfosListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.AddWindowInfosListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4262,7 +4260,7 @@ func newCmdAndroidGuiISurfaceComposer_RemoveWindowInfosListener() *cobra.Command
 		Use:   "remove-window-infos-listener",
 		Short: "Call RemoveWindowInfosListener(windowInfosListener IWindowInfosListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4295,11 +4293,11 @@ func newCmdAndroidGuiISurfaceComposer_RemoveWindowInfosListener() *cobra.Command
 
 			err = svcProxy.RemoveWindowInfosListener(ctx, flagWindowInfosListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.RemoveWindowInfosListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4317,7 +4315,7 @@ func newCmdAndroidGuiISurfaceComposer_GetOverlaySupport() *cobra.Command {
 		Use:   "get-overlay-support",
 		Short: "Call GetOverlaySupport() -> OverlayProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4340,11 +4338,11 @@ func newCmdAndroidGuiISurfaceComposer_GetOverlaySupport() *cobra.Command {
 
 			result, err := svcProxy.GetOverlaySupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetOverlaySupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4360,7 +4358,7 @@ func newCmdAndroidGuiISurfaceComposer_GetStalledTransactionInfo() *cobra.Command
 		Use:   "get-stalled-transaction-info",
 		Short: "Call GetStalledTransactionInfo(pid int32) -> StalledTransactionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4388,11 +4386,11 @@ func newCmdAndroidGuiISurfaceComposer_GetStalledTransactionInfo() *cobra.Command
 
 			result, err := svcProxy.GetStalledTransactionInfo(ctx, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetStalledTransactionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4410,7 +4408,7 @@ func newCmdAndroidGuiISurfaceComposer_GetSchedulingPolicy() *cobra.Command {
 		Use:   "get-scheduling-policy",
 		Short: "Call GetSchedulingPolicy() -> SchedulingPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4433,11 +4431,11 @@ func newCmdAndroidGuiISurfaceComposer_GetSchedulingPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetSchedulingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposer.GetSchedulingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4469,7 +4467,7 @@ func newCmdAndroidGuiISurfaceComposerClient_CreateSurface() *cobra.Command {
 		Use:   "create-surface",
 		Short: "Call CreateSurface(name string, flags int32, parent binder.IBinder, metadata LayerMetadata) -> CreateSurfaceResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4513,11 +4511,11 @@ func newCmdAndroidGuiISurfaceComposerClient_CreateSurface() *cobra.Command {
 
 			result, err := svcProxy.CreateSurface(ctx, flagName, flagFlags, flagParent, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.CreateSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4539,7 +4537,7 @@ func newCmdAndroidGuiISurfaceComposerClient_ClearLayerFrameStats() *cobra.Comman
 		Use:   "clear-layer-frame-stats",
 		Short: "Call ClearLayerFrameStats(handle binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4571,11 +4569,11 @@ func newCmdAndroidGuiISurfaceComposerClient_ClearLayerFrameStats() *cobra.Comman
 
 			err = svcProxy.ClearLayerFrameStats(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.ClearLayerFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4593,7 +4591,7 @@ func newCmdAndroidGuiISurfaceComposerClient_GetLayerFrameStats() *cobra.Command 
 		Use:   "get-layer-frame-stats",
 		Short: "Call GetLayerFrameStats(handle binder.IBinder) -> FrameStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4625,11 +4623,11 @@ func newCmdAndroidGuiISurfaceComposerClient_GetLayerFrameStats() *cobra.Command 
 
 			result, err := svcProxy.GetLayerFrameStats(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.GetLayerFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4647,7 +4645,7 @@ func newCmdAndroidGuiISurfaceComposerClient_MirrorSurface() *cobra.Command {
 		Use:   "mirror-surface",
 		Short: "Call MirrorSurface(mirrorFromHandle binder.IBinder) -> CreateSurfaceResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4679,11 +4677,11 @@ func newCmdAndroidGuiISurfaceComposerClient_MirrorSurface() *cobra.Command {
 
 			result, err := svcProxy.MirrorSurface(ctx, flagMirrorFromHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.MirrorSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4701,7 +4699,7 @@ func newCmdAndroidGuiISurfaceComposerClient_MirrorDisplay() *cobra.Command {
 		Use:   "mirror-display",
 		Short: "Call MirrorDisplay(displayId int64) -> CreateSurfaceResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4729,11 +4727,11 @@ func newCmdAndroidGuiISurfaceComposerClient_MirrorDisplay() *cobra.Command {
 
 			result, err := svcProxy.MirrorDisplay(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.MirrorDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4751,7 +4749,7 @@ func newCmdAndroidGuiISurfaceComposerClient_GetSchedulingPolicy() *cobra.Command
 		Use:   "get-scheduling-policy",
 		Short: "Call GetSchedulingPolicy() -> SchedulingPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4774,11 +4772,11 @@ func newCmdAndroidGuiISurfaceComposerClient_GetSchedulingPolicy() *cobra.Command
 
 			result, err := svcProxy.GetSchedulingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ISurfaceComposerClient.GetSchedulingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4805,7 +4803,7 @@ func newCmdAndroidGuiITunnelModeEnabledListener_OnTunnelModeEnabledChanged() *co
 		Use:   "on-tunnel-mode-enabled-changed",
 		Short: "Call OnTunnelModeEnabledChanged(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4833,11 +4831,11 @@ func newCmdAndroidGuiITunnelModeEnabledListener_OnTunnelModeEnabledChanged() *co
 
 			err = svcProxy.OnTunnelModeEnabledChanged(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.ITunnelModeEnabledListener.OnTunnelModeEnabledChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4866,7 +4864,7 @@ func newCmdAndroidGuiIWindowInfosListener_OnWindowInfosChanged() *cobra.Command 
 		Use:   "on-window-infos-changed",
 		Short: "Call OnWindowInfosChanged(update WindowInfosUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4891,11 +4889,11 @@ func newCmdAndroidGuiIWindowInfosListener_OnWindowInfosChanged() *cobra.Command 
 
 			err = svcProxy.OnWindowInfosChanged(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IWindowInfosListener.OnWindowInfosChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4922,7 +4920,7 @@ func newCmdAndroidGuiIWindowInfosPublisher_AckWindowInfosReceived() *cobra.Comma
 		Use:   "ack-window-infos-received",
 		Short: "Call AckWindowInfosReceived(vsyncId int64, listenerId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4955,11 +4953,11 @@ func newCmdAndroidGuiIWindowInfosPublisher_AckWindowInfosReceived() *cobra.Comma
 
 			err = svcProxy.AckWindowInfosReceived(ctx, flagVsyncId, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IWindowInfosPublisher.AckWindowInfosReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4990,7 +4988,7 @@ func newCmdAndroidGuiIWindowInfosReportedListener_OnWindowInfosReported() *cobra
 		Use:   "on-window-infos-reported",
 		Short: "Call OnWindowInfosReported()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5013,11 +5011,11 @@ func newCmdAndroidGuiIWindowInfosReportedListener_OnWindowInfosReported() *cobra
 
 			err = svcProxy.OnWindowInfosReported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gui.IWindowInfosReportedListener.OnWindowInfosReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

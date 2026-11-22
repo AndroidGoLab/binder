@@ -5,10 +5,8 @@
 package android_view_autofill
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -56,7 +54,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_GetViewCoordinates
 		Use:   "get-view-coordinates",
 		Short: "Call GetViewCoordinates(id AutofillId) -> Rect",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_GetViewCoordinates
 
 			result, err := svcProxy.GetViewCoordinates(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.GetViewCoordinates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_GetViewNodeParcela
 		Use:   "get-view-node-parcelable",
 		Short: "Call GetViewNodeParcelable(id AutofillId) -> AssistStructureViewNodeParcelable",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_GetViewNodeParcela
 
 			result, err := svcProxy.GetViewNodeParcelable(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.GetViewNodeParcelable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_Autofill() *cobra.
 		Use:   "autofill",
 		Short: "Call Autofill(sessionId int32, ids []AutofillId, values []AutofillValue, hideHighlight bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_Autofill() *cobra.
 
 			err = svcProxy.Autofill(ctx, flagSessionId, flagIds, flagValues, flagHideHighlight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.Autofill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -229,7 +227,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestShowFillUi(
 		Use:   "request-show-fill-ui",
 		Short: "Call RequestShowFillUi(sessionId int32, id AutofillId, width int32, height int32, anchorBounds Rect, presenter IAutofillWindowPresenter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -281,11 +279,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestShowFillUi(
 
 			err = svcProxy.RequestShowFillUi(ctx, flagSessionId, flagId, flagWidth, flagHeight, flagAnchorBounds, flagPresenter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.RequestShowFillUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -309,7 +307,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestHideFillUi(
 		Use:   "request-hide-fill-ui",
 		Short: "Call RequestHideFillUi(sessionId int32, id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestHideFillUi(
 
 			err = svcProxy.RequestHideFillUi(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.RequestHideFillUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -361,7 +359,7 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestAutofill() 
 		Use:   "request-autofill",
 		Short: "Call RequestAutofill(sessionId int32, id AutofillId) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -391,11 +389,11 @@ func newCmdAndroidViewAutofillIAugmentedAutofillManagerClient_RequestAutofill() 
 
 			result, err := svcProxy.RequestAutofill(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAugmentedAutofillManagerClient.RequestAutofill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_AddClient() *cobra.Command {
 		Use:   "add-client",
 		Short: "Call AddClient(client IAutoFillManagerClient, componentName ComponentName, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -491,11 +489,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_AddClient() *cobra.Command {
 
 			err = svcProxy.AddClient(ctx, flagClient, flagComponentName, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.AddClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -515,7 +513,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_RemoveClient() *cobra.Command {
 		Use:   "remove-client",
 		Short: "Call RemoveClient(client IAutoFillManagerClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -548,11 +546,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_RemoveClient() *cobra.Command {
 
 			err = svcProxy.RemoveClient(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.RemoveClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -570,7 +568,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_StartSession() *cobra.Command {
 		Use:   "start-session",
 		Short: "Call StartSession(activityToken binder.IBinder, appCallback binder.IBinder, autoFillId AutofillId, bounds Rect, value AutofillValue, hasCallback bool, flags int32, componentName ComponentName, compatMode bool, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -644,11 +642,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_StartSession() *cobra.Command {
 
 			err = svcProxy.StartSession(ctx, flagActivityToken, flagAppCallback, flagAutoFillId, flagBounds, flagValue, flagHasCallback, flagFlags, flagComponentName, flagCompatMode, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -676,7 +674,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetFillEventHistory() *cobra.Comm
 		Use:   "get-fill-event-history",
 		Short: "Call GetFillEventHistory(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -709,11 +707,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetFillEventHistory() *cobra.Comm
 
 			err = svcProxy.GetFillEventHistory(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetFillEventHistory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -731,7 +729,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_RestoreSession() *cobra.Command {
 		Use:   "restore-session",
 		Short: "Call RestoreSession(sessionId int32, activityToken binder.IBinder, appCallback binder.IBinder, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_RestoreSession() *cobra.Command {
 
 			err = svcProxy.RestoreSession(ctx, flagSessionId, flagActivityToken, flagAppCallback, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.RestoreSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -815,7 +813,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_UpdateSession() *cobra.Command {
 		Use:   "update-session",
 		Short: "Call UpdateSession(sessionId int32, id AutofillId, bounds Rect, value AutofillValue, action int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -859,11 +857,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_UpdateSession() *cobra.Command {
 
 			err = svcProxy.UpdateSession(ctx, flagSessionId, flagId, flagBounds, flagValue, flagAction, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.UpdateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -885,7 +883,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAutofillFailure() *cobra.Comma
 		Use:   "set-autofill-failure",
 		Short: "Call SetAutofillFailure(sessionId int32, ids []AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -924,11 +922,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAutofillFailure() *cobra.Comma
 
 			err = svcProxy.SetAutofillFailure(ctx, flagSessionId, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.SetAutofillFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -948,7 +946,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_FinishSession() *cobra.Command {
 		Use:   "finish-session",
 		Short: "Call FinishSession(sessionId int32, commitReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -981,11 +979,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_FinishSession() *cobra.Command {
 
 			err = svcProxy.FinishSession(ctx, flagSessionId, flagCommitReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.FinishSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1005,7 +1003,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_CancelSession() *cobra.Command {
 		Use:   "cancel-session",
 		Short: "Call CancelSession(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1033,11 +1031,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_CancelSession() *cobra.Command {
 
 			err = svcProxy.CancelSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.CancelSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1055,7 +1053,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAuthenticationResult() *cobra.
 		Use:   "set-authentication-result",
 		Short: "Call SetAuthenticationResult(data Bundle, sessionId int32, authenticationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1090,11 +1088,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAuthenticationResult() *cobra.
 
 			err = svcProxy.SetAuthenticationResult(ctx, flagData, flagSessionId, flagAuthenticationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.SetAuthenticationResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1114,7 +1112,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetHasCallback() *cobra.Command {
 		Use:   "set-has-callback",
 		Short: "Call SetHasCallback(sessionId int32, hasIt bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1147,11 +1145,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetHasCallback() *cobra.Command {
 
 			err = svcProxy.SetHasCallback(ctx, flagSessionId, flagHasIt)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.SetHasCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1171,7 +1169,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_DisableOwnedAutofillServices() *c
 		Use:   "disable-owned-autofill-services",
 		Short: "Call DisableOwnedAutofillServices()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1194,11 +1192,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_DisableOwnedAutofillServices() *c
 
 			err = svcProxy.DisableOwnedAutofillServices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.DisableOwnedAutofillServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1214,7 +1212,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsServiceSupported() *cobra.Comma
 		Use:   "is-service-supported",
 		Short: "Call IsServiceSupported(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1247,11 +1245,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsServiceSupported() *cobra.Comma
 
 			err = svcProxy.IsServiceSupported(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.IsServiceSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1269,7 +1267,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsServiceEnabled() *cobra.Command
 		Use:   "is-service-enabled",
 		Short: "Call IsServiceEnabled(packageName string, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1307,11 +1305,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsServiceEnabled() *cobra.Command
 
 			err = svcProxy.IsServiceEnabled(ctx, flagPackageName, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.IsServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1331,7 +1329,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_OnPendingSaveUi() *cobra.Command 
 		Use:   "on-pending-save-ui",
 		Short: "Call OnPendingSaveUi(operation int32, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1368,11 +1366,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_OnPendingSaveUi() *cobra.Command 
 
 			err = svcProxy.OnPendingSaveUi(ctx, flagOperation, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.OnPendingSaveUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1392,7 +1390,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetUserData() *cobra.Command {
 		Use:   "get-user-data",
 		Short: "Call GetUserData(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1425,11 +1423,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetUserData() *cobra.Command {
 
 			err = svcProxy.GetUserData(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1447,7 +1445,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetUserDataId() *cobra.Command {
 		Use:   "get-user-data-id",
 		Short: "Call GetUserDataId(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1480,11 +1478,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetUserDataId() *cobra.Command {
 
 			err = svcProxy.GetUserDataId(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetUserDataId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1502,7 +1500,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetUserData() *cobra.Command {
 		Use:   "set-user-data",
 		Short: "Call SetUserData(userData UserData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1527,11 +1525,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetUserData() *cobra.Command {
 
 			err = svcProxy.SetUserData(ctx, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.SetUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1547,7 +1545,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsFieldClassificationEnabled() *c
 		Use:   "is-field-classification-enabled",
 		Short: "Call IsFieldClassificationEnabled(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1580,11 +1578,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_IsFieldClassificationEnabled() *c
 
 			err = svcProxy.IsFieldClassificationEnabled(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.IsFieldClassificationEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1602,7 +1600,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetAutofillServiceComponentName()
 		Use:   "get-autofill-service-component-name",
 		Short: "Call GetAutofillServiceComponentName(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1635,11 +1633,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetAutofillServiceComponentName()
 
 			err = svcProxy.GetAutofillServiceComponentName(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetAutofillServiceComponentName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1657,7 +1655,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetAvailableFieldClassificationAl
 		Use:   "get-available-field-classification-algorithms",
 		Short: "Call GetAvailableFieldClassificationAlgorithms(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1690,11 +1688,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetAvailableFieldClassificationAl
 
 			err = svcProxy.GetAvailableFieldClassificationAlgorithms(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetAvailableFieldClassificationAlgorithms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1712,7 +1710,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetDefaultFieldClassificationAlgo
 		Use:   "get-default-field-classification-algorithm",
 		Short: "Call GetDefaultFieldClassificationAlgorithm(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1745,11 +1743,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetDefaultFieldClassificationAlgo
 
 			err = svcProxy.GetDefaultFieldClassificationAlgorithm(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.GetDefaultFieldClassificationAlgorithm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1767,7 +1765,7 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAugmentedAutofillWhitelist() *
 		Use:   "set-augmented-autofill-whitelist",
 		Short: "Call SetAugmentedAutofillWhitelist(packages []string, activities []ComponentName, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1820,11 +1818,11 @@ func newCmdAndroidViewAutofillIAutoFillManager_SetAugmentedAutofillWhitelist() *
 
 			err = svcProxy.SetAugmentedAutofillWhitelist(ctx, flagPackages, flagActivities, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManager.SetAugmentedAutofillWhitelist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1877,7 +1875,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetState() *cobra.Command {
 		Use:   "set-state",
 		Short: "Call SetState(flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1905,11 +1903,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetState() *cobra.Command {
 
 			err = svcProxy.SetState(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.SetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1927,7 +1925,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_Autofill() *cobra.Command {
 		Use:   "autofill",
 		Short: "Call Autofill(sessionId int32, ids []AutofillId, values []AutofillValue, hideHighlight bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1982,11 +1980,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_Autofill() *cobra.Command {
 
 			err = svcProxy.Autofill(ctx, flagSessionId, flagIds, flagValues, flagHideHighlight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.Autofill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2010,7 +2008,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialResponse() *
 		Use:   "on-get-credential-response",
 		Short: "Call OnGetCredentialResponse(sessionId int32, id AutofillId, response GetCredentialResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2042,11 +2040,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialResponse() *
 
 			err = svcProxy.OnGetCredentialResponse(ctx, flagSessionId, flagId, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.OnGetCredentialResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2064,7 +2062,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialException() 
 		Use:   "on-get-credential-exception",
 		Short: "Call OnGetCredentialException(sessionId int32, id AutofillId, errorType string, errorMsg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2104,11 +2102,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialException() 
 
 			err = svcProxy.OnGetCredentialException(ctx, flagSessionId, flagId, flagErrorType, flagErrorMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.OnGetCredentialException: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2130,7 +2128,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_AutofillContent() *cobra.Co
 		Use:   "autofill-content",
 		Short: "Call AutofillContent(sessionId int32, id AutofillId, content ClipData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2162,11 +2160,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_AutofillContent() *cobra.Co
 
 			err = svcProxy.AutofillContent(ctx, flagSessionId, flagId, flagContent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.AutofillContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2184,7 +2182,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_Authenticate() *cobra.Comma
 		Use:   "authenticate",
 		Short: "Call Authenticate(sessionId int32, authenticationId int32, intent IntentSender, fillInIntent Intent, authenticateInline bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2226,11 +2224,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_Authenticate() *cobra.Comma
 
 			err = svcProxy.Authenticate(ctx, flagSessionId, flagAuthenticationId, flagIntent, flagFillInIntent, flagAuthenticateInline)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.Authenticate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2252,7 +2250,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetTrackedViews() *cobra.Co
 		Use:   "set-tracked-views",
 		Short: "Call SetTrackedViews(sessionId int32, savableIds []AutofillId, saveOnAllViewsInvisible bool, saveOnFinish bool, fillableIds []AutofillId, saveTriggerId AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2314,11 +2312,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetTrackedViews() *cobra.Co
 
 			err = svcProxy.SetTrackedViews(ctx, flagSessionId, flagSavableIds, flagSaveOnAllViewsInvisible, flagSaveOnFinish, flagFillableIds, flagSaveTriggerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.SetTrackedViews: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2344,7 +2342,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowFillUi() *cobra.
 		Use:   "request-show-fill-ui",
 		Short: "Call RequestShowFillUi(sessionId int32, id AutofillId, width int32, height int32, anchorBounds Rect, presenter IAutofillWindowPresenter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2396,11 +2394,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowFillUi() *cobra.
 
 			err = svcProxy.RequestShowFillUi(ctx, flagSessionId, flagId, flagWidth, flagHeight, flagAnchorBounds, flagPresenter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.RequestShowFillUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2424,7 +2422,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestHideFillUi() *cobra.
 		Use:   "request-hide-fill-ui",
 		Short: "Call RequestHideFillUi(sessionId int32, id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2454,11 +2452,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestHideFillUi() *cobra.
 
 			err = svcProxy.RequestHideFillUi(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.RequestHideFillUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2476,7 +2474,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestHideFillUiWhenDestro
 		Use:   "request-hide-fill-ui-when-destroyed",
 		Short: "Call RequestHideFillUiWhenDestroyed(sessionId int32, id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2506,11 +2504,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestHideFillUiWhenDestro
 
 			err = svcProxy.RequestHideFillUiWhenDestroyed(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.RequestHideFillUiWhenDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2528,7 +2526,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyNoFillUi() *cobra.Com
 		Use:   "notify-no-fill-ui",
 		Short: "Call NotifyNoFillUi(sessionId int32, id AutofillId, sessionFinishedState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2563,11 +2561,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyNoFillUi() *cobra.Com
 
 			err = svcProxy.NotifyNoFillUi(ctx, flagSessionId, flagId, flagSessionFinishedState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.NotifyNoFillUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2587,7 +2585,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiShown() *cobra.
 		Use:   "notify-fill-ui-shown",
 		Short: "Call NotifyFillUiShown(sessionId int32, id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2617,11 +2615,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiShown() *cobra.
 
 			err = svcProxy.NotifyFillUiShown(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.NotifyFillUiShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2639,7 +2637,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiHidden() *cobra
 		Use:   "notify-fill-ui-hidden",
 		Short: "Call NotifyFillUiHidden(sessionId int32, id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2669,11 +2667,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiHidden() *cobra
 
 			err = svcProxy.NotifyFillUiHidden(ctx, flagSessionId, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.NotifyFillUiHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2691,7 +2689,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_DispatchUnhandledKey() *cob
 		Use:   "dispatch-unhandled-key",
 		Short: "Call DispatchUnhandledKey(sessionId int32, id AutofillId, keyEvent KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2723,11 +2721,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_DispatchUnhandledKey() *cob
 
 			err = svcProxy.DispatchUnhandledKey(ctx, flagSessionId, flagId, flagKeyEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.DispatchUnhandledKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2745,7 +2743,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_StartIntentSender() *cobra.
 		Use:   "start-intent-sender",
 		Short: "Call StartIntentSender(intentSender IntentSender, intent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2772,11 +2770,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_StartIntentSender() *cobra.
 
 			err = svcProxy.StartIntentSender(ctx, flagIntentSender, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.StartIntentSender: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2792,7 +2790,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetSaveUiState() *cobra.Com
 		Use:   "set-save-ui-state",
 		Short: "Call SetSaveUiState(sessionId int32, shown bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2825,11 +2823,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetSaveUiState() *cobra.Com
 
 			err = svcProxy.SetSaveUiState(ctx, flagSessionId, flagShown)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.SetSaveUiState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2849,7 +2847,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetSessionFinished() *cobra
 		Use:   "set-session-finished",
 		Short: "Call SetSessionFinished(newState int32, autofillableIds []AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2888,11 +2886,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_SetSessionFinished() *cobra
 
 			err = svcProxy.SetSessionFinished(ctx, flagNewState, flagAutofillableIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.SetSessionFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2912,7 +2910,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_GetAugmentedAutofillClient(
 		Use:   "get-augmented-autofill-client",
 		Short: "Call GetAugmentedAutofillClient(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2945,11 +2943,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_GetAugmentedAutofillClient(
 
 			err = svcProxy.GetAugmentedAutofillClient(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.GetAugmentedAutofillClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2967,7 +2965,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyDisableAutofill() *co
 		Use:   "notify-disable-autofill",
 		Short: "Call NotifyDisableAutofill(disableDuration int64, componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2997,11 +2995,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyDisableAutofill() *co
 
 			err = svcProxy.NotifyDisableAutofill(ctx, flagDisableDuration, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.NotifyDisableAutofill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3019,7 +3017,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowSoftInput() *cob
 		Use:   "request-show-soft-input",
 		Short: "Call RequestShowSoftInput(id AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3044,11 +3042,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowSoftInput() *cob
 
 			err = svcProxy.RequestShowSoftInput(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.RequestShowSoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3064,7 +3062,7 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillDialogTriggerIds(
 		Use:   "notify-fill-dialog-trigger-ids",
 		Short: "Call NotifyFillDialogTriggerIds(ids []AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3098,11 +3096,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillDialogTriggerIds(
 
 			err = svcProxy.NotifyFillDialogTriggerIds(ctx, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutoFillManagerClient.NotifyFillDialogTriggerIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3132,7 +3130,7 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Show() *cobra.Command {
 		Use:   "show",
 		Short: "Call Show(p_ WindowManagerLayoutParams, transitionEpicenter Rect, fitsSystemWindows bool, layoutDirection int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3169,11 +3167,11 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Show() *cobra.Command {
 
 			err = svcProxy.Show(ctx, flagP_, flagTransitionEpicenter, flagFitsSystemWindows, flagLayoutDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutofillWindowPresenter.Show: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3193,7 +3191,7 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Hide() *cobra.Command {
 		Use:   "hide",
 		Short: "Call Hide(transitionEpicenter Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3218,11 +3216,11 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Hide() *cobra.Command {
 
 			err = svcProxy.Hide(ctx, flagTransitionEpicenter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.autofill.IAutofillWindowPresenter.Hide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

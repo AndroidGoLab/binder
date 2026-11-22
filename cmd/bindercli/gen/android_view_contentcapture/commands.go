@@ -5,9 +5,7 @@
 package android_view_contentcapture
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureDirectManager_SendEvents() *c
 		Use:   "send-events",
 		Short: "Call SendEvents(events ParceledListSlice, reason int32, options ContentCaptureOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureDirectManager_SendEvents() *c
 
 			err = svcProxy.SendEvents(ctx, flagEvents, flagReason, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureDirectManager.SendEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -122,7 +120,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_StartSession() *cobra
 		Use:   "start-session",
 		Short: "Call StartSession(activityToken binder.IBinder, shareableActivityToken binder.IBinder, componentName ComponentName, sessionId int32, flags int32, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -185,11 +183,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_StartSession() *cobra
 
 			err = svcProxy.StartSession(ctx, flagActivityToken, flagShareableActivityToken, flagComponentName, flagSessionId, flagFlags, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_FinishSession() *cobr
 		Use:   "finish-session",
 		Short: "Call FinishSession(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_FinishSession() *cobr
 
 			err = svcProxy.FinishSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.FinishSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -265,7 +263,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetServiceComponentNa
 		Use:   "get-service-component-name",
 		Short: "Call GetServiceComponentName(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -298,11 +296,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetServiceComponentNa
 
 			err = svcProxy.GetServiceComponentName(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.GetServiceComponentName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -320,7 +318,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_RemoveData() *cobra.C
 		Use:   "remove-data",
 		Short: "Call RemoveData(request DataRemovalRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -345,11 +343,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_RemoveData() *cobra.C
 
 			err = svcProxy.RemoveData(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.RemoveData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -365,7 +363,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_ShareData() *cobra.Co
 		Use:   "share-data",
 		Short: "Call ShareData(request DataShareRequest, adapter IDataShareWriteAdapter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -400,11 +398,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_ShareData() *cobra.Co
 
 			err = svcProxy.ShareData(ctx, flagRequest, flagAdapter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.ShareData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -422,7 +420,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_IsContentCaptureFeatu
 		Use:   "is-content-capture-feature-enabled",
 		Short: "Call IsContentCaptureFeatureEnabled(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_IsContentCaptureFeatu
 
 			err = svcProxy.IsContentCaptureFeatureEnabled(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.IsContentCaptureFeatureEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetServiceSettingsAct
 		Use:   "get-service-settings-activity",
 		Short: "Call GetServiceSettingsActivity(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -510,11 +508,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetServiceSettingsAct
 
 			err = svcProxy.GetServiceSettingsActivity(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.GetServiceSettingsActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -532,7 +530,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetContentCaptureCond
 		Use:   "get-content-capture-conditions",
 		Short: "Call GetContentCaptureConditions(packageName string, result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -570,11 +568,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_GetContentCaptureCond
 
 			err = svcProxy.GetContentCaptureConditions(ctx, flagPackageName, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.GetContentCaptureConditions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -594,7 +592,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_ResetTemporaryService
 		Use:   "reset-temporary-service",
 		Short: "Call ResetTemporaryService()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -617,11 +615,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_ResetTemporaryService
 
 			err = svcProxy.ResetTemporaryService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.ResetTemporaryService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -637,7 +635,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_SetTemporaryService()
 		Use:   "set-temporary-service",
 		Short: "Call SetTemporaryService(serviceName string, duration int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -670,11 +668,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_SetTemporaryService()
 
 			err = svcProxy.SetTemporaryService(ctx, flagServiceName, flagDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.SetTemporaryService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -694,7 +692,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_SetDefaultServiceEnab
 		Use:   "set-default-service-enabled",
 		Short: "Call SetDefaultServiceEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -722,11 +720,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_SetDefaultServiceEnab
 
 			err = svcProxy.SetDefaultServiceEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.SetDefaultServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -744,7 +742,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_RegisterContentCaptur
 		Use:   "register-content-capture-options-callback",
 		Short: "Call RegisterContentCaptureOptionsCallback(packageName string, callback IContentCaptureOptionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -782,11 +780,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_RegisterContentCaptur
 
 			err = svcProxy.RegisterContentCaptureOptionsCallback(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.RegisterContentCaptureOptionsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -806,7 +804,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_OnLoginDetected() *co
 		Use:   "on-login-detected",
 		Short: "Call OnLoginDetected(events ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -831,11 +829,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_OnLoginDetected() *co
 
 			err = svcProxy.OnLoginDetected(ctx, flagEvents)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureManager.OnLoginDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -862,7 +860,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureOptionsCallback_SetContentCap
 		Use:   "set-content-capture-options",
 		Short: "Call SetContentCaptureOptions(options ContentCaptureOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -887,11 +885,11 @@ func newCmdAndroidViewContentcaptureIContentCaptureOptionsCallback_SetContentCap
 
 			err = svcProxy.SetContentCaptureOptions(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IContentCaptureOptionsCallback.SetContentCaptureOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -921,7 +919,7 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Write() *cobra.Comman
 		Use:   "write",
 		Short: "Call Write(destination int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -949,11 +947,11 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Write() *cobra.Comman
 
 			err = svcProxy.Write(ctx, flagDestination)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IDataShareWriteAdapter.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -971,7 +969,7 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Error() *cobra.Comman
 		Use:   "error",
 		Short: "Call Error(errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -999,11 +997,11 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Error() *cobra.Comman
 
 			err = svcProxy.Error(ctx, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IDataShareWriteAdapter.Error: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1021,7 +1019,7 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Rejected() *cobra.Com
 		Use:   "rejected",
 		Short: "Call Rejected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1044,11 +1042,11 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Rejected() *cobra.Com
 
 			err = svcProxy.Rejected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IDataShareWriteAdapter.Rejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1064,7 +1062,7 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Finish() *cobra.Comma
 		Use:   "finish",
 		Short: "Call Finish()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1087,11 +1085,11 @@ func newCmdAndroidViewContentcaptureIDataShareWriteAdapter_Finish() *cobra.Comma
 
 			err = svcProxy.Finish(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.contentcapture.IDataShareWriteAdapter.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

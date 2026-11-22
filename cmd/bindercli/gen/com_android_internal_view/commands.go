@@ -5,11 +5,9 @@
 package com_android_internal_view
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -50,7 +48,7 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_Take() *cobra.Command {
 		Use:   "take",
 		Short: "Call Take(activityToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_Take() *cobra.Command {
 
 			err = svcProxy.Take(ctx, flagActivityToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IDragAndDropPermissions.Take: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_TakeTransient() *cobra.
 		Use:   "take-transient",
 		Short: "Call TakeTransient()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_TakeTransient() *cobra.
 
 			err = svcProxy.TakeTransient(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IDragAndDropPermissions.TakeTransient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -147,7 +145,7 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_Release() *cobra.Comman
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -170,11 +168,11 @@ func newCmdComAndroidInternalViewIDragAndDropPermissions_Release() *cobra.Comman
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IDragAndDropPermissions.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -234,7 +232,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_AddClient() *cobra.Command 
 		Use:   "add-client",
 		Short: "Call AddClient(client IInputMethodClient, inputmethod IRemoteInputConnection, untrustedDisplayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -282,11 +280,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_AddClient() *cobra.Command 
 
 			err = svcProxy.AddClient(ctx, flagClient, flagInputmethod, flagUntrustedDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.AddClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -308,7 +306,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodInfoAs
 		Use:   "get-current-input-method-info-as-user",
 		Short: "Call GetCurrentInputMethodInfoAsUser() -> InputMethodInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodInfoAs
 
 			result, err := svcProxy.GetCurrentInputMethodInfoAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetCurrentInputMethodInfoAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -351,7 +349,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodList() *cobra
 		Use:   "get-input-method-list",
 		Short: "Call GetInputMethodList(directBootAwareness int32) -> []InputMethodInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -379,11 +377,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodList() *cobra
 
 			result, err := svcProxy.GetInputMethodList(ctx, flagDirectBootAwareness)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetInputMethodList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -401,7 +399,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodList()
 		Use:   "get-enabled-input-method-list",
 		Short: "Call GetEnabledInputMethodList() -> []InputMethodInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -424,11 +422,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodList()
 
 			result, err := svcProxy.GetEnabledInputMethodList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetEnabledInputMethodList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -444,7 +442,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodSubtyp
 		Use:   "get-enabled-input-method-subtype-list",
 		Short: "Call GetEnabledInputMethodSubtypeList(imiId string, allowsImplicitlyEnabledSubtypes bool) -> []InputMethodSubtype",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -477,11 +475,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodSubtyp
 
 			result, err := svcProxy.GetEnabledInputMethodSubtypeList(ctx, flagImiId, flagAllowsImplicitlyEnabledSubtypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetEnabledInputMethodSubtypeList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -501,7 +499,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetLastInputMethodSubtype()
 		Use:   "get-last-input-method-subtype",
 		Short: "Call GetLastInputMethodSubtype() -> InputMethodSubtype",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -524,11 +522,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetLastInputMethodSubtype()
 
 			result, err := svcProxy.GetLastInputMethodSubtype(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetLastInputMethodSubtype: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -544,7 +542,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowSoftInput() *cobra.Comm
 		Use:   "show-soft-input",
 		Short: "Call ShowSoftInput(client IInputMethodClient, windowToken binder.IBinder, statsToken ImeTrackerToken, flags int32, lastClickToolType int32, resultReceiver *ResultReceiver, reason int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -606,11 +604,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowSoftInput() *cobra.Comm
 
 			result, err := svcProxy.ShowSoftInput(ctx, flagClient, flagWindowToken, flagStatsToken, flagFlags, flagLastClickToolType, flagResultReceiver, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.ShowSoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -636,7 +634,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInput() *cobra.Comm
 		Use:   "hide-soft-input",
 		Short: "Call HideSoftInput(client IInputMethodClient, windowToken binder.IBinder, statsToken ImeTrackerToken, flags int32, resultReceiver *ResultReceiver, reason int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -693,11 +691,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInput() *cobra.Comm
 
 			result, err := svcProxy.HideSoftInput(ctx, flagClient, flagWindowToken, flagStatsToken, flagFlags, flagResultReceiver, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.HideSoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInputFromServerForT
 		Use:   "hide-soft-input-from-server-for-test",
 		Short: "Call HideSoftInputFromServerForTest()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -744,11 +742,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInputFromServerForT
 
 			err = svcProxy.HideSoftInputFromServerForTest(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.HideSoftInputFromServerForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -764,7 +762,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFoc
 		Use:   "start-input-or-window-gained-focus",
 		Short: "Call StartInputOrWindowGainedFocus(startInputReason int32, client IInputMethodClient, windowToken binder.IBinder, startInputFlags int32, softInputMode int32, windowFlags int32, editorInfo *EditorInfo, inputConnection *IRemoteInputConnection, remoteAccessibilityInputConnection *IRemoteAccessibilityInputConnection, unverifiedTargetSdkVersion int32, imeDispatcher ImeOnBackInvokedDispatcher) -> InputBindResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -856,11 +854,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFoc
 
 			result, err := svcProxy.StartInputOrWindowGainedFocus(ctx, flagStartInputReason, flagClient, flagWindowToken, flagStartInputFlags, flagSoftInputMode, flagWindowFlags, flagEditorInfo, flagInputConnection, flagRemoteAccessibilityInputConnection, flagUnverifiedTargetSdkVersion, flagImeDispatcher)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartInputOrWindowGainedFocus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -894,7 +892,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFoc
 		Use:   "start-input-or-window-gained-focus-async",
 		Short: "Call StartInputOrWindowGainedFocusAsync(startInputReason int32, client IInputMethodClient, windowToken binder.IBinder, startInputFlags int32, softInputMode int32, windowFlags int32, editorInfo *EditorInfo, inputConnection *IRemoteInputConnection, remoteAccessibilityInputConnection *IRemoteAccessibilityInputConnection, unverifiedTargetSdkVersion int32, imeDispatcher ImeOnBackInvokedDispatcher, startInputSeq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -991,11 +989,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFoc
 
 			err = svcProxy.StartInputOrWindowGainedFocusAsync(ctx, flagStartInputReason, flagClient, flagWindowToken, flagStartInputFlags, flagSoftInputMode, flagWindowFlags, flagEditorInfo, flagInputConnection, flagRemoteAccessibilityInputConnection, flagUnverifiedTargetSdkVersion, flagImeDispatcher, flagStartInputSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartInputOrWindowGainedFocusAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1031,7 +1029,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromCl
 		Use:   "show-input-method-picker-from-client",
 		Short: "Call ShowInputMethodPickerFromClient(client IInputMethodClient, auxiliarySubtypeMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1069,11 +1067,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromCl
 
 			err = svcProxy.ShowInputMethodPickerFromClient(ctx, flagClient, flagAuxiliarySubtypeMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.ShowInputMethodPickerFromClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1093,7 +1091,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromSy
 		Use:   "show-input-method-picker-from-system",
 		Short: "Call ShowInputMethodPickerFromSystem(auxiliarySubtypeMode int32, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1126,11 +1124,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromSy
 
 			err = svcProxy.ShowInputMethodPickerFromSystem(ctx, flagAuxiliarySubtypeMode, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.ShowInputMethodPickerFromSystem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1150,7 +1148,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsInputMethodPickerShownFor
 		Use:   "is-input-method-picker-shown-for-test",
 		Short: "Call IsInputMethodPickerShownForTest() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1173,11 +1171,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsInputMethodPickerShownFor
 
 			result, err := svcProxy.IsInputMethodPickerShownForTest(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.IsInputMethodPickerShownForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1193,7 +1191,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodSubtyp
 		Use:   "get-current-input-method-subtype",
 		Short: "Call GetCurrentInputMethodSubtype() -> InputMethodSubtype",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1216,11 +1214,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodSubtyp
 
 			result, err := svcProxy.GetCurrentInputMethodSubtype(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetCurrentInputMethodSubtype: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1236,7 +1234,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetAdditionalInputMethodSub
 		Use:   "set-additional-input-method-subtypes",
 		Short: "Call SetAdditionalInputMethodSubtypes(id string, subtypes []InputMethodSubtype)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1275,11 +1273,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetAdditionalInputMethodSub
 
 			err = svcProxy.SetAdditionalInputMethodSubtypes(ctx, flagId, flagSubtypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.SetAdditionalInputMethodSubtypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1299,7 +1297,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetExplicitlyEnabledInputMe
 		Use:   "set-explicitly-enabled-input-method-subtypes",
 		Short: "Call SetExplicitlyEnabledInputMethodSubtypes(imeId string, subtypeHashCodes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1342,11 +1340,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetExplicitlyEnabledInputMe
 
 			err = svcProxy.SetExplicitlyEnabledInputMethodSubtypes(ctx, flagImeId, flagSubtypeHashCodes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.SetExplicitlyEnabledInputMethodSubtypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1366,7 +1364,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodWindowVisible
 		Use:   "get-input-method-window-visible-height",
 		Short: "Call GetInputMethodWindowVisibleHeight(client IInputMethodClient) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1399,11 +1397,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodWindowVisible
 
 			result, err := svcProxy.GetInputMethodWindowVisibleHeight(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetInputMethodWindowVisibleHeight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1421,7 +1419,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_ReportPerceptibleAsync() *c
 		Use:   "report-perceptible-async",
 		Short: "Call ReportPerceptibleAsync(windowToken binder.IBinder, perceptible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1458,11 +1456,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_ReportPerceptibleAsync() *c
 
 			err = svcProxy.ReportPerceptibleAsync(ctx, flagWindowToken, flagPerceptible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.ReportPerceptibleAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1482,7 +1480,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurface() *cobra.C
 		Use:   "remove-ime-surface",
 		Short: "Call RemoveImeSurface()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1505,11 +1503,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurface() *cobra.C
 
 			err = svcProxy.RemoveImeSurface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.RemoveImeSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1525,7 +1523,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurfaceFromWindowA
 		Use:   "remove-ime-surface-from-window-async",
 		Short: "Call RemoveImeSurfaceFromWindowAsync(windowToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1557,11 +1555,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurfaceFromWindowA
 
 			err = svcProxy.RemoveImeSurfaceFromWindowAsync(ctx, flagWindowToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.RemoveImeSurfaceFromWindowAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1579,7 +1577,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartProtoDump() *cobra.Com
 		Use:   "start-proto-dump",
 		Short: "Call StartProtoDump(protoDump []byte, source int32, where string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1621,11 +1619,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartProtoDump() *cobra.Com
 
 			err = svcProxy.StartProtoDump(ctx, flagProtoDump, flagSource, flagWhere)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartProtoDump: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1647,7 +1645,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsImeTraceEnabled() *cobra.
 		Use:   "is-ime-trace-enabled",
 		Short: "Call IsImeTraceEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1670,11 +1668,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsImeTraceEnabled() *cobra.
 
 			result, err := svcProxy.IsImeTraceEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.IsImeTraceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1690,7 +1688,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartImeTrace() *cobra.Comm
 		Use:   "start-ime-trace",
 		Short: "Call StartImeTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1713,11 +1711,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartImeTrace() *cobra.Comm
 
 			err = svcProxy.StartImeTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartImeTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1733,7 +1731,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StopImeTrace() *cobra.Comma
 		Use:   "stop-ime-trace",
 		Short: "Call StopImeTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1756,11 +1754,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StopImeTrace() *cobra.Comma
 
 			err = svcProxy.StopImeTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StopImeTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1776,7 +1774,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartStylusHandwriting() *c
 		Use:   "start-stylus-handwriting",
 		Short: "Call StartStylusHandwriting(client IInputMethodClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1809,11 +1807,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartStylusHandwriting() *c
 
 			err = svcProxy.StartStylusHandwriting(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1831,7 +1829,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartConnectionlessStylusHa
 		Use:   "start-connectionless-stylus-handwriting",
 		Short: "Call StartConnectionlessStylusHandwriting(client IInputMethodClient, cursorAnchorInfo CursorAnchorInfo, delegatePackageName string, delegatorPackageName string, callback IConnectionlessHandwritingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1886,11 +1884,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_StartConnectionlessStylusHa
 
 			err = svcProxy.StartConnectionlessStylusHandwriting(ctx, flagClient, flagCursorAnchorInfo, flagDelegatePackageName, flagDelegatorPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.StartConnectionlessStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1914,7 +1912,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_PrepareStylusHandwritingDel
 		Use:   "prepare-stylus-handwriting-delegation",
 		Short: "Call PrepareStylusHandwritingDelegation(client IInputMethodClient, delegatePackageName string, delegatorPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1957,11 +1955,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_PrepareStylusHandwritingDel
 
 			err = svcProxy.PrepareStylusHandwritingDelegation(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.PrepareStylusHandwritingDelegation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1983,7 +1981,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDele
 		Use:   "accept-stylus-handwriting-delegation",
 		Short: "Call AcceptStylusHandwritingDelegation(client IInputMethodClient, delegatePackageName string, delegatorPackageName string, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2031,11 +2029,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDele
 
 			result, err := svcProxy.AcceptStylusHandwritingDelegation(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.AcceptStylusHandwritingDelegation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2059,7 +2057,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDele
 		Use:   "accept-stylus-handwriting-delegation-async",
 		Short: "Call AcceptStylusHandwritingDelegationAsync(client IInputMethodClient, delegatePackageName string, delegatorPackageName string, flags int32, callback IBooleanListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2117,11 +2115,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDele
 
 			err = svcProxy.AcceptStylusHandwritingDelegationAsync(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.AcceptStylusHandwritingDelegationAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2147,7 +2145,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsStylusHandwritingAvailabl
 		Use:   "is-stylus-handwriting-available-as-user",
 		Short: "Call IsStylusHandwritingAvailableAsUser(connectionless bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2175,11 +2173,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsStylusHandwritingAvailabl
 
 			result, err := svcProxy.IsStylusHandwritingAvailableAsUser(ctx, flagConnectionless)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.IsStylusHandwritingAvailableAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2197,7 +2195,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_AddVirtualStylusIdForTestSe
 		Use:   "add-virtual-stylus-id-for-test-session",
 		Short: "Call AddVirtualStylusIdForTestSession(client IInputMethodClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2230,11 +2228,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_AddVirtualStylusIdForTestSe
 
 			err = svcProxy.AddVirtualStylusIdForTestSession(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.AddVirtualStylusIdForTestSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2252,7 +2250,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetStylusWindowIdleTimeoutF
 		Use:   "set-stylus-window-idle-timeout-for-test",
 		Short: "Call SetStylusWindowIdleTimeoutForTest(client IInputMethodClient, timeout int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2290,11 +2288,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetStylusWindowIdleTimeoutF
 
 			err = svcProxy.SetStylusWindowIdleTimeoutForTest(ctx, flagClient, flagTimeout)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.SetStylusWindowIdleTimeoutForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2314,7 +2312,7 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetImeTrackerService() *cob
 		Use:   "get-ime-tracker-service",
 		Short: "Call GetImeTrackerService() -> IImeTracker",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2337,11 +2335,11 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetImeTrackerService() *cob
 
 			result, err := svcProxy.GetImeTrackerService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.IInputMethodManager.GetImeTrackerService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

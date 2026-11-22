@@ -5,10 +5,8 @@
 package android_tests_binder
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidTestsBinderIBenchmark_SendVec() *cobra.Command {
 		Use:   "send-vec",
 		Short: "Call SendVec(data []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidTestsBinderIBenchmark_SendVec() *cobra.Command {
 
 			result, err := svcProxy.SendVec(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.binder.IBenchmark.SendVec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

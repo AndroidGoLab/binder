@@ -5,10 +5,8 @@
 package android_hardware_media_bufferpool2
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareMediaBufferpool2IAccessor_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(observer IObserver) -> IAccessorConnectionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidHardwareMediaBufferpool2IAccessor_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IAccessor.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterSender() *cobra
 		Use:   "register-sender",
 		Short: "Call RegisterSender(bufferPool IAccessor) -> IClientManagerRegistration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +141,11 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterSender() *cobra
 
 			result, err := svcProxy.RegisterSender(ctx, flagBufferPool)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IClientManager.RegisterSender: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -165,7 +163,7 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterPassiveSender()
 		Use:   "register-passive-sender",
 		Short: "Call RegisterPassiveSender(bufferPool IAccessor) -> IClientManagerRegistration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterPassiveSender()
 
 			result, err := svcProxy.RegisterPassiveSender(ctx, flagBufferPool)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IClientManager.RegisterPassiveSender: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -232,7 +230,7 @@ func newCmdAndroidHardwareMediaBufferpool2IConnection_Fetch() *cobra.Command {
 		Use:   "fetch",
 		Short: "Call Fetch(fetchInfos []IConnectionFetchInfo) -> []IConnectionFetchResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -266,11 +264,11 @@ func newCmdAndroidHardwareMediaBufferpool2IConnection_Fetch() *cobra.Command {
 
 			result, err := svcProxy.Fetch(ctx, flagFetchInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IConnection.Fetch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -288,7 +286,7 @@ func newCmdAndroidHardwareMediaBufferpool2IConnection_Sync() *cobra.Command {
 		Use:   "sync",
 		Short: "Call Sync()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -311,11 +309,11 @@ func newCmdAndroidHardwareMediaBufferpool2IConnection_Sync() *cobra.Command {
 
 			err = svcProxy.Sync(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IConnection.Sync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -342,7 +340,7 @@ func newCmdAndroidHardwareMediaBufferpool2IObserver_OnMessage() *cobra.Command {
 		Use:   "on-message",
 		Short: "Call OnMessage(connectionId int64, msgId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -375,11 +373,11 @@ func newCmdAndroidHardwareMediaBufferpool2IObserver_OnMessage() *cobra.Command {
 
 			err = svcProxy.OnMessage(ctx, flagConnectionId, flagMsgId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.bufferpool2.IObserver.OnMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

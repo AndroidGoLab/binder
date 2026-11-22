@@ -5,10 +5,8 @@
 package android_hardware_power
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -51,7 +49,7 @@ func newCmdAndroidHardwarePowerIPower_SetMode() *cobra.Command {
 		Use:   "set-mode",
 		Short: "Call SetMode(type_ Mode, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -85,11 +83,11 @@ func newCmdAndroidHardwarePowerIPower_SetMode() *cobra.Command {
 
 			err = svcProxy.SetMode(ctx, flagType_, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.SetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -109,7 +107,7 @@ func newCmdAndroidHardwarePowerIPower_IsModeSupported() *cobra.Command {
 		Use:   "is-mode-supported",
 		Short: "Call IsModeSupported(type_ Mode) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -138,11 +136,11 @@ func newCmdAndroidHardwarePowerIPower_IsModeSupported() *cobra.Command {
 
 			result, err := svcProxy.IsModeSupported(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.IsModeSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -160,7 +158,7 @@ func newCmdAndroidHardwarePowerIPower_SetBoost() *cobra.Command {
 		Use:   "set-boost",
 		Short: "Call SetBoost(type_ Boost, durationMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -194,11 +192,11 @@ func newCmdAndroidHardwarePowerIPower_SetBoost() *cobra.Command {
 
 			err = svcProxy.SetBoost(ctx, flagType_, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.SetBoost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -218,7 +216,7 @@ func newCmdAndroidHardwarePowerIPower_IsBoostSupported() *cobra.Command {
 		Use:   "is-boost-supported",
 		Short: "Call IsBoostSupported(type_ Boost) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdAndroidHardwarePowerIPower_IsBoostSupported() *cobra.Command {
 
 			result, err := svcProxy.IsBoostSupported(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.IsBoostSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSession() *cobra.Command {
 		Use:   "create-hint-session",
 		Short: "Call CreateHintSession(tgid int32, uid int32, threadIds []int32, durationNanos int64) -> IPowerHintSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -322,11 +320,11 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSession() *cobra.Command {
 
 			result, err := svcProxy.CreateHintSession(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.CreateHintSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -350,7 +348,7 @@ func newCmdAndroidHardwarePowerIPower_GetHintSessionPreferredRate() *cobra.Comma
 		Use:   "get-hint-session-preferred-rate",
 		Short: "Call GetHintSessionPreferredRate() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -373,11 +371,11 @@ func newCmdAndroidHardwarePowerIPower_GetHintSessionPreferredRate() *cobra.Comma
 
 			result, err := svcProxy.GetHintSessionPreferredRate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.GetHintSessionPreferredRate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -393,7 +391,7 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSessionWithConfig() *cobra.Comma
 		Use:   "create-hint-session-with-config",
 		Short: "Call CreateHintSessionWithConfig(tgid int32, uid int32, threadIds []int32, durationNanos int64, tag SessionTag, config SessionConfig) -> IPowerHintSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -453,11 +451,11 @@ func newCmdAndroidHardwarePowerIPower_CreateHintSessionWithConfig() *cobra.Comma
 			var flagConfig power.SessionConfig
 			result, err := svcProxy.CreateHintSessionWithConfig(ctx, flagTgid, flagUid, flagThreadIds, flagDurationNanos, flagTag, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.CreateHintSessionWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -483,7 +481,7 @@ func newCmdAndroidHardwarePowerIPower_GetSessionChannel() *cobra.Command {
 		Use:   "get-session-channel",
 		Short: "Call GetSessionChannel(tgid int32, uid int32) -> ChannelConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -516,11 +514,11 @@ func newCmdAndroidHardwarePowerIPower_GetSessionChannel() *cobra.Command {
 
 			result, err := svcProxy.GetSessionChannel(ctx, flagTgid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.GetSessionChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -540,7 +538,7 @@ func newCmdAndroidHardwarePowerIPower_CloseSessionChannel() *cobra.Command {
 		Use:   "close-session-channel",
 		Short: "Call CloseSessionChannel(tgid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -573,11 +571,11 @@ func newCmdAndroidHardwarePowerIPower_CloseSessionChannel() *cobra.Command {
 
 			err = svcProxy.CloseSessionChannel(ctx, flagTgid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPower.CloseSessionChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -616,7 +614,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_UpdateTargetWorkDuration() *cob
 		Use:   "update-target-work-duration",
 		Short: "Call UpdateTargetWorkDuration(targetDurationNanos int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -644,11 +642,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_UpdateTargetWorkDuration() *cob
 
 			err = svcProxy.UpdateTargetWorkDuration(ctx, flagTargetDurationNanos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.UpdateTargetWorkDuration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -666,7 +664,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_ReportActualWorkDuration() *cob
 		Use:   "report-actual-work-duration",
 		Short: "Call ReportActualWorkDuration(durations []WorkDuration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -700,11 +698,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_ReportActualWorkDuration() *cob
 
 			err = svcProxy.ReportActualWorkDuration(ctx, flagDurations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.ReportActualWorkDuration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -722,7 +720,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Pause() *cobra.Command {
 		Use:   "pause",
 		Short: "Call Pause()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -745,11 +743,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Pause() *cobra.Command {
 
 			err = svcProxy.Pause(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.Pause: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -765,7 +763,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Resume() *cobra.Command {
 		Use:   "resume",
 		Short: "Call Resume()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -788,11 +786,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Resume() *cobra.Command {
 
 			err = svcProxy.Resume(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.Resume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -808,7 +806,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -831,11 +829,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -851,7 +849,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SendHint() *cobra.Command {
 		Use:   "send-hint",
 		Short: "Call SendHint(hint SessionHint)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -880,11 +878,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SendHint() *cobra.Command {
 
 			err = svcProxy.SendHint(ctx, flagHint)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.SendHint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -902,7 +900,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SetThreads() *cobra.Command {
 		Use:   "set-threads",
 		Short: "Call SetThreads(threadIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -940,11 +938,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SetThreads() *cobra.Command {
 
 			err = svcProxy.SetThreads(ctx, flagThreadIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.SetThreads: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -962,7 +960,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SetMode() *cobra.Command {
 		Use:   "set-mode",
 		Short: "Call SetMode(type_ SessionMode, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -996,11 +994,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_SetMode() *cobra.Command {
 
 			err = svcProxy.SetMode(ctx, flagType_, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.SetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1020,7 +1018,7 @@ func newCmdAndroidHardwarePowerIPowerHintSession_GetSessionConfig() *cobra.Comma
 		Use:   "get-session-config",
 		Short: "Call GetSessionConfig() -> SessionConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1043,11 +1041,11 @@ func newCmdAndroidHardwarePowerIPowerHintSession_GetSessionConfig() *cobra.Comma
 
 			result, err := svcProxy.GetSessionConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.IPowerHintSession.GetSessionConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

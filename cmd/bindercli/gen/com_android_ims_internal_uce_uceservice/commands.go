@@ -5,9 +5,7 @@
 package com_android_ims_internal_uce_uceservice
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceListener_SetStatus() *cobra.Com
 		Use:   "set-status",
 		Short: "Call SetStatus(serviceStatusValue int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceListener_SetStatus() *cobra.Com
 
 			err = svcProxy.SetStatus(ctx, flagServiceStatusValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceListener.SetStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_StartService() *cobra.C
 		Use:   "start-service",
 		Short: "Call StartService(uceListener IUceListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_StartService() *cobra.C
 
 			result, err := svcProxy.StartService(ctx, flagUceListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.StartService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_StopService() *cobra.Co
 		Use:   "stop-service",
 		Short: "Call StopService() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -195,11 +193,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_StopService() *cobra.Co
 
 			result, err := svcProxy.StopService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.StopService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_IsServiceStarted() *cob
 		Use:   "is-service-started",
 		Short: "Call IsServiceStarted() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -238,11 +236,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_IsServiceStarted() *cob
 
 			result, err := svcProxy.IsServiceStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.IsServiceStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -258,7 +256,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsService() 
 		Use:   "create-options-service",
 		Short: "Call CreateOptionsService(optionsListener IOptionsListener, optionsServiceListenerHdl UceLong) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsService() 
 
 			result, err := svcProxy.CreateOptionsService(ctx, flagOptionsListener, flagOptionsServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -315,7 +313,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsServiceFor
 		Use:   "create-options-service-for-subscription",
 		Short: "Call CreateOptionsServiceForSubscription(optionsListener IOptionsListener, optionsServiceListenerHdl UceLong, iccId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreateOptionsServiceFor
 
 			result, err := svcProxy.CreateOptionsServiceForSubscription(ctx, flagOptionsListener, flagOptionsServiceListenerHdl, flagIccId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreateOptionsServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -379,7 +377,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_DestroyOptionsService()
 		Use:   "destroy-options-service",
 		Short: "Call DestroyOptionsService(optionsServiceHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -407,11 +405,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_DestroyOptionsService()
 
 			err = svcProxy.DestroyOptionsService(ctx, flagOptionsServiceHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.DestroyOptionsService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceService()
 		Use:   "create-presence-service",
 		Short: "Call CreatePresenceService(presenceServiceListener IPresenceListener, presenceServiceListenerHdl UceLong) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -464,11 +462,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceService()
 
 			result, err := svcProxy.CreatePresenceService(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -486,7 +484,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceServiceFo
 		Use:   "create-presence-service-for-subscription",
 		Short: "Call CreatePresenceServiceForSubscription(presenceServiceListener IPresenceListener, presenceServiceListenerHdl UceLong, iccId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -526,11 +524,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_CreatePresenceServiceFo
 
 			result, err := svcProxy.CreatePresenceServiceForSubscription(ctx, flagPresenceServiceListener, flagPresenceServiceListenerHdl, flagIccId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.CreatePresenceServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -550,7 +548,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_DestroyPresenceService(
 		Use:   "destroy-presence-service",
 		Short: "Call DestroyPresenceService(presenceServiceHdl int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -578,11 +576,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_DestroyPresenceService(
 
 			err = svcProxy.DestroyPresenceService(ctx, flagPresenceServiceHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.DestroyPresenceService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -600,7 +598,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetServiceStatus() *cob
 		Use:   "get-service-status",
 		Short: "Call GetServiceStatus() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -623,11 +621,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetServiceStatus() *cob
 
 			result, err := svcProxy.GetServiceStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.GetServiceStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -643,7 +641,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetPresenceService() *c
 		Use:   "get-presence-service",
 		Short: "Call GetPresenceService() -> IPresenceService",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -666,11 +664,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetPresenceService() *c
 
 			result, err := svcProxy.GetPresenceService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.GetPresenceService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -686,7 +684,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetPresenceServiceForSu
 		Use:   "get-presence-service-for-subscription",
 		Short: "Call GetPresenceServiceForSubscription(iccId string) -> IPresenceService",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -714,11 +712,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetPresenceServiceForSu
 
 			result, err := svcProxy.GetPresenceServiceForSubscription(ctx, flagIccId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.GetPresenceServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -736,7 +734,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetOptionsService() *co
 		Use:   "get-options-service",
 		Short: "Call GetOptionsService() -> IOptionsService",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -759,11 +757,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetOptionsService() *co
 
 			result, err := svcProxy.GetOptionsService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.GetOptionsService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -779,7 +777,7 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetOptionsServiceForSub
 		Use:   "get-options-service-for-subscription",
 		Short: "Call GetOptionsServiceForSubscription(iccId string) -> IOptionsService",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -807,11 +805,11 @@ func newCmdComAndroidImsInternalUceUceserviceIUceService_GetOptionsServiceForSub
 
 			result, err := svcProxy.GetOptionsServiceForSubscription(ctx, flagIccId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.uceservice.IUceService.GetOptionsServiceForSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

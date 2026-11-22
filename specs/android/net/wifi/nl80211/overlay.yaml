@@ -1,0 +1,12 @@
+# The body codecs come from wificond/scanning, not the Java projection.
+parcelables:
+    - name: ChannelSettings
+      native_parcelable: true
+    - name: HiddenNetwork
+      native_parcelable: true
+    - name: PnoNetwork
+      native_parcelable: true
+    - name: PnoSettings
+      native_parcelable: true
+    - name: SingleScanSettings
+      native_parcelable: true

@@ -5,9 +5,7 @@
 package android_service_translation
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidServiceTranslationITranslationCallback_OnTranslationResponse()
 		Use:   "on-translation-response",
 		Short: "Call OnTranslationResponse(translationResponse TranslationResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidServiceTranslationITranslationCallback_OnTranslationResponse()
 
 			err = svcProxy.OnTranslationResponse(ctx, flagTranslationResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.translation.ITranslationCallback.OnTranslationResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdAndroidServiceTranslationITranslationService_OnConnected() *cobra.Com
 		Use:   "on-connected",
 		Short: "Call OnConnected(callback binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdAndroidServiceTranslationITranslationService_OnConnected() *cobra.Com
 
 			err = svcProxy.OnConnected(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.translation.ITranslationService.OnConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -156,7 +154,7 @@ func newCmdAndroidServiceTranslationITranslationService_OnDisconnected() *cobra.
 		Use:   "on-disconnected",
 		Short: "Call OnDisconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidServiceTranslationITranslationService_OnDisconnected() *cobra.
 
 			err = svcProxy.OnDisconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.translation.ITranslationService.OnDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidServiceTranslationITranslationService_OnCreateTranslationSessi
 		Use:   "on-create-translation-session",
 		Short: "Call OnCreateTranslationSession(translationContext TranslationContext, sessionId int32, receiver IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdAndroidServiceTranslationITranslationService_OnCreateTranslationSessi
 
 			err = svcProxy.OnCreateTranslationSession(ctx, flagTranslationContext, flagSessionId, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.translation.ITranslationService.OnCreateTranslationSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -263,7 +261,7 @@ func newCmdAndroidServiceTranslationITranslationService_OnTranslationCapabilitie
 		Use:   "on-translation-capabilities-request",
 		Short: "Call OnTranslationCapabilitiesRequest(sourceFormat int32, targetFormat int32, receiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -298,11 +296,11 @@ func newCmdAndroidServiceTranslationITranslationService_OnTranslationCapabilitie
 
 			err = svcProxy.OnTranslationCapabilitiesRequest(ctx, flagSourceFormat, flagTargetFormat, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.translation.ITranslationService.OnTranslationCapabilitiesRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

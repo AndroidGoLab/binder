@@ -5,10 +5,8 @@
 package android_view_translation
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidViewTranslationITranslationDirectManager_OnTranslationRequest(
 		Use:   "on-translation-request",
 		Short: "Call OnTranslationRequest(request TranslationRequest, sessionId int32, transport ICancellationSignal, callback ITranslationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -98,11 +96,11 @@ func newCmdAndroidViewTranslationITranslationDirectManager_OnTranslationRequest(
 
 			err = svcProxy.OnTranslationRequest(ctx, flagRequest, flagSessionId, flagTransport, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationDirectManager.OnTranslationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -124,7 +122,7 @@ func newCmdAndroidViewTranslationITranslationDirectManager_OnFinishTranslationSe
 		Use:   "on-finish-translation-session",
 		Short: "Call OnFinishTranslationSession(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -152,11 +150,11 @@ func newCmdAndroidViewTranslationITranslationDirectManager_OnFinishTranslationSe
 
 			err = svcProxy.OnFinishTranslationSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationDirectManager.OnFinishTranslationSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -193,7 +191,7 @@ func newCmdAndroidViewTranslationITranslationManager_OnTranslationCapabilitiesRe
 		Use:   "on-translation-capabilities-request",
 		Short: "Call OnTranslationCapabilitiesRequest(sourceFormat int32, destFormat int32, receiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -228,11 +226,11 @@ func newCmdAndroidViewTranslationITranslationManager_OnTranslationCapabilitiesRe
 
 			err = svcProxy.OnTranslationCapabilitiesRequest(ctx, flagSourceFormat, flagDestFormat, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.OnTranslationCapabilitiesRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -252,7 +250,7 @@ func newCmdAndroidViewTranslationITranslationManager_RegisterTranslationCapabili
 		Use:   "register-translation-capability-callback",
 		Short: "Call RegisterTranslationCapabilityCallback(callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -285,11 +283,11 @@ func newCmdAndroidViewTranslationITranslationManager_RegisterTranslationCapabili
 
 			err = svcProxy.RegisterTranslationCapabilityCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.RegisterTranslationCapabilityCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -307,7 +305,7 @@ func newCmdAndroidViewTranslationITranslationManager_UnregisterTranslationCapabi
 		Use:   "unregister-translation-capability-callback",
 		Short: "Call UnregisterTranslationCapabilityCallback(callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -340,11 +338,11 @@ func newCmdAndroidViewTranslationITranslationManager_UnregisterTranslationCapabi
 
 			err = svcProxy.UnregisterTranslationCapabilityCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.UnregisterTranslationCapabilityCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -362,7 +360,7 @@ func newCmdAndroidViewTranslationITranslationManager_OnSessionCreated() *cobra.C
 		Use:   "on-session-created",
 		Short: "Call OnSessionCreated(translationContext TranslationContext, sessionId int32, receiver IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -402,11 +400,11 @@ func newCmdAndroidViewTranslationITranslationManager_OnSessionCreated() *cobra.C
 
 			err = svcProxy.OnSessionCreated(ctx, flagTranslationContext, flagSessionId, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.OnSessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -426,7 +424,7 @@ func newCmdAndroidViewTranslationITranslationManager_UpdateUiTranslationState() 
 		Use:   "update-ui-translation-state",
 		Short: "Call UpdateUiTranslationState(state int32, sourceSpec TranslationSpec, targetSpec TranslationSpec, viewIds []AutofillId, token binder.IBinder, taskId int32, uiTranslationSpec UiTranslationSpec)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -485,11 +483,11 @@ func newCmdAndroidViewTranslationITranslationManager_UpdateUiTranslationState() 
 
 			err = svcProxy.UpdateUiTranslationState(ctx, flagState, flagSourceSpec, flagTargetSpec, flagViewIds, flagToken, flagTaskId, flagUiTranslationSpec)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.UpdateUiTranslationState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -513,7 +511,7 @@ func newCmdAndroidViewTranslationITranslationManager_RegisterUiTranslationStateC
 		Use:   "register-ui-translation-state-callback",
 		Short: "Call RegisterUiTranslationStateCallback(callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -546,11 +544,11 @@ func newCmdAndroidViewTranslationITranslationManager_RegisterUiTranslationStateC
 
 			err = svcProxy.RegisterUiTranslationStateCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.RegisterUiTranslationStateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -568,7 +566,7 @@ func newCmdAndroidViewTranslationITranslationManager_UnregisterUiTranslationStat
 		Use:   "unregister-ui-translation-state-callback",
 		Short: "Call UnregisterUiTranslationStateCallback(callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -601,11 +599,11 @@ func newCmdAndroidViewTranslationITranslationManager_UnregisterUiTranslationStat
 
 			err = svcProxy.UnregisterUiTranslationStateCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.UnregisterUiTranslationStateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -623,7 +621,7 @@ func newCmdAndroidViewTranslationITranslationManager_GetServiceSettingsActivity(
 		Use:   "get-service-settings-activity",
 		Short: "Call GetServiceSettingsActivity(result IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -656,11 +654,11 @@ func newCmdAndroidViewTranslationITranslationManager_GetServiceSettingsActivity(
 
 			err = svcProxy.GetServiceSettingsActivity(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.GetServiceSettingsActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -678,7 +676,7 @@ func newCmdAndroidViewTranslationITranslationManager_OnTranslationFinished() *co
 		Use:   "on-translation-finished",
 		Short: "Call OnTranslationFinished(activityDestroyed bool, token binder.IBinder, componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -717,11 +715,11 @@ func newCmdAndroidViewTranslationITranslationManager_OnTranslationFinished() *co
 
 			err = svcProxy.OnTranslationFinished(ctx, flagActivityDestroyed, flagToken, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationManager.OnTranslationFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -752,7 +750,7 @@ func newCmdAndroidViewTranslationITranslationServiceCallback_UpdateTranslationCa
 		Use:   "update-translation-capability",
 		Short: "Call UpdateTranslationCapability(capability TranslationCapability)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -777,11 +775,11 @@ func newCmdAndroidViewTranslationITranslationServiceCallback_UpdateTranslationCa
 
 			err = svcProxy.UpdateTranslationCapability(ctx, flagCapability)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.translation.ITranslationServiceCallback.UpdateTranslationCapability: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

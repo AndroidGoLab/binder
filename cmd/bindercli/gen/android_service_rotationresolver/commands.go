@@ -5,9 +5,7 @@
 package android_service_rotationresolver
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnCancellable
 		Use:   "on-cancellable",
 		Short: "Call OnCancellable(cancellation ICancellationSignal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnCancellable
 
 			err = svcProxy.OnCancellable(ctx, flagCancellation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.rotationresolver.IRotationResolverCallback.OnCancellable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnSuccess() *
 		Use:   "on-success",
 		Short: "Call OnSuccess(recommendedRotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnSuccess() *
 
 			err = svcProxy.OnSuccess(ctx, flagRecommendedRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.rotationresolver.IRotationResolverCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -148,7 +146,7 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnFailure() *
 		Use:   "on-failure",
 		Short: "Call OnFailure(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidServiceRotationresolverIRotationResolverCallback_OnFailure() *
 
 			err = svcProxy.OnFailure(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.rotationresolver.IRotationResolverCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -209,7 +207,7 @@ func newCmdAndroidServiceRotationresolverIRotationResolverService_ResolveRotatio
 		Use:   "resolve-rotation",
 		Short: "Call ResolveRotation(callback IRotationResolverCallback, request RotationResolutionRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -244,11 +242,11 @@ func newCmdAndroidServiceRotationresolverIRotationResolverService_ResolveRotatio
 
 			err = svcProxy.ResolveRotation(ctx, flagCallback, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.rotationresolver.IRotationResolverService.ResolveRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

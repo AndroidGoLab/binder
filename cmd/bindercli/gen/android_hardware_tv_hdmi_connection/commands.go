@@ -5,9 +5,7 @@
 package android_hardware_tv_hdmi_connection
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_GetPortInfo() *cobra.C
 		Use:   "get-port-info",
 		Short: "Call GetPortInfo() -> []HdmiPortInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_GetPortInfo() *cobra.C
 
 			result, err := svcProxy.GetPortInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnection.GetPortInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_IsConnected() *cobra.C
 		Use:   "is-connected",
 		Short: "Call IsConnected(portId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_IsConnected() *cobra.C
 
 			result, err := svcProxy.IsConnected(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnection.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -137,7 +135,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_SetCallback() *cobra.C
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IHdmiConnectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -170,11 +168,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_SetCallback() *cobra.C
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnection.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_SetHpdSignal() *cobra.
 		Use:   "set-hpd-signal",
 		Short: "Call SetHpdSignal(signal HpdSignal, portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -226,11 +224,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_SetHpdSignal() *cobra.
 
 			err = svcProxy.SetHpdSignal(ctx, flagSignal, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnection.SetHpdSignal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -250,7 +248,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_GetHpdSignal() *cobra.
 		Use:   "get-hpd-signal",
 		Short: "Call GetHpdSignal(portId int32) -> HpdSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -278,11 +276,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnection_GetHpdSignal() *cobra.
 
 			result, err := svcProxy.GetHpdSignal(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnection.GetHpdSignal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -311,7 +309,7 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnectionCallback_OnHotplugEvent
 		Use:   "on-hotplug-event",
 		Short: "Call OnHotplugEvent(connected bool, portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -344,11 +342,11 @@ func newCmdAndroidHardwareTvHdmiConnectionIHdmiConnectionCallback_OnHotplugEvent
 
 			err = svcProxy.OnHotplugEvent(ctx, flagConnected, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.connection.IHdmiConnectionCallback.OnHotplugEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

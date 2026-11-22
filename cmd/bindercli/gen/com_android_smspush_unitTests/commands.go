@@ -5,10 +5,8 @@
 package com_android_smspush_unitTests
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdComAndroidSmspushUnitTestsIDataVerify_VerifyData() *cobra.Command {
 		Use:   "verify-data",
 		Short: "Call VerifyData(pdu []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdComAndroidSmspushUnitTestsIDataVerify_VerifyData() *cobra.Command {
 
 			result, err := svcProxy.VerifyData(ctx, flagPdu)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.smspush.unitTests.IDataVerify.VerifyData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -95,7 +93,7 @@ func newCmdComAndroidSmspushUnitTestsIDataVerify_ResetData() *cobra.Command {
 		Use:   "reset-data",
 		Short: "Call ResetData()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdComAndroidSmspushUnitTestsIDataVerify_ResetData() *cobra.Command {
 
 			err = svcProxy.ResetData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.smspush.unitTests.IDataVerify.ResetData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

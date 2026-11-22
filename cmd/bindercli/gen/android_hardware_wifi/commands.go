@@ -5,11 +5,9 @@
 package android_hardware_wifi
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -60,7 +58,7 @@ func newCmdAndroidHardwareWifiIWifi_GetChip() *cobra.Command {
 		Use:   "get-chip",
 		Short: "Call GetChip(chipId int32) -> IWifiChip",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidHardwareWifiIWifi_GetChip() *cobra.Command {
 
 			result, err := svcProxy.GetChip(ctx, flagChipId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.GetChip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidHardwareWifiIWifi_GetChipIds() *cobra.Command {
 		Use:   "get-chip-ids",
 		Short: "Call GetChipIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidHardwareWifiIWifi_GetChipIds() *cobra.Command {
 
 			result, err := svcProxy.GetChipIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.GetChipIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidHardwareWifiIWifi_IsStarted() *cobra.Command {
 		Use:   "is-started",
 		Short: "Call IsStarted() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidHardwareWifiIWifi_IsStarted() *cobra.Command {
 
 			result, err := svcProxy.IsStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.IsStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -196,7 +194,7 @@ func newCmdAndroidHardwareWifiIWifi_RegisterEventCallback() *cobra.Command {
 		Use:   "register-event-callback",
 		Short: "Call RegisterEventCallback(callback IWifiEventCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -229,11 +227,11 @@ func newCmdAndroidHardwareWifiIWifi_RegisterEventCallback() *cobra.Command {
 
 			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.RegisterEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -251,7 +249,7 @@ func newCmdAndroidHardwareWifiIWifi_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdAndroidHardwareWifiIWifi_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -294,7 +292,7 @@ func newCmdAndroidHardwareWifiIWifi_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidHardwareWifiIWifi_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifi.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -353,7 +351,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -376,11 +374,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -396,7 +394,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetBridgedInstances() *cobra.Command 
 		Use:   "get-bridged-instances",
 		Short: "Call GetBridgedInstances() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -419,11 +417,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetBridgedInstances() *cobra.Command 
 
 			result, err := svcProxy.GetBridgedInstances(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.GetBridgedInstances: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -439,7 +437,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetFactoryMacAddress() *cobra.Command
 		Use:   "get-factory-mac-address",
 		Short: "Call GetFactoryMacAddress() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -462,11 +460,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_GetFactoryMacAddress() *cobra.Command
 
 			result, err := svcProxy.GetFactoryMacAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.GetFactoryMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -482,7 +480,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_SetCountryCode() *cobra.Command {
 		Use:   "set-country-code",
 		Short: "Call SetCountryCode(code []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -514,11 +512,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_SetCountryCode() *cobra.Command {
 
 			err = svcProxy.SetCountryCode(ctx, flagCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.SetCountryCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -536,7 +534,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_ResetToFactoryMacAddress() *cobra.Com
 		Use:   "reset-to-factory-mac-address",
 		Short: "Call ResetToFactoryMacAddress()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -559,11 +557,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_ResetToFactoryMacAddress() *cobra.Com
 
 			err = svcProxy.ResetToFactoryMacAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.ResetToFactoryMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -579,7 +577,7 @@ func newCmdAndroidHardwareWifiIWifiApIface_SetMacAddress() *cobra.Command {
 		Use:   "set-mac-address",
 		Short: "Call SetMacAddress(mac []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -611,11 +609,11 @@ func newCmdAndroidHardwareWifiIWifiApIface_SetMacAddress() *cobra.Command {
 
 			err = svcProxy.SetMacAddress(ctx, flagMac)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiApIface.SetMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -694,7 +692,7 @@ func newCmdAndroidHardwareWifiIWifiChip_ConfigureChip() *cobra.Command {
 		Use:   "configure-chip",
 		Short: "Call ConfigureChip(modeId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -722,11 +720,11 @@ func newCmdAndroidHardwareWifiIWifiChip_ConfigureChip() *cobra.Command {
 
 			err = svcProxy.ConfigureChip(ctx, flagModeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.ConfigureChip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -744,7 +742,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateApIface() *cobra.Command {
 		Use:   "create-ap-iface",
 		Short: "Call CreateApIface() -> IWifiApIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -767,11 +765,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateApIface() *cobra.Command {
 
 			result, err := svcProxy.CreateApIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -787,7 +785,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateBridgedApIface() *cobra.Command {
 		Use:   "create-bridged-ap-iface",
 		Short: "Call CreateBridgedApIface() -> IWifiApIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -810,11 +808,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateBridgedApIface() *cobra.Command {
 
 			result, err := svcProxy.CreateBridgedApIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateBridgedApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -830,7 +828,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateNanIface() *cobra.Command {
 		Use:   "create-nan-iface",
 		Short: "Call CreateNanIface() -> IWifiNanIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateNanIface() *cobra.Command {
 
 			result, err := svcProxy.CreateNanIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateNanIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -873,7 +871,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateP2pIface() *cobra.Command {
 		Use:   "create-p2p-iface",
 		Short: "Call CreateP2pIface() -> IWifiP2pIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -896,11 +894,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateP2pIface() *cobra.Command {
 
 			result, err := svcProxy.CreateP2pIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateP2pIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -916,7 +914,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateRttController() *cobra.Command {
 		Use:   "create-rtt-controller",
 		Short: "Call CreateRttController(boundIface IWifiStaIface) -> IWifiRttController",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -949,11 +947,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateRttController() *cobra.Command {
 
 			result, err := svcProxy.CreateRttController(ctx, flagBoundIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateRttController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -971,7 +969,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateStaIface() *cobra.Command {
 		Use:   "create-sta-iface",
 		Short: "Call CreateStaIface() -> IWifiStaIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -994,11 +992,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateStaIface() *cobra.Command {
 
 			result, err := svcProxy.CreateStaIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateStaIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1014,7 +1012,7 @@ func newCmdAndroidHardwareWifiIWifiChip_EnableDebugErrorAlerts() *cobra.Command 
 		Use:   "enable-debug-error-alerts",
 		Short: "Call EnableDebugErrorAlerts(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdAndroidHardwareWifiIWifiChip_EnableDebugErrorAlerts() *cobra.Command 
 
 			err = svcProxy.EnableDebugErrorAlerts(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.EnableDebugErrorAlerts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1064,7 +1062,7 @@ func newCmdAndroidHardwareWifiIWifiChip_FlushRingBufferToFile() *cobra.Command {
 		Use:   "flush-ring-buffer-to-file",
 		Short: "Call FlushRingBufferToFile()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1087,11 +1085,11 @@ func newCmdAndroidHardwareWifiIWifiChip_FlushRingBufferToFile() *cobra.Command {
 
 			err = svcProxy.FlushRingBufferToFile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.FlushRingBufferToFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1107,7 +1105,7 @@ func newCmdAndroidHardwareWifiIWifiChip_ForceDumpToDebugRingBuffer() *cobra.Comm
 		Use:   "force-dump-to-debug-ring-buffer",
 		Short: "Call ForceDumpToDebugRingBuffer(ringName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1135,11 +1133,11 @@ func newCmdAndroidHardwareWifiIWifiChip_ForceDumpToDebugRingBuffer() *cobra.Comm
 
 			err = svcProxy.ForceDumpToDebugRingBuffer(ctx, flagRingName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.ForceDumpToDebugRingBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1157,7 +1155,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetApIface() *cobra.Command {
 		Use:   "get-ap-iface",
 		Short: "Call GetApIface(ifname string) -> IWifiApIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1185,11 +1183,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetApIface() *cobra.Command {
 
 			result, err := svcProxy.GetApIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1207,7 +1205,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetApIfaceNames() *cobra.Command {
 		Use:   "get-ap-iface-names",
 		Short: "Call GetApIfaceNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1230,11 +1228,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetApIfaceNames() *cobra.Command {
 
 			result, err := svcProxy.GetApIfaceNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetApIfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1250,7 +1248,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetAvailableModes() *cobra.Command {
 		Use:   "get-available-modes",
 		Short: "Call GetAvailableModes() -> []IWifiChipChipMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1273,11 +1271,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetAvailableModes() *cobra.Command {
 
 			result, err := svcProxy.GetAvailableModes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetAvailableModes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1293,7 +1291,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetFeatureSet() *cobra.Command {
 		Use:   "get-feature-set",
 		Short: "Call GetFeatureSet() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1316,11 +1314,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetFeatureSet() *cobra.Command {
 
 			result, err := svcProxy.GetFeatureSet(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetFeatureSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1336,7 +1334,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetDebugHostWakeReasonStats() *cobra.Com
 		Use:   "get-debug-host-wake-reason-stats",
 		Short: "Call GetDebugHostWakeReasonStats() -> WifiDebugHostWakeReasonStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1359,11 +1357,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetDebugHostWakeReasonStats() *cobra.Com
 
 			result, err := svcProxy.GetDebugHostWakeReasonStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetDebugHostWakeReasonStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1379,7 +1377,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetDebugRingBuffersStatus() *cobra.Comma
 		Use:   "get-debug-ring-buffers-status",
 		Short: "Call GetDebugRingBuffersStatus() -> []WifiDebugRingBufferStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1402,11 +1400,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetDebugRingBuffersStatus() *cobra.Comma
 
 			result, err := svcProxy.GetDebugRingBuffersStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetDebugRingBuffersStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1422,7 +1420,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetId() *cobra.Command {
 		Use:   "get-id",
 		Short: "Call GetId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1445,11 +1443,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetId() *cobra.Command {
 
 			result, err := svcProxy.GetId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1465,7 +1463,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetMode() *cobra.Command {
 		Use:   "get-mode",
 		Short: "Call GetMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1488,11 +1486,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetMode() *cobra.Command {
 
 			result, err := svcProxy.GetMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1508,7 +1506,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetNanIface() *cobra.Command {
 		Use:   "get-nan-iface",
 		Short: "Call GetNanIface(ifname string) -> IWifiNanIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1536,11 +1534,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetNanIface() *cobra.Command {
 
 			result, err := svcProxy.GetNanIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetNanIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1558,7 +1556,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetNanIfaceNames() *cobra.Command {
 		Use:   "get-nan-iface-names",
 		Short: "Call GetNanIfaceNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1581,11 +1579,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetNanIfaceNames() *cobra.Command {
 
 			result, err := svcProxy.GetNanIfaceNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetNanIfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1601,7 +1599,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetP2pIface() *cobra.Command {
 		Use:   "get-p2p-iface",
 		Short: "Call GetP2pIface(ifname string) -> IWifiP2pIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1629,11 +1627,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetP2pIface() *cobra.Command {
 
 			result, err := svcProxy.GetP2pIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetP2pIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1651,7 +1649,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetP2pIfaceNames() *cobra.Command {
 		Use:   "get-p2p-iface-names",
 		Short: "Call GetP2pIfaceNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1674,11 +1672,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetP2pIfaceNames() *cobra.Command {
 
 			result, err := svcProxy.GetP2pIfaceNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetP2pIfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1694,7 +1692,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetStaIface() *cobra.Command {
 		Use:   "get-sta-iface",
 		Short: "Call GetStaIface(ifname string) -> IWifiStaIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1722,11 +1720,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetStaIface() *cobra.Command {
 
 			result, err := svcProxy.GetStaIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetStaIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1744,7 +1742,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetStaIfaceNames() *cobra.Command {
 		Use:   "get-sta-iface-names",
 		Short: "Call GetStaIfaceNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1767,11 +1765,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetStaIfaceNames() *cobra.Command {
 
 			result, err := svcProxy.GetStaIfaceNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetStaIfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1787,7 +1785,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetSupportedRadioCombinations() *cobra.C
 		Use:   "get-supported-radio-combinations",
 		Short: "Call GetSupportedRadioCombinations() -> []WifiRadioCombination",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1810,11 +1808,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetSupportedRadioCombinations() *cobra.C
 
 			result, err := svcProxy.GetSupportedRadioCombinations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetSupportedRadioCombinations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1830,7 +1828,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetWifiChipCapabilities() *cobra.Command
 		Use:   "get-wifi-chip-capabilities",
 		Short: "Call GetWifiChipCapabilities() -> WifiChipCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1853,11 +1851,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetWifiChipCapabilities() *cobra.Command
 
 			result, err := svcProxy.GetWifiChipCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetWifiChipCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1873,7 +1871,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetUsableChannels() *cobra.Command {
 		Use:   "get-usable-channels",
 		Short: "Call GetUsableChannels(band WifiBand, ifaceModeMask int32, filterMask int32) -> []WifiUsableChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1912,11 +1910,11 @@ func newCmdAndroidHardwareWifiIWifiChip_GetUsableChannels() *cobra.Command {
 
 			result, err := svcProxy.GetUsableChannels(ctx, flagBand, flagIfaceModeMask, flagFilterMask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.GetUsableChannels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1938,7 +1936,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetAfcChannelAllowance() *cobra.Command 
 		Use:   "set-afc-channel-allowance",
 		Short: "Call SetAfcChannelAllowance(afcChannelAllowance AfcChannelAllowance)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1974,11 +1972,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetAfcChannelAllowance() *cobra.Command 
 
 			err = svcProxy.SetAfcChannelAllowance(ctx, flagAfcChannelAllowance)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetAfcChannelAllowance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1997,7 +1995,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RegisterEventCallback() *cobra.Command {
 		Use:   "register-event-callback",
 		Short: "Call RegisterEventCallback(callback IWifiChipEventCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2030,11 +2028,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RegisterEventCallback() *cobra.Command {
 
 			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RegisterEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2052,7 +2050,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveApIface() *cobra.Command {
 		Use:   "remove-ap-iface",
 		Short: "Call RemoveApIface(ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2080,11 +2078,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveApIface() *cobra.Command {
 
 			err = svcProxy.RemoveApIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RemoveApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2102,7 +2100,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveIfaceInstanceFromBridgedApIface() 
 		Use:   "remove-iface-instance-from-bridged-ap-iface",
 		Short: "Call RemoveIfaceInstanceFromBridgedApIface(brIfaceName string, ifaceInstanceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2135,11 +2133,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveIfaceInstanceFromBridgedApIface() 
 
 			err = svcProxy.RemoveIfaceInstanceFromBridgedApIface(ctx, flagBrIfaceName, flagIfaceInstanceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RemoveIfaceInstanceFromBridgedApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2159,7 +2157,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveNanIface() *cobra.Command {
 		Use:   "remove-nan-iface",
 		Short: "Call RemoveNanIface(ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2187,11 +2185,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveNanIface() *cobra.Command {
 
 			err = svcProxy.RemoveNanIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RemoveNanIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2209,7 +2207,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveP2pIface() *cobra.Command {
 		Use:   "remove-p2p-iface",
 		Short: "Call RemoveP2pIface(ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2237,11 +2235,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveP2pIface() *cobra.Command {
 
 			err = svcProxy.RemoveP2pIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RemoveP2pIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2259,7 +2257,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveStaIface() *cobra.Command {
 		Use:   "remove-sta-iface",
 		Short: "Call RemoveStaIface(ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2287,11 +2285,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveStaIface() *cobra.Command {
 
 			err = svcProxy.RemoveStaIface(ctx, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RemoveStaIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2309,7 +2307,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestChipDebugInfo() *cobra.Command {
 		Use:   "request-chip-debug-info",
 		Short: "Call RequestChipDebugInfo() -> IWifiChipChipDebugInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2332,11 +2330,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestChipDebugInfo() *cobra.Command {
 
 			result, err := svcProxy.RequestChipDebugInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RequestChipDebugInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2352,7 +2350,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestDriverDebugDump() *cobra.Command 
 		Use:   "request-driver-debug-dump",
 		Short: "Call RequestDriverDebugDump() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2375,11 +2373,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestDriverDebugDump() *cobra.Command 
 
 			result, err := svcProxy.RequestDriverDebugDump(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RequestDriverDebugDump: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2395,7 +2393,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestFirmwareDebugDump() *cobra.Comman
 		Use:   "request-firmware-debug-dump",
 		Short: "Call RequestFirmwareDebugDump() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2418,11 +2416,11 @@ func newCmdAndroidHardwareWifiIWifiChip_RequestFirmwareDebugDump() *cobra.Comman
 
 			result, err := svcProxy.RequestFirmwareDebugDump(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.RequestFirmwareDebugDump: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2438,7 +2436,7 @@ func newCmdAndroidHardwareWifiIWifiChip_ResetTxPowerScenario() *cobra.Command {
 		Use:   "reset-tx-power-scenario",
 		Short: "Call ResetTxPowerScenario()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2461,11 +2459,11 @@ func newCmdAndroidHardwareWifiIWifiChip_ResetTxPowerScenario() *cobra.Command {
 
 			err = svcProxy.ResetTxPowerScenario(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.ResetTxPowerScenario: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2481,7 +2479,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SelectTxPowerScenario() *cobra.Command {
 		Use:   "select-tx-power-scenario",
 		Short: "Call SelectTxPowerScenario(scenario IWifiChipTxPowerScenario)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2510,11 +2508,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SelectTxPowerScenario() *cobra.Command {
 
 			err = svcProxy.SelectTxPowerScenario(ctx, flagScenario)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SelectTxPowerScenario: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2532,7 +2530,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetCoexUnsafeChannels() *cobra.Command {
 		Use:   "set-coex-unsafe-channels",
 		Short: "Call SetCoexUnsafeChannels(unsafeChannels []IWifiChipCoexUnsafeChannel, restrictions int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2571,11 +2569,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetCoexUnsafeChannels() *cobra.Command {
 
 			err = svcProxy.SetCoexUnsafeChannels(ctx, flagUnsafeChannels, flagRestrictions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetCoexUnsafeChannels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2595,7 +2593,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetCountryCode() *cobra.Command {
 		Use:   "set-country-code",
 		Short: "Call SetCountryCode(code []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2627,11 +2625,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetCountryCode() *cobra.Command {
 
 			err = svcProxy.SetCountryCode(ctx, flagCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetCountryCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2649,7 +2647,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetLatencyMode() *cobra.Command {
 		Use:   "set-latency-mode",
 		Short: "Call SetLatencyMode(mode IWifiChipLatencyMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2678,11 +2676,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetLatencyMode() *cobra.Command {
 
 			err = svcProxy.SetLatencyMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetLatencyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2700,7 +2698,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaPrimaryConnection() *cobra.Co
 		Use:   "set-multi-sta-primary-connection",
 		Short: "Call SetMultiStaPrimaryConnection(ifName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2728,11 +2726,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaPrimaryConnection() *cobra.Co
 
 			err = svcProxy.SetMultiStaPrimaryConnection(ctx, flagIfName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetMultiStaPrimaryConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2750,7 +2748,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaUseCase() *cobra.Command {
 		Use:   "set-multi-sta-use-case",
 		Short: "Call SetMultiStaUseCase(useCase IWifiChipMultiStaUseCase)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2779,11 +2777,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaUseCase() *cobra.Command {
 
 			err = svcProxy.SetMultiStaUseCase(ctx, flagUseCase)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetMultiStaUseCase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2801,7 +2799,7 @@ func newCmdAndroidHardwareWifiIWifiChip_StartLoggingToDebugRingBuffer() *cobra.C
 		Use:   "start-logging-to-debug-ring-buffer",
 		Short: "Call StartLoggingToDebugRingBuffer(ringName string, verboseLevel WifiDebugRingBufferVerboseLevel, maxIntervalInSec int32, minDataSizeInBytes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2845,11 +2843,11 @@ func newCmdAndroidHardwareWifiIWifiChip_StartLoggingToDebugRingBuffer() *cobra.C
 
 			err = svcProxy.StartLoggingToDebugRingBuffer(ctx, flagRingName, flagVerboseLevel, flagMaxIntervalInSec, flagMinDataSizeInBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.StartLoggingToDebugRingBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2873,7 +2871,7 @@ func newCmdAndroidHardwareWifiIWifiChip_StopLoggingToDebugRingBuffer() *cobra.Co
 		Use:   "stop-logging-to-debug-ring-buffer",
 		Short: "Call StopLoggingToDebugRingBuffer()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2896,11 +2894,11 @@ func newCmdAndroidHardwareWifiIWifiChip_StopLoggingToDebugRingBuffer() *cobra.Co
 
 			err = svcProxy.StopLoggingToDebugRingBuffer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.StopLoggingToDebugRingBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2916,7 +2914,7 @@ func newCmdAndroidHardwareWifiIWifiChip_TriggerSubsystemRestart() *cobra.Command
 		Use:   "trigger-subsystem-restart",
 		Short: "Call TriggerSubsystemRestart()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2939,11 +2937,11 @@ func newCmdAndroidHardwareWifiIWifiChip_TriggerSubsystemRestart() *cobra.Command
 
 			err = svcProxy.TriggerSubsystemRestart(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.TriggerSubsystemRestart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2959,7 +2957,7 @@ func newCmdAndroidHardwareWifiIWifiChip_EnableStaChannelForPeerNetwork() *cobra.
 		Use:   "enable-sta-channel-for-peer-network",
 		Short: "Call EnableStaChannelForPeerNetwork(channelCategoryEnableFlag int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2987,11 +2985,11 @@ func newCmdAndroidHardwareWifiIWifiChip_EnableStaChannelForPeerNetwork() *cobra.
 
 			err = svcProxy.EnableStaChannelForPeerNetwork(ctx, flagChannelCategoryEnableFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.EnableStaChannelForPeerNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3009,7 +3007,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMloMode() *cobra.Command {
 		Use:   "set-mlo-mode",
 		Short: "Call SetMloMode(mode IWifiChipChipMloMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3038,11 +3036,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMloMode() *cobra.Command {
 
 			err = svcProxy.SetMloMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetMloMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3060,7 +3058,7 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateApOrBridgedApIface() *cobra.Comman
 		Use:   "create-ap-or-bridged-ap-iface",
 		Short: "Call CreateApOrBridgedApIface(iface IfaceConcurrencyType, vendorData []OuiKeyedData) -> IWifiApIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3100,11 +3098,11 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateApOrBridgedApIface() *cobra.Comman
 
 			result, err := svcProxy.CreateApOrBridgedApIface(ctx, flagIface, flagVendorData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.CreateApOrBridgedApIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3124,7 +3122,7 @@ func newCmdAndroidHardwareWifiIWifiChip_SetVoipMode() *cobra.Command {
 		Use:   "set-voip-mode",
 		Short: "Call SetVoipMode(mode IWifiChipVoipMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3153,11 +3151,11 @@ func newCmdAndroidHardwareWifiIWifiChip_SetVoipMode() *cobra.Command {
 
 			err = svcProxy.SetVoipMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChip.SetVoipMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3192,7 +3190,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnChipReconfigureFailure() 
 		Use:   "on-chip-reconfigure-failure",
 		Short: "Call OnChipReconfigureFailure(status WifiStatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3221,11 +3219,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnChipReconfigureFailure() 
 
 			err = svcProxy.OnChipReconfigureFailure(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnChipReconfigureFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3243,7 +3241,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnChipReconfigured() *cobra
 		Use:   "on-chip-reconfigured",
 		Short: "Call OnChipReconfigured(modeId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3271,11 +3269,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnChipReconfigured() *cobra
 
 			err = svcProxy.OnChipReconfigured(ctx, flagModeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnChipReconfigured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3293,7 +3291,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnDebugErrorAlert() *cobra.
 		Use:   "on-debug-error-alert",
 		Short: "Call OnDebugErrorAlert(errorCode int32, debugData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3330,11 +3328,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnDebugErrorAlert() *cobra.
 
 			err = svcProxy.OnDebugErrorAlert(ctx, flagErrorCode, flagDebugData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnDebugErrorAlert: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3354,7 +3352,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnDebugRingBufferDataAvaila
 		Use:   "on-debug-ring-buffer-data-available",
 		Short: "Call OnDebugRingBufferDataAvailable(status WifiDebugRingBufferStatus, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3394,11 +3392,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnDebugRingBufferDataAvaila
 
 			err = svcProxy.OnDebugRingBufferDataAvailable(ctx, flagStatus, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnDebugRingBufferDataAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3422,7 +3420,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceAdded() *cobra.Comma
 		Use:   "on-iface-added",
 		Short: "Call OnIfaceAdded(type_ IfaceType, name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3456,11 +3454,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceAdded() *cobra.Comma
 
 			err = svcProxy.OnIfaceAdded(ctx, flagType_, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnIfaceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3480,7 +3478,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceRemoved() *cobra.Com
 		Use:   "on-iface-removed",
 		Short: "Call OnIfaceRemoved(type_ IfaceType, name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3514,11 +3512,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceRemoved() *cobra.Com
 
 			err = svcProxy.OnIfaceRemoved(ctx, flagType_, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnIfaceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3538,7 +3536,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnRadioModeChange() *cobra.
 		Use:   "on-radio-mode-change",
 		Short: "Call OnRadioModeChange(radioModeInfos []IWifiChipEventCallbackRadioModeInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3572,11 +3570,11 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnRadioModeChange() *cobra.
 
 			err = svcProxy.OnRadioModeChange(ctx, flagRadioModeInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiChipEventCallback.OnRadioModeChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3608,7 +3606,7 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnFailure() *cobra.Command {
 		Use:   "on-failure",
 		Short: "Call OnFailure(status WifiStatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3637,11 +3635,11 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnFailure() *cobra.Command {
 
 			err = svcProxy.OnFailure(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiEventCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3659,7 +3657,7 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnStart() *cobra.Command {
 		Use:   "on-start",
 		Short: "Call OnStart()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3682,11 +3680,11 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnStart() *cobra.Command {
 
 			err = svcProxy.OnStart(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiEventCallback.OnStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3702,7 +3700,7 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnStop() *cobra.Command {
 		Use:   "on-stop",
 		Short: "Call OnStop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3725,11 +3723,11 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnStop() *cobra.Command {
 
 			err = svcProxy.OnStop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiEventCallback.OnStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3745,7 +3743,7 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnSubsystemRestart() *cobra.Com
 		Use:   "on-subsystem-restart",
 		Short: "Call OnSubsystemRestart(status WifiStatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3774,11 +3772,11 @@ func newCmdAndroidHardwareWifiIWifiEventCallback_OnSubsystemRestart() *cobra.Com
 
 			err = svcProxy.OnSubsystemRestart(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiEventCallback.OnSubsystemRestart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3829,7 +3827,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3852,11 +3850,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3872,7 +3870,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_ConfigRequest() *cobra.Command {
 		Use:   "config-request",
 		Short: "Call ConfigRequest(cmdId uint16, msg1 NanConfigRequest, msg2 NanConfigRequestSupplemental)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3931,11 +3929,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_ConfigRequest() *cobra.Command {
 
 			err = svcProxy.ConfigRequest(ctx, flagCmdId, flagMsg1, flagMsg2)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.ConfigRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3972,7 +3970,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_CreateDataInterfaceRequest() *cobra.
 		Use:   "create-data-interface-request",
 		Short: "Call CreateDataInterfaceRequest(cmdId uint16, ifaceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4005,11 +4003,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_CreateDataInterfaceRequest() *cobra.
 
 			err = svcProxy.CreateDataInterfaceRequest(ctx, flagCmdId, flagIfaceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.CreateDataInterfaceRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4029,7 +4027,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_DeleteDataInterfaceRequest() *cobra.
 		Use:   "delete-data-interface-request",
 		Short: "Call DeleteDataInterfaceRequest(cmdId uint16, ifaceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4062,11 +4060,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_DeleteDataInterfaceRequest() *cobra.
 
 			err = svcProxy.DeleteDataInterfaceRequest(ctx, flagCmdId, flagIfaceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.DeleteDataInterfaceRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4086,7 +4084,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_DisableRequest() *cobra.Command {
 		Use:   "disable-request",
 		Short: "Call DisableRequest(cmdId uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4114,11 +4112,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_DisableRequest() *cobra.Command {
 
 			err = svcProxy.DisableRequest(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.DisableRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4136,7 +4134,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_EnableRequest() *cobra.Command {
 		Use:   "enable-request",
 		Short: "Call EnableRequest(cmdId uint16, msg1 NanEnableRequest, msg2 NanConfigRequestSupplemental)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4252,11 +4250,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_EnableRequest() *cobra.Command {
 
 			err = svcProxy.EnableRequest(ctx, flagCmdId, flagMsg1, flagMsg2)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.EnableRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4312,7 +4310,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_GetCapabilitiesRequest() *cobra.Comm
 		Use:   "get-capabilities-request",
 		Short: "Call GetCapabilitiesRequest(cmdId uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4340,11 +4338,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_GetCapabilitiesRequest() *cobra.Comm
 
 			err = svcProxy.GetCapabilitiesRequest(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.GetCapabilitiesRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4362,7 +4360,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiateDataPathRequest() *cobra.Com
 		Use:   "initiate-data-path-request",
 		Short: "Call InitiateDataPathRequest(cmdId uint16, msg NanInitiateDataPathRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4450,11 +4448,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiateDataPathRequest() *cobra.Com
 
 			err = svcProxy.InitiateDataPathRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.InitiateDataPathRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4491,7 +4489,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RegisterEventCallback() *cobra.Comma
 		Use:   "register-event-callback",
 		Short: "Call RegisterEventCallback(callback IWifiNanIfaceEventCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4524,11 +4522,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RegisterEventCallback() *cobra.Comma
 
 			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.RegisterEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4546,7 +4544,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToDataPathIndicationRequest()
 		Use:   "respond-to-data-path-indication-request",
 		Short: "Call RespondToDataPathIndicationRequest(cmdId uint16, msg NanRespondToDataPathIndicationRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4625,11 +4623,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToDataPathIndicationRequest()
 
 			err = svcProxy.RespondToDataPathIndicationRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.RespondToDataPathIndicationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4664,7 +4662,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StartPublishRequest() *cobra.Command
 		Use:   "start-publish-request",
 		Short: "Call StartPublishRequest(cmdId uint16, msg NanPublishRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4797,11 +4795,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StartPublishRequest() *cobra.Command
 
 			err = svcProxy.StartPublishRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.StartPublishRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4859,7 +4857,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StartSubscribeRequest() *cobra.Comma
 		Use:   "start-subscribe-request",
 		Short: "Call StartSubscribeRequest(cmdId uint16, msg NanSubscribeRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4999,11 +4997,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StartSubscribeRequest() *cobra.Comma
 
 			err = svcProxy.StartSubscribeRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.StartSubscribeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5064,7 +5062,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StopPublishRequest() *cobra.Command 
 		Use:   "stop-publish-request",
 		Short: "Call StopPublishRequest(cmdId uint16, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5097,11 +5095,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StopPublishRequest() *cobra.Command 
 
 			err = svcProxy.StopPublishRequest(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.StopPublishRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5121,7 +5119,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StopSubscribeRequest() *cobra.Comman
 		Use:   "stop-subscribe-request",
 		Short: "Call StopSubscribeRequest(cmdId uint16, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5154,11 +5152,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_StopSubscribeRequest() *cobra.Comman
 
 			err = svcProxy.StopSubscribeRequest(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.StopSubscribeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5178,7 +5176,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TerminateDataPathRequest() *cobra.Co
 		Use:   "terminate-data-path-request",
 		Short: "Call TerminateDataPathRequest(cmdId uint16, ndpInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5211,11 +5209,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TerminateDataPathRequest() *cobra.Co
 
 			err = svcProxy.TerminateDataPathRequest(ctx, flagCmdId, flagNdpInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.TerminateDataPathRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5235,7 +5233,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_SuspendRequest() *cobra.Command {
 		Use:   "suspend-request",
 		Short: "Call SuspendRequest(cmdId uint16, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5268,11 +5266,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_SuspendRequest() *cobra.Command {
 
 			err = svcProxy.SuspendRequest(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.SuspendRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5292,7 +5290,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_ResumeRequest() *cobra.Command {
 		Use:   "resume-request",
 		Short: "Call ResumeRequest(cmdId uint16, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5325,11 +5323,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_ResumeRequest() *cobra.Command {
 
 			err = svcProxy.ResumeRequest(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.ResumeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5349,7 +5347,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TransmitFollowupRequest() *cobra.Com
 		Use:   "transmit-followup-request",
 		Short: "Call TransmitFollowupRequest(cmdId uint16, msg NanTransmitFollowupRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5405,11 +5403,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TransmitFollowupRequest() *cobra.Com
 
 			err = svcProxy.TransmitFollowupRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.TransmitFollowupRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5435,7 +5433,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiatePairingRequest() *cobra.Comm
 		Use:   "initiate-pairing-request",
 		Short: "Call InitiatePairingRequest(cmdId uint16, msg NanPairingRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5508,11 +5506,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiatePairingRequest() *cobra.Comm
 
 			err = svcProxy.InitiatePairingRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.InitiatePairingRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5541,7 +5539,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToPairingIndicationRequest() 
 		Use:   "respond-to-pairing-indication-request",
 		Short: "Call RespondToPairingIndicationRequest(cmdId uint16, msg NanRespondToPairingIndicationRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5608,11 +5606,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToPairingIndicationRequest() 
 
 			err = svcProxy.RespondToPairingIndicationRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.RespondToPairingIndicationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5641,7 +5639,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiateBootstrappingRequest() *cobr
 		Use:   "initiate-bootstrapping-request",
 		Short: "Call InitiateBootstrappingRequest(cmdId uint16, msg NanBootstrappingRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5690,11 +5688,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiateBootstrappingRequest() *cobr
 
 			err = svcProxy.InitiateBootstrappingRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.InitiateBootstrappingRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5718,7 +5716,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToBootstrappingIndicationRequ
 		Use:   "respond-to-bootstrapping-indication-request",
 		Short: "Call RespondToBootstrappingIndicationRequest(cmdId uint16, msg NanBootstrappingResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5751,11 +5749,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_RespondToBootstrappingIndicationRequ
 
 			err = svcProxy.RespondToBootstrappingIndicationRequest(ctx, flagCmdId, flagMsg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.RespondToBootstrappingIndicationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5776,7 +5774,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TerminatePairingRequest() *cobra.Com
 		Use:   "terminate-pairing-request",
 		Short: "Call TerminatePairingRequest(cmdId uint16, pairingInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5809,11 +5807,11 @@ func newCmdAndroidHardwareWifiIWifiNanIface_TerminatePairingRequest() *cobra.Com
 
 			err = svcProxy.TerminatePairingRequest(ctx, flagCmdId, flagPairingInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIface.TerminatePairingRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5881,7 +5879,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventClusterEvent() *co
 		Use:   "event-cluster-event",
 		Short: "Call EventClusterEvent(event NanClusterEventInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5915,11 +5913,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventClusterEvent() *co
 
 			err = svcProxy.EventClusterEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventClusterEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5937,7 +5935,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathConfirm() 
 		Use:   "event-data-path-confirm",
 		Short: "Call EventDataPathConfirm(event NanDataPathConfirmInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5986,11 +5984,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathConfirm() 
 
 			err = svcProxy.EventDataPathConfirm(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventDataPathConfirm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6013,7 +6011,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathRequest() 
 		Use:   "event-data-path-request",
 		Short: "Call EventDataPathRequest(event NanDataPathRequestInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6055,11 +6053,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathRequest() 
 
 			err = svcProxy.EventDataPathRequest(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventDataPathRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6080,7 +6078,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathScheduleUp
 		Use:   "event-data-path-schedule-update",
 		Short: "Call EventDataPathScheduleUpdate(event NanDataPathScheduleUpdateInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6126,11 +6124,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathScheduleUp
 
 			err = svcProxy.EventDataPathScheduleUpdate(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventDataPathScheduleUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6149,7 +6147,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathTerminated
 		Use:   "event-data-path-terminated",
 		Short: "Call EventDataPathTerminated(ndpInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6177,11 +6175,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDataPathTerminated
 
 			err = svcProxy.EventDataPathTerminated(ctx, flagNdpInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventDataPathTerminated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6199,7 +6197,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDisabled() *cobra.
 		Use:   "event-disabled",
 		Short: "Call EventDisabled(status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6227,11 +6225,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventDisabled() *cobra.
 
 			err = svcProxy.EventDisabled(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6249,7 +6247,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventFollowupReceived()
 		Use:   "event-followup-received",
 		Short: "Call EventFollowupReceived(event NanFollowupReceivedInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6298,11 +6296,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventFollowupReceived()
 
 			err = svcProxy.EventFollowupReceived(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventFollowupReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6324,7 +6322,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventMatch() *cobra.Com
 		Use:   "event-match",
 		Short: "Call EventMatch(event NanMatchInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6418,11 +6416,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventMatch() *cobra.Com
 
 			err = svcProxy.EventMatch(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventMatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6460,7 +6458,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventMatchExpired() *co
 		Use:   "event-match-expired",
 		Short: "Call EventMatchExpired(discoverySessionId byte, peerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6493,11 +6491,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventMatchExpired() *co
 
 			err = svcProxy.EventMatchExpired(ctx, flagDiscoverySessionId, flagPeerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventMatchExpired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6517,7 +6515,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPublishTerminated(
 		Use:   "event-publish-terminated",
 		Short: "Call EventPublishTerminated(sessionId byte, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6550,11 +6548,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPublishTerminated(
 
 			err = svcProxy.EventPublishTerminated(ctx, flagSessionId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventPublishTerminated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6574,7 +6572,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventSubscribeTerminate
 		Use:   "event-subscribe-terminated",
 		Short: "Call EventSubscribeTerminated(sessionId byte, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6607,11 +6605,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventSubscribeTerminate
 
 			err = svcProxy.EventSubscribeTerminated(ctx, flagSessionId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventSubscribeTerminated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6631,7 +6629,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventTransmitFollowup()
 		Use:   "event-transmit-followup",
 		Short: "Call EventTransmitFollowup(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6664,11 +6662,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventTransmitFollowup()
 
 			err = svcProxy.EventTransmitFollowup(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventTransmitFollowup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6688,7 +6686,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventSuspensionModeChan
 		Use:   "event-suspension-mode-changed",
 		Short: "Call EventSuspensionModeChanged(event NanSuspensionModeChangeInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6714,11 +6712,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventSuspensionModeChan
 
 			err = svcProxy.EventSuspensionModeChanged(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventSuspensionModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6735,7 +6733,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyCapabilitiesRespo
 		Use:   "notify-capabilities-response",
 		Short: "Call NotifyCapabilitiesResponse(id uint16, status NanStatus, capabilities NanCapabilities)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6790,11 +6788,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyCapabilitiesRespo
 
 			err = svcProxy.NotifyCapabilitiesResponse(ctx, flagId, flagStatus, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyCapabilitiesResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6834,7 +6832,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyConfigResponse() 
 		Use:   "notify-config-response",
 		Short: "Call NotifyConfigResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6867,11 +6865,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyConfigResponse() 
 
 			err = svcProxy.NotifyConfigResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyConfigResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6891,7 +6889,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyCreateDataInterfa
 		Use:   "notify-create-data-interface-response",
 		Short: "Call NotifyCreateDataInterfaceResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6924,11 +6922,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyCreateDataInterfa
 
 			err = svcProxy.NotifyCreateDataInterfaceResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyCreateDataInterfaceResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6948,7 +6946,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyDeleteDataInterfa
 		Use:   "notify-delete-data-interface-response",
 		Short: "Call NotifyDeleteDataInterfaceResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6981,11 +6979,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyDeleteDataInterfa
 
 			err = svcProxy.NotifyDeleteDataInterfaceResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyDeleteDataInterfaceResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7005,7 +7003,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyDisableResponse()
 		Use:   "notify-disable-response",
 		Short: "Call NotifyDisableResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7038,11 +7036,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyDisableResponse()
 
 			err = svcProxy.NotifyDisableResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyDisableResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7062,7 +7060,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyEnableResponse() 
 		Use:   "notify-enable-response",
 		Short: "Call NotifyEnableResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7095,11 +7093,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyEnableResponse() 
 
 			err = svcProxy.NotifyEnableResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyEnableResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7119,7 +7117,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiateDataPathR
 		Use:   "notify-initiate-data-path-response",
 		Short: "Call NotifyInitiateDataPathResponse(id uint16, status NanStatus, ndpInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7157,11 +7155,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiateDataPathR
 
 			err = svcProxy.NotifyInitiateDataPathResponse(ctx, flagId, flagStatus, flagNdpInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyInitiateDataPathResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7183,7 +7181,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToDataPath
 		Use:   "notify-respond-to-data-path-indication-response",
 		Short: "Call NotifyRespondToDataPathIndicationResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7216,11 +7214,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToDataPath
 
 			err = svcProxy.NotifyRespondToDataPathIndicationResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyRespondToDataPathIndicationResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7240,7 +7238,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStartPublishRespo
 		Use:   "notify-start-publish-response",
 		Short: "Call NotifyStartPublishResponse(id uint16, status NanStatus, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7278,11 +7276,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStartPublishRespo
 
 			err = svcProxy.NotifyStartPublishResponse(ctx, flagId, flagStatus, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyStartPublishResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7304,7 +7302,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStartSubscribeRes
 		Use:   "notify-start-subscribe-response",
 		Short: "Call NotifyStartSubscribeResponse(id uint16, status NanStatus, sessionId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7342,11 +7340,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStartSubscribeRes
 
 			err = svcProxy.NotifyStartSubscribeResponse(ctx, flagId, flagStatus, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyStartSubscribeResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7368,7 +7366,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStopPublishRespon
 		Use:   "notify-stop-publish-response",
 		Short: "Call NotifyStopPublishResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7401,11 +7399,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStopPublishRespon
 
 			err = svcProxy.NotifyStopPublishResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyStopPublishResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7425,7 +7423,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStopSubscribeResp
 		Use:   "notify-stop-subscribe-response",
 		Short: "Call NotifyStopSubscribeResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7458,11 +7456,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyStopSubscribeResp
 
 			err = svcProxy.NotifyStopSubscribeResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyStopSubscribeResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7482,7 +7480,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTerminateDataPath
 		Use:   "notify-terminate-data-path-response",
 		Short: "Call NotifyTerminateDataPathResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7515,11 +7513,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTerminateDataPath
 
 			err = svcProxy.NotifyTerminateDataPathResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyTerminateDataPathResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7539,7 +7537,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifySuspendResponse()
 		Use:   "notify-suspend-response",
 		Short: "Call NotifySuspendResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7572,11 +7570,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifySuspendResponse()
 
 			err = svcProxy.NotifySuspendResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifySuspendResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7596,7 +7594,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyResumeResponse() 
 		Use:   "notify-resume-response",
 		Short: "Call NotifyResumeResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7629,11 +7627,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyResumeResponse() 
 
 			err = svcProxy.NotifyResumeResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyResumeResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7653,7 +7651,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTransmitFollowupR
 		Use:   "notify-transmit-followup-response",
 		Short: "Call NotifyTransmitFollowupResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7686,11 +7684,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTransmitFollowupR
 
 			err = svcProxy.NotifyTransmitFollowupResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyTransmitFollowupResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7710,7 +7708,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPairingRequest() *
 		Use:   "event-pairing-request",
 		Short: "Call EventPairingRequest(event NanPairingRequestInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7767,11 +7765,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPairingRequest() *
 
 			err = svcProxy.EventPairingRequest(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventPairingRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7796,7 +7794,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPairingConfirm() *
 		Use:   "event-pairing-confirm",
 		Short: "Call EventPairingConfirm(event NanPairingConfirmInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7859,11 +7857,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventPairingConfirm() *
 
 			err = svcProxy.EventPairingConfirm(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventPairingConfirm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7891,7 +7889,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiatePairingRe
 		Use:   "notify-initiate-pairing-response",
 		Short: "Call NotifyInitiatePairingResponse(id uint16, status NanStatus, pairingInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7929,11 +7927,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiatePairingRe
 
 			err = svcProxy.NotifyInitiatePairingResponse(ctx, flagId, flagStatus, flagPairingInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyInitiatePairingResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7955,7 +7953,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToPairingI
 		Use:   "notify-respond-to-pairing-indication-response",
 		Short: "Call NotifyRespondToPairingIndicationResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7988,11 +7986,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToPairingI
 
 			err = svcProxy.NotifyRespondToPairingIndicationResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyRespondToPairingIndicationResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8012,7 +8010,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventBootstrappingReque
 		Use:   "event-bootstrapping-request",
 		Short: "Call EventBootstrappingRequest(event NanBootstrappingRequestInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8049,11 +8047,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventBootstrappingReque
 
 			err = svcProxy.EventBootstrappingRequest(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventBootstrappingRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8074,7 +8072,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventBootstrappingConfi
 		Use:   "event-bootstrapping-confirm",
 		Short: "Call EventBootstrappingConfirm(event NanBootstrappingConfirmInd)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8113,11 +8111,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_EventBootstrappingConfi
 
 			err = svcProxy.EventBootstrappingConfirm(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.EventBootstrappingConfirm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8139,7 +8137,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiateBootstrap
 		Use:   "notify-initiate-bootstrapping-response",
 		Short: "Call NotifyInitiateBootstrappingResponse(id uint16, status NanStatus, bootstrappingInstanceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8177,11 +8175,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyInitiateBootstrap
 
 			err = svcProxy.NotifyInitiateBootstrappingResponse(ctx, flagId, flagStatus, flagBootstrappingInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyInitiateBootstrappingResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8203,7 +8201,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToBootstra
 		Use:   "notify-respond-to-bootstrapping-indication-response",
 		Short: "Call NotifyRespondToBootstrappingIndicationResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8236,11 +8234,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyRespondToBootstra
 
 			err = svcProxy.NotifyRespondToBootstrappingIndicationResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyRespondToBootstrappingIndicationResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8260,7 +8258,7 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTerminatePairingR
 		Use:   "notify-terminate-pairing-response",
 		Short: "Call NotifyTerminatePairingResponse(id uint16, status NanStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8293,11 +8291,11 @@ func newCmdAndroidHardwareWifiIWifiNanIfaceEventCallback_NotifyTerminatePairingR
 
 			err = svcProxy.NotifyTerminatePairingResponse(ctx, flagId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiNanIfaceEventCallback.NotifyTerminatePairingResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8328,7 +8326,7 @@ func newCmdAndroidHardwareWifiIWifiP2pIface_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8351,11 +8349,11 @@ func newCmdAndroidHardwareWifiIWifiP2pIface_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiP2pIface.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8391,7 +8389,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_DisableResponder() *cobra.Comma
 		Use:   "disable-responder",
 		Short: "Call DisableResponder(cmdId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8419,11 +8417,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_DisableResponder() *cobra.Comma
 
 			err = svcProxy.DisableResponder(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.DisableResponder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8441,7 +8439,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_EnableResponder() *cobra.Comman
 		Use:   "enable-responder",
 		Short: "Call EnableResponder(cmdId int32, channelHint WifiChannelInfo, maxDurationInSeconds int32, info RttResponder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8490,11 +8488,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_EnableResponder() *cobra.Comman
 
 			err = svcProxy.EnableResponder(ctx, flagCmdId, flagChannelHint, flagMaxDurationInSeconds, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.EnableResponder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8523,7 +8521,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetBoundIface() *cobra.Command 
 		Use:   "get-bound-iface",
 		Short: "Call GetBoundIface() -> IWifiStaIface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8546,11 +8544,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetBoundIface() *cobra.Command 
 
 			result, err := svcProxy.GetBoundIface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.GetBoundIface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8566,7 +8564,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetCapabilities() *cobra.Comman
 		Use:   "get-capabilities",
 		Short: "Call GetCapabilities() -> RttCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8589,11 +8587,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetCapabilities() *cobra.Comman
 
 			result, err := svcProxy.GetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.GetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8609,7 +8607,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetResponderInfo() *cobra.Comma
 		Use:   "get-responder-info",
 		Short: "Call GetResponderInfo() -> RttResponder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8632,11 +8630,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_GetResponderInfo() *cobra.Comma
 
 			result, err := svcProxy.GetResponderInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.GetResponderInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8652,7 +8650,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_RangeCancel() *cobra.Command {
 		Use:   "range-cancel",
 		Short: "Call RangeCancel(cmdId int32, addrs []MacAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8691,11 +8689,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_RangeCancel() *cobra.Command {
 
 			err = svcProxy.RangeCancel(ctx, flagCmdId, flagAddrs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.RangeCancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8715,7 +8713,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_RangeRequest() *cobra.Command {
 		Use:   "range-request",
 		Short: "Call RangeRequest(cmdId int32, rttConfigs []RttConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8754,11 +8752,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_RangeRequest() *cobra.Command {
 
 			err = svcProxy.RangeRequest(ctx, flagCmdId, flagRttConfigs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.RangeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8778,7 +8776,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_RegisterEventCallback() *cobra.
 		Use:   "register-event-callback",
 		Short: "Call RegisterEventCallback(callback IWifiRttControllerEventCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8811,11 +8809,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_RegisterEventCallback() *cobra.
 
 			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.RegisterEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8833,7 +8831,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_SetLci() *cobra.Command {
 		Use:   "set-lci",
 		Short: "Call SetLci(cmdId int32, lci RttLciInformation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8874,11 +8872,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_SetLci() *cobra.Command {
 
 			err = svcProxy.SetLci(ctx, flagCmdId, flagLci)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.SetLci: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8906,7 +8904,7 @@ func newCmdAndroidHardwareWifiIWifiRttController_SetLcr() *cobra.Command {
 		Use:   "set-lcr",
 		Short: "Call SetLcr(cmdId int32, lcr RttLcrInformation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8944,11 +8942,11 @@ func newCmdAndroidHardwareWifiIWifiRttController_SetLcr() *cobra.Command {
 
 			err = svcProxy.SetLcr(ctx, flagCmdId, flagLcr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttController.SetLcr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8979,7 +8977,7 @@ func newCmdAndroidHardwareWifiIWifiRttControllerEventCallback_OnResults() *cobra
 		Use:   "on-results",
 		Short: "Call OnResults(cmdId int32, results []RttResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9018,11 +9016,11 @@ func newCmdAndroidHardwareWifiIWifiRttControllerEventCallback_OnResults() *cobra
 
 			err = svcProxy.OnResults(ctx, flagCmdId, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiRttControllerEventCallback.OnResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9087,7 +9085,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9110,11 +9108,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9130,7 +9128,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_ConfigureRoaming() *cobra.Command {
 		Use:   "configure-roaming",
 		Short: "Call ConfigureRoaming(config StaRoamingConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9165,11 +9163,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_ConfigureRoaming() *cobra.Command {
 
 			err = svcProxy.ConfigureRoaming(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.ConfigureRoaming: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9187,7 +9185,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_DisableLinkLayerStatsCollection() *c
 		Use:   "disable-link-layer-stats-collection",
 		Short: "Call DisableLinkLayerStatsCollection()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9210,11 +9208,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_DisableLinkLayerStatsCollection() *c
 
 			err = svcProxy.DisableLinkLayerStatsCollection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.DisableLinkLayerStatsCollection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9230,7 +9228,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_EnableLinkLayerStatsCollection() *co
 		Use:   "enable-link-layer-stats-collection",
 		Short: "Call EnableLinkLayerStatsCollection(debug bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9258,11 +9256,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_EnableLinkLayerStatsCollection() *co
 
 			err = svcProxy.EnableLinkLayerStatsCollection(ctx, flagDebug)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.EnableLinkLayerStatsCollection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9280,7 +9278,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_EnableNdOffload() *cobra.Command {
 		Use:   "enable-nd-offload",
 		Short: "Call EnableNdOffload(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9308,11 +9306,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_EnableNdOffload() *cobra.Command {
 
 			err = svcProxy.EnableNdOffload(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.EnableNdOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9330,7 +9328,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetApfPacketFilterCapabilities() *co
 		Use:   "get-apf-packet-filter-capabilities",
 		Short: "Call GetApfPacketFilterCapabilities() -> StaApfPacketFilterCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9353,11 +9351,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetApfPacketFilterCapabilities() *co
 
 			result, err := svcProxy.GetApfPacketFilterCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetApfPacketFilterCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9373,7 +9371,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetBackgroundScanCapabilities() *cob
 		Use:   "get-background-scan-capabilities",
 		Short: "Call GetBackgroundScanCapabilities() -> StaBackgroundScanCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9396,11 +9394,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetBackgroundScanCapabilities() *cob
 
 			result, err := svcProxy.GetBackgroundScanCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetBackgroundScanCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9416,7 +9414,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetFeatureSet() *cobra.Command {
 		Use:   "get-feature-set",
 		Short: "Call GetFeatureSet() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9439,11 +9437,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetFeatureSet() *cobra.Command {
 
 			result, err := svcProxy.GetFeatureSet(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetFeatureSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9459,7 +9457,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetDebugRxPacketFates() *cobra.Comma
 		Use:   "get-debug-rx-packet-fates",
 		Short: "Call GetDebugRxPacketFates() -> []WifiDebugRxPacketFateReport",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9482,11 +9480,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetDebugRxPacketFates() *cobra.Comma
 
 			result, err := svcProxy.GetDebugRxPacketFates(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetDebugRxPacketFates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9502,7 +9500,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetDebugTxPacketFates() *cobra.Comma
 		Use:   "get-debug-tx-packet-fates",
 		Short: "Call GetDebugTxPacketFates() -> []WifiDebugTxPacketFateReport",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9525,11 +9523,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetDebugTxPacketFates() *cobra.Comma
 
 			result, err := svcProxy.GetDebugTxPacketFates(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetDebugTxPacketFates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9545,7 +9543,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetFactoryMacAddress() *cobra.Comman
 		Use:   "get-factory-mac-address",
 		Short: "Call GetFactoryMacAddress() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9568,11 +9566,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetFactoryMacAddress() *cobra.Comman
 
 			result, err := svcProxy.GetFactoryMacAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetFactoryMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9588,7 +9586,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetLinkLayerStats() *cobra.Command {
 		Use:   "get-link-layer-stats",
 		Short: "Call GetLinkLayerStats() -> StaLinkLayerStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9611,11 +9609,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetLinkLayerStats() *cobra.Command {
 
 			result, err := svcProxy.GetLinkLayerStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetLinkLayerStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9631,7 +9629,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetRoamingCapabilities() *cobra.Comm
 		Use:   "get-roaming-capabilities",
 		Short: "Call GetRoamingCapabilities() -> StaRoamingCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9654,11 +9652,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetRoamingCapabilities() *cobra.Comm
 
 			result, err := svcProxy.GetRoamingCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetRoamingCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9674,7 +9672,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_InstallApfPacketFilter() *cobra.Comm
 		Use:   "install-apf-packet-filter",
 		Short: "Call InstallApfPacketFilter(program []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9706,11 +9704,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_InstallApfPacketFilter() *cobra.Comm
 
 			err = svcProxy.InstallApfPacketFilter(ctx, flagProgram)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.InstallApfPacketFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9728,7 +9726,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_ReadApfPacketFilterData() *cobra.Com
 		Use:   "read-apf-packet-filter-data",
 		Short: "Call ReadApfPacketFilterData() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9751,11 +9749,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_ReadApfPacketFilterData() *cobra.Com
 
 			result, err := svcProxy.ReadApfPacketFilterData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.ReadApfPacketFilterData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9771,7 +9769,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_RegisterEventCallback() *cobra.Comma
 		Use:   "register-event-callback",
 		Short: "Call RegisterEventCallback(callback IWifiStaIfaceEventCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9804,11 +9802,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_RegisterEventCallback() *cobra.Comma
 
 			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.RegisterEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9826,7 +9824,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetMacAddress() *cobra.Command {
 		Use:   "set-mac-address",
 		Short: "Call SetMacAddress(mac []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9858,11 +9856,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetMacAddress() *cobra.Command {
 
 			err = svcProxy.SetMacAddress(ctx, flagMac)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.SetMacAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9880,7 +9878,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetRoamingState() *cobra.Command {
 		Use:   "set-roaming-state",
 		Short: "Call SetRoamingState(state StaRoamingState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9909,11 +9907,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetRoamingState() *cobra.Command {
 
 			err = svcProxy.SetRoamingState(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.SetRoamingState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9931,7 +9929,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetScanMode() *cobra.Command {
 		Use:   "set-scan-mode",
 		Short: "Call SetScanMode(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9959,11 +9957,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetScanMode() *cobra.Command {
 
 			err = svcProxy.SetScanMode(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.SetScanMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9981,7 +9979,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartBackgroundScan() *cobra.Command
 		Use:   "start-background-scan",
 		Short: "Call StartBackgroundScan(cmdId int32, params StaBackgroundScanParameters)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10020,11 +10018,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartBackgroundScan() *cobra.Command
 
 			err = svcProxy.StartBackgroundScan(ctx, flagCmdId, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StartBackgroundScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10047,7 +10045,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartDebugPacketFateMonitoring() *co
 		Use:   "start-debug-packet-fate-monitoring",
 		Short: "Call StartDebugPacketFateMonitoring()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10070,11 +10068,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartDebugPacketFateMonitoring() *co
 
 			err = svcProxy.StartDebugPacketFateMonitoring(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StartDebugPacketFateMonitoring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10090,7 +10088,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartRssiMonitoring() *cobra.Command
 		Use:   "start-rssi-monitoring",
 		Short: "Call StartRssiMonitoring(cmdId int32, maxRssi int32, minRssi int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10128,11 +10126,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartRssiMonitoring() *cobra.Command
 
 			err = svcProxy.StartRssiMonitoring(ctx, flagCmdId, flagMaxRssi, flagMinRssi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StartRssiMonitoring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10154,7 +10152,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartSendingKeepAlivePackets() *cobr
 		Use:   "start-sending-keep-alive-packets",
 		Short: "Call StartSendingKeepAlivePackets(cmdId int32, ipPacketData []byte, etherType uint16, srcAddress []byte, dstAddress []byte, periodInMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10219,11 +10217,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StartSendingKeepAlivePackets() *cobr
 
 			err = svcProxy.StartSendingKeepAlivePackets(ctx, flagCmdId, flagIpPacketData, flagEtherType, flagSrcAddress, flagDstAddress, flagPeriodInMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StartSendingKeepAlivePackets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10251,7 +10249,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopBackgroundScan() *cobra.Command 
 		Use:   "stop-background-scan",
 		Short: "Call StopBackgroundScan(cmdId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10279,11 +10277,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopBackgroundScan() *cobra.Command 
 
 			err = svcProxy.StopBackgroundScan(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StopBackgroundScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10301,7 +10299,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopRssiMonitoring() *cobra.Command 
 		Use:   "stop-rssi-monitoring",
 		Short: "Call StopRssiMonitoring(cmdId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10329,11 +10327,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopRssiMonitoring() *cobra.Command 
 
 			err = svcProxy.StopRssiMonitoring(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StopRssiMonitoring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10351,7 +10349,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopSendingKeepAlivePackets() *cobra
 		Use:   "stop-sending-keep-alive-packets",
 		Short: "Call StopSendingKeepAlivePackets(cmdId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10379,11 +10377,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_StopSendingKeepAlivePackets() *cobra
 
 			err = svcProxy.StopSendingKeepAlivePackets(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.StopSendingKeepAlivePackets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10401,7 +10399,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetDtimMultiplier() *cobra.Command {
 		Use:   "set-dtim-multiplier",
 		Short: "Call SetDtimMultiplier(multiplier int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10429,11 +10427,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_SetDtimMultiplier() *cobra.Command {
 
 			err = svcProxy.SetDtimMultiplier(ctx, flagMultiplier)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.SetDtimMultiplier: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10451,7 +10449,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetCachedScanData() *cobra.Command {
 		Use:   "get-cached-scan-data",
 		Short: "Call GetCachedScanData() -> CachedScanData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10474,11 +10472,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_GetCachedScanData() *cobra.Command {
 
 			result, err := svcProxy.GetCachedScanData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.GetCachedScanData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10494,7 +10492,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtGetCapabilities() *cobra.Command 
 		Use:   "twt-get-capabilities",
 		Short: "Call TwtGetCapabilities() -> TwtCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10517,11 +10515,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtGetCapabilities() *cobra.Command 
 
 			result, err := svcProxy.TwtGetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtGetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10537,7 +10535,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionSetup() *cobra.Command {
 		Use:   "twt-session-setup",
 		Short: "Call TwtSessionSetup(cmdId int32, twtRequest TwtRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10572,11 +10570,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionSetup() *cobra.Command {
 
 			err = svcProxy.TwtSessionSetup(ctx, flagCmdId, flagTwtRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionSetup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10599,7 +10597,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionUpdate() *cobra.Command {
 		Use:   "twt-session-update",
 		Short: "Call TwtSessionUpdate(cmdId int32, sessionId int32, twtRequest TwtRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10639,11 +10637,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionUpdate() *cobra.Command {
 
 			err = svcProxy.TwtSessionUpdate(ctx, flagCmdId, flagSessionId, flagTwtRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10668,7 +10666,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionSuspend() *cobra.Command {
 		Use:   "twt-session-suspend",
 		Short: "Call TwtSessionSuspend(cmdId int32, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10701,11 +10699,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionSuspend() *cobra.Command {
 
 			err = svcProxy.TwtSessionSuspend(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionSuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10725,7 +10723,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionResume() *cobra.Command {
 		Use:   "twt-session-resume",
 		Short: "Call TwtSessionResume(cmdId int32, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10758,11 +10756,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionResume() *cobra.Command {
 
 			err = svcProxy.TwtSessionResume(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionResume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10782,7 +10780,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionTeardown() *cobra.Command 
 		Use:   "twt-session-teardown",
 		Short: "Call TwtSessionTeardown(cmdId int32, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10815,11 +10813,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionTeardown() *cobra.Command 
 
 			err = svcProxy.TwtSessionTeardown(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionTeardown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10839,7 +10837,7 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionGetStats() *cobra.Command 
 		Use:   "twt-session-get-stats",
 		Short: "Call TwtSessionGetStats(cmdId int32, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10872,11 +10870,11 @@ func newCmdAndroidHardwareWifiIWifiStaIface_TwtSessionGetStats() *cobra.Command 
 
 			err = svcProxy.TwtSessionGetStats(ctx, flagCmdId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIface.TwtSessionGetStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10917,7 +10915,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundFullScanRes
 		Use:   "on-background-full-scan-result",
 		Short: "Call OnBackgroundFullScanResult(cmdId int32, bucketsScanned int32, result StaScanResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10976,11 +10974,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundFullScanRes
 
 			err = svcProxy.OnBackgroundFullScanResult(ctx, flagCmdId, flagBucketsScanned, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnBackgroundFullScanResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11008,7 +11006,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanFailure
 		Use:   "on-background-scan-failure",
 		Short: "Call OnBackgroundScanFailure(cmdId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11036,11 +11034,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanFailure
 
 			err = svcProxy.OnBackgroundScanFailure(ctx, flagCmdId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnBackgroundScanFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11058,7 +11056,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanResults
 		Use:   "on-background-scan-results",
 		Short: "Call OnBackgroundScanResults(cmdId int32, scanDatas []StaScanData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11097,11 +11095,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanResults
 
 			err = svcProxy.OnBackgroundScanResults(ctx, flagCmdId, flagScanDatas)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnBackgroundScanResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11121,7 +11119,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnRssiThresholdBreached
 		Use:   "on-rssi-threshold-breached",
 		Short: "Call OnRssiThresholdBreached(cmdId int32, currBssid []byte, currRssi int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11163,11 +11161,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnRssiThresholdBreached
 
 			err = svcProxy.OnRssiThresholdBreached(ctx, flagCmdId, flagCurrBssid, flagCurrRssi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnRssiThresholdBreached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11189,7 +11187,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtFailure() *cobra.C
 		Use:   "on-twt-failure",
 		Short: "Call OnTwtFailure(cmdId int32, error_ IWifiStaIfaceEventCallbackTwtErrorCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11223,11 +11221,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtFailure() *cobra.C
 
 			err = svcProxy.OnTwtFailure(ctx, flagCmdId, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11247,7 +11245,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate() *c
 		Use:   "on-twt-session-create",
 		Short: "Call OnTwtSessionCreate(cmdId int32, twtSession TwtSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11290,11 +11288,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate() *c
 
 			err = svcProxy.OnTwtSessionCreate(ctx, flagCmdId, flagTwtSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionCreate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11324,7 +11322,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate() *c
 		Use:   "on-twt-session-update",
 		Short: "Call OnTwtSessionUpdate(cmdId int32, twtSession TwtSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11367,11 +11365,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate() *c
 
 			err = svcProxy.OnTwtSessionUpdate(ctx, flagCmdId, flagTwtSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11401,7 +11399,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionTeardown() 
 		Use:   "on-twt-session-teardown",
 		Short: "Call OnTwtSessionTeardown(cmdId int32, twtSessionId int32, reasonCode IWifiStaIfaceEventCallbackTwtTeardownReasonCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11440,11 +11438,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionTeardown() 
 
 			err = svcProxy.OnTwtSessionTeardown(ctx, flagCmdId, flagTwtSessionId, flagReasonCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionTeardown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11466,7 +11464,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionStats() *co
 		Use:   "on-twt-session-stats",
 		Short: "Call OnTwtSessionStats(cmdId int32, twtSessionId int32, twtSessionStats TwtSessionStats)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11507,11 +11505,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionStats() *co
 
 			err = svcProxy.OnTwtSessionStats(ctx, flagCmdId, flagTwtSessionId, flagTwtSessionStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11537,7 +11535,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionSuspend() *
 		Use:   "on-twt-session-suspend",
 		Short: "Call OnTwtSessionSuspend(cmdId int32, twtSessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11570,11 +11568,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionSuspend() *
 
 			err = svcProxy.OnTwtSessionSuspend(ctx, flagCmdId, flagTwtSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionSuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11594,7 +11592,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionResume() *c
 		Use:   "on-twt-session-resume",
 		Short: "Call OnTwtSessionResume(cmdId int32, twtSessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11627,11 +11625,11 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionResume() *c
 
 			err = svcProxy.OnTwtSessionResume(ctx, flagCmdId, flagTwtSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.IWifiStaIfaceEventCallback.OnTwtSessionResume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

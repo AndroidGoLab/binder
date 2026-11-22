@@ -5,9 +5,7 @@
 package android_content_om
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -53,7 +51,7 @@ func newCmdAndroidContentOmIOverlayManager_GetAllOverlays() *cobra.Command {
 		Use:   "get-all-overlays",
 		Short: "Call GetAllOverlays() -> map[string][]OverlayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidContentOmIOverlayManager_GetAllOverlays() *cobra.Command {
 
 			result, err := svcProxy.GetAllOverlays(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetAllOverlays: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -96,7 +94,7 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfosForTarget() *cobra.Com
 		Use:   "get-overlay-infos-for-target",
 		Short: "Call GetOverlayInfosForTarget(targetPackageName string) -> []OverlayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -124,11 +122,11 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfosForTarget() *cobra.Com
 
 			result, err := svcProxy.GetOverlayInfosForTarget(ctx, flagTargetPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetOverlayInfosForTarget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfo() *cobra.Command {
 		Use:   "get-overlay-info",
 		Short: "Call GetOverlayInfo(packageName string) -> OverlayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfo() *cobra.Command {
 
 			result, err := svcProxy.GetOverlayInfo(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetOverlayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -196,7 +194,7 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfoByIdentifier() *cobra.C
 		Use:   "get-overlay-info-by-identifier",
 		Short: "Call GetOverlayInfoByIdentifier(packageName OverlayIdentifier) -> OverlayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdAndroidContentOmIOverlayManager_GetOverlayInfoByIdentifier() *cobra.C
 
 			result, err := svcProxy.GetOverlayInfoByIdentifier(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetOverlayInfoByIdentifier: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabled() *cobra.Command {
 		Use:   "set-enabled",
 		Short: "Call SetEnabled(packageName string, enable bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabled() *cobra.Command {
 
 			result, err := svcProxy.SetEnabled(ctx, flagPackageName, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -298,7 +296,7 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabledExclusive() *cobra.Command 
 		Use:   "set-enabled-exclusive",
 		Short: "Call SetEnabledExclusive(packageName string, enable bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabledExclusive() *cobra.Command 
 
 			result, err := svcProxy.SetEnabledExclusive(ctx, flagPackageName, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetEnabledExclusive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -355,7 +353,7 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabledExclusiveInCategory() *cobr
 		Use:   "set-enabled-exclusive-in-category",
 		Short: "Call SetEnabledExclusiveInCategory(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -383,11 +381,11 @@ func newCmdAndroidContentOmIOverlayManager_SetEnabledExclusiveInCategory() *cobr
 
 			result, err := svcProxy.SetEnabledExclusiveInCategory(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetEnabledExclusiveInCategory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -405,7 +403,7 @@ func newCmdAndroidContentOmIOverlayManager_SetPriority() *cobra.Command {
 		Use:   "set-priority",
 		Short: "Call SetPriority(packageName string, newParentPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -438,11 +436,11 @@ func newCmdAndroidContentOmIOverlayManager_SetPriority() *cobra.Command {
 
 			result, err := svcProxy.SetPriority(ctx, flagPackageName, flagNewParentPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -462,7 +460,7 @@ func newCmdAndroidContentOmIOverlayManager_SetHighestPriority() *cobra.Command {
 		Use:   "set-highest-priority",
 		Short: "Call SetHighestPriority(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -490,11 +488,11 @@ func newCmdAndroidContentOmIOverlayManager_SetHighestPriority() *cobra.Command {
 
 			result, err := svcProxy.SetHighestPriority(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetHighestPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -512,7 +510,7 @@ func newCmdAndroidContentOmIOverlayManager_SetLowestPriority() *cobra.Command {
 		Use:   "set-lowest-priority",
 		Short: "Call SetLowestPriority(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -540,11 +538,11 @@ func newCmdAndroidContentOmIOverlayManager_SetLowestPriority() *cobra.Command {
 
 			result, err := svcProxy.SetLowestPriority(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.SetLowestPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -562,7 +560,7 @@ func newCmdAndroidContentOmIOverlayManager_GetDefaultOverlayPackages() *cobra.Co
 		Use:   "get-default-overlay-packages",
 		Short: "Call GetDefaultOverlayPackages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -585,11 +583,11 @@ func newCmdAndroidContentOmIOverlayManager_GetDefaultOverlayPackages() *cobra.Co
 
 			result, err := svcProxy.GetDefaultOverlayPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetDefaultOverlayPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -605,7 +603,7 @@ func newCmdAndroidContentOmIOverlayManager_InvalidateCachesForOverlay() *cobra.C
 		Use:   "invalidate-caches-for-overlay",
 		Short: "Call InvalidateCachesForOverlay(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -633,11 +631,11 @@ func newCmdAndroidContentOmIOverlayManager_InvalidateCachesForOverlay() *cobra.C
 
 			err = svcProxy.InvalidateCachesForOverlay(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.InvalidateCachesForOverlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -655,7 +653,7 @@ func newCmdAndroidContentOmIOverlayManager_Commit() *cobra.Command {
 		Use:   "commit",
 		Short: "Call Commit(transaction OverlayManagerTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -680,11 +678,11 @@ func newCmdAndroidContentOmIOverlayManager_Commit() *cobra.Command {
 
 			err = svcProxy.Commit(ctx, flagTransaction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.Commit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -700,7 +698,7 @@ func newCmdAndroidContentOmIOverlayManager_GetPartitionOrder() *cobra.Command {
 		Use:   "get-partition-order",
 		Short: "Call GetPartitionOrder() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -723,11 +721,11 @@ func newCmdAndroidContentOmIOverlayManager_GetPartitionOrder() *cobra.Command {
 
 			result, err := svcProxy.GetPartitionOrder(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.GetPartitionOrder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -743,7 +741,7 @@ func newCmdAndroidContentOmIOverlayManager_IsDefaultPartitionOrder() *cobra.Comm
 		Use:   "is-default-partition-order",
 		Short: "Call IsDefaultPartitionOrder() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdAndroidContentOmIOverlayManager_IsDefaultPartitionOrder() *cobra.Comm
 
 			result, err := svcProxy.IsDefaultPartitionOrder(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.om.IOverlayManager.IsDefaultPartitionOrder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

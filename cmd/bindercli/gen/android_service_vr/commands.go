@@ -5,9 +5,7 @@
 package android_service_vr
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidServiceVrIPersistentVrStateCallbacks_OnPersistentVrStateChange
 		Use:   "on-persistent-vr-state-changed",
 		Short: "Call OnPersistentVrStateChanged(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidServiceVrIPersistentVrStateCallbacks_OnPersistentVrStateChange
 
 			err = svcProxy.OnPersistentVrStateChanged(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IPersistentVrStateCallbacks.OnPersistentVrStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidServiceVrIVrListener_FocusedActivityChanged() *cobra.Command {
 		Use:   "focused-activity-changed",
 		Short: "Call FocusedActivityChanged(component ComponentName, running2dInVr bool, pid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidServiceVrIVrListener_FocusedActivityChanged() *cobra.Command {
 
 			err = svcProxy.FocusedActivityChanged(ctx, flagComponent, flagRunning2dInVr, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrListener.FocusedActivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -185,7 +183,7 @@ func newCmdAndroidServiceVrIVrManager_RegisterListener() *cobra.Command {
 		Use:   "register-listener",
 		Short: "Call RegisterListener(cb IVrStateCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -218,11 +216,11 @@ func newCmdAndroidServiceVrIVrManager_RegisterListener() *cobra.Command {
 
 			err = svcProxy.RegisterListener(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.RegisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidServiceVrIVrManager_UnregisterListener() *cobra.Command {
 		Use:   "unregister-listener",
 		Short: "Call UnregisterListener(cb IVrStateCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -273,11 +271,11 @@ func newCmdAndroidServiceVrIVrManager_UnregisterListener() *cobra.Command {
 
 			err = svcProxy.UnregisterListener(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.UnregisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -295,7 +293,7 @@ func newCmdAndroidServiceVrIVrManager_RegisterPersistentVrStateListener() *cobra
 		Use:   "register-persistent-vr-state-listener",
 		Short: "Call RegisterPersistentVrStateListener(cb IPersistentVrStateCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -328,11 +326,11 @@ func newCmdAndroidServiceVrIVrManager_RegisterPersistentVrStateListener() *cobra
 
 			err = svcProxy.RegisterPersistentVrStateListener(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.RegisterPersistentVrStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -350,7 +348,7 @@ func newCmdAndroidServiceVrIVrManager_UnregisterPersistentVrStateListener() *cob
 		Use:   "unregister-persistent-vr-state-listener",
 		Short: "Call UnregisterPersistentVrStateListener(cb IPersistentVrStateCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -383,11 +381,11 @@ func newCmdAndroidServiceVrIVrManager_UnregisterPersistentVrStateListener() *cob
 
 			err = svcProxy.UnregisterPersistentVrStateListener(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.UnregisterPersistentVrStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -405,7 +403,7 @@ func newCmdAndroidServiceVrIVrManager_GetVrModeState() *cobra.Command {
 		Use:   "get-vr-mode-state",
 		Short: "Call GetVrModeState() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -428,11 +426,11 @@ func newCmdAndroidServiceVrIVrManager_GetVrModeState() *cobra.Command {
 
 			result, err := svcProxy.GetVrModeState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.GetVrModeState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -448,7 +446,7 @@ func newCmdAndroidServiceVrIVrManager_GetPersistentVrModeEnabled() *cobra.Comman
 		Use:   "get-persistent-vr-mode-enabled",
 		Short: "Call GetPersistentVrModeEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -471,11 +469,11 @@ func newCmdAndroidServiceVrIVrManager_GetPersistentVrModeEnabled() *cobra.Comman
 
 			result, err := svcProxy.GetPersistentVrModeEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.GetPersistentVrModeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -491,7 +489,7 @@ func newCmdAndroidServiceVrIVrManager_SetPersistentVrModeEnabled() *cobra.Comman
 		Use:   "set-persistent-vr-mode-enabled",
 		Short: "Call SetPersistentVrModeEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -519,11 +517,11 @@ func newCmdAndroidServiceVrIVrManager_SetPersistentVrModeEnabled() *cobra.Comman
 
 			err = svcProxy.SetPersistentVrModeEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.SetPersistentVrModeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -541,7 +539,7 @@ func newCmdAndroidServiceVrIVrManager_SetVr2dDisplayProperties() *cobra.Command 
 		Use:   "set-vr2d-display-properties",
 		Short: "Call SetVr2dDisplayProperties(vr2dDisplayProperties Vr2dDisplayProperties)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -566,11 +564,11 @@ func newCmdAndroidServiceVrIVrManager_SetVr2dDisplayProperties() *cobra.Command 
 
 			err = svcProxy.SetVr2dDisplayProperties(ctx, flagVr2dDisplayProperties)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.SetVr2dDisplayProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -586,7 +584,7 @@ func newCmdAndroidServiceVrIVrManager_GetVr2dDisplayId() *cobra.Command {
 		Use:   "get-vr2d-display-id",
 		Short: "Call GetVr2dDisplayId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -609,11 +607,11 @@ func newCmdAndroidServiceVrIVrManager_GetVr2dDisplayId() *cobra.Command {
 
 			result, err := svcProxy.GetVr2dDisplayId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.GetVr2dDisplayId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -629,7 +627,7 @@ func newCmdAndroidServiceVrIVrManager_SetAndBindCompositor() *cobra.Command {
 		Use:   "set-and-bind-compositor",
 		Short: "Call SetAndBindCompositor(componentName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -657,11 +655,11 @@ func newCmdAndroidServiceVrIVrManager_SetAndBindCompositor() *cobra.Command {
 
 			err = svcProxy.SetAndBindCompositor(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.SetAndBindCompositor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -679,7 +677,7 @@ func newCmdAndroidServiceVrIVrManager_SetStandbyEnabled() *cobra.Command {
 		Use:   "set-standby-enabled",
 		Short: "Call SetStandbyEnabled(standby bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -707,11 +705,11 @@ func newCmdAndroidServiceVrIVrManager_SetStandbyEnabled() *cobra.Command {
 
 			err = svcProxy.SetStandbyEnabled(ctx, flagStandby)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrManager.SetStandbyEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -740,7 +738,7 @@ func newCmdAndroidServiceVrIVrStateCallbacks_OnVrStateChanged() *cobra.Command {
 		Use:   "on-vr-state-changed",
 		Short: "Call OnVrStateChanged(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -768,11 +766,11 @@ func newCmdAndroidServiceVrIVrStateCallbacks_OnVrStateChanged() *cobra.Command {
 
 			err = svcProxy.OnVrStateChanged(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.vr.IVrStateCallbacks.OnVrStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

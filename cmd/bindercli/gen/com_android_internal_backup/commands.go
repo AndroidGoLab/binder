@@ -5,10 +5,8 @@
 package com_android_internal_backup
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -72,7 +70,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_Name() *cobra.Command {
 		Use:   "name",
 		Short: "Call Name(result AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -97,11 +95,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_Name() *cobra.Command {
 
 			err = svcProxy.Name(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.Name: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_ConfigurationIntent() *cobra
 		Use:   "configuration-intent",
 		Short: "Call ConfigurationIntent(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -142,11 +140,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_ConfigurationIntent() *cobra
 
 			err = svcProxy.ConfigurationIntent(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.ConfigurationIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_CurrentDestinationString() *
 		Use:   "current-destination-string",
 		Short: "Call CurrentDestinationString(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -187,11 +185,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_CurrentDestinationString() *
 
 			err = svcProxy.CurrentDestinationString(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.CurrentDestinationString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -207,7 +205,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_DataManagementIntent() *cobr
 		Use:   "data-management-intent",
 		Short: "Call DataManagementIntent(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_DataManagementIntent() *cobr
 
 			err = svcProxy.DataManagementIntent(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.DataManagementIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -252,7 +250,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_DataManagementIntentLabel() 
 		Use:   "data-management-intent-label",
 		Short: "Call DataManagementIntentLabel(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -277,11 +275,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_DataManagementIntentLabel() 
 
 			err = svcProxy.DataManagementIntentLabel(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.DataManagementIntentLabel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -297,7 +295,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_TransportDirName() *cobra.Co
 		Use:   "transport-dir-name",
 		Short: "Call TransportDirName(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -322,11 +320,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_TransportDirName() *cobra.Co
 
 			err = svcProxy.TransportDirName(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.TransportDirName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -342,7 +340,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_RequestBackupTime() *cobra.C
 		Use:   "request-backup-time",
 		Short: "Call RequestBackupTime(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -367,11 +365,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_RequestBackupTime() *cobra.C
 
 			err = svcProxy.RequestBackupTime(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.RequestBackupTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -387,7 +385,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_InitializeDevice() *cobra.Co
 		Use:   "initialize-device",
 		Short: "Call InitializeDevice(callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_InitializeDevice() *cobra.Co
 
 			err = svcProxy.InitializeDevice(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.InitializeDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -442,7 +440,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_PerformBackup() *cobra.Comma
 		Use:   "perform-backup",
 		Short: "Call PerformBackup(packageInfo PackageInfo, inFd int32, flags int32, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -487,11 +485,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_PerformBackup() *cobra.Comma
 
 			err = svcProxy.PerformBackup(ctx, flagPackageInfo, flagInFd, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.PerformBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -513,7 +511,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_ClearBackupData() *cobra.Com
 		Use:   "clear-backup-data",
 		Short: "Call ClearBackupData(packageInfo PackageInfo, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -548,11 +546,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_ClearBackupData() *cobra.Com
 
 			err = svcProxy.ClearBackupData(ctx, flagPackageInfo, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.ClearBackupData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -570,7 +568,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_FinishBackup() *cobra.Comman
 		Use:   "finish-backup",
 		Short: "Call FinishBackup(callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -603,11 +601,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_FinishBackup() *cobra.Comman
 
 			err = svcProxy.FinishBackup(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.FinishBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -625,7 +623,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetAvailableRestoreSets() *c
 		Use:   "get-available-restore-sets",
 		Short: "Call GetAvailableRestoreSets(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -650,11 +648,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetAvailableRestoreSets() *c
 
 			err = svcProxy.GetAvailableRestoreSets(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetAvailableRestoreSets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -670,7 +668,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetCurrentRestoreSet() *cobr
 		Use:   "get-current-restore-set",
 		Short: "Call GetCurrentRestoreSet(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -695,11 +693,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetCurrentRestoreSet() *cobr
 
 			err = svcProxy.GetCurrentRestoreSet(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetCurrentRestoreSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -715,7 +713,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_StartRestore() *cobra.Comman
 		Use:   "start-restore",
 		Short: "Call StartRestore(token int64, packages []PackageInfo, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -764,11 +762,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_StartRestore() *cobra.Comman
 
 			err = svcProxy.StartRestore(ctx, flagToken, flagPackages, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.StartRestore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -790,7 +788,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_NextRestorePackage() *cobra.
 		Use:   "next-restore-package",
 		Short: "Call NextRestorePackage(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -815,11 +813,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_NextRestorePackage() *cobra.
 
 			err = svcProxy.NextRestorePackage(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.NextRestorePackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -835,7 +833,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetRestoreData() *cobra.Comm
 		Use:   "get-restore-data",
 		Short: "Call GetRestoreData(outFd int32, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -873,11 +871,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetRestoreData() *cobra.Comm
 
 			err = svcProxy.GetRestoreData(ctx, flagOutFd, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetRestoreData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -897,7 +895,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_FinishRestore() *cobra.Comma
 		Use:   "finish-restore",
 		Short: "Call FinishRestore(callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -930,11 +928,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_FinishRestore() *cobra.Comma
 
 			err = svcProxy.FinishRestore(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.FinishRestore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -952,7 +950,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_RequestFullBackupTime() *cob
 		Use:   "request-full-backup-time",
 		Short: "Call RequestFullBackupTime(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -977,11 +975,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_RequestFullBackupTime() *cob
 
 			err = svcProxy.RequestFullBackupTime(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.RequestFullBackupTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -997,7 +995,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_PerformFullBackup() *cobra.C
 		Use:   "perform-full-backup",
 		Short: "Call PerformFullBackup(targetPackage PackageInfo, socket int32, flags int32, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_PerformFullBackup() *cobra.C
 
 			err = svcProxy.PerformFullBackup(ctx, flagTargetPackage, flagSocket, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.PerformFullBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1068,7 +1066,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_CheckFullBackupSize() *cobra
 		Use:   "check-full-backup-size",
 		Short: "Call CheckFullBackupSize(size int64, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1106,11 +1104,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_CheckFullBackupSize() *cobra
 
 			err = svcProxy.CheckFullBackupSize(ctx, flagSize, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.CheckFullBackupSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1130,7 +1128,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_SendBackupData() *cobra.Comm
 		Use:   "send-backup-data",
 		Short: "Call SendBackupData(numBytes int32, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1168,11 +1166,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_SendBackupData() *cobra.Comm
 
 			err = svcProxy.SendBackupData(ctx, flagNumBytes, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.SendBackupData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1192,7 +1190,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_CancelFullBackup() *cobra.Co
 		Use:   "cancel-full-backup",
 		Short: "Call CancelFullBackup(callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1225,11 +1223,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_CancelFullBackup() *cobra.Co
 
 			err = svcProxy.CancelFullBackup(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.CancelFullBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1247,7 +1245,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_IsAppEligibleForBackup() *co
 		Use:   "is-app-eligible-for-backup",
 		Short: "Call IsAppEligibleForBackup(targetPackage PackageInfo, isFullBackup bool, resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1279,11 +1277,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_IsAppEligibleForBackup() *co
 
 			err = svcProxy.IsAppEligibleForBackup(ctx, flagTargetPackage, flagIsFullBackup, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.IsAppEligibleForBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1301,7 +1299,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetBackupQuota() *cobra.Comm
 		Use:   "get-backup-quota",
 		Short: "Call GetBackupQuota(packageName string, isFullBackup bool, resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1336,11 +1334,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetBackupQuota() *cobra.Comm
 
 			err = svcProxy.GetBackupQuota(ctx, flagPackageName, flagIsFullBackup, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetBackupQuota: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1360,7 +1358,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetNextFullRestoreDataChunk(
 		Use:   "get-next-full-restore-data-chunk",
 		Short: "Call GetNextFullRestoreDataChunk(socket int32, callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1398,11 +1396,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetNextFullRestoreDataChunk(
 
 			err = svcProxy.GetNextFullRestoreDataChunk(ctx, flagSocket, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetNextFullRestoreDataChunk: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1422,7 +1420,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_AbortFullRestore() *cobra.Co
 		Use:   "abort-full-restore",
 		Short: "Call AbortFullRestore(callback ITransportStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1455,11 +1453,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_AbortFullRestore() *cobra.Co
 
 			err = svcProxy.AbortFullRestore(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.AbortFullRestore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1477,7 +1475,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetTransportFlags() *cobra.C
 		Use:   "get-transport-flags",
 		Short: "Call GetTransportFlags(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1502,11 +1500,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetTransportFlags() *cobra.C
 
 			err = svcProxy.GetTransportFlags(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetTransportFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1522,7 +1520,7 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetBackupManagerMonitor() *c
 		Use:   "get-backup-manager-monitor",
 		Short: "Call GetBackupManagerMonitor(resultFuture AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1547,11 +1545,11 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetBackupManagerMonitor() *c
 
 			err = svcProxy.GetBackupManagerMonitor(ctx, flagResultFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IBackupTransport.GetBackupManagerMonitor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1579,7 +1577,7 @@ func newCmdComAndroidInternalBackupIObbBackupService_BackupObbs() *cobra.Command
 		Use:   "backup-obbs",
 		Short: "Call BackupObbs(packageName string, data int32, token int32, callbackBinder IBackupManager)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1627,11 +1625,11 @@ func newCmdComAndroidInternalBackupIObbBackupService_BackupObbs() *cobra.Command
 
 			err = svcProxy.BackupObbs(ctx, flagPackageName, flagData, flagToken, flagCallbackBinder)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IObbBackupService.BackupObbs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1655,7 +1653,7 @@ func newCmdComAndroidInternalBackupIObbBackupService_RestoreObbFile() *cobra.Com
 		Use:   "restore-obb-file",
 		Short: "Call RestoreObbFile(pkgName string, data int32, fileSize int64, type_ int32, path string, mode int64, mtime int64, token int32, callbackBinder IBackupManager)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1728,11 +1726,11 @@ func newCmdComAndroidInternalBackupIObbBackupService_RestoreObbFile() *cobra.Com
 
 			err = svcProxy.RestoreObbFile(ctx, flagPkgName, flagData, flagFileSize, flagType_, flagPath, flagMode, flagMtime, flagToken, flagCallbackBinder)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.IObbBackupService.RestoreObbFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1778,7 +1776,7 @@ func newCmdComAndroidInternalBackupITransportStatusCallback_OnOperationCompleteW
 		Use:   "on-operation-complete-with-status",
 		Short: "Call OnOperationCompleteWithStatus(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1806,11 +1804,11 @@ func newCmdComAndroidInternalBackupITransportStatusCallback_OnOperationCompleteW
 
 			err = svcProxy.OnOperationCompleteWithStatus(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.ITransportStatusCallback.OnOperationCompleteWithStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1828,7 +1826,7 @@ func newCmdComAndroidInternalBackupITransportStatusCallback_OnOperationComplete(
 		Use:   "on-operation-complete",
 		Short: "Call OnOperationComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1851,11 +1849,11 @@ func newCmdComAndroidInternalBackupITransportStatusCallback_OnOperationComplete(
 
 			err = svcProxy.OnOperationComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.backup.ITransportStatusCallback.OnOperationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

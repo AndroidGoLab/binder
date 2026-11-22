@@ -5,11 +5,9 @@
 package android_hardware_contexthub
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -57,7 +55,7 @@ func newCmdAndroidHardwareContexthubIContextHub_GetContextHubs() *cobra.Command 
 		Use:   "get-context-hubs",
 		Short: "Call GetContextHubs() -> []ContextHubInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidHardwareContexthubIContextHub_GetContextHubs() *cobra.Command 
 
 			result, err := svcProxy.GetContextHubs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.GetContextHubs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidHardwareContexthubIContextHub_LoadNanoapp() *cobra.Command {
 		Use:   "load-nanoapp",
 		Short: "Call LoadNanoapp(contextHubId int32, appBinary NanoappBinary, transactionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -147,11 +145,11 @@ func newCmdAndroidHardwareContexthubIContextHub_LoadNanoapp() *cobra.Command {
 
 			err = svcProxy.LoadNanoapp(ctx, flagContextHubId, flagAppBinary, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.LoadNanoapp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -177,7 +175,7 @@ func newCmdAndroidHardwareContexthubIContextHub_UnloadNanoapp() *cobra.Command {
 		Use:   "unload-nanoapp",
 		Short: "Call UnloadNanoapp(contextHubId int32, appId int64, transactionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidHardwareContexthubIContextHub_UnloadNanoapp() *cobra.Command {
 
 			err = svcProxy.UnloadNanoapp(ctx, flagContextHubId, flagAppId, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.UnloadNanoapp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidHardwareContexthubIContextHub_DisableNanoapp() *cobra.Command 
 		Use:   "disable-nanoapp",
 		Short: "Call DisableNanoapp(contextHubId int32, appId int64, transactionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -279,11 +277,11 @@ func newCmdAndroidHardwareContexthubIContextHub_DisableNanoapp() *cobra.Command 
 
 			err = svcProxy.DisableNanoapp(ctx, flagContextHubId, flagAppId, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.DisableNanoapp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -305,7 +303,7 @@ func newCmdAndroidHardwareContexthubIContextHub_EnableNanoapp() *cobra.Command {
 		Use:   "enable-nanoapp",
 		Short: "Call EnableNanoapp(contextHubId int32, appId int64, transactionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -343,11 +341,11 @@ func newCmdAndroidHardwareContexthubIContextHub_EnableNanoapp() *cobra.Command {
 
 			err = svcProxy.EnableNanoapp(ctx, flagContextHubId, flagAppId, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.EnableNanoapp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -369,7 +367,7 @@ func newCmdAndroidHardwareContexthubIContextHub_OnSettingChanged() *cobra.Comman
 		Use:   "on-setting-changed",
 		Short: "Call OnSettingChanged(setting Setting, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -403,11 +401,11 @@ func newCmdAndroidHardwareContexthubIContextHub_OnSettingChanged() *cobra.Comman
 
 			err = svcProxy.OnSettingChanged(ctx, flagSetting, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.OnSettingChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -427,7 +425,7 @@ func newCmdAndroidHardwareContexthubIContextHub_QueryNanoapps() *cobra.Command {
 		Use:   "query-nanoapps",
 		Short: "Call QueryNanoapps(contextHubId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdAndroidHardwareContexthubIContextHub_QueryNanoapps() *cobra.Command {
 
 			err = svcProxy.QueryNanoapps(ctx, flagContextHubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.QueryNanoapps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdAndroidHardwareContexthubIContextHub_RegisterCallback() *cobra.Comman
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(contextHubId int32, cb IContextHubCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -515,11 +513,11 @@ func newCmdAndroidHardwareContexthubIContextHub_RegisterCallback() *cobra.Comman
 
 			err = svcProxy.RegisterCallback(ctx, flagContextHubId, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -539,7 +537,7 @@ func newCmdAndroidHardwareContexthubIContextHub_SendMessageToHub() *cobra.Comman
 		Use:   "send-message-to-hub",
 		Short: "Call SendMessageToHub(contextHubId int32, message ContextHubMessage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -584,11 +582,11 @@ func newCmdAndroidHardwareContexthubIContextHub_SendMessageToHub() *cobra.Comman
 
 			err = svcProxy.SendMessageToHub(ctx, flagContextHubId, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.SendMessageToHub: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -613,7 +611,7 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointConnected() *cobra
 		Use:   "on-host-endpoint-connected",
 		Short: "Call OnHostEndpointConnected(hostEndpointInfo HostEndpointInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -643,11 +641,11 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointConnected() *cobra
 
 			err = svcProxy.OnHostEndpointConnected(ctx, flagHostEndpointInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.OnHostEndpointConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -667,7 +665,7 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointDisconnected() *co
 		Use:   "on-host-endpoint-disconnected",
 		Short: "Call OnHostEndpointDisconnected(hostEndpointId uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -695,11 +693,11 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointDisconnected() *co
 
 			err = svcProxy.OnHostEndpointDisconnected(ctx, flagHostEndpointId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.OnHostEndpointDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -717,7 +715,7 @@ func newCmdAndroidHardwareContexthubIContextHub_GetPreloadedNanoappIds() *cobra.
 		Use:   "get-preloaded-nanoapp-ids",
 		Short: "Call GetPreloadedNanoappIds(contextHubId int32) -> []int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -745,11 +743,11 @@ func newCmdAndroidHardwareContexthubIContextHub_GetPreloadedNanoappIds() *cobra.
 
 			result, err := svcProxy.GetPreloadedNanoappIds(ctx, flagContextHubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.GetPreloadedNanoappIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -767,7 +765,7 @@ func newCmdAndroidHardwareContexthubIContextHub_OnNanSessionStateChanged() *cobr
 		Use:   "on-nan-session-state-changed",
 		Short: "Call OnNanSessionStateChanged(update NanSessionStateUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -793,11 +791,11 @@ func newCmdAndroidHardwareContexthubIContextHub_OnNanSessionStateChanged() *cobr
 
 			err = svcProxy.OnNanSessionStateChanged(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.OnNanSessionStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -814,7 +812,7 @@ func newCmdAndroidHardwareContexthubIContextHub_SetTestMode() *cobra.Command {
 		Use:   "set-test-mode",
 		Short: "Call SetTestMode(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -842,11 +840,11 @@ func newCmdAndroidHardwareContexthubIContextHub_SetTestMode() *cobra.Command {
 
 			err = svcProxy.SetTestMode(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.SetTestMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -864,7 +862,7 @@ func newCmdAndroidHardwareContexthubIContextHub_SendMessageDeliveryStatusToHub()
 		Use:   "send-message-delivery-status-to-hub",
 		Short: "Call SendMessageDeliveryStatusToHub(contextHubId int32, messageDeliveryStatus MessageDeliveryStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -897,11 +895,11 @@ func newCmdAndroidHardwareContexthubIContextHub_SendMessageDeliveryStatusToHub()
 
 			err = svcProxy.SendMessageDeliveryStatusToHub(ctx, flagContextHubId, flagMessageDeliveryStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHub.SendMessageDeliveryStatusToHub: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -939,7 +937,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleNanoappInfo() *cob
 		Use:   "handle-nanoapp-info",
 		Short: "Call HandleNanoappInfo(appInfo []NanoappInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -973,11 +971,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleNanoappInfo() *cob
 
 			err = svcProxy.HandleNanoappInfo(ctx, flagAppInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleNanoappInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -995,7 +993,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleContextHubMessage(
 		Use:   "handle-context-hub-message",
 		Short: "Call HandleContextHubMessage(msg ContextHubMessage, msgContentPerms []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1044,11 +1042,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleContextHubMessage(
 
 			err = svcProxy.HandleContextHubMessage(ctx, flagMsg, flagMsgContentPerms)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleContextHubMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1073,7 +1071,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleContextHubAsyncEve
 		Use:   "handle-context-hub-async-event",
 		Short: "Call HandleContextHubAsyncEvent(evt AsyncEventType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1102,11 +1100,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleContextHubAsyncEve
 
 			err = svcProxy.HandleContextHubAsyncEvent(ctx, flagEvt)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleContextHubAsyncEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1124,7 +1122,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleTransactionResult(
 		Use:   "handle-transaction-result",
 		Short: "Call HandleTransactionResult(transactionId int32, success bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1157,11 +1155,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleTransactionResult(
 
 			err = svcProxy.HandleTransactionResult(ctx, flagTransactionId, flagSuccess)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleTransactionResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1181,7 +1179,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleNanSessionRequest(
 		Use:   "handle-nan-session-request",
 		Short: "Call HandleNanSessionRequest(request NanSessionRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1207,11 +1205,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleNanSessionRequest(
 
 			err = svcProxy.HandleNanSessionRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleNanSessionRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1228,7 +1226,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleMessageDeliverySta
 		Use:   "handle-message-delivery-status",
 		Short: "Call HandleMessageDeliveryStatus(hostEndpointId uint16, messageDeliveryStatus MessageDeliveryStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1261,11 +1259,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_HandleMessageDeliverySta
 
 			err = svcProxy.HandleMessageDeliveryStatus(ctx, flagHostEndpointId, flagMessageDeliveryStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.HandleMessageDeliveryStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1285,7 +1283,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_GetUuid() *cobra.Command
 		Use:   "get-uuid",
 		Short: "Call GetUuid() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1308,11 +1306,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_GetUuid() *cobra.Command
 
 			result, err := svcProxy.GetUuid(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.GetUuid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1328,7 +1326,7 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_GetName() *cobra.Command
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1351,11 +1349,11 @@ func newCmdAndroidHardwareContexthubIContextHubCallback_GetName() *cobra.Command
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.contexthub.IContextHubCallback.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

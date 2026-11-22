@@ -5,10 +5,8 @@
 package android_hardware_threadnetwork
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(callback IThreadChipCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_Open() *cobra.Command {
 
 			err = svcProxy.Open(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.threadnetwork.IThreadChip.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -99,7 +97,7 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.threadnetwork.IThreadChip.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_HardwareReset() *cobra.Comman
 		Use:   "hardware-reset",
 		Short: "Call HardwareReset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -165,11 +163,11 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_HardwareReset() *cobra.Comman
 
 			err = svcProxy.HardwareReset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.threadnetwork.IThreadChip.HardwareReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -185,7 +183,7 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_SendSpinelFrame() *cobra.Comm
 		Use:   "send-spinel-frame",
 		Short: "Call SendSpinelFrame(frame []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidHardwareThreadnetworkIThreadChip_SendSpinelFrame() *cobra.Comm
 
 			err = svcProxy.SendSpinelFrame(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.threadnetwork.IThreadChip.SendSpinelFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -250,7 +248,7 @@ func newCmdAndroidHardwareThreadnetworkIThreadChipCallback_OnReceiveSpinelFrame(
 		Use:   "on-receive-spinel-frame",
 		Short: "Call OnReceiveSpinelFrame(frame []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -282,11 +280,11 @@ func newCmdAndroidHardwareThreadnetworkIThreadChipCallback_OnReceiveSpinelFrame(
 
 			err = svcProxy.OnReceiveSpinelFrame(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.threadnetwork.IThreadChipCallback.OnReceiveSpinelFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

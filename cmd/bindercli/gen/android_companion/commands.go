@@ -5,11 +5,9 @@
 package android_companion
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -55,7 +53,7 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnAssociationPending() *c
 		Use:   "on-association-pending",
 		Short: "Call OnAssociationPending(pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnAssociationPending() *c
 
 			err = svcProxy.OnAssociationPending(ctx, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IAssociationRequestCallback.OnAssociationPending: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnAssociationCreated() *c
 		Use:   "on-association-created",
 		Short: "Call OnAssociationCreated(associationInfo AssociationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -125,11 +123,11 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnAssociationCreated() *c
 
 			err = svcProxy.OnAssociationCreated(ctx, flagAssociationInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IAssociationRequestCallback.OnAssociationCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -145,7 +143,7 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnFailure() *cobra.Comman
 		Use:   "on-failure",
 		Short: "Call OnFailure(error_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -173,11 +171,11 @@ func newCmdAndroidCompanionIAssociationRequestCallback_OnFailure() *cobra.Comman
 
 			err = svcProxy.OnFailure(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IAssociationRequestCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -207,7 +205,7 @@ func newCmdAndroidCompanionICompanionDeviceDiscoveryService_StartDiscovery() *co
 		Use:   "start-discovery",
 		Short: "Call StartDiscovery(request AssociationRequest, applicationCallback IAssociationRequestCallback, serviceCallback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -244,11 +242,11 @@ func newCmdAndroidCompanionICompanionDeviceDiscoveryService_StartDiscovery() *co
 
 			err = svcProxy.StartDiscovery(ctx, flagRequest, flagApplicationCallback, flagServiceCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceDiscoveryService.StartDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -266,7 +264,7 @@ func newCmdAndroidCompanionICompanionDeviceDiscoveryService_OnAssociationCreated
 		Use:   "on-association-created",
 		Short: "Call OnAssociationCreated()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -289,11 +287,11 @@ func newCmdAndroidCompanionICompanionDeviceDiscoveryService_OnAssociationCreated
 
 			err = svcProxy.OnAssociationCreated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceDiscoveryService.OnAssociationCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -359,7 +357,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_Associate() *cobra.Command {
 		Use:   "associate",
 		Short: "Call Associate(request AssociationRequest, callback IAssociationRequestCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_Associate() *cobra.Command {
 
 			err = svcProxy.Associate(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.Associate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -416,7 +414,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetAssociations() *cobra.Comm
 		Use:   "get-associations",
 		Short: "Call GetAssociations() -> []AssociationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -439,11 +437,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetAssociations() *cobra.Comm
 
 			result, err := svcProxy.GetAssociations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.GetAssociations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -459,7 +457,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetAllAssociationsForUser() *
 		Use:   "get-all-associations-for-user",
 		Short: "Call GetAllAssociationsForUser() -> []AssociationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -482,11 +480,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetAllAssociationsForUser() *
 
 			result, err := svcProxy.GetAllAssociationsForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.GetAllAssociationsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -502,7 +500,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_LegacyDisassociate() *cobra.C
 		Use:   "legacy-disassociate",
 		Short: "Call LegacyDisassociate(deviceMacAddress string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -530,11 +528,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_LegacyDisassociate() *cobra.C
 
 			err = svcProxy.LegacyDisassociate(ctx, flagDeviceMacAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.LegacyDisassociate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_Disassociate() *cobra.Command
 		Use:   "disassociate",
 		Short: "Call Disassociate(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -580,11 +578,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_Disassociate() *cobra.Command
 
 			err = svcProxy.Disassociate(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.Disassociate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -602,7 +600,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_HasNotificationAccess() *cobr
 		Use:   "has-notification-access",
 		Short: "Call HasNotificationAccess(component ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -627,11 +625,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_HasNotificationAccess() *cobr
 
 			result, err := svcProxy.HasNotificationAccess(ctx, flagComponent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.HasNotificationAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -647,7 +645,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_RequestNotificationAccess() *
 		Use:   "request-notification-access",
 		Short: "Call RequestNotificationAccess(component ComponentName) -> PendingIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -672,11 +670,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_RequestNotificationAccess() *
 
 			result, err := svcProxy.RequestNotificationAccess(ctx, flagComponent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.RequestNotificationAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -692,7 +690,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsDeviceAssociatedForWifiConn
 		Use:   "is-device-associated-for-wifi-connection",
 		Short: "Call IsDeviceAssociatedForWifiConnection(packageName string, macAddress string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -725,11 +723,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsDeviceAssociatedForWifiConn
 
 			result, err := svcProxy.IsDeviceAssociatedForWifiConnection(ctx, flagPackageName, flagMacAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.IsDeviceAssociatedForWifiConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -749,7 +747,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_RegisterDevicePresenceListene
 		Use:   "register-device-presence-listener-service",
 		Short: "Call RegisterDevicePresenceListenerService(deviceAddress string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -777,11 +775,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_RegisterDevicePresenceListene
 
 			err = svcProxy.RegisterDevicePresenceListenerService(ctx, flagDeviceAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.RegisterDevicePresenceListenerService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -799,7 +797,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_UnregisterDevicePresenceListe
 		Use:   "unregister-device-presence-listener-service",
 		Short: "Call UnregisterDevicePresenceListenerService(deviceAddress string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -827,11 +825,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_UnregisterDevicePresenceListe
 
 			err = svcProxy.UnregisterDevicePresenceListenerService(ctx, flagDeviceAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.UnregisterDevicePresenceListenerService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -849,7 +847,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_CanPairWithoutPrompt() *cobra
 		Use:   "can-pair-without-prompt",
 		Short: "Call CanPairWithoutPrompt(packageName string, deviceMacAddress string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -882,11 +880,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_CanPairWithoutPrompt() *cobra
 
 			result, err := svcProxy.CanPairWithoutPrompt(ctx, flagPackageName, flagDeviceMacAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.CanPairWithoutPrompt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -906,7 +904,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_CreateAssociation() *cobra.Co
 		Use:   "create-association",
 		Short: "Call CreateAssociation(packageName string, macAddress string, certificate []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -948,11 +946,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_CreateAssociation() *cobra.Co
 
 			err = svcProxy.CreateAssociation(ctx, flagPackageName, flagMacAddress, flagCertificate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.CreateAssociation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -974,7 +972,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnAssociationsChangedListe
 		Use:   "add-on-associations-changed-listener",
 		Short: "Call AddOnAssociationsChangedListener(listener IOnAssociationsChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1007,11 +1005,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnAssociationsChangedListe
 
 			err = svcProxy.AddOnAssociationsChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.AddOnAssociationsChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1029,7 +1027,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnAssociationsChangedLi
 		Use:   "remove-on-associations-changed-listener",
 		Short: "Call RemoveOnAssociationsChangedListener(listener IOnAssociationsChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1062,11 +1060,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnAssociationsChangedLi
 
 			err = svcProxy.RemoveOnAssociationsChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.RemoveOnAssociationsChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1084,7 +1082,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnTransportsChangedListene
 		Use:   "add-on-transports-changed-listener",
 		Short: "Call AddOnTransportsChangedListener(listener IOnTransportsChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnTransportsChangedListene
 
 			err = svcProxy.AddOnTransportsChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.AddOnTransportsChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1139,7 +1137,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnTransportsChangedList
 		Use:   "remove-on-transports-changed-listener",
 		Short: "Call RemoveOnTransportsChangedListener(listener IOnTransportsChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1172,11 +1170,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnTransportsChangedList
 
 			err = svcProxy.RemoveOnTransportsChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.RemoveOnTransportsChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1194,7 +1192,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_SendMessage() *cobra.Command 
 		Use:   "send-message",
 		Short: "Call SendMessage(messageType int32, data []byte, associationIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1246,11 +1244,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_SendMessage() *cobra.Command 
 
 			err = svcProxy.SendMessage(ctx, flagMessageType, flagData, flagAssociationIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.SendMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1272,7 +1270,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnMessageReceivedListener(
 		Use:   "add-on-message-received-listener",
 		Short: "Call AddOnMessageReceivedListener(messageType int32, listener IOnMessageReceivedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1310,11 +1308,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_AddOnMessageReceivedListener(
 
 			err = svcProxy.AddOnMessageReceivedListener(ctx, flagMessageType, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.AddOnMessageReceivedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1334,7 +1332,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnMessageReceivedListen
 		Use:   "remove-on-message-received-listener",
 		Short: "Call RemoveOnMessageReceivedListener(messageType int32, listener IOnMessageReceivedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1372,11 +1370,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_RemoveOnMessageReceivedListen
 
 			err = svcProxy.RemoveOnMessageReceivedListener(ctx, flagMessageType, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.RemoveOnMessageReceivedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1396,7 +1394,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_NotifyDeviceAppeared() *cobra
 		Use:   "notify-device-appeared",
 		Short: "Call NotifyDeviceAppeared(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1424,11 +1422,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_NotifyDeviceAppeared() *cobra
 
 			err = svcProxy.NotifyDeviceAppeared(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.NotifyDeviceAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1446,7 +1444,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_NotifyDeviceDisappeared() *co
 		Use:   "notify-device-disappeared",
 		Short: "Call NotifyDeviceDisappeared(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1474,11 +1472,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_NotifyDeviceDisappeared() *co
 
 			err = svcProxy.NotifyDeviceDisappeared(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.NotifyDeviceDisappeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1496,7 +1494,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_BuildPermissionTransferUserCo
 		Use:   "build-permission-transfer-user-consent-intent",
 		Short: "Call BuildPermissionTransferUserConsentIntent(associationId int32) -> PendingIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1524,11 +1522,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_BuildPermissionTransferUserCo
 
 			result, err := svcProxy.BuildPermissionTransferUserConsentIntent(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.BuildPermissionTransferUserConsentIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1546,7 +1544,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsPermissionTransferUserConse
 		Use:   "is-permission-transfer-user-consented",
 		Short: "Call IsPermissionTransferUserConsented(associationId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1574,11 +1572,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsPermissionTransferUserConse
 
 			result, err := svcProxy.IsPermissionTransferUserConsented(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.IsPermissionTransferUserConsented: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1596,7 +1594,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_StartSystemDataTransfer() *co
 		Use:   "start-system-data-transfer",
 		Short: "Call StartSystemDataTransfer(packageName string, associationId int32, callback ISystemDataTransferCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1639,11 +1637,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_StartSystemDataTransfer() *co
 
 			err = svcProxy.StartSystemDataTransfer(ctx, flagPackageName, flagAssociationId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.StartSystemDataTransfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1665,7 +1663,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_AttachSystemDataTransport() *
 		Use:   "attach-system-data-transport",
 		Short: "Call AttachSystemDataTransport(packageName string, associationId int32, fd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1703,11 +1701,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_AttachSystemDataTransport() *
 
 			err = svcProxy.AttachSystemDataTransport(ctx, flagPackageName, flagAssociationId, flagFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.AttachSystemDataTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1729,7 +1727,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_DetachSystemDataTransport() *
 		Use:   "detach-system-data-transport",
 		Short: "Call DetachSystemDataTransport(packageName string, associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1762,11 +1760,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_DetachSystemDataTransport() *
 
 			err = svcProxy.DetachSystemDataTransport(ctx, flagPackageName, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.DetachSystemDataTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1786,7 +1784,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsCompanionApplicationBound()
 		Use:   "is-companion-application-bound",
 		Short: "Call IsCompanionApplicationBound(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1814,11 +1812,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_IsCompanionApplicationBound()
 
 			result, err := svcProxy.IsCompanionApplicationBound(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.IsCompanionApplicationBound: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1836,7 +1834,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_BuildAssociationCancellationI
 		Use:   "build-association-cancellation-intent",
 		Short: "Call BuildAssociationCancellationIntent() -> PendingIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1859,11 +1857,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_BuildAssociationCancellationI
 
 			result, err := svcProxy.BuildAssociationCancellationIntent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.BuildAssociationCancellationIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1879,7 +1877,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnableSystemDataSync() *cobra
 		Use:   "enable-system-data-sync",
 		Short: "Call EnableSystemDataSync(associationId int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1912,11 +1910,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnableSystemDataSync() *cobra
 
 			err = svcProxy.EnableSystemDataSync(ctx, flagAssociationId, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.EnableSystemDataSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1936,7 +1934,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_DisableSystemDataSync() *cobr
 		Use:   "disable-system-data-sync",
 		Short: "Call DisableSystemDataSync(associationId int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1969,11 +1967,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_DisableSystemDataSync() *cobr
 
 			err = svcProxy.DisableSystemDataSync(ctx, flagAssociationId, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.DisableSystemDataSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1993,7 +1991,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnablePermissionsSync() *cobr
 		Use:   "enable-permissions-sync",
 		Short: "Call EnablePermissionsSync(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2021,11 +2019,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnablePermissionsSync() *cobr
 
 			err = svcProxy.EnablePermissionsSync(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.EnablePermissionsSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2043,7 +2041,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_DisablePermissionsSync() *cob
 		Use:   "disable-permissions-sync",
 		Short: "Call DisablePermissionsSync(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2071,11 +2069,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_DisablePermissionsSync() *cob
 
 			err = svcProxy.DisablePermissionsSync(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.DisablePermissionsSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2093,7 +2091,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetPermissionSyncRequest() *c
 		Use:   "get-permission-sync-request",
 		Short: "Call GetPermissionSyncRequest(associationId int32) -> PermissionSyncRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2121,11 +2119,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetPermissionSyncRequest() *c
 
 			result, err := svcProxy.GetPermissionSyncRequest(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.GetPermissionSyncRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2143,7 +2141,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnableSecureTransport() *cobr
 		Use:   "enable-secure-transport",
 		Short: "Call EnableSecureTransport(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2171,11 +2169,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_EnableSecureTransport() *cobr
 
 			err = svcProxy.EnableSecureTransport(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.EnableSecureTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2193,7 +2191,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_SetAssociationTag() *cobra.Co
 		Use:   "set-association-tag",
 		Short: "Call SetAssociationTag(associationId int32, tag string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2226,11 +2224,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_SetAssociationTag() *cobra.Co
 
 			err = svcProxy.SetAssociationTag(ctx, flagAssociationId, flagTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.SetAssociationTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2250,7 +2248,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_ClearAssociationTag() *cobra.
 		Use:   "clear-association-tag",
 		Short: "Call ClearAssociationTag(associationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2278,11 +2276,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_ClearAssociationTag() *cobra.
 
 			err = svcProxy.ClearAssociationTag(ctx, flagAssociationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.ClearAssociationTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2300,7 +2298,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetBackupPayload() *cobra.Com
 		Use:   "get-backup-payload",
 		Short: "Call GetBackupPayload() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2323,11 +2321,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_GetBackupPayload() *cobra.Com
 
 			result, err := svcProxy.GetBackupPayload(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.GetBackupPayload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2343,7 +2341,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_ApplyRestoredPayload() *cobra
 		Use:   "apply-restored-payload",
 		Short: "Call ApplyRestoredPayload(payload []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2375,11 +2373,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_ApplyRestoredPayload() *cobra
 
 			err = svcProxy.ApplyRestoredPayload(ctx, flagPayload)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.ApplyRestoredPayload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2397,7 +2395,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_StartObservingDevicePresence(
 		Use:   "start-observing-device-presence",
 		Short: "Call StartObservingDevicePresence(request ObservingDevicePresenceRequest, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2427,11 +2425,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_StartObservingDevicePresence(
 
 			err = svcProxy.StartObservingDevicePresence(ctx, flagRequest, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.StartObservingDevicePresence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2449,7 +2447,7 @@ func newCmdAndroidCompanionICompanionDeviceManager_StopObservingDevicePresence()
 		Use:   "stop-observing-device-presence",
 		Short: "Call StopObservingDevicePresence(request ObservingDevicePresenceRequest, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2479,11 +2477,11 @@ func newCmdAndroidCompanionICompanionDeviceManager_StopObservingDevicePresence()
 
 			err = svcProxy.StopObservingDevicePresence(ctx, flagRequest, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceManager.StopObservingDevicePresence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2514,7 +2512,7 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDeviceAppeared() *cobra.Com
 		Use:   "on-device-appeared",
 		Short: "Call OnDeviceAppeared(associationInfo AssociationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2539,11 +2537,11 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDeviceAppeared() *cobra.Com
 
 			err = svcProxy.OnDeviceAppeared(ctx, flagAssociationInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceService.OnDeviceAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2559,7 +2557,7 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDeviceDisappeared() *cobra.
 		Use:   "on-device-disappeared",
 		Short: "Call OnDeviceDisappeared(associationInfo AssociationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2584,11 +2582,11 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDeviceDisappeared() *cobra.
 
 			err = svcProxy.OnDeviceDisappeared(ctx, flagAssociationInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceService.OnDeviceDisappeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2604,7 +2602,7 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDevicePresenceEvent() *cobr
 		Use:   "on-device-presence-event",
 		Short: "Call OnDevicePresenceEvent(event DevicePresenceEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2629,11 +2627,11 @@ func newCmdAndroidCompanionICompanionDeviceService_OnDevicePresenceEvent() *cobr
 
 			err = svcProxy.OnDevicePresenceEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ICompanionDeviceService.OnDevicePresenceEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2660,7 +2658,7 @@ func newCmdAndroidCompanionIOnAssociationsChangedListener_OnAssociationsChanged(
 		Use:   "on-associations-changed",
 		Short: "Call OnAssociationsChanged(associations []AssociationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2694,11 +2692,11 @@ func newCmdAndroidCompanionIOnAssociationsChangedListener_OnAssociationsChanged(
 
 			err = svcProxy.OnAssociationsChanged(ctx, flagAssociations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IOnAssociationsChangedListener.OnAssociationsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2727,7 +2725,7 @@ func newCmdAndroidCompanionIOnMessageReceivedListener_OnMessageReceived() *cobra
 		Use:   "on-message-received",
 		Short: "Call OnMessageReceived(associationId int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2764,11 +2762,11 @@ func newCmdAndroidCompanionIOnMessageReceivedListener_OnMessageReceived() *cobra
 
 			err = svcProxy.OnMessageReceived(ctx, flagAssociationId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IOnMessageReceivedListener.OnMessageReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2799,7 +2797,7 @@ func newCmdAndroidCompanionIOnTransportsChangedListener_OnTransportsChanged() *c
 		Use:   "on-transports-changed",
 		Short: "Call OnTransportsChanged(associations []AssociationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2833,11 +2831,11 @@ func newCmdAndroidCompanionIOnTransportsChangedListener_OnTransportsChanged() *c
 
 			err = svcProxy.OnTransportsChanged(ctx, flagAssociations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.IOnTransportsChangedListener.OnTransportsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2867,7 +2865,7 @@ func newCmdAndroidCompanionISystemDataTransferCallback_OnResult() *cobra.Command
 		Use:   "on-result",
 		Short: "Call OnResult()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2890,11 +2888,11 @@ func newCmdAndroidCompanionISystemDataTransferCallback_OnResult() *cobra.Command
 
 			err = svcProxy.OnResult(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ISystemDataTransferCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2910,7 +2908,7 @@ func newCmdAndroidCompanionISystemDataTransferCallback_OnError() *cobra.Command 
 		Use:   "on-error",
 		Short: "Call OnError(error_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2938,11 +2936,11 @@ func newCmdAndroidCompanionISystemDataTransferCallback_OnError() *cobra.Command 
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.ISystemDataTransferCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

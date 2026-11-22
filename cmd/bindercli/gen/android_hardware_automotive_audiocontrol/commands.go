@@ -5,11 +5,9 @@
 package android_hardware_automotive_audiocontrol
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -58,7 +56,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnAudioFocusChange
 		Use:   "on-audio-focus-change",
 		Short: "Call OnAudioFocusChange(usage string, zoneId int32, focusChange AudioFocusChange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -97,11 +95,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnAudioFocusChange
 
 			err = svcProxy.OnAudioFocusChange(ctx, flagUsage, flagZoneId, flagFocusChange)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.OnAudioFocusChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -123,7 +121,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnDevicesToDuckCha
 		Use:   "on-devices-to-duck-change",
 		Short: "Call OnDevicesToDuckChange(duckingInfos []DuckingInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnDevicesToDuckCha
 
 			err = svcProxy.OnDevicesToDuckChange(ctx, flagDuckingInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.OnDevicesToDuckChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnDevicesToMuteCha
 		Use:   "on-devices-to-mute-change",
 		Short: "Call OnDevicesToMuteChange(mutingInfos []MutingInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnDevicesToMuteCha
 
 			err = svcProxy.OnDevicesToMuteChange(ctx, flagMutingInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.OnDevicesToMuteChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_RegisterFocusListe
 		Use:   "register-focus-listener",
 		Short: "Call RegisterFocusListener(listener IFocusListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_RegisterFocusListe
 
 			err = svcProxy.RegisterFocusListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.RegisterFocusListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetBalanceTowardRi
 		Use:   "set-balance-toward-right",
 		Short: "Call SetBalanceTowardRight(value float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -318,11 +316,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetBalanceTowardRi
 
 			err = svcProxy.SetBalanceTowardRight(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.SetBalanceTowardRight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -340,7 +338,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetFadeTowardFront
 		Use:   "set-fade-toward-front",
 		Short: "Call SetFadeTowardFront(value float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -368,11 +366,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetFadeTowardFront
 
 			err = svcProxy.SetFadeTowardFront(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.SetFadeTowardFront: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -390,7 +388,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnAudioFocusChange
 		Use:   "on-audio-focus-change-with-meta-data",
 		Short: "Call OnAudioFocusChangeWithMetaData(playbackMetaData PlaybackTrackMetadata, zoneId int32, focusChange AudioFocusChange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -479,11 +477,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_OnAudioFocusChange
 
 			err = svcProxy.OnAudioFocusChangeWithMetaData(ctx, flagPlaybackMetaData, flagZoneId, flagFocusChange)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.OnAudioFocusChangeWithMetaData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -521,7 +519,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetAudioDeviceGain
 		Use:   "set-audio-device-gains-changed",
 		Short: "Call SetAudioDeviceGainsChanged(reasons []Reasons, gains []AudioGainConfigInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -566,11 +564,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetAudioDeviceGain
 
 			err = svcProxy.SetAudioDeviceGainsChanged(ctx, flagReasons, flagGains)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.SetAudioDeviceGainsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -590,7 +588,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_RegisterGainCallba
 		Use:   "register-gain-callback",
 		Short: "Call RegisterGainCallback(callback IAudioGainCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -623,11 +621,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_RegisterGainCallba
 
 			err = svcProxy.RegisterGainCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.RegisterGainCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetModuleChangeCal
 		Use:   "set-module-change-callback",
 		Short: "Call SetModuleChangeCallback(callback IModuleChangeCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -678,11 +676,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_SetModuleChangeCal
 
 			err = svcProxy.SetModuleChangeCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.SetModuleChangeCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -700,7 +698,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_ClearModuleChangeC
 		Use:   "clear-module-change-callback",
 		Short: "Call ClearModuleChangeCallback()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -723,11 +721,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioControl_ClearModuleChangeC
 
 			err = svcProxy.ClearModuleChangeCallback(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioControl.ClearModuleChangeCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -754,7 +752,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioGainCallback_OnAudioDevice
 		Use:   "on-audio-device-gains-changed",
 		Short: "Call OnAudioDeviceGainsChanged(reasons []Reasons, gains []AudioGainConfigInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -799,11 +797,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIAudioGainCallback_OnAudioDevice
 
 			err = svcProxy.OnAudioDeviceGainsChanged(ctx, flagReasons, flagGains)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IAudioGainCallback.OnAudioDeviceGainsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -837,7 +835,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_AbandonAudioFocus
 		Use:   "abandon-audio-focus",
 		Short: "Call AbandonAudioFocus(usage string, zoneId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -870,11 +868,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_AbandonAudioFocus
 
 			err = svcProxy.AbandonAudioFocus(ctx, flagUsage, flagZoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IFocusListener.AbandonAudioFocus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -894,7 +892,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_RequestAudioFocus
 		Use:   "request-audio-focus",
 		Short: "Call RequestAudioFocus(usage string, zoneId int32, focusGain AudioFocusChange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -933,11 +931,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_RequestAudioFocus
 
 			err = svcProxy.RequestAudioFocus(ctx, flagUsage, flagZoneId, flagFocusGain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IFocusListener.RequestAudioFocus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -959,7 +957,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_AbandonAudioFocus
 		Use:   "abandon-audio-focus-with-meta-data",
 		Short: "Call AbandonAudioFocusWithMetaData(playbackMetaData PlaybackTrackMetadata, zoneId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_AbandonAudioFocus
 
 			err = svcProxy.AbandonAudioFocusWithMetaData(ctx, flagPlaybackMetaData, flagZoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IFocusListener.AbandonAudioFocusWithMetaData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1082,7 +1080,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_RequestAudioFocus
 		Use:   "request-audio-focus-with-meta-data",
 		Short: "Call RequestAudioFocusWithMetaData(playbackMetaData PlaybackTrackMetadata, zoneId int32, focusGain AudioFocusChange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1171,11 +1169,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIFocusListener_RequestAudioFocus
 
 			err = svcProxy.RequestAudioFocusWithMetaData(ctx, flagPlaybackMetaData, flagZoneId, flagFocusGain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IFocusListener.RequestAudioFocusWithMetaData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1224,7 +1222,7 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIModuleChangeCallback_OnAudioPor
 		Use:   "on-audio-ports-changed",
 		Short: "Call OnAudioPortsChanged(audioPorts []AudioPort)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1258,11 +1256,11 @@ func newCmdAndroidHardwareAutomotiveAudiocontrolIModuleChangeCallback_OnAudioPor
 
 			err = svcProxy.OnAudioPortsChanged(ctx, flagAudioPorts)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.audiocontrol.IModuleChangeCallback.OnAudioPortsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

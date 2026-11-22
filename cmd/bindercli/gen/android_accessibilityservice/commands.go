@@ -5,11 +5,9 @@
 package android_accessibilityservice
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -73,7 +71,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_Init() *cobra.
 		Use:   "init",
 		Short: "Call Init(connection IAccessibilityServiceConnection, connectionId int32, windowToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -120,11 +118,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_Init() *cobra.
 
 			err = svcProxy.Init(ctx, flagConnection, flagConnectionId, flagWindowToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.Init: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 		Use:   "on-accessibility-event",
 		Short: "Call OnAccessibilityEvent(event AccessibilityEvent, serviceWantsEvent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 
 			err = svcProxy.OnAccessibilityEvent(ctx, flagEvent, flagServiceWantsEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnAccessibilityEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -198,7 +196,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnInterrupt() 
 		Use:   "on-interrupt",
 		Short: "Call OnInterrupt()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnInterrupt() 
 
 			err = svcProxy.OnInterrupt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnInterrupt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnGesture() *c
 		Use:   "on-gesture",
 		Short: "Call OnGesture(gestureEvent AccessibilityGestureEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -266,11 +264,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnGesture() *c
 
 			err = svcProxy.OnGesture(ctx, flagGestureEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -286,7 +284,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_ClearAccessibi
 		Use:   "clear-accessibility-cache",
 		Short: "Call ClearAccessibilityCache()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -309,11 +307,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_ClearAccessibi
 
 			err = svcProxy.ClearAccessibilityCache(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.ClearAccessibilityCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -329,7 +327,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnKeyEvent() *
 		Use:   "on-key-event",
 		Short: "Call OnKeyEvent(event KeyEvent, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -359,11 +357,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnKeyEvent() *
 
 			err = svcProxy.OnKeyEvent(ctx, flagEvent, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -381,7 +379,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnMagnificatio
 		Use:   "on-magnification-changed",
 		Short: "Call OnMagnificationChanged(displayId int32, region Region, config MagnificationConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -413,11 +411,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnMagnificatio
 
 			err = svcProxy.OnMagnificationChanged(ctx, flagDisplayId, flagRegion, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnMagnificationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -435,7 +433,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnMotionEvent(
 		Use:   "on-motion-event",
 		Short: "Call OnMotionEvent(event MotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -460,11 +458,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnMotionEvent(
 
 			err = svcProxy.OnMotionEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnMotionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -480,7 +478,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnTouchStateCh
 		Use:   "on-touch-state-changed",
 		Short: "Call OnTouchStateChanged(displayId int32, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -513,11 +511,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnTouchStateCh
 
 			err = svcProxy.OnTouchStateChanged(ctx, flagDisplayId, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnTouchStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -537,7 +535,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnSoftKeyboard
 		Use:   "on-soft-keyboard-show-mode-changed",
 		Short: "Call OnSoftKeyboardShowModeChanged(showMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -565,11 +563,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnSoftKeyboard
 
 			err = svcProxy.OnSoftKeyboardShowModeChanged(ctx, flagShowMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnSoftKeyboardShowModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -587,7 +585,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnPerformGestu
 		Use:   "on-perform-gesture-result",
 		Short: "Call OnPerformGestureResult(sequence int32, completedSuccessfully bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -620,11 +618,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnPerformGestu
 
 			err = svcProxy.OnPerformGestureResult(ctx, flagSequence, flagCompletedSuccessfully)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnPerformGestureResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -644,7 +642,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnFingerprintC
 		Use:   "on-fingerprint-capturing-gestures-changed",
 		Short: "Call OnFingerprintCapturingGesturesChanged(capturing bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -672,11 +670,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnFingerprintC
 
 			err = svcProxy.OnFingerprintCapturingGesturesChanged(ctx, flagCapturing)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnFingerprintCapturingGesturesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -694,7 +692,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnFingerprintG
 		Use:   "on-fingerprint-gesture",
 		Short: "Call OnFingerprintGesture(gesture int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -722,11 +720,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnFingerprintG
 
 			err = svcProxy.OnFingerprintGesture(ctx, flagGesture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnFingerprintGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -744,7 +742,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 		Use:   "on-accessibility-button-clicked",
 		Short: "Call OnAccessibilityButtonClicked(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -772,11 +770,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 
 			err = svcProxy.OnAccessibilityButtonClicked(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnAccessibilityButtonClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -794,7 +792,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 		Use:   "on-accessibility-button-availability-changed",
 		Short: "Call OnAccessibilityButtonAvailabilityChanged(available bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -822,11 +820,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnAccessibilit
 
 			err = svcProxy.OnAccessibilityButtonAvailabilityChanged(ctx, flagAvailable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnAccessibilityButtonAvailabilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -844,7 +842,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnSystemAction
 		Use:   "on-system-actions-changed",
 		Short: "Call OnSystemActionsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -867,11 +865,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_OnSystemAction
 
 			err = svcProxy.OnSystemActionsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.OnSystemActionsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -887,7 +885,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_CreateImeSessi
 		Use:   "create-ime-session",
 		Short: "Call CreateImeSession(callback IAccessibilityInputMethodSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -920,11 +918,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_CreateImeSessi
 
 			err = svcProxy.CreateImeSession(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.CreateImeSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -942,7 +940,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_SetImeSessionE
 		Use:   "set-ime-session-enabled",
 		Short: "Call SetImeSessionEnabled(session IAccessibilityInputMethodSession, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -980,11 +978,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_SetImeSessionE
 
 			err = svcProxy.SetImeSessionEnabled(ctx, flagSession, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.SetImeSessionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1004,7 +1002,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_BindInput() *c
 		Use:   "bind-input",
 		Short: "Call BindInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1027,11 +1025,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_BindInput() *c
 
 			err = svcProxy.BindInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.BindInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1047,7 +1045,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_UnbindInput() 
 		Use:   "unbind-input",
 		Short: "Call UnbindInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1070,11 +1068,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_UnbindInput() 
 
 			err = svcProxy.UnbindInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.UnbindInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1090,7 +1088,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_StartInput() *
 		Use:   "start-input",
 		Short: "Call StartInput(connection IRemoteAccessibilityInputConnection, editorInfo EditorInfo, restarting bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1130,11 +1128,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_StartInput() *
 
 			err = svcProxy.StartInput(ctx, flagConnection, flagEditorInfo, flagRestarting)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceClient.StartInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1221,7 +1219,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetService
 		Use:   "set-service-info",
 		Short: "Call SetServiceInfo(info AccessibilityServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1246,11 +1244,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetService
 
 			err = svcProxy.SetServiceInfo(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetServiceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1266,7 +1264,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetAttribu
 		Use:   "set-attribution-tag",
 		Short: "Call SetAttributionTag()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1289,11 +1287,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetAttribu
 
 			err = svcProxy.SetAttributionTag(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetAttributionTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1309,7 +1307,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 		Use:   "find-accessibility-node-info-by-accessibility-id",
 		Short: "Call FindAccessibilityNodeInfoByAccessibilityId(accessibilityWindowId int32, accessibilityNodeId int64, interactionId int32, callback IAccessibilityInteractionConnectionCallback, flags int32, threadId int64, arguments Bundle) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1369,11 +1367,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 
 			result, err := svcProxy.FindAccessibilityNodeInfoByAccessibilityId(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagInteractionId, flagCallback, flagFlags, flagThreadId, flagArguments)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.FindAccessibilityNodeInfoByAccessibilityId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1401,7 +1399,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 		Use:   "find-accessibility-node-infos-by-text",
 		Short: "Call FindAccessibilityNodeInfosByText(accessibilityWindowId int32, accessibilityNodeId int64, text string, interactionId int32, callback IAccessibilityInteractionConnectionCallback, threadId int64) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1459,11 +1457,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 
 			result, err := svcProxy.FindAccessibilityNodeInfosByText(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagText, flagInteractionId, flagCallback, flagThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.FindAccessibilityNodeInfosByText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1491,7 +1489,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 		Use:   "find-accessibility-node-infos-by-view-id",
 		Short: "Call FindAccessibilityNodeInfosByViewId(accessibilityWindowId int32, accessibilityNodeId int64, viewId string, interactionId int32, callback IAccessibilityInteractionConnectionCallback, threadId int64) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1549,11 +1547,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindAccess
 
 			result, err := svcProxy.FindAccessibilityNodeInfosByViewId(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagViewId, flagInteractionId, flagCallback, flagThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.FindAccessibilityNodeInfosByViewId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1581,7 +1579,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindFocus(
 		Use:   "find-focus",
 		Short: "Call FindFocus(accessibilityWindowId int32, accessibilityNodeId int64, focusType int32, interactionId int32, callback IAccessibilityInteractionConnectionCallback, threadId int64) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1639,11 +1637,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FindFocus(
 
 			result, err := svcProxy.FindFocus(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagFocusType, flagInteractionId, flagCallback, flagThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.FindFocus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1671,7 +1669,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FocusSearc
 		Use:   "focus-search",
 		Short: "Call FocusSearch(accessibilityWindowId int32, accessibilityNodeId int64, direction int32, interactionId int32, callback IAccessibilityInteractionConnectionCallback, threadId int64) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1729,11 +1727,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_FocusSearc
 
 			result, err := svcProxy.FocusSearch(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagDirection, flagInteractionId, flagCallback, flagThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.FocusSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1761,7 +1759,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_PerformAcc
 		Use:   "perform-accessibility-action",
 		Short: "Call PerformAccessibilityAction(accessibilityWindowId int32, accessibilityNodeId int64, action int32, arguments Bundle, interactionId int32, callback IAccessibilityInteractionConnectionCallback, threadId int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1821,11 +1819,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_PerformAcc
 
 			result, err := svcProxy.PerformAccessibilityAction(ctx, flagAccessibilityWindowId, flagAccessibilityNodeId, flagAction, flagArguments, flagInteractionId, flagCallback, flagThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.PerformAccessibilityAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1853,7 +1851,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindow(
 		Use:   "get-window",
 		Short: "Call GetWindow(windowId int32) -> AccessibilityWindowInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1881,11 +1879,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindow(
 
 			result, err := svcProxy.GetWindow(ctx, flagWindowId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1903,7 +1901,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindows
 		Use:   "get-windows",
 		Short: "Call GetWindows() -> AccessibilityWindowInfoWindowListSparseArray",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1926,11 +1924,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindows
 
 			result, err := svcProxy.GetWindows(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetWindows: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1946,7 +1944,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetService
 		Use:   "get-service-info",
 		Short: "Call GetServiceInfo() -> AccessibilityServiceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1969,11 +1967,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetService
 
 			result, err := svcProxy.GetServiceInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetServiceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1989,7 +1987,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_PerformGlo
 		Use:   "perform-global-action",
 		Short: "Call PerformGlobalAction(action int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2017,11 +2015,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_PerformGlo
 
 			result, err := svcProxy.PerformGlobalAction(ctx, flagAction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.PerformGlobalAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2039,7 +2037,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetSystemA
 		Use:   "get-system-actions",
 		Short: "Call GetSystemActions() -> []AccessibilityNodeInfoAccessibilityAction",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2062,11 +2060,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetSystemA
 
 			result, err := svcProxy.GetSystemActions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetSystemActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2082,7 +2080,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_DisableSel
 		Use:   "disable-self",
 		Short: "Call DisableSelf()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2105,11 +2103,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_DisableSel
 
 			err = svcProxy.DisableSelf(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.DisableSelf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2125,7 +2123,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetOnKeyEv
 		Use:   "set-on-key-event-result",
 		Short: "Call SetOnKeyEventResult(handled bool, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2158,11 +2156,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetOnKeyEv
 
 			err = svcProxy.SetOnKeyEventResult(ctx, flagHandled, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetOnKeyEventResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2182,7 +2180,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 		Use:   "get-magnification-config",
 		Short: "Call GetMagnificationConfig(displayId int32) -> MagnificationConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2210,11 +2208,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 
 			result, err := svcProxy.GetMagnificationConfig(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetMagnificationConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2232,7 +2230,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 		Use:   "get-magnification-scale",
 		Short: "Call GetMagnificationScale(displayId int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2260,11 +2258,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 
 			result, err := svcProxy.GetMagnificationScale(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetMagnificationScale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2282,7 +2280,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 		Use:   "get-magnification-center-x",
 		Short: "Call GetMagnificationCenterX(displayId int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2310,11 +2308,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 
 			result, err := svcProxy.GetMagnificationCenterX(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetMagnificationCenterX: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2332,7 +2330,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 		Use:   "get-magnification-center-y",
 		Short: "Call GetMagnificationCenterY(displayId int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2360,11 +2358,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 
 			result, err := svcProxy.GetMagnificationCenterY(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetMagnificationCenterY: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2382,7 +2380,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 		Use:   "get-magnification-region",
 		Short: "Call GetMagnificationRegion(displayId int32) -> Region",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2410,11 +2408,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetMagnifi
 
 			result, err := svcProxy.GetMagnificationRegion(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetMagnificationRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2432,7 +2430,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetCurrent
 		Use:   "get-current-magnification-region",
 		Short: "Call GetCurrentMagnificationRegion(displayId int32) -> Region",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2460,11 +2458,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetCurrent
 
 			result, err := svcProxy.GetCurrentMagnificationRegion(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetCurrentMagnificationRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2482,7 +2480,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ResetMagni
 		Use:   "reset-magnification",
 		Short: "Call ResetMagnification(displayId int32, animate bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2515,11 +2513,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ResetMagni
 
 			result, err := svcProxy.ResetMagnification(ctx, flagDisplayId, flagAnimate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.ResetMagnification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2539,7 +2537,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ResetCurre
 		Use:   "reset-current-magnification",
 		Short: "Call ResetCurrentMagnification(displayId int32, animate bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2572,11 +2570,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ResetCurre
 
 			result, err := svcProxy.ResetCurrentMagnification(ctx, flagDisplayId, flagAnimate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.ResetCurrentMagnification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2596,7 +2594,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetMagnifi
 		Use:   "set-magnification-config",
 		Short: "Call SetMagnificationConfig(displayId int32, config MagnificationConfig, animate bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2631,11 +2629,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetMagnifi
 
 			result, err := svcProxy.SetMagnificationConfig(ctx, flagDisplayId, flagConfig, flagAnimate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetMagnificationConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2655,7 +2653,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetMagnifi
 		Use:   "set-magnification-callback-enabled",
 		Short: "Call SetMagnificationCallbackEnabled(displayId int32, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2688,11 +2686,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetMagnifi
 
 			err = svcProxy.SetMagnificationCallbackEnabled(ctx, flagDisplayId, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetMagnificationCallbackEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2712,7 +2710,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetSoftKey
 		Use:   "set-soft-keyboard-show-mode",
 		Short: "Call SetSoftKeyboardShowMode(showMode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2740,11 +2738,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetSoftKey
 
 			result, err := svcProxy.SetSoftKeyboardShowMode(ctx, flagShowMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetSoftKeyboardShowMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2762,7 +2760,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetSoftKey
 		Use:   "get-soft-keyboard-show-mode",
 		Short: "Call GetSoftKeyboardShowMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2785,11 +2783,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetSoftKey
 
 			result, err := svcProxy.GetSoftKeyboardShowMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetSoftKeyboardShowMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2805,7 +2803,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetSoftKey
 		Use:   "set-soft-keyboard-callback-enabled",
 		Short: "Call SetSoftKeyboardCallbackEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2833,11 +2831,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetSoftKey
 
 			err = svcProxy.SetSoftKeyboardCallbackEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetSoftKeyboardCallbackEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2855,7 +2853,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SwitchToIn
 		Use:   "switch-to-input-method",
 		Short: "Call SwitchToInputMethod(imeId string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2883,11 +2881,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SwitchToIn
 
 			result, err := svcProxy.SwitchToInputMethod(ctx, flagImeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SwitchToInputMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2905,7 +2903,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetInputMe
 		Use:   "set-input-method-enabled",
 		Short: "Call SetInputMethodEnabled(imeId string, enabled bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2938,11 +2936,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetInputMe
 
 			result, err := svcProxy.SetInputMethodEnabled(ctx, flagImeId, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetInputMethodEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2962,7 +2960,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_IsAccessib
 		Use:   "is-accessibility-button-available",
 		Short: "Call IsAccessibilityButtonAvailable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2985,11 +2983,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_IsAccessib
 
 			result, err := svcProxy.IsAccessibilityButtonAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.IsAccessibilityButtonAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3005,7 +3003,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SendGestur
 		Use:   "send-gesture",
 		Short: "Call SendGesture(sequence int32, gestureSteps ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3035,11 +3033,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SendGestur
 
 			err = svcProxy.SendGesture(ctx, flagSequence, flagGestureSteps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SendGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3057,7 +3055,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_DispatchGe
 		Use:   "dispatch-gesture",
 		Short: "Call DispatchGesture(sequence int32, gestureSteps ParceledListSlice, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3092,11 +3090,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_DispatchGe
 
 			err = svcProxy.DispatchGesture(ctx, flagSequence, flagGestureSteps, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.DispatchGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3116,7 +3114,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_IsFingerpr
 		Use:   "is-fingerprint-gesture-detection-available",
 		Short: "Call IsFingerprintGestureDetectionAvailable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3139,11 +3137,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_IsFingerpr
 
 			result, err := svcProxy.IsFingerprintGestureDetectionAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.IsFingerprintGestureDetectionAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3159,7 +3157,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetOverlay
 		Use:   "get-overlay-window-token",
 		Short: "Call GetOverlayWindowToken(displayid int32) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3187,11 +3185,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetOverlay
 
 			result, err := svcProxy.GetOverlayWindowToken(ctx, flagDisplayid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetOverlayWindowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3209,7 +3207,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindowI
 		Use:   "get-window-id-for-leash-token",
 		Short: "Call GetWindowIdForLeashToken(token binder.IBinder) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3241,11 +3239,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetWindowI
 
 			result, err := svcProxy.GetWindowIdForLeashToken(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetWindowIdForLeashToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3263,7 +3261,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_TakeScreen
 		Use:   "take-screenshot",
 		Short: "Call TakeScreenshot(displayId int32, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3293,11 +3291,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_TakeScreen
 
 			err = svcProxy.TakeScreenshot(ctx, flagDisplayId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.TakeScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3315,7 +3313,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_TakeScreen
 		Use:   "take-screenshot-of-window",
 		Short: "Call TakeScreenshotOfWindow(accessibilityWindowId int32, interactionId int32, listener ScreenCaptureScreenCaptureListener, callback IAccessibilityInteractionConnectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3360,11 +3358,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_TakeScreen
 
 			err = svcProxy.TakeScreenshotOfWindow(ctx, flagAccessibilityWindowId, flagInteractionId, flagListener, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.TakeScreenshotOfWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3386,7 +3384,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetGesture
 		Use:   "set-gesture-detection-passthrough-region",
 		Short: "Call SetGestureDetectionPassthroughRegion(displayId int32, region Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3416,11 +3414,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetGesture
 
 			err = svcProxy.SetGestureDetectionPassthroughRegion(ctx, flagDisplayId, flagRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetGestureDetectionPassthroughRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3438,7 +3436,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetTouchEx
 		Use:   "set-touch-exploration-passthrough-region",
 		Short: "Call SetTouchExplorationPassthroughRegion(displayId int32, region Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3468,11 +3466,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetTouchEx
 
 			err = svcProxy.SetTouchExplorationPassthroughRegion(ctx, flagDisplayId, flagRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetTouchExplorationPassthroughRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3490,7 +3488,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetFocusAp
 		Use:   "set-focus-appearance",
 		Short: "Call SetFocusAppearance(strokeWidth int32, color int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3523,11 +3521,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetFocusAp
 
 			err = svcProxy.SetFocusAppearance(ctx, flagStrokeWidth, flagColor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetFocusAppearance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3547,7 +3545,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetCacheEn
 		Use:   "set-cache-enabled",
 		Short: "Call SetCacheEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3575,11 +3573,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetCacheEn
 
 			err = svcProxy.SetCacheEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetCacheEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3597,7 +3595,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_LogTrace()
 		Use:   "log-trace",
 		Short: "Call LogTrace(timestamp int64, where string, loggingTypes int64, callingParams string, processId int32, threadId int64, serializedCallingStackInBundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3652,11 +3650,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_LogTrace()
 
 			err = svcProxy.LogTrace(ctx, flagTimestamp, flagWhere, flagLoggingTypes, flagCallingParams, flagProcessId, flagThreadId, flagSerializedCallingStackInBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.LogTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3684,7 +3682,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetService
 		Use:   "set-service-detects-gestures-enabled",
 		Short: "Call SetServiceDetectsGesturesEnabled(displayId int32, mode bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3717,11 +3715,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetService
 
 			err = svcProxy.SetServiceDetectsGesturesEnabled(ctx, flagDisplayId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetServiceDetectsGesturesEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3741,7 +3739,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestTou
 		Use:   "request-touch-exploration",
 		Short: "Call RequestTouchExploration(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3769,11 +3767,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestTou
 
 			err = svcProxy.RequestTouchExploration(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.RequestTouchExploration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3791,7 +3789,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestDra
 		Use:   "request-dragging",
 		Short: "Call RequestDragging(displayId int32, pointerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3824,11 +3822,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestDra
 
 			err = svcProxy.RequestDragging(ctx, flagDisplayId, flagPointerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.RequestDragging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3848,7 +3846,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestDel
 		Use:   "request-delegating",
 		Short: "Call RequestDelegating(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3876,11 +3874,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_RequestDel
 
 			err = svcProxy.RequestDelegating(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.RequestDelegating: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3898,7 +3896,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_OnDoubleTa
 		Use:   "on-double-tap",
 		Short: "Call OnDoubleTap(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3926,11 +3924,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_OnDoubleTa
 
 			err = svcProxy.OnDoubleTap(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.OnDoubleTap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3948,7 +3946,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_OnDoubleTa
 		Use:   "on-double-tap-and-hold",
 		Short: "Call OnDoubleTapAndHold(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3976,11 +3974,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_OnDoubleTa
 
 			err = svcProxy.OnDoubleTapAndHold(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.OnDoubleTapAndHold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3998,7 +3996,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetAnimati
 		Use:   "set-animation-scale",
 		Short: "Call SetAnimationScale(scale float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4026,11 +4024,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetAnimati
 
 			err = svcProxy.SetAnimationScale(ctx, flagScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetAnimationScale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4048,7 +4046,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetInstall
 		Use:   "set-installed-and-enabled-services",
 		Short: "Call SetInstalledAndEnabledServices(infos []AccessibilityServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4082,11 +4080,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetInstall
 
 			err = svcProxy.SetInstalledAndEnabledServices(ctx, flagInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetInstalledAndEnabledServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4104,7 +4102,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetInstall
 		Use:   "get-installed-and-enabled-services",
 		Short: "Call GetInstalledAndEnabledServices() -> []AccessibilityServiceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4127,11 +4125,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_GetInstall
 
 			result, err := svcProxy.GetInstalledAndEnabledServices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.GetInstalledAndEnabledServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4147,7 +4145,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_AttachAcce
 		Use:   "attach-accessibility-overlay-to-display",
 		Short: "Call AttachAccessibilityOverlayToDisplay(interactionId int32, displayId int32, sc SurfaceControl, callback IAccessibilityInteractionConnectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4192,11 +4190,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_AttachAcce
 
 			err = svcProxy.AttachAccessibilityOverlayToDisplay(ctx, flagInteractionId, flagDisplayId, flagSc, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.AttachAccessibilityOverlayToDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4218,7 +4216,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_AttachAcce
 		Use:   "attach-accessibility-overlay-to-window",
 		Short: "Call AttachAccessibilityOverlayToWindow(interactionId int32, accessibilityWindowId int32, sc SurfaceControl, callback IAccessibilityInteractionConnectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4263,11 +4261,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_AttachAcce
 
 			err = svcProxy.AttachAccessibilityOverlayToWindow(ctx, flagInteractionId, flagAccessibilityWindowId, flagSc, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.AttachAccessibilityOverlayToWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4289,7 +4287,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ConnectBlu
 		Use:   "connect-bluetooth-braille-display",
 		Short: "Call ConnectBluetoothBrailleDisplay(bluetoothAddress string, controller IBrailleDisplayController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4327,11 +4325,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ConnectBlu
 
 			err = svcProxy.ConnectBluetoothBrailleDisplay(ctx, flagBluetoothAddress, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.ConnectBluetoothBrailleDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4351,7 +4349,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ConnectUsb
 		Use:   "connect-usb-braille-display",
 		Short: "Call ConnectUsbBrailleDisplay(usbDevice UsbDevice, controller IBrailleDisplayController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4386,11 +4384,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_ConnectUsb
 
 			err = svcProxy.ConnectUsbBrailleDisplay(ctx, flagUsbDevice, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.ConnectUsbBrailleDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4408,7 +4406,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetTestBra
 		Use:   "set-test-braille-display-data",
 		Short: "Call SetTestBrailleDisplayData(brailleDisplays []Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4442,11 +4440,11 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceConnection_SetTestBra
 
 			err = svcProxy.SetTestBrailleDisplayData(ctx, flagBrailleDisplays)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IAccessibilityServiceConnection.SetTestBrailleDisplayData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4476,7 +4474,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayConnection_Disconnect() *co
 		Use:   "disconnect",
 		Short: "Call Disconnect()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4499,11 +4497,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayConnection_Disconnect() *co
 
 			err = svcProxy.Disconnect(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayConnection.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4519,7 +4517,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayConnection_Write() *cobra.C
 		Use:   "write",
 		Short: "Call Write(output []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4551,11 +4549,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayConnection_Write() *cobra.C
 
 			err = svcProxy.Write(ctx, flagOutput)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayConnection.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4587,7 +4585,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnConnected() *c
 		Use:   "on-connected",
 		Short: "Call OnConnected(connection IBrailleDisplayConnection, hidDescriptor []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4629,11 +4627,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnConnected() *c
 
 			err = svcProxy.OnConnected(ctx, flagConnection, flagHidDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayController.OnConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4653,7 +4651,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnConnectionFail
 		Use:   "on-connection-failed",
 		Short: "Call OnConnectionFailed(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4681,11 +4679,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnConnectionFail
 
 			err = svcProxy.OnConnectionFailed(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayController.OnConnectionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4703,7 +4701,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnInput() *cobra
 		Use:   "on-input",
 		Short: "Call OnInput(input []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4735,11 +4733,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnInput() *cobra
 
 			err = svcProxy.OnInput(ctx, flagInput)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayController.OnInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4757,7 +4755,7 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnDisconnected()
 		Use:   "on-disconnected",
 		Short: "Call OnDisconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4780,11 +4778,11 @@ func newCmdAndroidAccessibilityserviceIBrailleDisplayController_OnDisconnected()
 
 			err = svcProxy.OnDisconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accessibilityservice.IBrailleDisplayController.OnDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

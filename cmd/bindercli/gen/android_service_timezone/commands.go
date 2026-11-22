@@ -5,9 +5,7 @@
 package android_service_timezone
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidServiceTimezoneITimeZoneProvider_StartUpdates() *cobra.Command
 		Use:   "start-updates",
 		Short: "Call StartUpdates(manager ITimeZoneProviderManager, initializationTimeoutMillis int64, eventFilteringAgeThresholdMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidServiceTimezoneITimeZoneProvider_StartUpdates() *cobra.Command
 
 			err = svcProxy.StartUpdates(ctx, flagManager, flagInitializationTimeoutMillis, flagEventFilteringAgeThresholdMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.timezone.ITimeZoneProvider.StartUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidServiceTimezoneITimeZoneProvider_StopUpdates() *cobra.Command 
 		Use:   "stop-updates",
 		Short: "Call StopUpdates()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidServiceTimezoneITimeZoneProvider_StopUpdates() *cobra.Command 
 
 			err = svcProxy.StopUpdates(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.timezone.ITimeZoneProvider.StopUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -164,7 +162,7 @@ func newCmdAndroidServiceTimezoneITimeZoneProviderManager_OnTimeZoneProviderEven
 		Use:   "on-time-zone-provider-event",
 		Short: "Call OnTimeZoneProviderEvent(timeZoneProviderEvent TimeZoneProviderEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdAndroidServiceTimezoneITimeZoneProviderManager_OnTimeZoneProviderEven
 
 			err = svcProxy.OnTimeZoneProviderEvent(ctx, flagTimeZoneProviderEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.timezone.ITimeZoneProviderManager.OnTimeZoneProviderEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

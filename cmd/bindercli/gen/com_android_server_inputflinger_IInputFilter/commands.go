@@ -5,9 +5,7 @@
 package com_android_server_inputflinger_IInputFilter
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_SendKey
 		Use:   "send-key-event",
 		Short: "Call SendKeyEvent(event KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_SendKey
 
 			err = svcProxy.SendKeyEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks.SendKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -115,7 +113,7 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_OnModif
 		Use:   "on-modifier-state-changed",
 		Short: "Call OnModifierStateChanged(modifierState int32, lockedModifierState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -148,11 +146,11 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_OnModif
 
 			err = svcProxy.OnModifierStateChanged(ctx, flagModifierState, flagLockedModifierState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks.OnModifierStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_CreateI
 		Use:   "create-input-filter-thread",
 		Short: "Call CreateInputFilterThread(callback IInputThreadIInputThreadCallback) -> IInputThread",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -205,11 +203,11 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_CreateI
 
 			result, err := svcProxy.CreateInputFilterThread(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks.CreateInputFilterThread: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

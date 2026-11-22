@@ -5,9 +5,7 @@
 package android_service_euicc
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -56,7 +54,7 @@ func newCmdAndroidServiceEuiccIDeleteSubscriptionCallback_OnComplete() *cobra.Co
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidServiceEuiccIDeleteSubscriptionCallback_OnComplete() *cobra.Co
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IDeleteSubscriptionCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdAndroidServiceEuiccIDownloadSubscriptionCallback_OnComplete() *cobra.
 		Use:   "on-complete",
 		Short: "Call OnComplete(result DownloadSubscriptionResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -142,11 +140,11 @@ func newCmdAndroidServiceEuiccIDownloadSubscriptionCallback_OnComplete() *cobra.
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IDownloadSubscriptionCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -173,7 +171,7 @@ func newCmdAndroidServiceEuiccIEraseSubscriptionsCallback_OnComplete() *cobra.Co
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidServiceEuiccIEraseSubscriptionsCallback_OnComplete() *cobra.Co
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEraseSubscriptionsCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -249,7 +247,7 @@ func newCmdAndroidServiceEuiccIEuiccService_DownloadSubscription() *cobra.Comman
 		Use:   "download-subscription",
 		Short: "Call DownloadSubscription(slotId int32, portIndex int32, subscription DownloadableSubscription, switchAfterDownload bool, forceDeactivateSim bool, resolvedBundle Bundle, callback IDownloadSubscriptionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdAndroidServiceEuiccIEuiccService_DownloadSubscription() *cobra.Comman
 
 			err = svcProxy.DownloadSubscription(ctx, flagSlotId, flagPortIndex, flagSubscription, flagSwitchAfterDownload, flagForceDeactivateSim, flagResolvedBundle, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.DownloadSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -336,7 +334,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetDownloadableSubscriptionMetadata(
 		Use:   "get-downloadable-subscription-metadata",
 		Short: "Call GetDownloadableSubscriptionMetadata(slotId int32, portIndex int32, subscription DownloadableSubscription, switchAfterDownload bool, forceDeactivateSim bool, callback IGetDownloadableSubscriptionMetadataCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -391,11 +389,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetDownloadableSubscriptionMetadata(
 
 			err = svcProxy.GetDownloadableSubscriptionMetadata(ctx, flagSlotId, flagPortIndex, flagSubscription, flagSwitchAfterDownload, flagForceDeactivateSim, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetDownloadableSubscriptionMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -421,7 +419,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEid() *cobra.Command {
 		Use:   "get-eid",
 		Short: "Call GetEid(slotId int32, callback IGetEidCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -459,11 +457,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEid() *cobra.Command {
 
 			err = svcProxy.GetEid(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetEid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -483,7 +481,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetOtaStatus() *cobra.Command {
 		Use:   "get-ota-status",
 		Short: "Call GetOtaStatus(slotId int32, callback IGetOtaStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -521,11 +519,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetOtaStatus() *cobra.Command {
 
 			err = svcProxy.GetOtaStatus(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetOtaStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -545,7 +543,7 @@ func newCmdAndroidServiceEuiccIEuiccService_StartOtaIfNecessary() *cobra.Command
 		Use:   "start-ota-if-necessary",
 		Short: "Call StartOtaIfNecessary(slotId int32, statusChangedCallback IOtaStatusChangedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -583,11 +581,11 @@ func newCmdAndroidServiceEuiccIEuiccService_StartOtaIfNecessary() *cobra.Command
 
 			err = svcProxy.StartOtaIfNecessary(ctx, flagSlotId, flagStatusChangedCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.StartOtaIfNecessary: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -607,7 +605,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEuiccProfileInfoList() *cobra.Com
 		Use:   "get-euicc-profile-info-list",
 		Short: "Call GetEuiccProfileInfoList(slotId int32, callback IGetEuiccProfileInfoListCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -645,11 +643,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEuiccProfileInfoList() *cobra.Com
 
 			err = svcProxy.GetEuiccProfileInfoList(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetEuiccProfileInfoList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetDefaultDownloadableSubscriptionLi
 		Use:   "get-default-downloadable-subscription-list",
 		Short: "Call GetDefaultDownloadableSubscriptionList(slotId int32, forceDeactivateSim bool, callback IGetDefaultDownloadableSubscriptionListCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetDefaultDownloadableSubscriptionLi
 
 			err = svcProxy.GetDefaultDownloadableSubscriptionList(ctx, flagSlotId, flagForceDeactivateSim, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetDefaultDownloadableSubscriptionList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -738,7 +736,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEuiccInfo() *cobra.Command {
 		Use:   "get-euicc-info",
 		Short: "Call GetEuiccInfo(slotId int32, callback IGetEuiccInfoCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -776,11 +774,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetEuiccInfo() *cobra.Command {
 
 			err = svcProxy.GetEuiccInfo(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetEuiccInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -800,7 +798,7 @@ func newCmdAndroidServiceEuiccIEuiccService_DeleteSubscription() *cobra.Command 
 		Use:   "delete-subscription",
 		Short: "Call DeleteSubscription(slotId int32, iccid string, callback IDeleteSubscriptionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -843,11 +841,11 @@ func newCmdAndroidServiceEuiccIEuiccService_DeleteSubscription() *cobra.Command 
 
 			err = svcProxy.DeleteSubscription(ctx, flagSlotId, flagIccid, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.DeleteSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -869,7 +867,7 @@ func newCmdAndroidServiceEuiccIEuiccService_SwitchToSubscription() *cobra.Comman
 		Use:   "switch-to-subscription",
 		Short: "Call SwitchToSubscription(slotId int32, portIndex int32, iccid string, forceDeactivateSim bool, callback ISwitchToSubscriptionCallback, useLegacyApi bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -927,11 +925,11 @@ func newCmdAndroidServiceEuiccIEuiccService_SwitchToSubscription() *cobra.Comman
 
 			err = svcProxy.SwitchToSubscription(ctx, flagSlotId, flagPortIndex, flagIccid, flagForceDeactivateSim, flagCallback, flagUseLegacyApi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.SwitchToSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -959,7 +957,7 @@ func newCmdAndroidServiceEuiccIEuiccService_UpdateSubscriptionNickname() *cobra.
 		Use:   "update-subscription-nickname",
 		Short: "Call UpdateSubscriptionNickname(slotId int32, iccid string, nickname string, callback IUpdateSubscriptionNicknameCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1007,11 +1005,11 @@ func newCmdAndroidServiceEuiccIEuiccService_UpdateSubscriptionNickname() *cobra.
 
 			err = svcProxy.UpdateSubscriptionNickname(ctx, flagSlotId, flagIccid, flagNickname, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.UpdateSubscriptionNickname: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1035,7 +1033,7 @@ func newCmdAndroidServiceEuiccIEuiccService_EraseSubscriptions() *cobra.Command 
 		Use:   "erase-subscriptions",
 		Short: "Call EraseSubscriptions(slotId int32, callback IEraseSubscriptionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1073,11 +1071,11 @@ func newCmdAndroidServiceEuiccIEuiccService_EraseSubscriptions() *cobra.Command 
 
 			err = svcProxy.EraseSubscriptions(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.EraseSubscriptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1097,7 +1095,7 @@ func newCmdAndroidServiceEuiccIEuiccService_EraseSubscriptionsWithOptions() *cob
 		Use:   "erase-subscriptions-with-options",
 		Short: "Call EraseSubscriptionsWithOptions(slotIndex int32, options int32, callback IEraseSubscriptionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1140,11 +1138,11 @@ func newCmdAndroidServiceEuiccIEuiccService_EraseSubscriptionsWithOptions() *cob
 
 			err = svcProxy.EraseSubscriptionsWithOptions(ctx, flagSlotIndex, flagOptions, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.EraseSubscriptionsWithOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1166,7 +1164,7 @@ func newCmdAndroidServiceEuiccIEuiccService_RetainSubscriptionsForFactoryReset()
 		Use:   "retain-subscriptions-for-factory-reset",
 		Short: "Call RetainSubscriptionsForFactoryReset(slotId int32, callback IRetainSubscriptionsForFactoryResetCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1204,11 +1202,11 @@ func newCmdAndroidServiceEuiccIEuiccService_RetainSubscriptionsForFactoryReset()
 
 			err = svcProxy.RetainSubscriptionsForFactoryReset(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.RetainSubscriptionsForFactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1228,7 +1226,7 @@ func newCmdAndroidServiceEuiccIEuiccService_Dump() *cobra.Command {
 		Use:   "dump",
 		Short: "Call Dump(callback IEuiccServiceDumpResultCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1261,11 +1259,11 @@ func newCmdAndroidServiceEuiccIEuiccService_Dump() *cobra.Command {
 
 			err = svcProxy.Dump(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.Dump: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1283,7 +1281,7 @@ func newCmdAndroidServiceEuiccIEuiccService_GetAvailableMemoryInBytes() *cobra.C
 		Use:   "get-available-memory-in-bytes",
 		Short: "Call GetAvailableMemoryInBytes(slotId int32, callback IGetAvailableMemoryInBytesCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1321,11 +1319,11 @@ func newCmdAndroidServiceEuiccIEuiccService_GetAvailableMemoryInBytes() *cobra.C
 
 			err = svcProxy.GetAvailableMemoryInBytes(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccService.GetAvailableMemoryInBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1356,7 +1354,7 @@ func newCmdAndroidServiceEuiccIEuiccServiceDumpResultCallback_OnComplete() *cobr
 		Use:   "on-complete",
 		Short: "Call OnComplete(logs string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1384,11 +1382,11 @@ func newCmdAndroidServiceEuiccIEuiccServiceDumpResultCallback_OnComplete() *cobr
 
 			err = svcProxy.OnComplete(ctx, flagLogs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IEuiccServiceDumpResultCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1418,7 +1416,7 @@ func newCmdAndroidServiceEuiccIGetAvailableMemoryInBytesCallback_OnSuccess() *co
 		Use:   "on-success",
 		Short: "Call OnSuccess(availableMemoryInBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1446,11 +1444,11 @@ func newCmdAndroidServiceEuiccIGetAvailableMemoryInBytesCallback_OnSuccess() *co
 
 			err = svcProxy.OnSuccess(ctx, flagAvailableMemoryInBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetAvailableMemoryInBytesCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1468,7 +1466,7 @@ func newCmdAndroidServiceEuiccIGetAvailableMemoryInBytesCallback_OnUnsupportedOp
 		Use:   "on-unsupported-operation-exception",
 		Short: "Call OnUnsupportedOperationException(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1496,11 +1494,11 @@ func newCmdAndroidServiceEuiccIGetAvailableMemoryInBytesCallback_OnUnsupportedOp
 
 			err = svcProxy.OnUnsupportedOperationException(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetAvailableMemoryInBytesCallback.OnUnsupportedOperationException: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1529,7 +1527,7 @@ func newCmdAndroidServiceEuiccIGetDefaultDownloadableSubscriptionListCallback_On
 		Use:   "on-complete",
 		Short: "Call OnComplete(result GetDefaultDownloadableSubscriptionListResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1554,11 +1552,11 @@ func newCmdAndroidServiceEuiccIGetDefaultDownloadableSubscriptionListCallback_On
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetDefaultDownloadableSubscriptionListCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1585,7 +1583,7 @@ func newCmdAndroidServiceEuiccIGetDownloadableSubscriptionMetadataCallback_OnCom
 		Use:   "on-complete",
 		Short: "Call OnComplete(result GetDownloadableSubscriptionMetadataResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1610,11 +1608,11 @@ func newCmdAndroidServiceEuiccIGetDownloadableSubscriptionMetadataCallback_OnCom
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetDownloadableSubscriptionMetadataCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1641,7 +1639,7 @@ func newCmdAndroidServiceEuiccIGetEidCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(eid string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1669,11 +1667,11 @@ func newCmdAndroidServiceEuiccIGetEidCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagEid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetEidCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1702,7 +1700,7 @@ func newCmdAndroidServiceEuiccIGetEuiccInfoCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(euiccInfo EuiccInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1727,11 +1725,11 @@ func newCmdAndroidServiceEuiccIGetEuiccInfoCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagEuiccInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetEuiccInfoCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1758,7 +1756,7 @@ func newCmdAndroidServiceEuiccIGetEuiccProfileInfoListCallback_OnComplete() *cob
 		Use:   "on-complete",
 		Short: "Call OnComplete(result GetEuiccProfileInfoListResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1783,11 +1781,11 @@ func newCmdAndroidServiceEuiccIGetEuiccProfileInfoListCallback_OnComplete() *cob
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetEuiccProfileInfoListCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1814,7 +1812,7 @@ func newCmdAndroidServiceEuiccIGetOtaStatusCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1842,11 +1840,11 @@ func newCmdAndroidServiceEuiccIGetOtaStatusCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IGetOtaStatusCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1875,7 +1873,7 @@ func newCmdAndroidServiceEuiccIOtaStatusChangedCallback_OnOtaStatusChanged() *co
 		Use:   "on-ota-status-changed",
 		Short: "Call OnOtaStatusChanged(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1903,11 +1901,11 @@ func newCmdAndroidServiceEuiccIOtaStatusChangedCallback_OnOtaStatusChanged() *co
 
 			err = svcProxy.OnOtaStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IOtaStatusChangedCallback.OnOtaStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1936,7 +1934,7 @@ func newCmdAndroidServiceEuiccIRetainSubscriptionsForFactoryResetCallback_OnComp
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1964,11 +1962,11 @@ func newCmdAndroidServiceEuiccIRetainSubscriptionsForFactoryResetCallback_OnComp
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IRetainSubscriptionsForFactoryResetCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1997,7 +1995,7 @@ func newCmdAndroidServiceEuiccISwitchToSubscriptionCallback_OnComplete() *cobra.
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2025,11 +2023,11 @@ func newCmdAndroidServiceEuiccISwitchToSubscriptionCallback_OnComplete() *cobra.
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.ISwitchToSubscriptionCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2058,7 +2056,7 @@ func newCmdAndroidServiceEuiccIUpdateSubscriptionNicknameCallback_OnComplete() *
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2086,11 +2084,11 @@ func newCmdAndroidServiceEuiccIUpdateSubscriptionNicknameCallback_OnComplete() *
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.euicc.IUpdateSubscriptionNicknameCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package android_hardware_fastboot
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareFastbootIFastboot_DoOemCommand() *cobra.Command {
 		Use:   "do-oem-command",
 		Short: "Call DoOemCommand(oemCmd string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidHardwareFastbootIFastboot_DoOemCommand() *cobra.Command {
 
 			result, err := svcProxy.DoOemCommand(ctx, flagOemCmd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.DoOemCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -94,7 +92,7 @@ func newCmdAndroidHardwareFastbootIFastboot_DoOemSpecificErase() *cobra.Command 
 		Use:   "do-oem-specific-erase",
 		Short: "Call DoOemSpecificErase()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -117,11 +115,11 @@ func newCmdAndroidHardwareFastbootIFastboot_DoOemSpecificErase() *cobra.Command 
 
 			err = svcProxy.DoOemSpecificErase(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.DoOemSpecificErase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -137,7 +135,7 @@ func newCmdAndroidHardwareFastbootIFastboot_GetBatteryVoltageFlashingThreshold()
 		Use:   "get-battery-voltage-flashing-threshold",
 		Short: "Call GetBatteryVoltageFlashingThreshold() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -160,11 +158,11 @@ func newCmdAndroidHardwareFastbootIFastboot_GetBatteryVoltageFlashingThreshold()
 
 			result, err := svcProxy.GetBatteryVoltageFlashingThreshold(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.GetBatteryVoltageFlashingThreshold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -180,7 +178,7 @@ func newCmdAndroidHardwareFastbootIFastboot_GetOffModeChargeState() *cobra.Comma
 		Use:   "get-off-mode-charge-state",
 		Short: "Call GetOffModeChargeState() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -203,11 +201,11 @@ func newCmdAndroidHardwareFastbootIFastboot_GetOffModeChargeState() *cobra.Comma
 
 			result, err := svcProxy.GetOffModeChargeState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.GetOffModeChargeState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -223,7 +221,7 @@ func newCmdAndroidHardwareFastbootIFastboot_GetPartitionType() *cobra.Command {
 		Use:   "get-partition-type",
 		Short: "Call GetPartitionType(partitionName string) -> FileSystemType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdAndroidHardwareFastbootIFastboot_GetPartitionType() *cobra.Command {
 
 			result, err := svcProxy.GetPartitionType(ctx, flagPartitionName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.GetPartitionType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -273,7 +271,7 @@ func newCmdAndroidHardwareFastbootIFastboot_GetVariant() *cobra.Command {
 		Use:   "get-variant",
 		Short: "Call GetVariant() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -296,11 +294,11 @@ func newCmdAndroidHardwareFastbootIFastboot_GetVariant() *cobra.Command {
 
 			result, err := svcProxy.GetVariant(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fastboot.IFastboot.GetVariant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,11 +5,9 @@
 package android_hardware_security_secretkeeper
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_GetAuthGraphKe() *co
 		Use:   "get-auth-graph-ke",
 		Short: "Call GetAuthGraphKe() -> IAuthGraphKeyExchange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_GetAuthGraphKe() *co
 
 			result, err := svcProxy.GetAuthGraphKe(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.secretkeeper.ISecretkeeper.GetAuthGraphKe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_ProcessSecretManagem
 		Use:   "process-secret-management-request",
 		Short: "Call ProcessSecretManagementRequest(request []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -119,11 +117,11 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_ProcessSecretManagem
 
 			result, err := svcProxy.ProcessSecretManagementRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.secretkeeper.ISecretkeeper.ProcessSecretManagementRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -141,7 +139,7 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_DeleteIds() *cobra.C
 		Use:   "delete-ids",
 		Short: "Call DeleteIds(ids []SecretId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -175,11 +173,11 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_DeleteIds() *cobra.C
 
 			err = svcProxy.DeleteIds(ctx, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.secretkeeper.ISecretkeeper.DeleteIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -197,7 +195,7 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_DeleteAll() *cobra.C
 		Use:   "delete-all",
 		Short: "Call DeleteAll()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdAndroidHardwareSecuritySecretkeeperISecretkeeper_DeleteAll() *cobra.C
 
 			err = svcProxy.DeleteAll(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.secretkeeper.ISecretkeeper.DeleteAll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

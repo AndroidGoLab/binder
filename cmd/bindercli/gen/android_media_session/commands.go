@@ -5,10 +5,8 @@
 package android_media_session
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -58,7 +56,7 @@ func newCmdAndroidMediaSessionIActiveSessionsListener_OnActiveSessionsChanged() 
 		Use:   "on-active-sessions-changed",
 		Short: "Call OnActiveSessionsChanged(sessions []MediaSessionToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -92,11 +90,11 @@ func newCmdAndroidMediaSessionIActiveSessionsListener_OnActiveSessionsChanged() 
 
 			err = svcProxy.OnActiveSessionsChanged(ctx, flagSessions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.IActiveSessionsListener.OnActiveSessionsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -125,7 +123,7 @@ func newCmdAndroidMediaSessionIOnMediaKeyEventDispatchedListener_OnMediaKeyEvent
 		Use:   "on-media-key-event-dispatched",
 		Short: "Call OnMediaKeyEventDispatched(event KeyEvent, packageName string, sessionToken MediaSessionToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidMediaSessionIOnMediaKeyEventDispatchedListener_OnMediaKeyEvent
 
 			err = svcProxy.OnMediaKeyEventDispatched(ctx, flagEvent, flagPackageName, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.IOnMediaKeyEventDispatchedListener.OnMediaKeyEventDispatched: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -190,7 +188,7 @@ func newCmdAndroidMediaSessionIOnMediaKeyEventSessionChangedListener_OnMediaKeyE
 		Use:   "on-media-key-event-session-changed",
 		Short: "Call OnMediaKeyEventSessionChanged(packageName string, mediaKeyEventSessionToken MediaSessionToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdAndroidMediaSessionIOnMediaKeyEventSessionChangedListener_OnMediaKeyE
 
 			err = svcProxy.OnMediaKeyEventSessionChanged(ctx, flagPackageName, flagMediaKeyEventSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.IOnMediaKeyEventSessionChangedListener.OnMediaKeyEventSessionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -253,7 +251,7 @@ func newCmdAndroidMediaSessionIOnMediaKeyListener_OnMediaKey() *cobra.Command {
 		Use:   "on-media-key",
 		Short: "Call OnMediaKey(event KeyEvent, result ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdAndroidMediaSessionIOnMediaKeyListener_OnMediaKey() *cobra.Command {
 
 			err = svcProxy.OnMediaKey(ctx, flagEvent, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.IOnMediaKeyListener.OnMediaKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -311,7 +309,7 @@ func newCmdAndroidMediaSessionIOnVolumeKeyLongPressListener_OnVolumeKeyLongPress
 		Use:   "on-volume-key-long-press",
 		Short: "Call OnVolumeKeyLongPress(event KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -336,11 +334,11 @@ func newCmdAndroidMediaSessionIOnVolumeKeyLongPressListener_OnVolumeKeyLongPress
 
 			err = svcProxy.OnVolumeKeyLongPress(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.IOnVolumeKeyLongPressListener.OnVolumeKeyLongPress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidMediaSessionISession_SendEvent() *cobra.Command {
 		Use:   "send-event",
 		Short: "Call SendEvent(event string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -414,11 +412,11 @@ func newCmdAndroidMediaSessionISession_SendEvent() *cobra.Command {
 
 			err = svcProxy.SendEvent(ctx, flagEvent, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SendEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -436,7 +434,7 @@ func newCmdAndroidMediaSessionISession_GetController() *cobra.Command {
 		Use:   "get-controller",
 		Short: "Call GetController() -> ISessionController",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -459,11 +457,11 @@ func newCmdAndroidMediaSessionISession_GetController() *cobra.Command {
 
 			result, err := svcProxy.GetController(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.GetController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -479,7 +477,7 @@ func newCmdAndroidMediaSessionISession_SetFlags() *cobra.Command {
 		Use:   "set-flags",
 		Short: "Call SetFlags(flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -507,11 +505,11 @@ func newCmdAndroidMediaSessionISession_SetFlags() *cobra.Command {
 
 			err = svcProxy.SetFlags(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdAndroidMediaSessionISession_SetActive() *cobra.Command {
 		Use:   "set-active",
 		Short: "Call SetActive(active bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -557,11 +555,11 @@ func newCmdAndroidMediaSessionISession_SetActive() *cobra.Command {
 
 			err = svcProxy.SetActive(ctx, flagActive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -579,7 +577,7 @@ func newCmdAndroidMediaSessionISession_SetMediaButtonReceiver() *cobra.Command {
 		Use:   "set-media-button-receiver",
 		Short: "Call SetMediaButtonReceiver(mbr PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -604,11 +602,11 @@ func newCmdAndroidMediaSessionISession_SetMediaButtonReceiver() *cobra.Command {
 
 			err = svcProxy.SetMediaButtonReceiver(ctx, flagMbr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetMediaButtonReceiver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -624,7 +622,7 @@ func newCmdAndroidMediaSessionISession_SetMediaButtonBroadcastReceiver() *cobra.
 		Use:   "set-media-button-broadcast-receiver",
 		Short: "Call SetMediaButtonBroadcastReceiver(broadcastReceiver ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -649,11 +647,11 @@ func newCmdAndroidMediaSessionISession_SetMediaButtonBroadcastReceiver() *cobra.
 
 			err = svcProxy.SetMediaButtonBroadcastReceiver(ctx, flagBroadcastReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetMediaButtonBroadcastReceiver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdAndroidMediaSessionISession_SetLaunchPendingIntent() *cobra.Command {
 		Use:   "set-launch-pending-intent",
 		Short: "Call SetLaunchPendingIntent(pi PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -694,11 +692,11 @@ func newCmdAndroidMediaSessionISession_SetLaunchPendingIntent() *cobra.Command {
 
 			err = svcProxy.SetLaunchPendingIntent(ctx, flagPi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetLaunchPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -714,7 +712,7 @@ func newCmdAndroidMediaSessionISession_DestroySession() *cobra.Command {
 		Use:   "destroy-session",
 		Short: "Call DestroySession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -737,11 +735,11 @@ func newCmdAndroidMediaSessionISession_DestroySession() *cobra.Command {
 
 			err = svcProxy.DestroySession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.DestroySession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -757,7 +755,7 @@ func newCmdAndroidMediaSessionISession_SetMetadata() *cobra.Command {
 		Use:   "set-metadata",
 		Short: "Call SetMetadata(metadata MediaMetadata, duration int64, metadataDescription string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -792,11 +790,11 @@ func newCmdAndroidMediaSessionISession_SetMetadata() *cobra.Command {
 
 			err = svcProxy.SetMetadata(ctx, flagMetadata, flagDuration, flagMetadataDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -816,7 +814,7 @@ func newCmdAndroidMediaSessionISession_SetPlaybackState() *cobra.Command {
 		Use:   "set-playback-state",
 		Short: "Call SetPlaybackState(state PlaybackState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -841,11 +839,11 @@ func newCmdAndroidMediaSessionISession_SetPlaybackState() *cobra.Command {
 
 			err = svcProxy.SetPlaybackState(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetPlaybackState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -861,7 +859,7 @@ func newCmdAndroidMediaSessionISession_ResetQueue() *cobra.Command {
 		Use:   "reset-queue",
 		Short: "Call ResetQueue()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -884,11 +882,11 @@ func newCmdAndroidMediaSessionISession_ResetQueue() *cobra.Command {
 
 			err = svcProxy.ResetQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.ResetQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -904,7 +902,7 @@ func newCmdAndroidMediaSessionISession_GetBinderForSetQueue() *cobra.Command {
 		Use:   "get-binder-for-set-queue",
 		Short: "Call GetBinderForSetQueue() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -927,11 +925,11 @@ func newCmdAndroidMediaSessionISession_GetBinderForSetQueue() *cobra.Command {
 
 			result, err := svcProxy.GetBinderForSetQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.GetBinderForSetQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -947,7 +945,7 @@ func newCmdAndroidMediaSessionISession_SetQueueTitle() *cobra.Command {
 		Use:   "set-queue-title",
 		Short: "Call SetQueueTitle(title string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -975,11 +973,11 @@ func newCmdAndroidMediaSessionISession_SetQueueTitle() *cobra.Command {
 
 			err = svcProxy.SetQueueTitle(ctx, flagTitle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetQueueTitle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -997,7 +995,7 @@ func newCmdAndroidMediaSessionISession_SetExtras() *cobra.Command {
 		Use:   "set-extras",
 		Short: "Call SetExtras(extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1022,11 +1020,11 @@ func newCmdAndroidMediaSessionISession_SetExtras() *cobra.Command {
 
 			err = svcProxy.SetExtras(ctx, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetExtras: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1042,7 +1040,7 @@ func newCmdAndroidMediaSessionISession_SetRatingType() *cobra.Command {
 		Use:   "set-rating-type",
 		Short: "Call SetRatingType(type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1070,11 +1068,11 @@ func newCmdAndroidMediaSessionISession_SetRatingType() *cobra.Command {
 
 			err = svcProxy.SetRatingType(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetRatingType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1092,7 +1090,7 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToLocal() *cobra.Command {
 		Use:   "set-playback-to-local",
 		Short: "Call SetPlaybackToLocal(attributes AudioAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToLocal() *cobra.Command {
 
 			err = svcProxy.SetPlaybackToLocal(ctx, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetPlaybackToLocal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1137,7 +1135,7 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 		Use:   "set-playback-to-remote",
 		Short: "Call SetPlaybackToRemote(control int32, max_ int32, controlId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1175,11 +1173,11 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 
 			err = svcProxy.SetPlaybackToRemote(ctx, flagControl, flagMax_, flagControlId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetPlaybackToRemote: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1201,7 +1199,7 @@ func newCmdAndroidMediaSessionISession_SetCurrentVolume() *cobra.Command {
 		Use:   "set-current-volume",
 		Short: "Call SetCurrentVolume(currentVolume int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1229,11 +1227,11 @@ func newCmdAndroidMediaSessionISession_SetCurrentVolume() *cobra.Command {
 
 			err = svcProxy.SetCurrentVolume(ctx, flagCurrentVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession.SetCurrentVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1262,7 +1260,7 @@ func newCmdAndroidMediaSessionISession2TokensListener_OnSession2TokensChanged() 
 		Use:   "on-session2-tokens-changed",
 		Short: "Call OnSession2TokensChanged(tokens []Session2Token)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1296,11 +1294,11 @@ func newCmdAndroidMediaSessionISession2TokensListener_OnSession2TokensChanged() 
 
 			err = svcProxy.OnSession2TokensChanged(ctx, flagTokens)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISession2TokensListener.OnSession2TokensChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1352,7 +1350,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnCommand() *cobra.Command {
 		Use:   "on-command",
 		Short: "Call OnCommand(packageName string, pid int32, uid int32, command string, args Bundle, cb ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1399,11 +1397,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnCommand() *cobra.Command {
 
 			err = svcProxy.OnCommand(ctx, flagPackageName, flagPid, flagUid, flagCommand, flagArgs, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1427,7 +1425,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnMediaButton() *cobra.Command {
 		Use:   "on-media-button",
 		Short: "Call OnMediaButton(packageName string, pid int32, uid int32, mediaButtonIntent Intent, sequenceNumber int32, cb ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1474,11 +1472,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnMediaButton() *cobra.Command {
 
 			err = svcProxy.OnMediaButton(ctx, flagPackageName, flagPid, flagUid, flagMediaButtonIntent, flagSequenceNumber, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnMediaButton: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1502,7 +1500,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnMediaButtonFromController() *co
 		Use:   "on-media-button-from-controller",
 		Short: "Call OnMediaButtonFromController(packageName string, pid int32, uid int32, mediaButtonIntent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1542,11 +1540,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnMediaButtonFromController() *co
 
 			err = svcProxy.OnMediaButtonFromController(ctx, flagPackageName, flagPid, flagUid, flagMediaButtonIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnMediaButtonFromController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1568,7 +1566,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepare() *cobra.Command {
 		Use:   "on-prepare",
 		Short: "Call OnPrepare(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1606,11 +1604,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepare() *cobra.Command {
 
 			err = svcProxy.OnPrepare(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPrepare: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1632,7 +1630,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromMediaId() *cobra.Com
 		Use:   "on-prepare-from-media-id",
 		Short: "Call OnPrepareFromMediaId(packageName string, pid int32, uid int32, mediaId string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1677,11 +1675,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromMediaId() *cobra.Com
 
 			err = svcProxy.OnPrepareFromMediaId(ctx, flagPackageName, flagPid, flagUid, flagMediaId, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPrepareFromMediaId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1705,7 +1703,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromSearch() *cobra.Comm
 		Use:   "on-prepare-from-search",
 		Short: "Call OnPrepareFromSearch(packageName string, pid int32, uid int32, query string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1750,11 +1748,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromSearch() *cobra.Comm
 
 			err = svcProxy.OnPrepareFromSearch(ctx, flagPackageName, flagPid, flagUid, flagQuery, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPrepareFromSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1778,7 +1776,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromUri() *cobra.Command
 		Use:   "on-prepare-from-uri",
 		Short: "Call OnPrepareFromUri(packageName string, pid int32, uid int32, uri Uri, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1820,11 +1818,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrepareFromUri() *cobra.Command
 
 			err = svcProxy.OnPrepareFromUri(ctx, flagPackageName, flagPid, flagUid, flagUri, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPrepareFromUri: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1846,7 +1844,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlay() *cobra.Command {
 		Use:   "on-play",
 		Short: "Call OnPlay(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1884,11 +1882,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlay() *cobra.Command {
 
 			err = svcProxy.OnPlay(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1910,7 +1908,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromMediaId() *cobra.Comman
 		Use:   "on-play-from-media-id",
 		Short: "Call OnPlayFromMediaId(packageName string, pid int32, uid int32, mediaId string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1955,11 +1953,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromMediaId() *cobra.Comman
 
 			err = svcProxy.OnPlayFromMediaId(ctx, flagPackageName, flagPid, flagUid, flagMediaId, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPlayFromMediaId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1983,7 +1981,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromSearch() *cobra.Command
 		Use:   "on-play-from-search",
 		Short: "Call OnPlayFromSearch(packageName string, pid int32, uid int32, query string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2028,11 +2026,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromSearch() *cobra.Command
 
 			err = svcProxy.OnPlayFromSearch(ctx, flagPackageName, flagPid, flagUid, flagQuery, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPlayFromSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2056,7 +2054,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromUri() *cobra.Command {
 		Use:   "on-play-from-uri",
 		Short: "Call OnPlayFromUri(packageName string, pid int32, uid int32, uri Uri, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2098,11 +2096,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPlayFromUri() *cobra.Command {
 
 			err = svcProxy.OnPlayFromUri(ctx, flagPackageName, flagPid, flagUid, flagUri, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPlayFromUri: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2124,7 +2122,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnSkipToTrack() *cobra.Command {
 		Use:   "on-skip-to-track",
 		Short: "Call OnSkipToTrack(packageName string, pid int32, uid int32, id int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2167,11 +2165,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnSkipToTrack() *cobra.Command {
 
 			err = svcProxy.OnSkipToTrack(ctx, flagPackageName, flagPid, flagUid, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnSkipToTrack: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2195,7 +2193,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPause() *cobra.Command {
 		Use:   "on-pause",
 		Short: "Call OnPause(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2233,11 +2231,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPause() *cobra.Command {
 
 			err = svcProxy.OnPause(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPause: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2259,7 +2257,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnStop() *cobra.Command {
 		Use:   "on-stop",
 		Short: "Call OnStop(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2297,11 +2295,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnStop() *cobra.Command {
 
 			err = svcProxy.OnStop(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2323,7 +2321,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnNext() *cobra.Command {
 		Use:   "on-next",
 		Short: "Call OnNext(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2361,11 +2359,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnNext() *cobra.Command {
 
 			err = svcProxy.OnNext(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnNext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2387,7 +2385,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrevious() *cobra.Command {
 		Use:   "on-previous",
 		Short: "Call OnPrevious(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2425,11 +2423,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnPrevious() *cobra.Command {
 
 			err = svcProxy.OnPrevious(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnPrevious: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2451,7 +2449,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnFastForward() *cobra.Command {
 		Use:   "on-fast-forward",
 		Short: "Call OnFastForward(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2489,11 +2487,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnFastForward() *cobra.Command {
 
 			err = svcProxy.OnFastForward(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnFastForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2515,7 +2513,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnRewind() *cobra.Command {
 		Use:   "on-rewind",
 		Short: "Call OnRewind(packageName string, pid int32, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2553,11 +2551,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnRewind() *cobra.Command {
 
 			err = svcProxy.OnRewind(ctx, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnRewind: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2579,7 +2577,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnSeekTo() *cobra.Command {
 		Use:   "on-seek-to",
 		Short: "Call OnSeekTo(packageName string, pid int32, uid int32, pos int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2622,11 +2620,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnSeekTo() *cobra.Command {
 
 			err = svcProxy.OnSeekTo(ctx, flagPackageName, flagPid, flagUid, flagPos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnSeekTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2650,7 +2648,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnRate() *cobra.Command {
 		Use:   "on-rate",
 		Short: "Call OnRate(packageName string, pid int32, uid int32, rating Rating)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2690,11 +2688,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnRate() *cobra.Command {
 
 			err = svcProxy.OnRate(ctx, flagPackageName, flagPid, flagUid, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnRate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2716,7 +2714,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnSetPlaybackSpeed() *cobra.Comma
 		Use:   "on-set-playback-speed",
 		Short: "Call OnSetPlaybackSpeed(packageName string, pid int32, uid int32, speed float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2759,11 +2757,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnSetPlaybackSpeed() *cobra.Comma
 
 			err = svcProxy.OnSetPlaybackSpeed(ctx, flagPackageName, flagPid, flagUid, flagSpeed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnSetPlaybackSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2787,7 +2785,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnCustomAction() *cobra.Command {
 		Use:   "on-custom-action",
 		Short: "Call OnCustomAction(packageName string, pid int32, uid int32, action string, args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2832,11 +2830,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnCustomAction() *cobra.Command {
 
 			err = svcProxy.OnCustomAction(ctx, flagPackageName, flagPid, flagUid, flagAction, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnCustomAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2860,7 +2858,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnAdjustVolume() *cobra.Command {
 		Use:   "on-adjust-volume",
 		Short: "Call OnAdjustVolume(packageName string, pid int32, uid int32, direction int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2903,11 +2901,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnAdjustVolume() *cobra.Command {
 
 			err = svcProxy.OnAdjustVolume(ctx, flagPackageName, flagPid, flagUid, flagDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnAdjustVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2931,7 +2929,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnSetVolumeTo() *cobra.Command {
 		Use:   "on-set-volume-to",
 		Short: "Call OnSetVolumeTo(packageName string, pid int32, uid int32, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2974,11 +2972,11 @@ func newCmdAndroidMediaSessionISessionCallback_OnSetVolumeTo() *cobra.Command {
 
 			err = svcProxy.OnSetVolumeTo(ctx, flagPackageName, flagPid, flagUid, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionCallback.OnSetVolumeTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3049,7 +3047,7 @@ func newCmdAndroidMediaSessionISessionController_SendCommand() *cobra.Command {
 		Use:   "send-command",
 		Short: "Call SendCommand(packageName string, command string, args Bundle, cb ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3086,11 +3084,11 @@ func newCmdAndroidMediaSessionISessionController_SendCommand() *cobra.Command {
 
 			err = svcProxy.SendCommand(ctx, flagPackageName, flagCommand, flagArgs, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SendCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3110,7 +3108,7 @@ func newCmdAndroidMediaSessionISessionController_SendMediaButton() *cobra.Comman
 		Use:   "send-media-button",
 		Short: "Call SendMediaButton(packageName string, mediaButton KeyEvent) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3140,11 +3138,11 @@ func newCmdAndroidMediaSessionISessionController_SendMediaButton() *cobra.Comman
 
 			result, err := svcProxy.SendMediaButton(ctx, flagPackageName, flagMediaButton)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SendMediaButton: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3162,7 +3160,7 @@ func newCmdAndroidMediaSessionISessionController_RegisterCallback() *cobra.Comma
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(packageName string, cb ISessionControllerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3200,11 +3198,11 @@ func newCmdAndroidMediaSessionISessionController_RegisterCallback() *cobra.Comma
 
 			err = svcProxy.RegisterCallback(ctx, flagPackageName, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3224,7 +3222,7 @@ func newCmdAndroidMediaSessionISessionController_UnregisterCallback() *cobra.Com
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(cb ISessionControllerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3257,11 +3255,11 @@ func newCmdAndroidMediaSessionISessionController_UnregisterCallback() *cobra.Com
 
 			err = svcProxy.UnregisterCallback(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3279,7 +3277,7 @@ func newCmdAndroidMediaSessionISessionController_GetPackageName() *cobra.Command
 		Use:   "get-package-name",
 		Short: "Call GetPackageName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3302,11 +3300,11 @@ func newCmdAndroidMediaSessionISessionController_GetPackageName() *cobra.Command
 
 			result, err := svcProxy.GetPackageName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3322,7 +3320,7 @@ func newCmdAndroidMediaSessionISessionController_GetTag() *cobra.Command {
 		Use:   "get-tag",
 		Short: "Call GetTag() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3345,11 +3343,11 @@ func newCmdAndroidMediaSessionISessionController_GetTag() *cobra.Command {
 
 			result, err := svcProxy.GetTag(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3365,7 +3363,7 @@ func newCmdAndroidMediaSessionISessionController_GetSessionInfo() *cobra.Command
 		Use:   "get-session-info",
 		Short: "Call GetSessionInfo() -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3388,11 +3386,11 @@ func newCmdAndroidMediaSessionISessionController_GetSessionInfo() *cobra.Command
 
 			result, err := svcProxy.GetSessionInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetSessionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3408,7 +3406,7 @@ func newCmdAndroidMediaSessionISessionController_GetLaunchPendingIntent() *cobra
 		Use:   "get-launch-pending-intent",
 		Short: "Call GetLaunchPendingIntent() -> PendingIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3431,11 +3429,11 @@ func newCmdAndroidMediaSessionISessionController_GetLaunchPendingIntent() *cobra
 
 			result, err := svcProxy.GetLaunchPendingIntent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetLaunchPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3451,7 +3449,7 @@ func newCmdAndroidMediaSessionISessionController_GetFlags() *cobra.Command {
 		Use:   "get-flags",
 		Short: "Call GetFlags() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3474,11 +3472,11 @@ func newCmdAndroidMediaSessionISessionController_GetFlags() *cobra.Command {
 
 			result, err := svcProxy.GetFlags(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3494,7 +3492,7 @@ func newCmdAndroidMediaSessionISessionController_GetVolumeAttributes() *cobra.Co
 		Use:   "get-volume-attributes",
 		Short: "Call GetVolumeAttributes() -> MediaControllerPlaybackInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3517,11 +3515,11 @@ func newCmdAndroidMediaSessionISessionController_GetVolumeAttributes() *cobra.Co
 
 			result, err := svcProxy.GetVolumeAttributes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetVolumeAttributes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3537,7 +3535,7 @@ func newCmdAndroidMediaSessionISessionController_AdjustVolume() *cobra.Command {
 		Use:   "adjust-volume",
 		Short: "Call AdjustVolume(packageName string, direction int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3575,11 +3573,11 @@ func newCmdAndroidMediaSessionISessionController_AdjustVolume() *cobra.Command {
 
 			err = svcProxy.AdjustVolume(ctx, flagPackageName, flagDirection, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.AdjustVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3601,7 +3599,7 @@ func newCmdAndroidMediaSessionISessionController_SetVolumeTo() *cobra.Command {
 		Use:   "set-volume-to",
 		Short: "Call SetVolumeTo(packageName string, value int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3639,11 +3637,11 @@ func newCmdAndroidMediaSessionISessionController_SetVolumeTo() *cobra.Command {
 
 			err = svcProxy.SetVolumeTo(ctx, flagPackageName, flagValue, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SetVolumeTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3665,7 +3663,7 @@ func newCmdAndroidMediaSessionISessionController_Prepare() *cobra.Command {
 		Use:   "prepare",
 		Short: "Call Prepare(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3693,11 +3691,11 @@ func newCmdAndroidMediaSessionISessionController_Prepare() *cobra.Command {
 
 			err = svcProxy.Prepare(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Prepare: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3715,7 +3713,7 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromMediaId() *cobra.Com
 		Use:   "prepare-from-media-id",
 		Short: "Call PrepareFromMediaId(packageName string, mediaId string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3750,11 +3748,11 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromMediaId() *cobra.Com
 
 			err = svcProxy.PrepareFromMediaId(ctx, flagPackageName, flagMediaId, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PrepareFromMediaId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3774,7 +3772,7 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromSearch() *cobra.Comm
 		Use:   "prepare-from-search",
 		Short: "Call PrepareFromSearch(packageName string, string_ string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3809,11 +3807,11 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromSearch() *cobra.Comm
 
 			err = svcProxy.PrepareFromSearch(ctx, flagPackageName, flagString_, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PrepareFromSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3833,7 +3831,7 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromUri() *cobra.Command
 		Use:   "prepare-from-uri",
 		Short: "Call PrepareFromUri(packageName string, uri Uri, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3865,11 +3863,11 @@ func newCmdAndroidMediaSessionISessionController_PrepareFromUri() *cobra.Command
 
 			err = svcProxy.PrepareFromUri(ctx, flagPackageName, flagUri, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PrepareFromUri: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3887,7 +3885,7 @@ func newCmdAndroidMediaSessionISessionController_Play() *cobra.Command {
 		Use:   "play",
 		Short: "Call Play(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3915,11 +3913,11 @@ func newCmdAndroidMediaSessionISessionController_Play() *cobra.Command {
 
 			err = svcProxy.Play(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Play: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3937,7 +3935,7 @@ func newCmdAndroidMediaSessionISessionController_PlayFromMediaId() *cobra.Comman
 		Use:   "play-from-media-id",
 		Short: "Call PlayFromMediaId(packageName string, mediaId string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3972,11 +3970,11 @@ func newCmdAndroidMediaSessionISessionController_PlayFromMediaId() *cobra.Comman
 
 			err = svcProxy.PlayFromMediaId(ctx, flagPackageName, flagMediaId, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PlayFromMediaId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3996,7 +3994,7 @@ func newCmdAndroidMediaSessionISessionController_PlayFromSearch() *cobra.Command
 		Use:   "play-from-search",
 		Short: "Call PlayFromSearch(packageName string, string_ string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4031,11 +4029,11 @@ func newCmdAndroidMediaSessionISessionController_PlayFromSearch() *cobra.Command
 
 			err = svcProxy.PlayFromSearch(ctx, flagPackageName, flagString_, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PlayFromSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4055,7 +4053,7 @@ func newCmdAndroidMediaSessionISessionController_PlayFromUri() *cobra.Command {
 		Use:   "play-from-uri",
 		Short: "Call PlayFromUri(packageName string, uri Uri, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4087,11 +4085,11 @@ func newCmdAndroidMediaSessionISessionController_PlayFromUri() *cobra.Command {
 
 			err = svcProxy.PlayFromUri(ctx, flagPackageName, flagUri, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.PlayFromUri: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4109,7 +4107,7 @@ func newCmdAndroidMediaSessionISessionController_SkipToQueueItem() *cobra.Comman
 		Use:   "skip-to-queue-item",
 		Short: "Call SkipToQueueItem(packageName string, id int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4142,11 +4140,11 @@ func newCmdAndroidMediaSessionISessionController_SkipToQueueItem() *cobra.Comman
 
 			err = svcProxy.SkipToQueueItem(ctx, flagPackageName, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SkipToQueueItem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4166,7 +4164,7 @@ func newCmdAndroidMediaSessionISessionController_Pause() *cobra.Command {
 		Use:   "pause",
 		Short: "Call Pause(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4194,11 +4192,11 @@ func newCmdAndroidMediaSessionISessionController_Pause() *cobra.Command {
 
 			err = svcProxy.Pause(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Pause: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4216,7 +4214,7 @@ func newCmdAndroidMediaSessionISessionController_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4244,11 +4242,11 @@ func newCmdAndroidMediaSessionISessionController_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4266,7 +4264,7 @@ func newCmdAndroidMediaSessionISessionController_Next() *cobra.Command {
 		Use:   "next",
 		Short: "Call Next(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4294,11 +4292,11 @@ func newCmdAndroidMediaSessionISessionController_Next() *cobra.Command {
 
 			err = svcProxy.Next(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Next: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4316,7 +4314,7 @@ func newCmdAndroidMediaSessionISessionController_Previous() *cobra.Command {
 		Use:   "previous",
 		Short: "Call Previous(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4344,11 +4342,11 @@ func newCmdAndroidMediaSessionISessionController_Previous() *cobra.Command {
 
 			err = svcProxy.Previous(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Previous: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4366,7 +4364,7 @@ func newCmdAndroidMediaSessionISessionController_FastForward() *cobra.Command {
 		Use:   "fast-forward",
 		Short: "Call FastForward(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4394,11 +4392,11 @@ func newCmdAndroidMediaSessionISessionController_FastForward() *cobra.Command {
 
 			err = svcProxy.FastForward(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.FastForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4416,7 +4414,7 @@ func newCmdAndroidMediaSessionISessionController_Rewind() *cobra.Command {
 		Use:   "rewind",
 		Short: "Call Rewind(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4444,11 +4442,11 @@ func newCmdAndroidMediaSessionISessionController_Rewind() *cobra.Command {
 
 			err = svcProxy.Rewind(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Rewind: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4466,7 +4464,7 @@ func newCmdAndroidMediaSessionISessionController_SeekTo() *cobra.Command {
 		Use:   "seek-to",
 		Short: "Call SeekTo(packageName string, pos int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4499,11 +4497,11 @@ func newCmdAndroidMediaSessionISessionController_SeekTo() *cobra.Command {
 
 			err = svcProxy.SeekTo(ctx, flagPackageName, flagPos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SeekTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4523,7 +4521,7 @@ func newCmdAndroidMediaSessionISessionController_Rate() *cobra.Command {
 		Use:   "rate",
 		Short: "Call Rate(packageName string, rating Rating)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4553,11 +4551,11 @@ func newCmdAndroidMediaSessionISessionController_Rate() *cobra.Command {
 
 			err = svcProxy.Rate(ctx, flagPackageName, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.Rate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4575,7 +4573,7 @@ func newCmdAndroidMediaSessionISessionController_SetPlaybackSpeed() *cobra.Comma
 		Use:   "set-playback-speed",
 		Short: "Call SetPlaybackSpeed(packageName string, speed float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4608,11 +4606,11 @@ func newCmdAndroidMediaSessionISessionController_SetPlaybackSpeed() *cobra.Comma
 
 			err = svcProxy.SetPlaybackSpeed(ctx, flagPackageName, flagSpeed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SetPlaybackSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4632,7 +4630,7 @@ func newCmdAndroidMediaSessionISessionController_SendCustomAction() *cobra.Comma
 		Use:   "send-custom-action",
 		Short: "Call SendCustomAction(packageName string, action string, args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4667,11 +4665,11 @@ func newCmdAndroidMediaSessionISessionController_SendCustomAction() *cobra.Comma
 
 			err = svcProxy.SendCustomAction(ctx, flagPackageName, flagAction, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.SendCustomAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4691,7 +4689,7 @@ func newCmdAndroidMediaSessionISessionController_GetMetadata() *cobra.Command {
 		Use:   "get-metadata",
 		Short: "Call GetMetadata() -> MediaMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4714,11 +4712,11 @@ func newCmdAndroidMediaSessionISessionController_GetMetadata() *cobra.Command {
 
 			result, err := svcProxy.GetMetadata(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4734,7 +4732,7 @@ func newCmdAndroidMediaSessionISessionController_GetPlaybackState() *cobra.Comma
 		Use:   "get-playback-state",
 		Short: "Call GetPlaybackState() -> PlaybackState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4757,11 +4755,11 @@ func newCmdAndroidMediaSessionISessionController_GetPlaybackState() *cobra.Comma
 
 			result, err := svcProxy.GetPlaybackState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetPlaybackState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4777,7 +4775,7 @@ func newCmdAndroidMediaSessionISessionController_GetQueue() *cobra.Command {
 		Use:   "get-queue",
 		Short: "Call GetQueue() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4800,11 +4798,11 @@ func newCmdAndroidMediaSessionISessionController_GetQueue() *cobra.Command {
 
 			result, err := svcProxy.GetQueue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4820,7 +4818,7 @@ func newCmdAndroidMediaSessionISessionController_GetQueueTitle() *cobra.Command 
 		Use:   "get-queue-title",
 		Short: "Call GetQueueTitle() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4843,11 +4841,11 @@ func newCmdAndroidMediaSessionISessionController_GetQueueTitle() *cobra.Command 
 
 			result, err := svcProxy.GetQueueTitle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetQueueTitle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4863,7 +4861,7 @@ func newCmdAndroidMediaSessionISessionController_GetExtras() *cobra.Command {
 		Use:   "get-extras",
 		Short: "Call GetExtras() -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4886,11 +4884,11 @@ func newCmdAndroidMediaSessionISessionController_GetExtras() *cobra.Command {
 
 			result, err := svcProxy.GetExtras(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetExtras: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4906,7 +4904,7 @@ func newCmdAndroidMediaSessionISessionController_GetRatingType() *cobra.Command 
 		Use:   "get-rating-type",
 		Short: "Call GetRatingType() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4929,11 +4927,11 @@ func newCmdAndroidMediaSessionISessionController_GetRatingType() *cobra.Command 
 
 			result, err := svcProxy.GetRatingType(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionController.GetRatingType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4967,7 +4965,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnEvent() *cobra.Comman
 		Use:   "on-event",
 		Short: "Call OnEvent(event string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4997,11 +4995,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnEvent() *cobra.Comman
 
 			err = svcProxy.OnEvent(ctx, flagEvent, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5019,7 +5017,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnSessionDestroyed() *c
 		Use:   "on-session-destroyed",
 		Short: "Call OnSessionDestroyed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5042,11 +5040,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnSessionDestroyed() *c
 
 			err = svcProxy.OnSessionDestroyed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnSessionDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5062,7 +5060,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnPlaybackStateChanged(
 		Use:   "on-playback-state-changed",
 		Short: "Call OnPlaybackStateChanged(state PlaybackState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5087,11 +5085,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnPlaybackStateChanged(
 
 			err = svcProxy.OnPlaybackStateChanged(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnPlaybackStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5107,7 +5105,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnMetadataChanged() *co
 		Use:   "on-metadata-changed",
 		Short: "Call OnMetadataChanged(metadata MediaMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5132,11 +5130,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnMetadataChanged() *co
 
 			err = svcProxy.OnMetadataChanged(ctx, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnMetadataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5152,7 +5150,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnQueueChanged() *cobra
 		Use:   "on-queue-changed",
 		Short: "Call OnQueueChanged(queue ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5177,11 +5175,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnQueueChanged() *cobra
 
 			err = svcProxy.OnQueueChanged(ctx, flagQueue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnQueueChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5197,7 +5195,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnQueueTitleChanged() *
 		Use:   "on-queue-title-changed",
 		Short: "Call OnQueueTitleChanged(title string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5225,11 +5223,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnQueueTitleChanged() *
 
 			err = svcProxy.OnQueueTitleChanged(ctx, flagTitle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnQueueTitleChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5247,7 +5245,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnExtrasChanged() *cobr
 		Use:   "on-extras-changed",
 		Short: "Call OnExtrasChanged(extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5272,11 +5270,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnExtrasChanged() *cobr
 
 			err = svcProxy.OnExtrasChanged(ctx, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnExtrasChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5292,7 +5290,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnVolumeInfoChanged() *
 		Use:   "on-volume-info-changed",
 		Short: "Call OnVolumeInfoChanged(info MediaControllerPlaybackInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5317,11 +5315,11 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnVolumeInfoChanged() *
 
 			err = svcProxy.OnVolumeInfoChanged(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionControllerCallback.OnVolumeInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5376,7 +5374,7 @@ func newCmdAndroidMediaSessionISessionManager_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(packageName string, sessionCb ISessionCallback, tag string, sessionInfo Bundle) -> ISession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5421,11 +5419,11 @@ func newCmdAndroidMediaSessionISessionManager_CreateSession() *cobra.Command {
 
 			result, err := svcProxy.CreateSession(ctx, flagPackageName, flagSessionCb, flagTag, flagSessionInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5447,7 +5445,7 @@ func newCmdAndroidMediaSessionISessionManager_GetSessions() *cobra.Command {
 		Use:   "get-sessions",
 		Short: "Call GetSessions(compName ComponentName) -> []MediaSessionToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5472,11 +5470,11 @@ func newCmdAndroidMediaSessionISessionManager_GetSessions() *cobra.Command {
 
 			result, err := svcProxy.GetSessions(ctx, flagCompName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.GetSessions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5492,7 +5490,7 @@ func newCmdAndroidMediaSessionISessionManager_GetMediaKeyEventSession() *cobra.C
 		Use:   "get-media-key-event-session",
 		Short: "Call GetMediaKeyEventSession(packageName string) -> MediaSessionToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5520,11 +5518,11 @@ func newCmdAndroidMediaSessionISessionManager_GetMediaKeyEventSession() *cobra.C
 
 			result, err := svcProxy.GetMediaKeyEventSession(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.GetMediaKeyEventSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5542,7 +5540,7 @@ func newCmdAndroidMediaSessionISessionManager_GetMediaKeyEventSessionPackageName
 		Use:   "get-media-key-event-session-package-name",
 		Short: "Call GetMediaKeyEventSessionPackageName(packageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5570,11 +5568,11 @@ func newCmdAndroidMediaSessionISessionManager_GetMediaKeyEventSessionPackageName
 
 			result, err := svcProxy.GetMediaKeyEventSessionPackageName(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.GetMediaKeyEventSessionPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5592,7 +5590,7 @@ func newCmdAndroidMediaSessionISessionManager_DispatchMediaKeyEvent() *cobra.Com
 		Use:   "dispatch-media-key-event",
 		Short: "Call DispatchMediaKeyEvent(packageName string, asSystemService bool, keyEvent KeyEvent, needWakeLock bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5632,11 +5630,11 @@ func newCmdAndroidMediaSessionISessionManager_DispatchMediaKeyEvent() *cobra.Com
 
 			err = svcProxy.DispatchMediaKeyEvent(ctx, flagPackageName, flagAsSystemService, flagKeyEvent, flagNeedWakeLock)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.DispatchMediaKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5658,7 +5656,7 @@ func newCmdAndroidMediaSessionISessionManager_DispatchMediaKeyEventToSessionAsSy
 		Use:   "dispatch-media-key-event-to-session-as-system-service",
 		Short: "Call DispatchMediaKeyEventToSessionAsSystemService(packageName string, keyEvent KeyEvent, sessionToken MediaSessionToken) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5690,11 +5688,11 @@ func newCmdAndroidMediaSessionISessionManager_DispatchMediaKeyEventToSessionAsSy
 
 			result, err := svcProxy.DispatchMediaKeyEventToSessionAsSystemService(ctx, flagPackageName, flagKeyEvent, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.DispatchMediaKeyEventToSessionAsSystemService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5712,7 +5710,7 @@ func newCmdAndroidMediaSessionISessionManager_DispatchVolumeKeyEvent() *cobra.Co
 		Use:   "dispatch-volume-key-event",
 		Short: "Call DispatchVolumeKeyEvent(packageName string, asSystemService bool, keyEvent KeyEvent, stream int32, musicOnly bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5757,11 +5755,11 @@ func newCmdAndroidMediaSessionISessionManager_DispatchVolumeKeyEvent() *cobra.Co
 
 			err = svcProxy.DispatchVolumeKeyEvent(ctx, flagPackageName, flagAsSystemService, flagKeyEvent, flagStream, flagMusicOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.DispatchVolumeKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5785,7 +5783,7 @@ func newCmdAndroidMediaSessionISessionManager_DispatchVolumeKeyEventToSessionAsS
 		Use:   "dispatch-volume-key-event-to-session-as-system-service",
 		Short: "Call DispatchVolumeKeyEventToSessionAsSystemService(packageName string, keyEvent KeyEvent, sessionToken MediaSessionToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5817,11 +5815,11 @@ func newCmdAndroidMediaSessionISessionManager_DispatchVolumeKeyEventToSessionAsS
 
 			err = svcProxy.DispatchVolumeKeyEventToSessionAsSystemService(ctx, flagPackageName, flagKeyEvent, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.DispatchVolumeKeyEventToSessionAsSystemService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5839,7 +5837,7 @@ func newCmdAndroidMediaSessionISessionManager_DispatchAdjustVolume() *cobra.Comm
 		Use:   "dispatch-adjust-volume",
 		Short: "Call DispatchAdjustVolume(packageName string, suggestedStream int32, delta int32, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5882,11 +5880,11 @@ func newCmdAndroidMediaSessionISessionManager_DispatchAdjustVolume() *cobra.Comm
 
 			err = svcProxy.DispatchAdjustVolume(ctx, flagPackageName, flagSuggestedStream, flagDelta, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.DispatchAdjustVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5910,7 +5908,7 @@ func newCmdAndroidMediaSessionISessionManager_AddSessionsListener() *cobra.Comma
 		Use:   "add-sessions-listener",
 		Short: "Call AddSessionsListener(listener IActiveSessionsListener, compName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5945,11 +5943,11 @@ func newCmdAndroidMediaSessionISessionManager_AddSessionsListener() *cobra.Comma
 
 			err = svcProxy.AddSessionsListener(ctx, flagListener, flagCompName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.AddSessionsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5967,7 +5965,7 @@ func newCmdAndroidMediaSessionISessionManager_RemoveSessionsListener() *cobra.Co
 		Use:   "remove-sessions-listener",
 		Short: "Call RemoveSessionsListener(listener IActiveSessionsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6000,11 +5998,11 @@ func newCmdAndroidMediaSessionISessionManager_RemoveSessionsListener() *cobra.Co
 
 			err = svcProxy.RemoveSessionsListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.RemoveSessionsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6022,7 +6020,7 @@ func newCmdAndroidMediaSessionISessionManager_AddSession2TokensListener() *cobra
 		Use:   "add-session2-tokens-listener",
 		Short: "Call AddSession2TokensListener(listener ISession2TokensListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6055,11 +6053,11 @@ func newCmdAndroidMediaSessionISessionManager_AddSession2TokensListener() *cobra
 
 			err = svcProxy.AddSession2TokensListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.AddSession2TokensListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6077,7 +6075,7 @@ func newCmdAndroidMediaSessionISessionManager_RemoveSession2TokensListener() *co
 		Use:   "remove-session2-tokens-listener",
 		Short: "Call RemoveSession2TokensListener(listener ISession2TokensListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6110,11 +6108,11 @@ func newCmdAndroidMediaSessionISessionManager_RemoveSession2TokensListener() *co
 
 			err = svcProxy.RemoveSession2TokensListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.RemoveSession2TokensListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6132,7 +6130,7 @@ func newCmdAndroidMediaSessionISessionManager_RegisterRemoteSessionCallback() *c
 		Use:   "register-remote-session-callback",
 		Short: "Call RegisterRemoteSessionCallback(rvc IRemoteSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6165,11 +6163,11 @@ func newCmdAndroidMediaSessionISessionManager_RegisterRemoteSessionCallback() *c
 
 			err = svcProxy.RegisterRemoteSessionCallback(ctx, flagRvc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.RegisterRemoteSessionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6187,7 +6185,7 @@ func newCmdAndroidMediaSessionISessionManager_UnregisterRemoteSessionCallback() 
 		Use:   "unregister-remote-session-callback",
 		Short: "Call UnregisterRemoteSessionCallback(rvc IRemoteSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6220,11 +6218,11 @@ func newCmdAndroidMediaSessionISessionManager_UnregisterRemoteSessionCallback() 
 
 			err = svcProxy.UnregisterRemoteSessionCallback(ctx, flagRvc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.UnregisterRemoteSessionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6242,7 +6240,7 @@ func newCmdAndroidMediaSessionISessionManager_IsGlobalPriorityActive() *cobra.Co
 		Use:   "is-global-priority-active",
 		Short: "Call IsGlobalPriorityActive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6265,11 +6263,11 @@ func newCmdAndroidMediaSessionISessionManager_IsGlobalPriorityActive() *cobra.Co
 
 			result, err := svcProxy.IsGlobalPriorityActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.IsGlobalPriorityActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6285,7 +6283,7 @@ func newCmdAndroidMediaSessionISessionManager_AddOnMediaKeyEventDispatchedListen
 		Use:   "add-on-media-key-event-dispatched-listener",
 		Short: "Call AddOnMediaKeyEventDispatchedListener(listener IOnMediaKeyEventDispatchedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6318,11 +6316,11 @@ func newCmdAndroidMediaSessionISessionManager_AddOnMediaKeyEventDispatchedListen
 
 			err = svcProxy.AddOnMediaKeyEventDispatchedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.AddOnMediaKeyEventDispatchedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6340,7 +6338,7 @@ func newCmdAndroidMediaSessionISessionManager_RemoveOnMediaKeyEventDispatchedLis
 		Use:   "remove-on-media-key-event-dispatched-listener",
 		Short: "Call RemoveOnMediaKeyEventDispatchedListener(listener IOnMediaKeyEventDispatchedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6373,11 +6371,11 @@ func newCmdAndroidMediaSessionISessionManager_RemoveOnMediaKeyEventDispatchedLis
 
 			err = svcProxy.RemoveOnMediaKeyEventDispatchedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.RemoveOnMediaKeyEventDispatchedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6395,7 +6393,7 @@ func newCmdAndroidMediaSessionISessionManager_AddOnMediaKeyEventSessionChangedLi
 		Use:   "add-on-media-key-event-session-changed-listener",
 		Short: "Call AddOnMediaKeyEventSessionChangedListener(listener IOnMediaKeyEventSessionChangedListener, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6433,11 +6431,11 @@ func newCmdAndroidMediaSessionISessionManager_AddOnMediaKeyEventSessionChangedLi
 
 			err = svcProxy.AddOnMediaKeyEventSessionChangedListener(ctx, flagListener, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.AddOnMediaKeyEventSessionChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6457,7 +6455,7 @@ func newCmdAndroidMediaSessionISessionManager_RemoveOnMediaKeyEventSessionChange
 		Use:   "remove-on-media-key-event-session-changed-listener",
 		Short: "Call RemoveOnMediaKeyEventSessionChangedListener(listener IOnMediaKeyEventSessionChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6490,11 +6488,11 @@ func newCmdAndroidMediaSessionISessionManager_RemoveOnMediaKeyEventSessionChange
 
 			err = svcProxy.RemoveOnMediaKeyEventSessionChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.RemoveOnMediaKeyEventSessionChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6512,7 +6510,7 @@ func newCmdAndroidMediaSessionISessionManager_SetOnVolumeKeyLongPressListener() 
 		Use:   "set-on-volume-key-long-press-listener",
 		Short: "Call SetOnVolumeKeyLongPressListener(listener IOnVolumeKeyLongPressListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6545,11 +6543,11 @@ func newCmdAndroidMediaSessionISessionManager_SetOnVolumeKeyLongPressListener() 
 
 			err = svcProxy.SetOnVolumeKeyLongPressListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.SetOnVolumeKeyLongPressListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6567,7 +6565,7 @@ func newCmdAndroidMediaSessionISessionManager_SetOnMediaKeyListener() *cobra.Com
 		Use:   "set-on-media-key-listener",
 		Short: "Call SetOnMediaKeyListener(listener IOnMediaKeyListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6600,11 +6598,11 @@ func newCmdAndroidMediaSessionISessionManager_SetOnMediaKeyListener() *cobra.Com
 
 			err = svcProxy.SetOnMediaKeyListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.SetOnMediaKeyListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6622,7 +6620,7 @@ func newCmdAndroidMediaSessionISessionManager_IsTrusted() *cobra.Command {
 		Use:   "is-trusted",
 		Short: "Call IsTrusted(controllerPackageName string, controllerPid int32, controllerUid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6660,11 +6658,11 @@ func newCmdAndroidMediaSessionISessionManager_IsTrusted() *cobra.Command {
 
 			result, err := svcProxy.IsTrusted(ctx, flagControllerPackageName, flagControllerPid, flagControllerUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.IsTrusted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6686,7 +6684,7 @@ func newCmdAndroidMediaSessionISessionManager_SetCustomMediaKeyDispatcher() *cob
 		Use:   "set-custom-media-key-dispatcher",
 		Short: "Call SetCustomMediaKeyDispatcher(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6714,11 +6712,11 @@ func newCmdAndroidMediaSessionISessionManager_SetCustomMediaKeyDispatcher() *cob
 
 			err = svcProxy.SetCustomMediaKeyDispatcher(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.SetCustomMediaKeyDispatcher: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6736,7 +6734,7 @@ func newCmdAndroidMediaSessionISessionManager_SetCustomMediaSessionPolicyProvide
 		Use:   "set-custom-media-session-policy-provider",
 		Short: "Call SetCustomMediaSessionPolicyProvider(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6764,11 +6762,11 @@ func newCmdAndroidMediaSessionISessionManager_SetCustomMediaSessionPolicyProvide
 
 			err = svcProxy.SetCustomMediaSessionPolicyProvider(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.SetCustomMediaSessionPolicyProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6786,7 +6784,7 @@ func newCmdAndroidMediaSessionISessionManager_HasCustomMediaKeyDispatcher() *cob
 		Use:   "has-custom-media-key-dispatcher",
 		Short: "Call HasCustomMediaKeyDispatcher(componentName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6814,11 +6812,11 @@ func newCmdAndroidMediaSessionISessionManager_HasCustomMediaKeyDispatcher() *cob
 
 			result, err := svcProxy.HasCustomMediaKeyDispatcher(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.HasCustomMediaKeyDispatcher: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6836,7 +6834,7 @@ func newCmdAndroidMediaSessionISessionManager_HasCustomMediaSessionPolicyProvide
 		Use:   "has-custom-media-session-policy-provider",
 		Short: "Call HasCustomMediaSessionPolicyProvider(componentName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6864,11 +6862,11 @@ func newCmdAndroidMediaSessionISessionManager_HasCustomMediaSessionPolicyProvide
 
 			result, err := svcProxy.HasCustomMediaSessionPolicyProvider(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.HasCustomMediaSessionPolicyProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6886,7 +6884,7 @@ func newCmdAndroidMediaSessionISessionManager_GetSessionPolicies() *cobra.Comman
 		Use:   "get-session-policies",
 		Short: "Call GetSessionPolicies(token MediaSessionToken) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6911,11 +6909,11 @@ func newCmdAndroidMediaSessionISessionManager_GetSessionPolicies() *cobra.Comman
 
 			result, err := svcProxy.GetSessionPolicies(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.GetSessionPolicies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6931,7 +6929,7 @@ func newCmdAndroidMediaSessionISessionManager_SetSessionPolicies() *cobra.Comman
 		Use:   "set-session-policies",
 		Short: "Call SetSessionPolicies(token MediaSessionToken, policies int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6961,11 +6959,11 @@ func newCmdAndroidMediaSessionISessionManager_SetSessionPolicies() *cobra.Comman
 
 			err = svcProxy.SetSessionPolicies(ctx, flagToken, flagPolicies)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.session.ISessionManager.SetSessionPolicies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

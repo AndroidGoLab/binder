@@ -5,9 +5,7 @@
 package com_android_wm_shell_common_pip
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdComAndroidWmShellCommonPipIPip_StartSwipePipToHome() *cobra.Command {
 		Use:   "start-swipe-pip-to-home",
 		Short: "Call StartSwipePipToHome(componentName ComponentName, activityInfo ActivityInfo, pictureInPictureParams PictureInPictureParams, launcherRotation int32, hotseatKeepClearArea Rect) -> Rect",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdComAndroidWmShellCommonPipIPip_StartSwipePipToHome() *cobra.Command {
 
 			result, err := svcProxy.StartSwipePipToHome(ctx, flagComponentName, flagActivityInfo, flagPictureInPictureParams, flagLauncherRotation, flagHotseatKeepClearArea)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.StartSwipePipToHome: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdComAndroidWmShellCommonPipIPip_StopSwipePipToHome() *cobra.Command {
 		Use:   "stop-swipe-pip-to-home",
 		Short: "Call StopSwipePipToHome(taskId int32, componentName ComponentName, destinationBounds Rect, overlay SurfaceControl, appBounds Rect, sourceRectHint Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -148,11 +146,11 @@ func newCmdComAndroidWmShellCommonPipIPip_StopSwipePipToHome() *cobra.Command {
 
 			err = svcProxy.StopSwipePipToHome(ctx, flagTaskId, flagComponentName, flagDestinationBounds, flagOverlay, flagAppBounds, flagSourceRectHint)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.StopSwipePipToHome: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -170,7 +168,7 @@ func newCmdComAndroidWmShellCommonPipIPip_AbortSwipePipToHome() *cobra.Command {
 		Use:   "abort-swipe-pip-to-home",
 		Short: "Call AbortSwipePipToHome(taskId int32, componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -200,11 +198,11 @@ func newCmdComAndroidWmShellCommonPipIPip_AbortSwipePipToHome() *cobra.Command {
 
 			err = svcProxy.AbortSwipePipToHome(ctx, flagTaskId, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.AbortSwipePipToHome: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -222,7 +220,7 @@ func newCmdComAndroidWmShellCommonPipIPip_SetPipAnimationListener() *cobra.Comma
 		Use:   "set-pip-animation-listener",
 		Short: "Call SetPipAnimationListener(listener IPipAnimationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -255,11 +253,11 @@ func newCmdComAndroidWmShellCommonPipIPip_SetPipAnimationListener() *cobra.Comma
 
 			err = svcProxy.SetPipAnimationListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.SetPipAnimationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -277,7 +275,7 @@ func newCmdComAndroidWmShellCommonPipIPip_SetShelfHeight() *cobra.Command {
 		Use:   "set-shelf-height",
 		Short: "Call SetShelfHeight(visible bool, shelfHeight int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdComAndroidWmShellCommonPipIPip_SetShelfHeight() *cobra.Command {
 
 			err = svcProxy.SetShelfHeight(ctx, flagVisible, flagShelfHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.SetShelfHeight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdComAndroidWmShellCommonPipIPip_SetPipAnimationTypeToAlpha() *cobra.Co
 		Use:   "set-pip-animation-type-to-alpha",
 		Short: "Call SetPipAnimationTypeToAlpha()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -357,11 +355,11 @@ func newCmdComAndroidWmShellCommonPipIPip_SetPipAnimationTypeToAlpha() *cobra.Co
 
 			err = svcProxy.SetPipAnimationTypeToAlpha(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.SetPipAnimationTypeToAlpha: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdComAndroidWmShellCommonPipIPip_SetLauncherKeepClearAreaHeight() *cobr
 		Use:   "set-launcher-keep-clear-area-height",
 		Short: "Call SetLauncherKeepClearAreaHeight(visible bool, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -410,11 +408,11 @@ func newCmdComAndroidWmShellCommonPipIPip_SetLauncherKeepClearAreaHeight() *cobr
 
 			err = svcProxy.SetLauncherKeepClearAreaHeight(ctx, flagVisible, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.SetLauncherKeepClearAreaHeight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -434,7 +432,7 @@ func newCmdComAndroidWmShellCommonPipIPip_SetLauncherAppIconSize() *cobra.Comman
 		Use:   "set-launcher-app-icon-size",
 		Short: "Call SetLauncherAppIconSize(iconSizePx int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -462,11 +460,11 @@ func newCmdComAndroidWmShellCommonPipIPip_SetLauncherAppIconSize() *cobra.Comman
 
 			err = svcProxy.SetLauncherAppIconSize(ctx, flagIconSizePx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPip.SetLauncherAppIconSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -497,7 +495,7 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnPipAnimationStarted
 		Use:   "on-pip-animation-started",
 		Short: "Call OnPipAnimationStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -520,11 +518,11 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnPipAnimationStarted
 
 			err = svcProxy.OnPipAnimationStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPipAnimationListener.OnPipAnimationStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -540,7 +538,7 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnPipResourceDimensio
 		Use:   "on-pip-resource-dimensions-changed",
 		Short: "Call OnPipResourceDimensionsChanged(cornerRadius int32, shadowRadius int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -573,11 +571,11 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnPipResourceDimensio
 
 			err = svcProxy.OnPipResourceDimensionsChanged(ctx, flagCornerRadius, flagShadowRadius)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPipAnimationListener.OnPipResourceDimensionsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -597,7 +595,7 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnExpandPip() *cobra.
 		Use:   "on-expand-pip",
 		Short: "Call OnExpandPip()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -620,11 +618,11 @@ func newCmdComAndroidWmShellCommonPipIPipAnimationListener_OnExpandPip() *cobra.
 
 			err = svcProxy.OnExpandPip(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.common.pip.IPipAnimationListener.OnExpandPip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

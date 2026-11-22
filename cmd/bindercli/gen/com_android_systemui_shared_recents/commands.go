@@ -5,9 +5,7 @@
 package com_android_systemui_shared_recents
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -61,7 +59,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnActiveNavBarRegionCha
 		Use:   "on-active-nav-bar-region-changes",
 		Short: "Call OnActiveNavBarRegionChanges(activeRegion Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -86,11 +84,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnActiveNavBarRegionCha
 
 			err = svcProxy.OnActiveNavBarRegionChanges(ctx, flagActiveRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnActiveNavBarRegionChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnInitialize() *cobra.C
 		Use:   "on-initialize",
 		Short: "Call OnInitialize(params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -131,11 +129,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnInitialize() *cobra.C
 
 			err = svcProxy.OnInitialize(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnInitialize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewToggle() *cob
 		Use:   "on-overview-toggle",
 		Short: "Call OnOverviewToggle()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewToggle() *cob
 
 			err = svcProxy.OnOverviewToggle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnOverviewToggle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -194,7 +192,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewShown() *cobr
 		Use:   "on-overview-shown",
 		Short: "Call OnOverviewShown(triggeredFromAltTab bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -222,11 +220,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewShown() *cobr
 
 			err = svcProxy.OnOverviewShown(ctx, flagTriggeredFromAltTab)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnOverviewShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -244,7 +242,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewHidden() *cob
 		Use:   "on-overview-hidden",
 		Short: "Call OnOverviewHidden(triggeredFromAltTab bool, triggeredFromHomeKey bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -277,11 +275,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnOverviewHidden() *cob
 
 			err = svcProxy.OnOverviewHidden(ctx, flagTriggeredFromAltTab, flagTriggeredFromHomeKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnOverviewHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -301,7 +299,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantAvailable() 
 		Use:   "on-assistant-available",
 		Short: "Call OnAssistantAvailable(available bool, longPressHomeEnabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -334,11 +332,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantAvailable() 
 
 			err = svcProxy.OnAssistantAvailable(ctx, flagAvailable, flagLongPressHomeEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnAssistantAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -358,7 +356,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantVisibilityCh
 		Use:   "on-assistant-visibility-changed",
 		Short: "Call OnAssistantVisibilityChanged(visibility float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -386,11 +384,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantVisibilityCh
 
 			err = svcProxy.OnAssistantVisibilityChanged(ctx, flagVisibility)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnAssistantVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -408,7 +406,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantOverrideInvo
 		Use:   "on-assistant-override-invoked",
 		Short: "Call OnAssistantOverrideInvoked(invocationType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -436,11 +434,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnAssistantOverrideInvo
 
 			err = svcProxy.OnAssistantOverrideInvoked(ctx, flagInvocationType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnAssistantOverrideInvoked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -458,7 +456,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnSystemUiStateChanged(
 		Use:   "on-system-ui-state-changed",
 		Short: "Call OnSystemUiStateChanged(stateFlags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -486,11 +484,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnSystemUiStateChanged(
 
 			err = svcProxy.OnSystemUiStateChanged(ctx, flagStateFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnSystemUiStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnRotationProposal() *c
 		Use:   "on-rotation-proposal",
 		Short: "Call OnRotationProposal(rotation int32, isValid bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -541,11 +539,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnRotationProposal() *c
 
 			err = svcProxy.OnRotationProposal(ctx, flagRotation, flagIsValid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnRotationProposal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -565,7 +563,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_Disable() *cobra.Comman
 		Use:   "disable",
 		Short: "Call Disable(displayId int32, state1 int32, state2 int32, animate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -608,11 +606,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_Disable() *cobra.Comman
 
 			err = svcProxy.Disable(ctx, flagDisplayId, flagState1, flagState2, flagAnimate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.Disable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -636,7 +634,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnSystemBarAttributesCh
 		Use:   "on-system-bar-attributes-changed",
 		Short: "Call OnSystemBarAttributesChanged(displayId int32, behavior int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -669,11 +667,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnSystemBarAttributesCh
 
 			err = svcProxy.OnSystemBarAttributesChanged(ctx, flagDisplayId, flagBehavior)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnSystemBarAttributesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -693,7 +691,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnNavButtonsDarkIntensi
 		Use:   "on-nav-buttons-dark-intensity-changed",
 		Short: "Call OnNavButtonsDarkIntensityChanged(darkIntensity float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -721,11 +719,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnNavButtonsDarkIntensi
 
 			err = svcProxy.OnNavButtonsDarkIntensityChanged(ctx, flagDarkIntensity)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnNavButtonsDarkIntensityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -743,7 +741,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnNavigationBarLumaSamp
 		Use:   "on-navigation-bar-luma-sampling-enabled",
 		Short: "Call OnNavigationBarLumaSamplingEnabled(displayId int32, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -776,11 +774,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnNavigationBarLumaSamp
 
 			err = svcProxy.OnNavigationBarLumaSamplingEnabled(ctx, flagDisplayId, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnNavigationBarLumaSamplingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -800,7 +798,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_EnterStageSplitFromRunn
 		Use:   "enter-stage-split-from-running-app",
 		Short: "Call EnterStageSplitFromRunningApp(leftOrTop bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -828,11 +826,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_EnterStageSplitFromRunn
 
 			err = svcProxy.EnterStageSplitFromRunningApp(ctx, flagLeftOrTop)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.EnterStageSplitFromRunningApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -850,7 +848,7 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnTaskbarToggled() *cob
 		Use:   "on-taskbar-toggled",
 		Short: "Call OnTaskbarToggled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -873,11 +871,11 @@ func newCmdComAndroidSystemuiSharedRecentsIOverviewProxy_OnTaskbarToggled() *cob
 
 			err = svcProxy.OnTaskbarToggled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.IOverviewProxy.OnTaskbarToggled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -924,7 +922,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StartScreenPinning() *c
 		Use:   "start-screen-pinning",
 		Short: "Call StartScreenPinning(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -952,11 +950,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StartScreenPinning() *c
 
 			err = svcProxy.StartScreenPinning(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.StartScreenPinning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -974,7 +972,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnOverviewShown() *cobr
 		Use:   "on-overview-shown",
 		Short: "Call OnOverviewShown(fromHome bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1002,11 +1000,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnOverviewShown() *cobr
 
 			err = svcProxy.OnOverviewShown(ctx, flagFromHome)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnOverviewShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1024,7 +1022,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnStatusBarTouchEvent()
 		Use:   "on-status-bar-touch-event",
 		Short: "Call OnStatusBarTouchEvent(event MotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1049,11 +1047,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnStatusBarTouchEvent()
 
 			err = svcProxy.OnStatusBarTouchEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnStatusBarTouchEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1069,7 +1067,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnAssistantProgress() *
 		Use:   "on-assistant-progress",
 		Short: "Call OnAssistantProgress(progress float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1097,11 +1095,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnAssistantProgress() *
 
 			err = svcProxy.OnAssistantProgress(ctx, flagProgress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnAssistantProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1119,7 +1117,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnAssistantGestureCompl
 		Use:   "on-assistant-gesture-completion",
 		Short: "Call OnAssistantGestureCompletion(velocity float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1147,11 +1145,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnAssistantGestureCompl
 
 			err = svcProxy.OnAssistantGestureCompletion(ctx, flagVelocity)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnAssistantGestureCompletion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1169,7 +1167,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StartAssistant() *cobra
 		Use:   "start-assistant",
 		Short: "Call StartAssistant(bundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1194,11 +1192,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StartAssistant() *cobra
 
 			err = svcProxy.StartAssistant(ctx, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.StartAssistant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1214,7 +1212,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_SetAssistantOverridesRe
 		Use:   "set-assistant-overrides-requested",
 		Short: "Call SetAssistantOverridesRequested(invocationTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1252,11 +1250,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_SetAssistantOverridesRe
 
 			err = svcProxy.SetAssistantOverridesRequested(ctx, flagInvocationTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.SetAssistantOverridesRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1274,7 +1272,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyAccessibilityButt
 		Use:   "notify-accessibility-button-clicked",
 		Short: "Call NotifyAccessibilityButtonClicked(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1302,11 +1300,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyAccessibilityButt
 
 			err = svcProxy.NotifyAccessibilityButtonClicked(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.NotifyAccessibilityButtonClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1324,7 +1322,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyAccessibilityButt
 		Use:   "notify-accessibility-button-long-clicked",
 		Short: "Call NotifyAccessibilityButtonLongClicked()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1347,11 +1345,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyAccessibilityButt
 
 			err = svcProxy.NotifyAccessibilityButtonLongClicked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.NotifyAccessibilityButtonLongClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1367,7 +1365,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StopScreenPinning() *co
 		Use:   "stop-screen-pinning",
 		Short: "Call StopScreenPinning()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1390,11 +1388,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_StopScreenPinning() *co
 
 			err = svcProxy.StopScreenPinning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.StopScreenPinning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1410,7 +1408,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyPrioritizedRotati
 		Use:   "notify-prioritized-rotation",
 		Short: "Call NotifyPrioritizedRotation(rotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1438,11 +1436,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyPrioritizedRotati
 
 			err = svcProxy.NotifyPrioritizedRotation(ctx, flagRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.NotifyPrioritizedRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1460,7 +1458,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_ExpandNotificationPanel
 		Use:   "expand-notification-panel",
 		Short: "Call ExpandNotificationPanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1483,11 +1481,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_ExpandNotificationPanel
 
 			err = svcProxy.ExpandNotificationPanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.ExpandNotificationPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1503,7 +1501,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnBackPressed() *cobra.
 		Use:   "on-back-pressed",
 		Short: "Call OnBackPressed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1526,11 +1524,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnBackPressed() *cobra.
 
 			err = svcProxy.OnBackPressed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnBackPressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1546,7 +1544,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_SetHomeRotationEnabled(
 		Use:   "set-home-rotation-enabled",
 		Short: "Call SetHomeRotationEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1574,11 +1572,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_SetHomeRotationEnabled(
 
 			err = svcProxy.SetHomeRotationEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.SetHomeRotationEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1596,7 +1594,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyTaskbarStatus() *
 		Use:   "notify-taskbar-status",
 		Short: "Call NotifyTaskbarStatus(visible bool, stashed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1629,11 +1627,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyTaskbarStatus() *
 
 			err = svcProxy.NotifyTaskbarStatus(ctx, flagVisible, flagStashed)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.NotifyTaskbarStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1653,7 +1651,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyTaskbarAutohideSu
 		Use:   "notify-taskbar-autohide-suspend",
 		Short: "Call NotifyTaskbarAutohideSuspend(suspend bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1681,11 +1679,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_NotifyTaskbarAutohideSu
 
 			err = svcProxy.NotifyTaskbarAutohideSuspend(ctx, flagSuspend)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.NotifyTaskbarAutohideSuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1703,7 +1701,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnImeSwitcherPressed() 
 		Use:   "on-ime-switcher-pressed",
 		Short: "Call OnImeSwitcherPressed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1726,11 +1724,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnImeSwitcherPressed() 
 
 			err = svcProxy.OnImeSwitcherPressed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnImeSwitcherPressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1746,7 +1744,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_ToggleNotificationPanel
 		Use:   "toggle-notification-panel",
 		Short: "Call ToggleNotificationPanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1769,11 +1767,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_ToggleNotificationPanel
 
 			err = svcProxy.ToggleNotificationPanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.ToggleNotificationPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1789,7 +1787,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_TakeScreenshot() *cobra
 		Use:   "take-screenshot",
 		Short: "Call TakeScreenshot(request ScreenshotRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1814,11 +1812,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_TakeScreenshot() *cobra
 
 			err = svcProxy.TakeScreenshot(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.TakeScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1834,7 +1832,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnStatusBarTrackpadEven
 		Use:   "on-status-bar-trackpad-event",
 		Short: "Call OnStatusBarTrackpadEvent(event MotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1859,11 +1857,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_OnStatusBarTrackpadEven
 
 			err = svcProxy.OnStatusBarTrackpadEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.OnStatusBarTrackpadEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1879,7 +1877,7 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_AnimateNavBarLongPress(
 		Use:   "animate-nav-bar-long-press",
 		Short: "Call AnimateNavBarLongPress(isTouchDown bool, shrink bool, durationMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1917,11 +1915,11 @@ func newCmdComAndroidSystemuiSharedRecentsISystemUiProxy_AnimateNavBarLongPress(
 
 			err = svcProxy.AnimateNavBarLongPress(ctx, flagIsTouchDown, flagShrink, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.recents.ISystemUiProxy.AnimateNavBarLongPress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

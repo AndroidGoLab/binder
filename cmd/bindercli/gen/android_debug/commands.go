@@ -5,9 +5,7 @@
 package android_debug
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidDebugIAdbCallback_OnDebuggingChanged() *cobra.Command {
 		Use:   "on-debugging-changed",
 		Short: "Call OnDebuggingChanged(enabled bool, type_ AdbTransportType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidDebugIAdbCallback_OnDebuggingChanged() *cobra.Command {
 
 			err = svcProxy.OnDebuggingChanged(ctx, flagEnabled, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbCallback.OnDebuggingChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -124,7 +122,7 @@ func newCmdAndroidDebugIAdbManager_AllowDebugging() *cobra.Command {
 		Use:   "allow-debugging",
 		Short: "Call AllowDebugging(alwaysAllow bool, publicKey string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidDebugIAdbManager_AllowDebugging() *cobra.Command {
 
 			err = svcProxy.AllowDebugging(ctx, flagAlwaysAllow, flagPublicKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.AllowDebugging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdAndroidDebugIAdbManager_DenyDebugging() *cobra.Command {
 		Use:   "deny-debugging",
 		Short: "Call DenyDebugging()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -204,11 +202,11 @@ func newCmdAndroidDebugIAdbManager_DenyDebugging() *cobra.Command {
 
 			err = svcProxy.DenyDebugging(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.DenyDebugging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -224,7 +222,7 @@ func newCmdAndroidDebugIAdbManager_ClearDebuggingKeys() *cobra.Command {
 		Use:   "clear-debugging-keys",
 		Short: "Call ClearDebuggingKeys()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdAndroidDebugIAdbManager_ClearDebuggingKeys() *cobra.Command {
 
 			err = svcProxy.ClearDebuggingKeys(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.ClearDebuggingKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -267,7 +265,7 @@ func newCmdAndroidDebugIAdbManager_AllowWirelessDebugging() *cobra.Command {
 		Use:   "allow-wireless-debugging",
 		Short: "Call AllowWirelessDebugging(alwaysAllow bool, bssid string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -300,11 +298,11 @@ func newCmdAndroidDebugIAdbManager_AllowWirelessDebugging() *cobra.Command {
 
 			err = svcProxy.AllowWirelessDebugging(ctx, flagAlwaysAllow, flagBssid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.AllowWirelessDebugging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -324,7 +322,7 @@ func newCmdAndroidDebugIAdbManager_DenyWirelessDebugging() *cobra.Command {
 		Use:   "deny-wireless-debugging",
 		Short: "Call DenyWirelessDebugging()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -347,11 +345,11 @@ func newCmdAndroidDebugIAdbManager_DenyWirelessDebugging() *cobra.Command {
 
 			err = svcProxy.DenyWirelessDebugging(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.DenyWirelessDebugging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -367,7 +365,7 @@ func newCmdAndroidDebugIAdbManager_GetPairedDevices() *cobra.Command {
 		Use:   "get-paired-devices",
 		Short: "Call GetPairedDevices() -> []FingerprintAndPairDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -390,11 +388,11 @@ func newCmdAndroidDebugIAdbManager_GetPairedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetPairedDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.GetPairedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -410,7 +408,7 @@ func newCmdAndroidDebugIAdbManager_UnpairDevice() *cobra.Command {
 		Use:   "unpair-device",
 		Short: "Call UnpairDevice(fingerprint string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -438,11 +436,11 @@ func newCmdAndroidDebugIAdbManager_UnpairDevice() *cobra.Command {
 
 			err = svcProxy.UnpairDevice(ctx, flagFingerprint)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.UnpairDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -460,7 +458,7 @@ func newCmdAndroidDebugIAdbManager_EnablePairingByPairingCode() *cobra.Command {
 		Use:   "enable-pairing-by-pairing-code",
 		Short: "Call EnablePairingByPairingCode()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -483,11 +481,11 @@ func newCmdAndroidDebugIAdbManager_EnablePairingByPairingCode() *cobra.Command {
 
 			err = svcProxy.EnablePairingByPairingCode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.EnablePairingByPairingCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -503,7 +501,7 @@ func newCmdAndroidDebugIAdbManager_EnablePairingByQrCode() *cobra.Command {
 		Use:   "enable-pairing-by-qr-code",
 		Short: "Call EnablePairingByQrCode(serviceName string, password string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -536,11 +534,11 @@ func newCmdAndroidDebugIAdbManager_EnablePairingByQrCode() *cobra.Command {
 
 			err = svcProxy.EnablePairingByQrCode(ctx, flagServiceName, flagPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.EnablePairingByQrCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -560,7 +558,7 @@ func newCmdAndroidDebugIAdbManager_GetAdbWirelessPort() *cobra.Command {
 		Use:   "get-adb-wireless-port",
 		Short: "Call GetAdbWirelessPort() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -583,11 +581,11 @@ func newCmdAndroidDebugIAdbManager_GetAdbWirelessPort() *cobra.Command {
 
 			result, err := svcProxy.GetAdbWirelessPort(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.GetAdbWirelessPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -603,7 +601,7 @@ func newCmdAndroidDebugIAdbManager_DisablePairing() *cobra.Command {
 		Use:   "disable-pairing",
 		Short: "Call DisablePairing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -626,11 +624,11 @@ func newCmdAndroidDebugIAdbManager_DisablePairing() *cobra.Command {
 
 			err = svcProxy.DisablePairing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.DisablePairing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -646,7 +644,7 @@ func newCmdAndroidDebugIAdbManager_IsAdbWifiSupported() *cobra.Command {
 		Use:   "is-adb-wifi-supported",
 		Short: "Call IsAdbWifiSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -669,11 +667,11 @@ func newCmdAndroidDebugIAdbManager_IsAdbWifiSupported() *cobra.Command {
 
 			result, err := svcProxy.IsAdbWifiSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.IsAdbWifiSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -689,7 +687,7 @@ func newCmdAndroidDebugIAdbManager_IsAdbWifiQrSupported() *cobra.Command {
 		Use:   "is-adb-wifi-qr-supported",
 		Short: "Call IsAdbWifiQrSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidDebugIAdbManager_IsAdbWifiQrSupported() *cobra.Command {
 
 			result, err := svcProxy.IsAdbWifiQrSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.IsAdbWifiQrSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -732,7 +730,7 @@ func newCmdAndroidDebugIAdbManager_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IAdbCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -765,11 +763,11 @@ func newCmdAndroidDebugIAdbManager_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -787,7 +785,7 @@ func newCmdAndroidDebugIAdbManager_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IAdbCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -820,11 +818,11 @@ func newCmdAndroidDebugIAdbManager_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbManager.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -853,7 +851,7 @@ func newCmdAndroidDebugIAdbTransport_OnAdbEnabled() *cobra.Command {
 		Use:   "on-adb-enabled",
 		Short: "Call OnAdbEnabled(enabled bool, type_ AdbTransportType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -887,11 +885,11 @@ func newCmdAndroidDebugIAdbTransport_OnAdbEnabled() *cobra.Command {
 
 			err = svcProxy.OnAdbEnabled(ctx, flagEnabled, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.debug.IAdbTransport.OnAdbEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

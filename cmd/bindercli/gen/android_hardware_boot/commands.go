@@ -5,9 +5,7 @@
 package android_hardware_boot
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdAndroidHardwareBootIBootControl_GetActiveBootSlot() *cobra.Command {
 		Use:   "get-active-boot-slot",
 		Short: "Call GetActiveBootSlot() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidHardwareBootIBootControl_GetActiveBootSlot() *cobra.Command {
 
 			result, err := svcProxy.GetActiveBootSlot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.GetActiveBootSlot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidHardwareBootIBootControl_GetCurrentSlot() *cobra.Command {
 		Use:   "get-current-slot",
 		Short: "Call GetCurrentSlot() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdAndroidHardwareBootIBootControl_GetCurrentSlot() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentSlot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.GetCurrentSlot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -135,7 +133,7 @@ func newCmdAndroidHardwareBootIBootControl_GetNumberSlots() *cobra.Command {
 		Use:   "get-number-slots",
 		Short: "Call GetNumberSlots() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -158,11 +156,11 @@ func newCmdAndroidHardwareBootIBootControl_GetNumberSlots() *cobra.Command {
 
 			result, err := svcProxy.GetNumberSlots(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.GetNumberSlots: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -178,7 +176,7 @@ func newCmdAndroidHardwareBootIBootControl_GetSnapshotMergeStatus() *cobra.Comma
 		Use:   "get-snapshot-merge-status",
 		Short: "Call GetSnapshotMergeStatus() -> MergeStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidHardwareBootIBootControl_GetSnapshotMergeStatus() *cobra.Comma
 
 			result, err := svcProxy.GetSnapshotMergeStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.GetSnapshotMergeStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidHardwareBootIBootControl_GetSuffix() *cobra.Command {
 		Use:   "get-suffix",
 		Short: "Call GetSuffix(slot int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidHardwareBootIBootControl_GetSuffix() *cobra.Command {
 
 			result, err := svcProxy.GetSuffix(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.GetSuffix: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -271,7 +269,7 @@ func newCmdAndroidHardwareBootIBootControl_IsSlotBootable() *cobra.Command {
 		Use:   "is-slot-bootable",
 		Short: "Call IsSlotBootable(slot int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -299,11 +297,11 @@ func newCmdAndroidHardwareBootIBootControl_IsSlotBootable() *cobra.Command {
 
 			result, err := svcProxy.IsSlotBootable(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.IsSlotBootable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -321,7 +319,7 @@ func newCmdAndroidHardwareBootIBootControl_IsSlotMarkedSuccessful() *cobra.Comma
 		Use:   "is-slot-marked-successful",
 		Short: "Call IsSlotMarkedSuccessful(slot int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -349,11 +347,11 @@ func newCmdAndroidHardwareBootIBootControl_IsSlotMarkedSuccessful() *cobra.Comma
 
 			result, err := svcProxy.IsSlotMarkedSuccessful(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.IsSlotMarkedSuccessful: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidHardwareBootIBootControl_MarkBootSuccessful() *cobra.Command {
 		Use:   "mark-boot-successful",
 		Short: "Call MarkBootSuccessful()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidHardwareBootIBootControl_MarkBootSuccessful() *cobra.Command {
 
 			err = svcProxy.MarkBootSuccessful(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.MarkBootSuccessful: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -414,7 +412,7 @@ func newCmdAndroidHardwareBootIBootControl_SetActiveBootSlot() *cobra.Command {
 		Use:   "set-active-boot-slot",
 		Short: "Call SetActiveBootSlot(slot int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -442,11 +440,11 @@ func newCmdAndroidHardwareBootIBootControl_SetActiveBootSlot() *cobra.Command {
 
 			err = svcProxy.SetActiveBootSlot(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.SetActiveBootSlot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -464,7 +462,7 @@ func newCmdAndroidHardwareBootIBootControl_SetSlotAsUnbootable() *cobra.Command 
 		Use:   "set-slot-as-unbootable",
 		Short: "Call SetSlotAsUnbootable(slot int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -492,11 +490,11 @@ func newCmdAndroidHardwareBootIBootControl_SetSlotAsUnbootable() *cobra.Command 
 
 			err = svcProxy.SetSlotAsUnbootable(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.SetSlotAsUnbootable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -514,7 +512,7 @@ func newCmdAndroidHardwareBootIBootControl_SetSnapshotMergeStatus() *cobra.Comma
 		Use:   "set-snapshot-merge-status",
 		Short: "Call SetSnapshotMergeStatus(status MergeStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdAndroidHardwareBootIBootControl_SetSnapshotMergeStatus() *cobra.Comma
 
 			err = svcProxy.SetSnapshotMergeStatus(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.boot.IBootControl.SetSnapshotMergeStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

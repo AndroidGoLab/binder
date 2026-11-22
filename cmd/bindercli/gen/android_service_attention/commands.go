@@ -5,9 +5,7 @@
 package android_service_attention
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidServiceAttentionIAttentionCallback_OnSuccess() *cobra.Command 
 		Use:   "on-success",
 		Short: "Call OnSuccess(result int32, timestamp int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidServiceAttentionIAttentionCallback_OnSuccess() *cobra.Command 
 
 			err = svcProxy.OnSuccess(ctx, flagResult, flagTimestamp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -99,7 +97,7 @@ func newCmdAndroidServiceAttentionIAttentionCallback_OnFailure() *cobra.Command 
 		Use:   "on-failure",
 		Short: "Call OnFailure(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidServiceAttentionIAttentionCallback_OnFailure() *cobra.Command 
 
 			err = svcProxy.OnFailure(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdAndroidServiceAttentionIAttentionService_CheckAttention() *cobra.Comm
 		Use:   "check-attention",
 		Short: "Call CheckAttention(callback IAttentionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -196,11 +194,11 @@ func newCmdAndroidServiceAttentionIAttentionService_CheckAttention() *cobra.Comm
 
 			err = svcProxy.CheckAttention(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionService.CheckAttention: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -218,7 +216,7 @@ func newCmdAndroidServiceAttentionIAttentionService_CancelAttentionCheck() *cobr
 		Use:   "cancel-attention-check",
 		Short: "Call CancelAttentionCheck(callback IAttentionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdAndroidServiceAttentionIAttentionService_CancelAttentionCheck() *cobr
 
 			err = svcProxy.CancelAttentionCheck(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionService.CancelAttentionCheck: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -273,7 +271,7 @@ func newCmdAndroidServiceAttentionIAttentionService_OnStartProximityUpdates() *c
 		Use:   "on-start-proximity-updates",
 		Short: "Call OnStartProximityUpdates(callback IProximityUpdateCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdAndroidServiceAttentionIAttentionService_OnStartProximityUpdates() *c
 
 			err = svcProxy.OnStartProximityUpdates(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionService.OnStartProximityUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -328,7 +326,7 @@ func newCmdAndroidServiceAttentionIAttentionService_OnStopProximityUpdates() *co
 		Use:   "on-stop-proximity-updates",
 		Short: "Call OnStopProximityUpdates()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -351,11 +349,11 @@ func newCmdAndroidServiceAttentionIAttentionService_OnStopProximityUpdates() *co
 
 			err = svcProxy.OnStopProximityUpdates(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IAttentionService.OnStopProximityUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidServiceAttentionIProximityUpdateCallback_OnProximityUpdate() *
 		Use:   "on-proximity-update",
 		Short: "Call OnProximityUpdate(distance float64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -410,11 +408,11 @@ func newCmdAndroidServiceAttentionIProximityUpdateCallback_OnProximityUpdate() *
 
 			err = svcProxy.OnProximityUpdate(ctx, flagDistance)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.attention.IProximityUpdateCallback.OnProximityUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

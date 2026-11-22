@@ -5,9 +5,7 @@
 package com_android_internal_net
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_StartWatchlistLogging()
 		Use:   "start-watchlist-logging",
 		Short: "Call StartWatchlistLogging() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_StartWatchlistLogging()
 
 			result, err := svcProxy.StartWatchlistLogging(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.INetworkWatchlistManager.StartWatchlistLogging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -88,7 +86,7 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_StopWatchlistLogging() 
 		Use:   "stop-watchlist-logging",
 		Short: "Call StopWatchlistLogging() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -111,11 +109,11 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_StopWatchlistLogging() 
 
 			result, err := svcProxy.StopWatchlistLogging(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.INetworkWatchlistManager.StopWatchlistLogging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -131,7 +129,7 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_ReloadWatchlist() *cobr
 		Use:   "reload-watchlist",
 		Short: "Call ReloadWatchlist()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -154,11 +152,11 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_ReloadWatchlist() *cobr
 
 			err = svcProxy.ReloadWatchlist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.INetworkWatchlistManager.ReloadWatchlist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -174,7 +172,7 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_ReportWatchlistIfNecess
 		Use:   "report-watchlist-if-necessary",
 		Short: "Call ReportWatchlistIfNecessary()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -197,11 +195,11 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_ReportWatchlistIfNecess
 
 			err = svcProxy.ReportWatchlistIfNecessary(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.INetworkWatchlistManager.ReportWatchlistIfNecessary: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -217,7 +215,7 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_GetWatchlistConfigHash(
 		Use:   "get-watchlist-config-hash",
 		Short: "Call GetWatchlistConfigHash() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -240,11 +238,11 @@ func newCmdComAndroidInternalNetINetworkWatchlistManager_GetWatchlistConfigHash(
 
 			result, err := svcProxy.GetWatchlistConfigHash(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.INetworkWatchlistManager.GetWatchlistConfigHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -272,7 +270,7 @@ func newCmdComAndroidInternalNetIOemNetd_IsAlive() *cobra.Command {
 		Use:   "is-alive",
 		Short: "Call IsAlive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -295,11 +293,11 @@ func newCmdComAndroidInternalNetIOemNetd_IsAlive() *cobra.Command {
 
 			result, err := svcProxy.IsAlive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.IOemNetd.IsAlive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -315,7 +313,7 @@ func newCmdComAndroidInternalNetIOemNetd_RegisterOemUnsolicitedEventListener() *
 		Use:   "register-oem-unsolicited-event-listener",
 		Short: "Call RegisterOemUnsolicitedEventListener(listener IOemNetdUnsolicitedEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -348,11 +346,11 @@ func newCmdComAndroidInternalNetIOemNetd_RegisterOemUnsolicitedEventListener() *
 
 			err = svcProxy.RegisterOemUnsolicitedEventListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.IOemNetd.RegisterOemUnsolicitedEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -381,7 +379,7 @@ func newCmdComAndroidInternalNetIOemNetdUnsolicitedEventListener_OnRegistered() 
 		Use:   "on-registered",
 		Short: "Call OnRegistered()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -404,11 +402,11 @@ func newCmdComAndroidInternalNetIOemNetdUnsolicitedEventListener_OnRegistered() 
 
 			err = svcProxy.OnRegistered(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.net.IOemNetdUnsolicitedEventListener.OnRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

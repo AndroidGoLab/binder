@@ -5,10 +5,8 @@
 package android_accounts
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -58,7 +56,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_AddAccount() *cobra.Command {
 		Use:   "add-account",
 		Short: "Call AddAccount(response IAccountAuthenticatorResponse, accountType string, authTokenType string, requiredFeatures []string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -112,11 +110,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_AddAccount() *cobra.Command {
 
 			err = svcProxy.AddAccount(ctx, flagResponse, flagAccountType, flagAuthTokenType, flagRequiredFeatures, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.AddAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -140,7 +138,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_ConfirmCredentials() *cobra.Comm
 		Use:   "confirm-credentials",
 		Short: "Call ConfirmCredentials(response IAccountAuthenticatorResponse, account Account, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -177,11 +175,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_ConfirmCredentials() *cobra.Comm
 
 			err = svcProxy.ConfirmCredentials(ctx, flagResponse, flagAccount, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.ConfirmCredentials: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAuthToken() *cobra.Command {
 		Use:   "get-auth-token",
 		Short: "Call GetAuthToken(response IAccountAuthenticatorResponse, account Account, authTokenType string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -241,11 +239,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAuthToken() *cobra.Command {
 
 			err = svcProxy.GetAuthToken(ctx, flagResponse, flagAccount, flagAuthTokenType, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.GetAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -265,7 +263,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAuthTokenLabel() *cobra.Comma
 		Use:   "get-auth-token-label",
 		Short: "Call GetAuthTokenLabel(response IAccountAuthenticatorResponse, authTokenType string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -303,11 +301,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAuthTokenLabel() *cobra.Comma
 
 			err = svcProxy.GetAuthTokenLabel(ctx, flagResponse, flagAuthTokenType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.GetAuthTokenLabel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_UpdateCredentials() *cobra.Comma
 		Use:   "update-credentials",
 		Short: "Call UpdateCredentials(response IAccountAuthenticatorResponse, account Account, authTokenType string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -369,11 +367,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_UpdateCredentials() *cobra.Comma
 
 			err = svcProxy.UpdateCredentials(ctx, flagResponse, flagAccount, flagAuthTokenType, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.UpdateCredentials: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -393,7 +391,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_EditProperties() *cobra.Command 
 		Use:   "edit-properties",
 		Short: "Call EditProperties(response IAccountAuthenticatorResponse, accountType string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -431,11 +429,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_EditProperties() *cobra.Command 
 
 			err = svcProxy.EditProperties(ctx, flagResponse, flagAccountType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.EditProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -455,7 +453,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_HasFeatures() *cobra.Command {
 		Use:   "has-features",
 		Short: "Call HasFeatures(response IAccountAuthenticatorResponse, account Account, features []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -499,11 +497,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_HasFeatures() *cobra.Command {
 
 			err = svcProxy.HasFeatures(ctx, flagResponse, flagAccount, flagFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.HasFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -523,7 +521,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAccountRemovalAllowed() *cobr
 		Use:   "get-account-removal-allowed",
 		Short: "Call GetAccountRemovalAllowed(response IAccountAuthenticatorResponse, account Account)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -558,11 +556,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAccountRemovalAllowed() *cobr
 
 			err = svcProxy.GetAccountRemovalAllowed(ctx, flagResponse, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.GetAccountRemovalAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -580,7 +578,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAccountCredentialsForCloning(
 		Use:   "get-account-credentials-for-cloning",
 		Short: "Call GetAccountCredentialsForCloning(response IAccountAuthenticatorResponse, account Account)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -615,11 +613,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_GetAccountCredentialsForCloning(
 
 			err = svcProxy.GetAccountCredentialsForCloning(ctx, flagResponse, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.GetAccountCredentialsForCloning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -637,7 +635,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_AddAccountFromCredentials() *cob
 		Use:   "add-account-from-credentials",
 		Short: "Call AddAccountFromCredentials(response IAccountAuthenticatorResponse, account Account, accountCredentials Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -674,11 +672,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_AddAccountFromCredentials() *cob
 
 			err = svcProxy.AddAccountFromCredentials(ctx, flagResponse, flagAccount, flagAccountCredentials)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.AddAccountFromCredentials: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -696,7 +694,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_StartAddAccountSession() *cobra.
 		Use:   "start-add-account-session",
 		Short: "Call StartAddAccountSession(response IAccountAuthenticatorResponse, accountType string, authTokenType string, requiredFeatures []string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_StartAddAccountSession() *cobra.
 
 			err = svcProxy.StartAddAccountSession(ctx, flagResponse, flagAccountType, flagAuthTokenType, flagRequiredFeatures, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.StartAddAccountSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -778,7 +776,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_StartUpdateCredentialsSession() 
 		Use:   "start-update-credentials-session",
 		Short: "Call StartUpdateCredentialsSession(response IAccountAuthenticatorResponse, account Account, authTokenType string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -820,11 +818,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_StartUpdateCredentialsSession() 
 
 			err = svcProxy.StartUpdateCredentialsSession(ctx, flagResponse, flagAccount, flagAuthTokenType, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.StartUpdateCredentialsSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -844,7 +842,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_FinishSession() *cobra.Command {
 		Use:   "finish-session",
 		Short: "Call FinishSession(response IAccountAuthenticatorResponse, accountType string, sessionBundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -884,11 +882,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_FinishSession() *cobra.Command {
 
 			err = svcProxy.FinishSession(ctx, flagResponse, flagAccountType, flagSessionBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.FinishSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -908,7 +906,7 @@ func newCmdAndroidAccountsIAccountAuthenticator_IsCredentialsUpdateSuggested() *
 		Use:   "is-credentials-update-suggested",
 		Short: "Call IsCredentialsUpdateSuggested(response IAccountAuthenticatorResponse, account Account, statusToken string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -948,11 +946,11 @@ func newCmdAndroidAccountsIAccountAuthenticator_IsCredentialsUpdateSuggested() *
 
 			err = svcProxy.IsCredentialsUpdateSuggested(ctx, flagResponse, flagAccount, flagStatusToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticator.IsCredentialsUpdateSuggested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -985,7 +983,7 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnResult() *cobra.Comman
 		Use:   "on-result",
 		Short: "Call OnResult(value Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1010,11 +1008,11 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnResult() *cobra.Comman
 
 			err = svcProxy.OnResult(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticatorResponse.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1030,7 +1028,7 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnRequestContinued() *co
 		Use:   "on-request-continued",
 		Short: "Call OnRequestContinued()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1053,11 +1051,11 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnRequestContinued() *co
 
 			err = svcProxy.OnRequestContinued(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticatorResponse.OnRequestContinued: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1073,7 +1071,7 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnError() *cobra.Command
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, errorMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1106,11 +1104,11 @@ func newCmdAndroidAccountsIAccountAuthenticatorResponse_OnError() *cobra.Command
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagErrorMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountAuthenticatorResponse.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1186,7 +1184,7 @@ func newCmdAndroidAccountsIAccountManager_GetPassword() *cobra.Command {
 		Use:   "get-password",
 		Short: "Call GetPassword(account Account) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1211,11 +1209,11 @@ func newCmdAndroidAccountsIAccountManager_GetPassword() *cobra.Command {
 
 			result, err := svcProxy.GetPassword(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1231,7 +1229,7 @@ func newCmdAndroidAccountsIAccountManager_GetUserData() *cobra.Command {
 		Use:   "get-user-data",
 		Short: "Call GetUserData(account Account, key string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1261,11 +1259,11 @@ func newCmdAndroidAccountsIAccountManager_GetUserData() *cobra.Command {
 
 			result, err := svcProxy.GetUserData(ctx, flagAccount, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1283,7 +1281,7 @@ func newCmdAndroidAccountsIAccountManager_GetAuthenticatorTypes() *cobra.Command
 		Use:   "get-authenticator-types",
 		Short: "Call GetAuthenticatorTypes() -> []AuthenticatorDescription",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1306,11 +1304,11 @@ func newCmdAndroidAccountsIAccountManager_GetAuthenticatorTypes() *cobra.Command
 
 			result, err := svcProxy.GetAuthenticatorTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAuthenticatorTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1326,7 +1324,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsForPackage() *cobra.Command
 		Use:   "get-accounts-for-package",
 		Short: "Call GetAccountsForPackage(packageName string, uid int32) -> []Account",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1359,11 +1357,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsForPackage() *cobra.Command
 
 			result, err := svcProxy.GetAccountsForPackage(ctx, flagPackageName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountsForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1383,7 +1381,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsByTypeForPackage() *cobra.C
 		Use:   "get-accounts-by-type-for-package",
 		Short: "Call GetAccountsByTypeForPackage(type_ string, packageName string) -> []Account",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1416,11 +1414,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsByTypeForPackage() *cobra.C
 
 			result, err := svcProxy.GetAccountsByTypeForPackage(ctx, flagType_, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountsByTypeForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1440,7 +1438,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsAsUser() *cobra.Command {
 		Use:   "get-accounts-as-user",
 		Short: "Call GetAccountsAsUser(accountType string) -> []Account",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1468,11 +1466,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsAsUser() *cobra.Command {
 
 			result, err := svcProxy.GetAccountsAsUser(ctx, flagAccountType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountsAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1490,7 +1488,7 @@ func newCmdAndroidAccountsIAccountManager_HasFeatures() *cobra.Command {
 		Use:   "has-features",
 		Short: "Call HasFeatures(response IAccountManagerResponse, account Account, features []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1534,11 +1532,11 @@ func newCmdAndroidAccountsIAccountManager_HasFeatures() *cobra.Command {
 
 			err = svcProxy.HasFeatures(ctx, flagResponse, flagAccount, flagFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.HasFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1558,7 +1556,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountByTypeAndFeatures() *cobra.C
 		Use:   "get-account-by-type-and-features",
 		Short: "Call GetAccountByTypeAndFeatures(response IAccountManagerResponse, accountType string, features []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1605,11 +1603,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountByTypeAndFeatures() *cobra.C
 
 			err = svcProxy.GetAccountByTypeAndFeatures(ctx, flagResponse, flagAccountType, flagFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountByTypeAndFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1631,7 +1629,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsByFeatures() *cobra.Command
 		Use:   "get-accounts-by-features",
 		Short: "Call GetAccountsByFeatures(response IAccountManagerResponse, accountType string, features []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1678,11 +1676,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsByFeatures() *cobra.Command
 
 			err = svcProxy.GetAccountsByFeatures(ctx, flagResponse, flagAccountType, flagFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountsByFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1704,7 +1702,7 @@ func newCmdAndroidAccountsIAccountManager_AddAccountExplicitly() *cobra.Command 
 		Use:   "add-account-explicitly",
 		Short: "Call AddAccountExplicitly(account Account, password string, extras Bundle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1736,11 +1734,11 @@ func newCmdAndroidAccountsIAccountManager_AddAccountExplicitly() *cobra.Command 
 
 			result, err := svcProxy.AddAccountExplicitly(ctx, flagAccount, flagPassword, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AddAccountExplicitly: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1758,7 +1756,7 @@ func newCmdAndroidAccountsIAccountManager_RemoveAccountAsUser() *cobra.Command {
 		Use:   "remove-account-as-user",
 		Short: "Call RemoveAccountAsUser(response IAccountManagerResponse, account Account, expectActivityLaunch bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1798,11 +1796,11 @@ func newCmdAndroidAccountsIAccountManager_RemoveAccountAsUser() *cobra.Command {
 
 			err = svcProxy.RemoveAccountAsUser(ctx, flagResponse, flagAccount, flagExpectActivityLaunch)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.RemoveAccountAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1822,7 +1820,7 @@ func newCmdAndroidAccountsIAccountManager_RemoveAccountExplicitly() *cobra.Comma
 		Use:   "remove-account-explicitly",
 		Short: "Call RemoveAccountExplicitly(account Account) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1847,11 +1845,11 @@ func newCmdAndroidAccountsIAccountManager_RemoveAccountExplicitly() *cobra.Comma
 
 			result, err := svcProxy.RemoveAccountExplicitly(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.RemoveAccountExplicitly: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1867,7 +1865,7 @@ func newCmdAndroidAccountsIAccountManager_CopyAccountToUser() *cobra.Command {
 		Use:   "copy-account-to-user",
 		Short: "Call CopyAccountToUser(response IAccountManagerResponse, account Account, userFrom int32, userTo int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1912,11 +1910,11 @@ func newCmdAndroidAccountsIAccountManager_CopyAccountToUser() *cobra.Command {
 
 			err = svcProxy.CopyAccountToUser(ctx, flagResponse, flagAccount, flagUserFrom, flagUserTo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.CopyAccountToUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1938,7 +1936,7 @@ func newCmdAndroidAccountsIAccountManager_InvalidateAuthToken() *cobra.Command {
 		Use:   "invalidate-auth-token",
 		Short: "Call InvalidateAuthToken(accountType string, authToken string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1971,11 +1969,11 @@ func newCmdAndroidAccountsIAccountManager_InvalidateAuthToken() *cobra.Command {
 
 			err = svcProxy.InvalidateAuthToken(ctx, flagAccountType, flagAuthToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.InvalidateAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1995,7 +1993,7 @@ func newCmdAndroidAccountsIAccountManager_PeekAuthToken() *cobra.Command {
 		Use:   "peek-auth-token",
 		Short: "Call PeekAuthToken(account Account, authTokenType string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2025,11 +2023,11 @@ func newCmdAndroidAccountsIAccountManager_PeekAuthToken() *cobra.Command {
 
 			result, err := svcProxy.PeekAuthToken(ctx, flagAccount, flagAuthTokenType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.PeekAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2047,7 +2045,7 @@ func newCmdAndroidAccountsIAccountManager_SetAuthToken() *cobra.Command {
 		Use:   "set-auth-token",
 		Short: "Call SetAuthToken(account Account, authTokenType string, authToken string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2082,11 +2080,11 @@ func newCmdAndroidAccountsIAccountManager_SetAuthToken() *cobra.Command {
 
 			err = svcProxy.SetAuthToken(ctx, flagAccount, flagAuthTokenType, flagAuthToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.SetAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2106,7 +2104,7 @@ func newCmdAndroidAccountsIAccountManager_SetPassword() *cobra.Command {
 		Use:   "set-password",
 		Short: "Call SetPassword(account Account, password string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2136,11 +2134,11 @@ func newCmdAndroidAccountsIAccountManager_SetPassword() *cobra.Command {
 
 			err = svcProxy.SetPassword(ctx, flagAccount, flagPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.SetPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2158,7 +2156,7 @@ func newCmdAndroidAccountsIAccountManager_ClearPassword() *cobra.Command {
 		Use:   "clear-password",
 		Short: "Call ClearPassword(account Account)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2183,11 +2181,11 @@ func newCmdAndroidAccountsIAccountManager_ClearPassword() *cobra.Command {
 
 			err = svcProxy.ClearPassword(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.ClearPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2203,7 +2201,7 @@ func newCmdAndroidAccountsIAccountManager_SetUserData() *cobra.Command {
 		Use:   "set-user-data",
 		Short: "Call SetUserData(account Account, key string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2238,11 +2236,11 @@ func newCmdAndroidAccountsIAccountManager_SetUserData() *cobra.Command {
 
 			err = svcProxy.SetUserData(ctx, flagAccount, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.SetUserData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2262,7 +2260,7 @@ func newCmdAndroidAccountsIAccountManager_UpdateAppPermission() *cobra.Command {
 		Use:   "update-app-permission",
 		Short: "Call UpdateAppPermission(account Account, authTokenType string, uid int32, value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2302,11 +2300,11 @@ func newCmdAndroidAccountsIAccountManager_UpdateAppPermission() *cobra.Command {
 
 			err = svcProxy.UpdateAppPermission(ctx, flagAccount, flagAuthTokenType, flagUid, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.UpdateAppPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2328,7 +2326,7 @@ func newCmdAndroidAccountsIAccountManager_GetAuthToken() *cobra.Command {
 		Use:   "get-auth-token",
 		Short: "Call GetAuthToken(response IAccountManagerResponse, account Account, authTokenType string, notifyOnAuthFailure bool, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2380,11 +2378,11 @@ func newCmdAndroidAccountsIAccountManager_GetAuthToken() *cobra.Command {
 
 			err = svcProxy.GetAuthToken(ctx, flagResponse, flagAccount, flagAuthTokenType, flagNotifyOnAuthFailure, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2408,7 +2406,7 @@ func newCmdAndroidAccountsIAccountManager_AddAccount() *cobra.Command {
 		Use:   "add-account",
 		Short: "Call AddAccount(response IAccountManagerResponse, accountType string, authTokenType string, requiredFeatures []string, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2467,11 +2465,11 @@ func newCmdAndroidAccountsIAccountManager_AddAccount() *cobra.Command {
 
 			err = svcProxy.AddAccount(ctx, flagResponse, flagAccountType, flagAuthTokenType, flagRequiredFeatures, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AddAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2497,7 +2495,7 @@ func newCmdAndroidAccountsIAccountManager_AddAccountAsUser() *cobra.Command {
 		Use:   "add-account-as-user",
 		Short: "Call AddAccountAsUser(response IAccountManagerResponse, accountType string, authTokenType string, requiredFeatures []string, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2556,11 +2554,11 @@ func newCmdAndroidAccountsIAccountManager_AddAccountAsUser() *cobra.Command {
 
 			err = svcProxy.AddAccountAsUser(ctx, flagResponse, flagAccountType, flagAuthTokenType, flagRequiredFeatures, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AddAccountAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2586,7 +2584,7 @@ func newCmdAndroidAccountsIAccountManager_UpdateCredentials() *cobra.Command {
 		Use:   "update-credentials",
 		Short: "Call UpdateCredentials(response IAccountManagerResponse, account Account, authTokenType string, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2633,11 +2631,11 @@ func newCmdAndroidAccountsIAccountManager_UpdateCredentials() *cobra.Command {
 
 			err = svcProxy.UpdateCredentials(ctx, flagResponse, flagAccount, flagAuthTokenType, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.UpdateCredentials: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2659,7 +2657,7 @@ func newCmdAndroidAccountsIAccountManager_EditProperties() *cobra.Command {
 		Use:   "edit-properties",
 		Short: "Call EditProperties(response IAccountManagerResponse, accountType string, expectActivityLaunch bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2702,11 +2700,11 @@ func newCmdAndroidAccountsIAccountManager_EditProperties() *cobra.Command {
 
 			err = svcProxy.EditProperties(ctx, flagResponse, flagAccountType, flagExpectActivityLaunch)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.EditProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2728,7 +2726,7 @@ func newCmdAndroidAccountsIAccountManager_ConfirmCredentialsAsUser() *cobra.Comm
 		Use:   "confirm-credentials-as-user",
 		Short: "Call ConfirmCredentialsAsUser(response IAccountManagerResponse, account Account, options Bundle, expectActivityLaunch bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2770,11 +2768,11 @@ func newCmdAndroidAccountsIAccountManager_ConfirmCredentialsAsUser() *cobra.Comm
 
 			err = svcProxy.ConfirmCredentialsAsUser(ctx, flagResponse, flagAccount, flagOptions, flagExpectActivityLaunch)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.ConfirmCredentialsAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2794,7 +2792,7 @@ func newCmdAndroidAccountsIAccountManager_AccountAuthenticated() *cobra.Command 
 		Use:   "account-authenticated",
 		Short: "Call AccountAuthenticated(account Account) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2819,11 +2817,11 @@ func newCmdAndroidAccountsIAccountManager_AccountAuthenticated() *cobra.Command 
 
 			result, err := svcProxy.AccountAuthenticated(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AccountAuthenticated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2839,7 +2837,7 @@ func newCmdAndroidAccountsIAccountManager_GetAuthTokenLabel() *cobra.Command {
 		Use:   "get-auth-token-label",
 		Short: "Call GetAuthTokenLabel(response IAccountManagerResponse, accountType string, authTokenType string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2882,11 +2880,11 @@ func newCmdAndroidAccountsIAccountManager_GetAuthTokenLabel() *cobra.Command {
 
 			err = svcProxy.GetAuthTokenLabel(ctx, flagResponse, flagAccountType, flagAuthTokenType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAuthTokenLabel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2908,7 +2906,7 @@ func newCmdAndroidAccountsIAccountManager_AddSharedAccountsFromParentUser() *cob
 		Use:   "add-shared-accounts-from-parent-user",
 		Short: "Call AddSharedAccountsFromParentUser(parentUserId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2936,11 +2934,11 @@ func newCmdAndroidAccountsIAccountManager_AddSharedAccountsFromParentUser() *cob
 
 			err = svcProxy.AddSharedAccountsFromParentUser(ctx, flagParentUserId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AddSharedAccountsFromParentUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2958,7 +2956,7 @@ func newCmdAndroidAccountsIAccountManager_RenameAccount() *cobra.Command {
 		Use:   "rename-account",
 		Short: "Call RenameAccount(response IAccountManagerResponse, accountToRename Account, newName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2998,11 +2996,11 @@ func newCmdAndroidAccountsIAccountManager_RenameAccount() *cobra.Command {
 
 			err = svcProxy.RenameAccount(ctx, flagResponse, flagAccountToRename, flagNewName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.RenameAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3022,7 +3020,7 @@ func newCmdAndroidAccountsIAccountManager_GetPreviousName() *cobra.Command {
 		Use:   "get-previous-name",
 		Short: "Call GetPreviousName(account Account) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3047,11 +3045,11 @@ func newCmdAndroidAccountsIAccountManager_GetPreviousName() *cobra.Command {
 
 			result, err := svcProxy.GetPreviousName(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetPreviousName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3067,7 +3065,7 @@ func newCmdAndroidAccountsIAccountManager_StartAddAccountSession() *cobra.Comman
 		Use:   "start-add-account-session",
 		Short: "Call StartAddAccountSession(response IAccountManagerResponse, accountType string, authTokenType string, requiredFeatures []string, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3126,11 +3124,11 @@ func newCmdAndroidAccountsIAccountManager_StartAddAccountSession() *cobra.Comman
 
 			err = svcProxy.StartAddAccountSession(ctx, flagResponse, flagAccountType, flagAuthTokenType, flagRequiredFeatures, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.StartAddAccountSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3156,7 +3154,7 @@ func newCmdAndroidAccountsIAccountManager_StartUpdateCredentialsSession() *cobra
 		Use:   "start-update-credentials-session",
 		Short: "Call StartUpdateCredentialsSession(response IAccountManagerResponse, account Account, authTokenType string, expectActivityLaunch bool, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3203,11 +3201,11 @@ func newCmdAndroidAccountsIAccountManager_StartUpdateCredentialsSession() *cobra
 
 			err = svcProxy.StartUpdateCredentialsSession(ctx, flagResponse, flagAccount, flagAuthTokenType, flagExpectActivityLaunch, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.StartUpdateCredentialsSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3229,7 +3227,7 @@ func newCmdAndroidAccountsIAccountManager_FinishSessionAsUser() *cobra.Command {
 		Use:   "finish-session-as-user",
 		Short: "Call FinishSessionAsUser(response IAccountManagerResponse, sessionBundle Bundle, expectActivityLaunch bool, appInfo Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3271,11 +3269,11 @@ func newCmdAndroidAccountsIAccountManager_FinishSessionAsUser() *cobra.Command {
 
 			err = svcProxy.FinishSessionAsUser(ctx, flagResponse, flagSessionBundle, flagExpectActivityLaunch, flagAppInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.FinishSessionAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3295,7 +3293,7 @@ func newCmdAndroidAccountsIAccountManager_SomeUserHasAccount() *cobra.Command {
 		Use:   "some-user-has-account",
 		Short: "Call SomeUserHasAccount(account Account) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3320,11 +3318,11 @@ func newCmdAndroidAccountsIAccountManager_SomeUserHasAccount() *cobra.Command {
 
 			result, err := svcProxy.SomeUserHasAccount(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.SomeUserHasAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3340,7 +3338,7 @@ func newCmdAndroidAccountsIAccountManager_IsCredentialsUpdateSuggested() *cobra.
 		Use:   "is-credentials-update-suggested",
 		Short: "Call IsCredentialsUpdateSuggested(response IAccountManagerResponse, account Account, statusToken string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3380,11 +3378,11 @@ func newCmdAndroidAccountsIAccountManager_IsCredentialsUpdateSuggested() *cobra.
 
 			err = svcProxy.IsCredentialsUpdateSuggested(ctx, flagResponse, flagAccount, flagStatusToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.IsCredentialsUpdateSuggested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3404,7 +3402,7 @@ func newCmdAndroidAccountsIAccountManager_GetPackagesAndVisibilityForAccount() *
 		Use:   "get-packages-and-visibility-for-account",
 		Short: "Call GetPackagesAndVisibilityForAccount(account Account) -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3429,11 +3427,11 @@ func newCmdAndroidAccountsIAccountManager_GetPackagesAndVisibilityForAccount() *
 
 			result, err := svcProxy.GetPackagesAndVisibilityForAccount(ctx, flagAccount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetPackagesAndVisibilityForAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3449,7 +3447,7 @@ func newCmdAndroidAccountsIAccountManager_AddAccountExplicitlyWithVisibility() *
 		Use:   "add-account-explicitly-with-visibility",
 		Short: "Call AddAccountExplicitlyWithVisibility(account Account, password string, extras Bundle, visibility map[any]any) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3492,11 +3490,11 @@ func newCmdAndroidAccountsIAccountManager_AddAccountExplicitlyWithVisibility() *
 
 			result, err := svcProxy.AddAccountExplicitlyWithVisibility(ctx, flagAccount, flagPassword, flagExtras, flagVisibility)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.AddAccountExplicitlyWithVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3516,7 +3514,7 @@ func newCmdAndroidAccountsIAccountManager_SetAccountVisibility() *cobra.Command 
 		Use:   "set-account-visibility",
 		Short: "Call SetAccountVisibility(a Account, packageName string, newVisibility int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3551,11 +3549,11 @@ func newCmdAndroidAccountsIAccountManager_SetAccountVisibility() *cobra.Command 
 
 			result, err := svcProxy.SetAccountVisibility(ctx, flagA, flagPackageName, flagNewVisibility)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.SetAccountVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3575,7 +3573,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountVisibility() *cobra.Command 
 		Use:   "get-account-visibility",
 		Short: "Call GetAccountVisibility(a Account, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3605,11 +3603,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountVisibility() *cobra.Command 
 
 			result, err := svcProxy.GetAccountVisibility(ctx, flagA, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3627,7 +3625,7 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsAndVisibilityForPackage() *
 		Use:   "get-accounts-and-visibility-for-package",
 		Short: "Call GetAccountsAndVisibilityForPackage(packageName string, accountType string) -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3660,11 +3658,11 @@ func newCmdAndroidAccountsIAccountManager_GetAccountsAndVisibilityForPackage() *
 
 			result, err := svcProxy.GetAccountsAndVisibilityForPackage(ctx, flagPackageName, flagAccountType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.GetAccountsAndVisibilityForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3684,7 +3682,7 @@ func newCmdAndroidAccountsIAccountManager_RegisterAccountListener() *cobra.Comma
 		Use:   "register-account-listener",
 		Short: "Call RegisterAccountListener(accountTypes []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3716,11 +3714,11 @@ func newCmdAndroidAccountsIAccountManager_RegisterAccountListener() *cobra.Comma
 
 			err = svcProxy.RegisterAccountListener(ctx, flagAccountTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.RegisterAccountListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3738,7 +3736,7 @@ func newCmdAndroidAccountsIAccountManager_UnregisterAccountListener() *cobra.Com
 		Use:   "unregister-account-listener",
 		Short: "Call UnregisterAccountListener(accountTypes []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3770,11 +3768,11 @@ func newCmdAndroidAccountsIAccountManager_UnregisterAccountListener() *cobra.Com
 
 			err = svcProxy.UnregisterAccountListener(ctx, flagAccountTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.UnregisterAccountListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3792,7 +3790,7 @@ func newCmdAndroidAccountsIAccountManager_HasAccountAccess() *cobra.Command {
 		Use:   "has-account-access",
 		Short: "Call HasAccountAccess(account Account, packageName string, userHandle UserHandle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3824,11 +3822,11 @@ func newCmdAndroidAccountsIAccountManager_HasAccountAccess() *cobra.Command {
 
 			result, err := svcProxy.HasAccountAccess(ctx, flagAccount, flagPackageName, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.HasAccountAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3846,7 +3844,7 @@ func newCmdAndroidAccountsIAccountManager_CreateRequestAccountAccessIntentSender
 		Use:   "create-request-account-access-intent-sender-as-user",
 		Short: "Call CreateRequestAccountAccessIntentSenderAsUser(account Account, packageName string, userHandle UserHandle) -> IntentSender",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3878,11 +3876,11 @@ func newCmdAndroidAccountsIAccountManager_CreateRequestAccountAccessIntentSender
 
 			result, err := svcProxy.CreateRequestAccountAccessIntentSenderAsUser(ctx, flagAccount, flagPackageName, flagUserHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.CreateRequestAccountAccessIntentSenderAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3900,7 +3898,7 @@ func newCmdAndroidAccountsIAccountManager_OnAccountAccessed() *cobra.Command {
 		Use:   "on-account-accessed",
 		Short: "Call OnAccountAccessed(token string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3928,11 +3926,11 @@ func newCmdAndroidAccountsIAccountManager_OnAccountAccessed() *cobra.Command {
 
 			err = svcProxy.OnAccountAccessed(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManager.OnAccountAccessed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3962,7 +3960,7 @@ func newCmdAndroidAccountsIAccountManagerResponse_OnResult() *cobra.Command {
 		Use:   "on-result",
 		Short: "Call OnResult(value Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3987,11 +3985,11 @@ func newCmdAndroidAccountsIAccountManagerResponse_OnResult() *cobra.Command {
 
 			err = svcProxy.OnResult(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManagerResponse.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4007,7 +4005,7 @@ func newCmdAndroidAccountsIAccountManagerResponse_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, errorMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4040,11 +4038,11 @@ func newCmdAndroidAccountsIAccountManagerResponse_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagErrorMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.accounts.IAccountManagerResponse.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

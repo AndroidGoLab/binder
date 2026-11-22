@@ -5,9 +5,7 @@
 package android_content_pm_permission
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidContentPmPermissionIRuntimePermissionPresenter_GetAppPermissio
 		Use:   "get-app-permissions",
 		Short: "Call GetAppPermissions(packageName string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -70,11 +68,11 @@ func newCmdAndroidContentPmPermissionIRuntimePermissionPresenter_GetAppPermissio
 
 			err = svcProxy.GetAppPermissions(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.permission.IRuntimePermissionPresenter.GetAppPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

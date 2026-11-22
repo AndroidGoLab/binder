@@ -5,8 +5,7 @@
 package android_tests_enforcepermission
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +39,7 @@ func newCmdAndroidTestsEnforcepermissionINested_ProtectedByAccessNetworkState() 
 		Use:   "protected-by-access-network-state",
 		Short: "Call ProtectedByAccessNetworkState()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +62,11 @@ func newCmdAndroidTestsEnforcepermissionINested_ProtectedByAccessNetworkState() 
 
 			err = svcProxy.ProtectedByAccessNetworkState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.INested.ProtectedByAccessNetworkState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -83,7 +82,7 @@ func newCmdAndroidTestsEnforcepermissionINested_ProtectedByReadSyncSettings() *c
 		Use:   "protected-by-read-sync-settings",
 		Short: "Call ProtectedByReadSyncSettings()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -106,11 +105,11 @@ func newCmdAndroidTestsEnforcepermissionINested_ProtectedByReadSyncSettings() *c
 
 			err = svcProxy.ProtectedByReadSyncSettings(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.INested.ProtectedByReadSyncSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +149,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternet() *cobra.
 		Use:   "protected-by-internet",
 		Short: "Call ProtectedByInternet()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -173,11 +172,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternet() *cobra.
 
 			err = svcProxy.ProtectedByInternet(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -193,7 +192,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByVibrate() *cobra.C
 		Use:   "protected-by-vibrate",
 		Short: "Call ProtectedByVibrate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -216,11 +215,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByVibrate() *cobra.C
 
 			err = svcProxy.ProtectedByVibrate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByVibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -236,7 +235,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndVibrate
 		Use:   "protected-by-internet-and-vibrate-implicitly",
 		Short: "Call ProtectedByInternetAndVibrateImplicitly()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -259,11 +258,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndVibrate
 
 			err = svcProxy.ProtectedByInternetAndVibrateImplicitly(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetAndVibrateImplicitly: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -279,7 +278,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndAccessN
 		Use:   "protected-by-internet-and-access-network-state-implicitly",
 		Short: "Call ProtectedByInternetAndAccessNetworkStateImplicitly()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -302,11 +301,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndAccessN
 
 			err = svcProxy.ProtectedByInternetAndAccessNetworkStateImplicitly(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetAndAccessNetworkStateImplicitly: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -322,7 +321,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndReadSyn
 		Use:   "protected-by-internet-and-read-sync-settings-implicitly",
 		Short: "Call ProtectedByInternetAndReadSyncSettingsImplicitly()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -345,11 +344,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndReadSyn
 
 			err = svcProxy.ProtectedByInternetAndReadSyncSettingsImplicitly(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetAndReadSyncSettingsImplicitly: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -365,7 +364,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByTurnScreenOn() *co
 		Use:   "protected-by-turn-screen-on",
 		Short: "Call ProtectedByTurnScreenOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -388,11 +387,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByTurnScreenOn() *co
 
 			err = svcProxy.ProtectedByTurnScreenOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByTurnScreenOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -408,7 +407,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByReadContacts() *co
 		Use:   "protected-by-read-contacts",
 		Short: "Call ProtectedByReadContacts()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -431,11 +430,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByReadContacts() *co
 
 			err = svcProxy.ProtectedByReadContacts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByReadContacts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -451,7 +450,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByReadCalendar() *co
 		Use:   "protected-by-read-calendar",
 		Short: "Call ProtectedByReadCalendar()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +473,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByReadCalendar() *co
 
 			err = svcProxy.ProtectedByReadCalendar(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByReadCalendar: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -494,7 +493,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndVibrate
 		Use:   "protected-by-internet-and-vibrate",
 		Short: "Call ProtectedByInternetAndVibrate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -517,11 +516,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndVibrate
 
 			err = svcProxy.ProtectedByInternetAndVibrate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetAndVibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -537,7 +536,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndReadSyn
 		Use:   "protected-by-internet-and-read-sync-settings",
 		Short: "Call ProtectedByInternetAndReadSyncSettings()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -560,11 +559,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetAndReadSyn
 
 			err = svcProxy.ProtectedByInternetAndReadSyncSettings(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetAndReadSyncSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -580,7 +579,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByAccessWifiStateOrV
 		Use:   "protected-by-access-wifi-state-or-vibrate",
 		Short: "Call ProtectedByAccessWifiStateOrVibrate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -603,11 +602,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByAccessWifiStateOrV
 
 			err = svcProxy.ProtectedByAccessWifiStateOrVibrate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByAccessWifiStateOrVibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -623,7 +622,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetOrVibrate(
 		Use:   "protected-by-internet-or-vibrate",
 		Short: "Call ProtectedByInternetOrVibrate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -646,11 +645,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ProtectedByInternetOrVibrate(
 
 			err = svcProxy.ProtectedByInternetOrVibrate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ProtectedByInternetOrVibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -666,7 +665,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_NotProtected() *cobra.Command
 		Use:   "not-protected",
 		Short: "Call NotProtected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -689,11 +688,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_NotProtected() *cobra.Command
 
 			err = svcProxy.NotProtected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.NotProtected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -709,7 +708,7 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ManuallyProtected() *cobra.Co
 		Use:   "manually-protected",
 		Short: "Call ManuallyProtected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +731,11 @@ func newCmdAndroidTestsEnforcepermissionIProtected_ManuallyProtected() *cobra.Co
 
 			err = svcProxy.ManuallyProtected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tests.enforcepermission.IProtected.ManuallyProtected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

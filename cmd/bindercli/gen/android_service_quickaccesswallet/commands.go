@@ -5,9 +5,7 @@
 package android_service_quickaccesswallet
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletCard
 		Use:   "on-wallet-cards-requested",
 		Short: "Call OnWalletCardsRequested(request GetWalletCardsRequest, callback IQuickAccessWalletServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletCard
 
 			err = svcProxy.OnWalletCardsRequested(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.OnWalletCardsRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletCard
 		Use:   "on-wallet-card-selected",
 		Short: "Call OnWalletCardSelected(request SelectWalletCardRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -128,11 +126,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletCard
 
 			err = svcProxy.OnWalletCardSelected(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.OnWalletCardSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -148,7 +146,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletDism
 		Use:   "on-wallet-dismissed",
 		Short: "Call OnWalletDismissed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnWalletDism
 
 			err = svcProxy.OnWalletDismissed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.OnWalletDismissed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -191,7 +189,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_RegisterWall
 		Use:   "register-wallet-service-event-listener",
 		Short: "Call RegisterWalletServiceEventListener(request WalletServiceEventListenerRequest, callback IQuickAccessWalletServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -226,11 +224,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_RegisterWall
 
 			err = svcProxy.RegisterWalletServiceEventListener(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.RegisterWalletServiceEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -248,7 +246,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_UnregisterWa
 		Use:   "unregister-wallet-service-event-listener",
 		Short: "Call UnregisterWalletServiceEventListener(request WalletServiceEventListenerRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -273,11 +271,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_UnregisterWa
 
 			err = svcProxy.UnregisterWalletServiceEventListener(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.UnregisterWalletServiceEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -293,7 +291,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnTargetActi
 		Use:   "on-target-activity-intent-requested",
 		Short: "Call OnTargetActivityIntentRequested(callbacks IQuickAccessWalletServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -326,11 +324,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletService_OnTargetActi
 
 			err = svcProxy.OnTargetActivityIntentRequested(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletService.OnTargetActivityIntentRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -362,7 +360,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnG
 		Use:   "on-get-wallet-cards-success",
 		Short: "Call OnGetWalletCardsSuccess(response GetWalletCardsResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -387,11 +385,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnG
 
 			err = svcProxy.OnGetWalletCardsSuccess(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks.OnGetWalletCardsSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -407,7 +405,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnG
 		Use:   "on-get-wallet-cards-failure",
 		Short: "Call OnGetWalletCardsFailure(error_ GetWalletCardsError)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -432,11 +430,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnG
 
 			err = svcProxy.OnGetWalletCardsFailure(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks.OnGetWalletCardsFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -452,7 +450,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnW
 		Use:   "on-wallet-service-event",
 		Short: "Call OnWalletServiceEvent(event WalletServiceEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -477,11 +475,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnW
 
 			err = svcProxy.OnWalletServiceEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks.OnWalletServiceEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -497,7 +495,7 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnT
 		Use:   "on-target-activity-pending-intent-received",
 		Short: "Call OnTargetActivityPendingIntentReceived(pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -522,11 +520,11 @@ func newCmdAndroidServiceQuickaccesswalletIQuickAccessWalletServiceCallbacks_OnT
 
 			err = svcProxy.OnTargetActivityPendingIntentReceived(ctx, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks.OnTargetActivityPendingIntentReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,10 +5,8 @@
 package com_android_internal_app
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -78,7 +76,7 @@ func newCmdComAndroidInternalAppIAppOpsActiveCallback_OpActiveChanged() *cobra.C
 		Use:   "op-active-changed",
 		Short: "Call OpActiveChanged(op int32, uid int32, packageName string, virtualDeviceId int32, active bool, attributionFlags int32, attributionChainId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -136,11 +134,11 @@ func newCmdComAndroidInternalAppIAppOpsActiveCallback_OpActiveChanged() *cobra.C
 
 			err = svcProxy.OpActiveChanged(ctx, flagOp, flagUid, flagPackageName, flagVirtualDeviceId, flagActive, flagAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsActiveCallback.OpActiveChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback_OpNoted() *cobra.Comma
 		Use:   "op-noted",
 		Short: "Call OpNoted(op AsyncNotedAppOp)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback_OpNoted() *cobra.Comma
 
 			err = svcProxy.OpNoted(ctx, flagOp)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsAsyncNotedCallback.OpNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -237,7 +235,7 @@ func newCmdComAndroidInternalAppIAppOpsCallback_OpChanged() *cobra.Command {
 		Use:   "op-changed",
 		Short: "Call OpChanged(op int32, uid int32, packageName string, persistentDeviceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdComAndroidInternalAppIAppOpsCallback_OpChanged() *cobra.Command {
 
 			err = svcProxy.OpChanged(ctx, flagOp, flagUid, flagPackageName, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsCallback.OpChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdComAndroidInternalAppIAppOpsNotedCallback_OpNoted() *cobra.Command {
 		Use:   "op-noted",
 		Short: "Call OpNoted(op int32, uid int32, packageName string, virtualDeviceId int32, flags int32, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -372,11 +370,11 @@ func newCmdComAndroidInternalAppIAppOpsNotedCallback_OpNoted() *cobra.Command {
 
 			err = svcProxy.OpNoted(ctx, flagOp, flagUid, flagPackageName, flagVirtualDeviceId, flagFlags, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsNotedCallback.OpNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -473,7 +471,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperation() *cobra.Command {
 		Use:   "check-operation",
 		Short: "Call CheckOperation(code int32, uid int32, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -511,11 +509,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperation() *cobra.Command {
 
 			result, err := svcProxy.CheckOperation(ctx, flagCode, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -537,7 +535,7 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteOperation() *cobra.Command {
 		Use:   "note-operation",
 		Short: "Call NoteOperation(code int32, uid int32, packageName string, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -590,11 +588,11 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteOperation() *cobra.Command {
 
 			result, err := svcProxy.NoteOperation(ctx, flagCode, flagUid, flagPackageName, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.NoteOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -622,7 +620,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartOperation() *cobra.Command {
 		Use:   "start-operation",
 		Short: "Call StartOperation(clientId binder.IBinder, code int32, uid int32, packageName string, startIfModeDefault bool, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, attributionFlags int32, attributionChainId int32) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -699,11 +697,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartOperation() *cobra.Command {
 
 			result, err := svcProxy.StartOperation(ctx, flagClientId, flagCode, flagUid, flagPackageName, flagStartIfModeDefault, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -739,7 +737,7 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishOperation() *cobra.Command 
 		Use:   "finish-operation",
 		Short: "Call FinishOperation(clientId binder.IBinder, code int32, uid int32, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -786,11 +784,11 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishOperation() *cobra.Command 
 
 			err = svcProxy.FinishOperation(ctx, flagClientId, flagCode, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.FinishOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -814,7 +812,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingMode() *cobra.Comman
 		Use:   "start-watching-mode",
 		Short: "Call StartWatchingMode(op int32, packageName string, callback IAppOpsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -857,11 +855,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingMode() *cobra.Comman
 
 			err = svcProxy.StartWatchingMode(ctx, flagOp, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -883,7 +881,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingMode() *cobra.Command
 		Use:   "stop-watching-mode",
 		Short: "Call StopWatchingMode(callback IAppOpsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -916,11 +914,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingMode() *cobra.Command
 
 			err = svcProxy.StopWatchingMode(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StopWatchingMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -938,7 +936,7 @@ func newCmdComAndroidInternalAppIAppOpsService_PermissionToOpCode() *cobra.Comma
 		Use:   "permission-to-op-code",
 		Short: "Call PermissionToOpCode(permission string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -966,11 +964,11 @@ func newCmdComAndroidInternalAppIAppOpsService_PermissionToOpCode() *cobra.Comma
 
 			result, err := svcProxy.PermissionToOpCode(ctx, flagPermission)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.PermissionToOpCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -988,7 +986,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckAudioOperation() *cobra.Comm
 		Use:   "check-audio-operation",
 		Short: "Call CheckAudioOperation(code int32, usage int32, uid int32, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1031,11 +1029,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckAudioOperation() *cobra.Comm
 
 			result, err := svcProxy.CheckAudioOperation(ctx, flagCode, flagUsage, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckAudioOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1059,7 +1057,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ShouldCollectNotes() *cobra.Comma
 		Use:   "should-collect-notes",
 		Short: "Call ShouldCollectNotes(opCode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1087,11 +1085,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ShouldCollectNotes() *cobra.Comma
 
 			result, err := svcProxy.ShouldCollectNotes(ctx, flagOpCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ShouldCollectNotes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1109,7 +1107,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetCameraAudioRestriction() *cobr
 		Use:   "set-camera-audio-restriction",
 		Short: "Call SetCameraAudioRestriction(mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1137,11 +1135,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetCameraAudioRestriction() *cobr
 
 			err = svcProxy.SetCameraAudioRestriction(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetCameraAudioRestriction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1159,7 +1157,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingModeWithFlags() *cob
 		Use:   "start-watching-mode-with-flags",
 		Short: "Call StartWatchingModeWithFlags(op int32, packageName string, flags int32, callback IAppOpsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1207,11 +1205,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingModeWithFlags() *cob
 
 			err = svcProxy.StartWatchingModeWithFlags(ctx, flagOp, flagPackageName, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingModeWithFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1235,7 +1233,7 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteProxyOperation() *cobra.Comma
 		Use:   "note-proxy-operation",
 		Short: "Call NoteProxyOperation(code int32, attributionSource AttributionSource, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, skipProxyOperation bool) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1285,11 +1283,11 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteProxyOperation() *cobra.Comma
 
 			result, err := svcProxy.NoteProxyOperation(ctx, flagCode, flagAttributionSource, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagSkipProxyOperation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.NoteProxyOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1315,7 +1313,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartProxyOperation() *cobra.Comm
 		Use:   "start-proxy-operation",
 		Short: "Call StartProxyOperation(clientId binder.IBinder, code int32, attributionSource AttributionSource, startIfModeDefault bool, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, skipProxyOperation bool, proxyAttributionFlags int32, proxiedAttributionFlags int32, attributionChainId int32) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1394,11 +1392,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartProxyOperation() *cobra.Comm
 
 			result, err := svcProxy.StartProxyOperation(ctx, flagClientId, flagCode, flagAttributionSource, flagStartIfModeDefault, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagSkipProxyOperation, flagProxyAttributionFlags, flagProxiedAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartProxyOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1434,7 +1432,7 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishProxyOperation() *cobra.Com
 		Use:   "finish-proxy-operation",
 		Short: "Call FinishProxyOperation(clientId binder.IBinder, code int32, attributionSource AttributionSource, skipProxyOperation bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1478,11 +1476,11 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishProxyOperation() *cobra.Com
 
 			err = svcProxy.FinishProxyOperation(ctx, flagClientId, flagCode, flagAttributionSource, flagSkipProxyOperation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.FinishProxyOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1504,7 +1502,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckPackage() *cobra.Command {
 		Use:   "check-package",
 		Short: "Call CheckPackage(uid int32, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1537,11 +1535,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckPackage() *cobra.Command {
 
 			result, err := svcProxy.CheckPackage(ctx, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1561,7 +1559,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CollectRuntimeAppOpAccessMessage(
 		Use:   "collect-runtime-app-op-access-message",
 		Short: "Call CollectRuntimeAppOpAccessMessage() -> RuntimeAppOpAccessMessage",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1584,11 +1582,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CollectRuntimeAppOpAccessMessage(
 
 			result, err := svcProxy.CollectRuntimeAppOpAccessMessage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CollectRuntimeAppOpAccessMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1604,7 +1602,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ReportRuntimeAppOpAccessMessageAn
 		Use:   "report-runtime-app-op-access-message-and-get-config",
 		Short: "Call ReportRuntimeAppOpAccessMessageAndGetConfig(packageName string, appOp SyncNotedAppOp, message string) -> MessageSamplingConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1639,11 +1637,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ReportRuntimeAppOpAccessMessageAn
 
 			result, err := svcProxy.ReportRuntimeAppOpAccessMessageAndGetConfig(ctx, flagPackageName, flagAppOp, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ReportRuntimeAppOpAccessMessageAndGetConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1663,7 +1661,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOps() *cobra.Comman
 		Use:   "get-packages-for-ops",
 		Short: "Call GetPackagesForOps(ops []int32) -> []AppOpsManagerPackageOps",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1701,11 +1699,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOps() *cobra.Comman
 
 			result, err := svcProxy.GetPackagesForOps(ctx, flagOps)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetPackagesForOps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1723,7 +1721,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetOpsForPackage() *cobra.Command
 		Use:   "get-ops-for-package",
 		Short: "Call GetOpsForPackage(uid int32, packageName string, ops []int32) -> []AppOpsManagerPackageOps",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1771,11 +1769,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetOpsForPackage() *cobra.Command
 
 			result, err := svcProxy.GetOpsForPackage(ctx, flagUid, flagPackageName, flagOps)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetOpsForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1797,7 +1795,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOps() *cobra.Command
 		Use:   "get-historical-ops",
 		Short: "Call GetHistoricalOps(uid int32, packageName string, ops []string, historyFlags int32, filter int32, beginTimeMillis int64, endTimeMillis int64, flags int32, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1866,11 +1864,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOps() *cobra.Command
 
 			err = svcProxy.GetHistoricalOps(ctx, flagUid, flagPackageName, flagOps, flagHistoryFlags, flagFilter, flagBeginTimeMillis, flagEndTimeMillis, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetHistoricalOps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1902,7 +1900,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOpsFromDiskRaw() *co
 		Use:   "get-historical-ops-from-disk-raw",
 		Short: "Call GetHistoricalOpsFromDiskRaw(uid int32, packageName string, ops []string, historyFlags int32, filter int32, beginTimeMillis int64, endTimeMillis int64, flags int32, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1971,11 +1969,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOpsFromDiskRaw() *co
 
 			err = svcProxy.GetHistoricalOpsFromDiskRaw(ctx, flagUid, flagPackageName, flagOps, flagHistoryFlags, flagFilter, flagBeginTimeMillis, flagEndTimeMillis, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetHistoricalOpsFromDiskRaw: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2007,7 +2005,7 @@ func newCmdComAndroidInternalAppIAppOpsService_OffsetHistory() *cobra.Command {
 		Use:   "offset-history",
 		Short: "Call OffsetHistory(duration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2035,11 +2033,11 @@ func newCmdComAndroidInternalAppIAppOpsService_OffsetHistory() *cobra.Command {
 
 			err = svcProxy.OffsetHistory(ctx, flagDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.OffsetHistory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2057,7 +2055,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetHistoryParameters() *cobra.Com
 		Use:   "set-history-parameters",
 		Short: "Call SetHistoryParameters(mode int32, baseSnapshotInterval int64, compressionStep int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2095,11 +2093,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetHistoryParameters() *cobra.Com
 
 			err = svcProxy.SetHistoryParameters(ctx, flagMode, flagBaseSnapshotInterval, flagCompressionStep)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetHistoryParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2121,7 +2119,7 @@ func newCmdComAndroidInternalAppIAppOpsService_AddHistoricalOps() *cobra.Command
 		Use:   "add-historical-ops",
 		Short: "Call AddHistoricalOps(ops AppOpsManagerHistoricalOps)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2146,11 +2144,11 @@ func newCmdComAndroidInternalAppIAppOpsService_AddHistoricalOps() *cobra.Command
 
 			err = svcProxy.AddHistoricalOps(ctx, flagOps)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.AddHistoricalOps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2166,7 +2164,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetHistoryParameters() *cobra.C
 		Use:   "reset-history-parameters",
 		Short: "Call ResetHistoryParameters()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2189,11 +2187,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetHistoryParameters() *cobra.C
 
 			err = svcProxy.ResetHistoryParameters(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ResetHistoryParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2209,7 +2207,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetPackageOpsNoHistory() *cobra
 		Use:   "reset-package-ops-no-history",
 		Short: "Call ResetPackageOpsNoHistory(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2237,11 +2235,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetPackageOpsNoHistory() *cobra
 
 			err = svcProxy.ResetPackageOpsNoHistory(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ResetPackageOpsNoHistory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2259,7 +2257,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ClearHistory() *cobra.Command {
 		Use:   "clear-history",
 		Short: "Call ClearHistory()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2282,11 +2280,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ClearHistory() *cobra.Command {
 
 			err = svcProxy.ClearHistory(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ClearHistory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2302,7 +2300,7 @@ func newCmdComAndroidInternalAppIAppOpsService_RebootHistory() *cobra.Command {
 		Use:   "reboot-history",
 		Short: "Call RebootHistory(offlineDurationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2330,11 +2328,11 @@ func newCmdComAndroidInternalAppIAppOpsService_RebootHistory() *cobra.Command {
 
 			err = svcProxy.RebootHistory(ctx, flagOfflineDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.RebootHistory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2352,7 +2350,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetUidOps() *cobra.Command {
 		Use:   "get-uid-ops",
 		Short: "Call GetUidOps(uid int32, ops []int32) -> []AppOpsManagerPackageOps",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2395,11 +2393,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetUidOps() *cobra.Command {
 
 			result, err := svcProxy.GetUidOps(ctx, flagUid, flagOps)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetUidOps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2419,7 +2417,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUidMode() *cobra.Command {
 		Use:   "set-uid-mode",
 		Short: "Call SetUidMode(code int32, uid int32, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2457,11 +2455,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUidMode() *cobra.Command {
 
 			err = svcProxy.SetUidMode(ctx, flagCode, flagUid, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetUidMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2483,7 +2481,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetMode() *cobra.Command {
 		Use:   "set-mode",
 		Short: "Call SetMode(code int32, uid int32, packageName string, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2526,11 +2524,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetMode() *cobra.Command {
 
 			err = svcProxy.SetMode(ctx, flagCode, flagUid, flagPackageName, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2554,7 +2552,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetAllModes() *cobra.Command {
 		Use:   "reset-all-modes",
 		Short: "Call ResetAllModes(reqUserId int32, reqPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2587,11 +2585,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ResetAllModes() *cobra.Command {
 
 			err = svcProxy.ResetAllModes(ctx, flagReqUserId, flagReqPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ResetAllModes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2611,7 +2609,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetAudioRestriction() *cobra.Comm
 		Use:   "set-audio-restriction",
 		Short: "Call SetAudioRestriction(code int32, usage int32, uid int32, mode int32, exceptionPackages []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2663,11 +2661,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetAudioRestriction() *cobra.Comm
 
 			err = svcProxy.SetAudioRestriction(ctx, flagCode, flagUsage, flagUid, flagMode, flagExceptionPackages)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetAudioRestriction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2693,7 +2691,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUserRestrictions() *cobra.Comm
 		Use:   "set-user-restrictions",
 		Short: "Call SetUserRestrictions(restrictions Bundle, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2727,11 +2725,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUserRestrictions() *cobra.Comm
 
 			err = svcProxy.SetUserRestrictions(ctx, flagRestrictions, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetUserRestrictions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2749,7 +2747,7 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUserRestriction() *cobra.Comma
 		Use:   "set-user-restriction",
 		Short: "Call SetUserRestriction(code int32, restricted bool, token binder.IBinder, excludedPackageTags PackageTagsList)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2793,11 +2791,11 @@ func newCmdComAndroidInternalAppIAppOpsService_SetUserRestriction() *cobra.Comma
 
 			err = svcProxy.SetUserRestriction(ctx, flagCode, flagRestricted, flagToken, flagExcludedPackageTags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.SetUserRestriction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2819,7 +2817,7 @@ func newCmdComAndroidInternalAppIAppOpsService_RemoveUser() *cobra.Command {
 		Use:   "remove-user",
 		Short: "Call RemoveUser()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2842,11 +2840,11 @@ func newCmdComAndroidInternalAppIAppOpsService_RemoveUser() *cobra.Command {
 
 			err = svcProxy.RemoveUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.RemoveUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2862,7 +2860,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingActive() *cobra.Comm
 		Use:   "start-watching-active",
 		Short: "Call StartWatchingActive(ops []int32, callback IAppOpsActiveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2910,11 +2908,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingActive() *cobra.Comm
 
 			err = svcProxy.StartWatchingActive(ctx, flagOps, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2934,7 +2932,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingActive() *cobra.Comma
 		Use:   "stop-watching-active",
 		Short: "Call StopWatchingActive(callback IAppOpsActiveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2967,11 +2965,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingActive() *cobra.Comma
 
 			err = svcProxy.StopWatchingActive(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StopWatchingActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2989,7 +2987,7 @@ func newCmdComAndroidInternalAppIAppOpsService_IsOperationActive() *cobra.Comman
 		Use:   "is-operation-active",
 		Short: "Call IsOperationActive(code int32, uid int32, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3027,11 +3025,11 @@ func newCmdComAndroidInternalAppIAppOpsService_IsOperationActive() *cobra.Comman
 
 			result, err := svcProxy.IsOperationActive(ctx, flagCode, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.IsOperationActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3053,7 +3051,7 @@ func newCmdComAndroidInternalAppIAppOpsService_IsProxying() *cobra.Command {
 		Use:   "is-proxying",
 		Short: "Call IsProxying(op int32, proxyPackageName string, proxyAttributionTag string, proxiedUid int32, proxiedPackageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3101,11 +3099,11 @@ func newCmdComAndroidInternalAppIAppOpsService_IsProxying() *cobra.Command {
 
 			result, err := svcProxy.IsProxying(ctx, flagOp, flagProxyPackageName, flagProxyAttributionTag, flagProxiedUid, flagProxiedPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.IsProxying: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3131,7 +3129,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingStarted() *cobra.Com
 		Use:   "start-watching-started",
 		Short: "Call StartWatchingStarted(ops []int32, callback IAppOpsStartedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3179,11 +3177,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingStarted() *cobra.Com
 
 			err = svcProxy.StartWatchingStarted(ctx, flagOps, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3203,7 +3201,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingStarted() *cobra.Comm
 		Use:   "stop-watching-started",
 		Short: "Call StopWatchingStarted(callback IAppOpsStartedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3236,11 +3234,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingStarted() *cobra.Comm
 
 			err = svcProxy.StopWatchingStarted(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StopWatchingStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3258,7 +3256,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingNoted() *cobra.Comma
 		Use:   "start-watching-noted",
 		Short: "Call StartWatchingNoted(ops []int32, callback IAppOpsNotedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3306,11 +3304,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingNoted() *cobra.Comma
 
 			err = svcProxy.StartWatchingNoted(ctx, flagOps, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3330,7 +3328,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingNoted() *cobra.Comman
 		Use:   "stop-watching-noted",
 		Short: "Call StopWatchingNoted(callback IAppOpsNotedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3363,11 +3361,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingNoted() *cobra.Comman
 
 			err = svcProxy.StopWatchingNoted(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StopWatchingNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3385,7 +3383,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingAsyncNoted() *cobra.
 		Use:   "start-watching-async-noted",
 		Short: "Call StartWatchingAsyncNoted(packageName string, callback IAppOpsAsyncNotedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3423,11 +3421,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartWatchingAsyncNoted() *cobra.
 
 			err = svcProxy.StartWatchingAsyncNoted(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartWatchingAsyncNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3447,7 +3445,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingAsyncNoted() *cobra.C
 		Use:   "stop-watching-async-noted",
 		Short: "Call StopWatchingAsyncNoted(packageName string, callback IAppOpsAsyncNotedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3485,11 +3483,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StopWatchingAsyncNoted() *cobra.C
 
 			err = svcProxy.StopWatchingAsyncNoted(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StopWatchingAsyncNoted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3509,7 +3507,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ExtractAsyncOps() *cobra.Command 
 		Use:   "extract-async-ops",
 		Short: "Call ExtractAsyncOps(packageName string) -> []AsyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3537,11 +3535,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ExtractAsyncOps() *cobra.Command 
 
 			result, err := svcProxy.ExtractAsyncOps(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ExtractAsyncOps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3559,7 +3557,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationRaw() *cobra.Comman
 		Use:   "check-operation-raw",
 		Short: "Call CheckOperationRaw(code int32, uid int32, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3597,11 +3595,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationRaw() *cobra.Comman
 
 			result, err := svcProxy.CheckOperationRaw(ctx, flagCode, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckOperationRaw: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3623,7 +3621,7 @@ func newCmdComAndroidInternalAppIAppOpsService_ReloadNonHistoricalState() *cobra
 		Use:   "reload-non-historical-state",
 		Short: "Call ReloadNonHistoricalState()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3646,11 +3644,11 @@ func newCmdComAndroidInternalAppIAppOpsService_ReloadNonHistoricalState() *cobra
 
 			err = svcProxy.ReloadNonHistoricalState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.ReloadNonHistoricalState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3666,7 +3664,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CollectNoteOpCallsForValidation()
 		Use:   "collect-note-op-calls-for-validation",
 		Short: "Call CollectNoteOpCallsForValidation(stackTrace string, op int32, packageName string, version int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3709,11 +3707,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CollectNoteOpCallsForValidation()
 
 			err = svcProxy.CollectNoteOpCallsForValidation(ctx, flagStackTrace, flagOp, flagPackageName, flagVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CollectNoteOpCallsForValidation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3737,7 +3735,7 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteProxyOperationWithState() *co
 		Use:   "note-proxy-operation-with-state",
 		Short: "Call NoteProxyOperationWithState(code int32, attributionSourceStateState AttributionSourceState, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, skipProxyOperation bool) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3805,11 +3803,11 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteProxyOperationWithState() *co
 
 			result, err := svcProxy.NoteProxyOperationWithState(ctx, flagCode, flagAttributionSourceStateState, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagSkipProxyOperation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.NoteProxyOperationWithState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3843,7 +3841,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartProxyOperationWithState() *c
 		Use:   "start-proxy-operation-with-state",
 		Short: "Call StartProxyOperationWithState(clientId binder.IBinder, code int32, attributionSourceStateState AttributionSourceState, startIfModeDefault bool, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, skipProxyOperation bool, proxyAttributionFlags int32, proxiedAttributionFlags int32, attributionChainId int32) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3940,11 +3938,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartProxyOperationWithState() *c
 
 			result, err := svcProxy.StartProxyOperationWithState(ctx, flagClientId, flagCode, flagAttributionSourceStateState, flagStartIfModeDefault, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagSkipProxyOperation, flagProxyAttributionFlags, flagProxiedAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartProxyOperationWithState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3988,7 +3986,7 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishProxyOperationWithState() *
 		Use:   "finish-proxy-operation-with-state",
 		Short: "Call FinishProxyOperationWithState(clientId binder.IBinder, code int32, attributionSourceStateState AttributionSourceState, skipProxyOperation bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4050,11 +4048,11 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishProxyOperationWithState() *
 
 			err = svcProxy.FinishProxyOperationWithState(ctx, flagClientId, flagCode, flagAttributionSourceStateState, flagSkipProxyOperation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.FinishProxyOperationWithState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4084,7 +4082,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationRawForDevice() *cob
 		Use:   "check-operation-raw-for-device",
 		Short: "Call CheckOperationRawForDevice(code int32, uid int32, packageName string, virtualDeviceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4127,11 +4125,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationRawForDevice() *cob
 
 			result, err := svcProxy.CheckOperationRawForDevice(ctx, flagCode, flagUid, flagPackageName, flagVirtualDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckOperationRawForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4155,7 +4153,7 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationForDevice() *cobra.
 		Use:   "check-operation-for-device",
 		Short: "Call CheckOperationForDevice(code int32, uid int32, packageName string, virtualDeviceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4198,11 +4196,11 @@ func newCmdComAndroidInternalAppIAppOpsService_CheckOperationForDevice() *cobra.
 
 			result, err := svcProxy.CheckOperationForDevice(ctx, flagCode, flagUid, flagPackageName, flagVirtualDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.CheckOperationForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4226,7 +4224,7 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteOperationForDevice() *cobra.C
 		Use:   "note-operation-for-device",
 		Short: "Call NoteOperationForDevice(code int32, uid int32, packageName string, virtualDeviceId int32, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4284,11 +4282,11 @@ func newCmdComAndroidInternalAppIAppOpsService_NoteOperationForDevice() *cobra.C
 
 			result, err := svcProxy.NoteOperationForDevice(ctx, flagCode, flagUid, flagPackageName, flagVirtualDeviceId, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.NoteOperationForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4318,7 +4316,7 @@ func newCmdComAndroidInternalAppIAppOpsService_StartOperationForDevice() *cobra.
 		Use:   "start-operation-for-device",
 		Short: "Call StartOperationForDevice(clientId binder.IBinder, code int32, uid int32, packageName string, virtualDeviceId int32, startIfModeDefault bool, shouldCollectAsyncNotedOp bool, message string, shouldCollectMessage bool, attributionFlags int32, attributionChainId int32) -> SyncNotedAppOp",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4400,11 +4398,11 @@ func newCmdComAndroidInternalAppIAppOpsService_StartOperationForDevice() *cobra.
 
 			result, err := svcProxy.StartOperationForDevice(ctx, flagClientId, flagCode, flagUid, flagPackageName, flagVirtualDeviceId, flagStartIfModeDefault, flagShouldCollectAsyncNotedOp, flagMessage, flagShouldCollectMessage, flagAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.StartOperationForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4442,7 +4440,7 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishOperationForDevice() *cobra
 		Use:   "finish-operation-for-device",
 		Short: "Call FinishOperationForDevice(clientId binder.IBinder, code int32, uid int32, packageName string, virtualDeviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4494,11 +4492,11 @@ func newCmdComAndroidInternalAppIAppOpsService_FinishOperationForDevice() *cobra
 
 			err = svcProxy.FinishOperationForDevice(ctx, flagClientId, flagCode, flagUid, flagPackageName, flagVirtualDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.FinishOperationForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4524,7 +4522,7 @@ func newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOpsForDevice() *cob
 		Use:   "get-packages-for-ops-for-device",
 		Short: "Call GetPackagesForOpsForDevice(ops []int32, persistentDeviceId string) -> []AppOpsManagerPackageOps",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4567,11 +4565,11 @@ func newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOpsForDevice() *cob
 
 			result, err := svcProxy.GetPackagesForOpsForDevice(ctx, flagOps, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsService.GetPackagesForOpsForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4602,7 +4600,7 @@ func newCmdComAndroidInternalAppIAppOpsStartedCallback_OpStarted() *cobra.Comman
 		Use:   "op-started",
 		Short: "Call OpStarted(op int32, uid int32, packageName string, virtualDeviceId int32, flags int32, mode int32, startedType int32, attributionFlags int32, attributionChainId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4670,11 +4668,11 @@ func newCmdComAndroidInternalAppIAppOpsStartedCallback_OpStarted() *cobra.Comman
 
 			err = svcProxy.OpStarted(ctx, flagOp, flagUid, flagPackageName, flagVirtualDeviceId, flagFlags, flagMode, flagStartedType, flagAttributionFlags, flagAttributionChainId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IAppOpsStartedCallback.OpStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4816,7 +4814,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartSensor() *cobra.Command {
 		Use:   "note-start-sensor",
 		Short: "Call NoteStartSensor(uid int32, sensor int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4849,11 +4847,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartSensor() *cobra.Command {
 
 			err = svcProxy.NoteStartSensor(ctx, flagUid, flagSensor)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4873,7 +4871,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopSensor() *cobra.Command {
 		Use:   "note-stop-sensor",
 		Short: "Call NoteStopSensor(uid int32, sensor int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4906,11 +4904,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopSensor() *cobra.Command {
 
 			err = svcProxy.NoteStopSensor(ctx, flagUid, flagSensor)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4930,7 +4928,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartVideo() *cobra.Command {
 		Use:   "note-start-video",
 		Short: "Call NoteStartVideo(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4958,11 +4956,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartVideo() *cobra.Command {
 
 			err = svcProxy.NoteStartVideo(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartVideo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4980,7 +4978,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopVideo() *cobra.Command {
 		Use:   "note-stop-video",
 		Short: "Call NoteStopVideo(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5008,11 +5006,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopVideo() *cobra.Command {
 
 			err = svcProxy.NoteStopVideo(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopVideo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5030,7 +5028,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartAudio() *cobra.Command {
 		Use:   "note-start-audio",
 		Short: "Call NoteStartAudio(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5058,11 +5056,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartAudio() *cobra.Command {
 
 			err = svcProxy.NoteStartAudio(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5080,7 +5078,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopAudio() *cobra.Command {
 		Use:   "note-stop-audio",
 		Short: "Call NoteStopAudio(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5108,11 +5106,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopAudio() *cobra.Command {
 
 			err = svcProxy.NoteStopAudio(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5130,7 +5128,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetVideo() *cobra.Command {
 		Use:   "note-reset-video",
 		Short: "Call NoteResetVideo()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5153,11 +5151,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetVideo() *cobra.Command {
 
 			err = svcProxy.NoteResetVideo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteResetVideo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5173,7 +5171,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetAudio() *cobra.Command {
 		Use:   "note-reset-audio",
 		Short: "Call NoteResetAudio()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5196,11 +5194,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetAudio() *cobra.Command {
 
 			err = svcProxy.NoteResetAudio(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteResetAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5216,7 +5214,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFlashlightOn() *cobra.Command 
 		Use:   "note-flashlight-on",
 		Short: "Call NoteFlashlightOn(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5244,11 +5242,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFlashlightOn() *cobra.Command 
 
 			err = svcProxy.NoteFlashlightOn(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFlashlightOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5266,7 +5264,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFlashlightOff() *cobra.Command
 		Use:   "note-flashlight-off",
 		Short: "Call NoteFlashlightOff(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5294,11 +5292,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFlashlightOff() *cobra.Command
 
 			err = svcProxy.NoteFlashlightOff(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFlashlightOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5316,7 +5314,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartCamera() *cobra.Command {
 		Use:   "note-start-camera",
 		Short: "Call NoteStartCamera(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5344,11 +5342,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartCamera() *cobra.Command {
 
 			err = svcProxy.NoteStartCamera(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5366,7 +5364,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopCamera() *cobra.Command {
 		Use:   "note-stop-camera",
 		Short: "Call NoteStopCamera(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5394,11 +5392,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopCamera() *cobra.Command {
 
 			err = svcProxy.NoteStopCamera(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5416,7 +5414,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetCamera() *cobra.Command {
 		Use:   "note-reset-camera",
 		Short: "Call NoteResetCamera()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5439,11 +5437,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetCamera() *cobra.Command {
 
 			err = svcProxy.NoteResetCamera(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteResetCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5459,7 +5457,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetFlashlight() *cobra.Comma
 		Use:   "note-reset-flashlight",
 		Short: "Call NoteResetFlashlight()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5482,11 +5480,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteResetFlashlight() *cobra.Comma
 
 			err = svcProxy.NoteResetFlashlight(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteResetFlashlight: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5502,7 +5500,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWakeupSensorEvent() *cobra.Com
 		Use:   "note-wakeup-sensor-event",
 		Short: "Call NoteWakeupSensorEvent(elapsedNanos int64, uid int32, handle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5540,11 +5538,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWakeupSensorEvent() *cobra.Com
 
 			err = svcProxy.NoteWakeupSensorEvent(ctx, flagElapsedNanos, flagUid, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWakeupSensorEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5566,7 +5564,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetBatteryUsageStats() *cobra.Comm
 		Use:   "get-battery-usage-stats",
 		Short: "Call GetBatteryUsageStats(queries []BatteryUsageStatsQuery) -> []BatteryUsageStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5600,11 +5598,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetBatteryUsageStats() *cobra.Comm
 
 			result, err := svcProxy.GetBatteryUsageStats(ctx, flagQueries)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetBatteryUsageStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5622,7 +5620,7 @@ func newCmdComAndroidInternalAppIBatteryStats_IsCharging() *cobra.Command {
 		Use:   "is-charging",
 		Short: "Call IsCharging() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5645,11 +5643,11 @@ func newCmdComAndroidInternalAppIBatteryStats_IsCharging() *cobra.Command {
 
 			result, err := svcProxy.IsCharging(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.IsCharging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5665,7 +5663,7 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeBatteryTimeRemaining() *cob
 		Use:   "compute-battery-time-remaining",
 		Short: "Call ComputeBatteryTimeRemaining() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5688,11 +5686,11 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeBatteryTimeRemaining() *cob
 
 			result, err := svcProxy.ComputeBatteryTimeRemaining(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.ComputeBatteryTimeRemaining: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5708,7 +5706,7 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeChargeTimeRemaining() *cobr
 		Use:   "compute-charge-time-remaining",
 		Short: "Call ComputeChargeTimeRemaining() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5731,11 +5729,11 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeChargeTimeRemaining() *cobr
 
 			result, err := svcProxy.ComputeChargeTimeRemaining(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.ComputeChargeTimeRemaining: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5751,7 +5749,7 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeBatteryScreenOffRealtimeMs(
 		Use:   "compute-battery-screen-off-realtime-ms",
 		Short: "Call ComputeBatteryScreenOffRealtimeMs() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5774,11 +5772,11 @@ func newCmdComAndroidInternalAppIBatteryStats_ComputeBatteryScreenOffRealtimeMs(
 
 			result, err := svcProxy.ComputeBatteryScreenOffRealtimeMs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.ComputeBatteryScreenOffRealtimeMs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5794,7 +5792,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetScreenOffDischargeMah() *cobra.
 		Use:   "get-screen-off-discharge-mah",
 		Short: "Call GetScreenOffDischargeMah() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5817,11 +5815,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetScreenOffDischargeMah() *cobra.
 
 			result, err := svcProxy.GetScreenOffDischargeMah(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetScreenOffDischargeMah: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5837,7 +5835,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteEvent() *cobra.Command {
 		Use:   "note-event",
 		Short: "Call NoteEvent(code int32, name string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5875,11 +5873,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteEvent() *cobra.Command {
 
 			err = svcProxy.NoteEvent(ctx, flagCode, flagName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5901,7 +5899,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteSyncStart() *cobra.Command {
 		Use:   "note-sync-start",
 		Short: "Call NoteSyncStart(name string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5934,11 +5932,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteSyncStart() *cobra.Command {
 
 			err = svcProxy.NoteSyncStart(ctx, flagName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteSyncStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5958,7 +5956,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteSyncFinish() *cobra.Command {
 		Use:   "note-sync-finish",
 		Short: "Call NoteSyncFinish(name string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5991,11 +5989,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteSyncFinish() *cobra.Command {
 
 			err = svcProxy.NoteSyncFinish(ctx, flagName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteSyncFinish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6015,7 +6013,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteJobStart() *cobra.Command {
 		Use:   "note-job-start",
 		Short: "Call NoteJobStart(name string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6048,11 +6046,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteJobStart() *cobra.Command {
 
 			err = svcProxy.NoteJobStart(ctx, flagName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteJobStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6072,7 +6070,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteJobFinish() *cobra.Command {
 		Use:   "note-job-finish",
 		Short: "Call NoteJobFinish(name string, uid int32, stopReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6110,11 +6108,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteJobFinish() *cobra.Command {
 
 			err = svcProxy.NoteJobFinish(ctx, flagName, flagUid, flagStopReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteJobFinish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6136,7 +6134,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartWakelock() *cobra.Command
 		Use:   "note-start-wakelock",
 		Short: "Call NoteStartWakelock(uid int32, pid int32, name string, historyName string, type_ int32, unimportantForLogging bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6189,11 +6187,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartWakelock() *cobra.Command
 
 			err = svcProxy.NoteStartWakelock(ctx, flagUid, flagPid, flagName, flagHistoryName, flagType_, flagUnimportantForLogging)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartWakelock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6221,7 +6219,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopWakelock() *cobra.Command 
 		Use:   "note-stop-wakelock",
 		Short: "Call NoteStopWakelock(uid int32, pid int32, name string, historyName string, type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6269,11 +6267,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopWakelock() *cobra.Command 
 
 			err = svcProxy.NoteStopWakelock(ctx, flagUid, flagPid, flagName, flagHistoryName, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopWakelock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6299,7 +6297,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartWakelockFromSource() *cob
 		Use:   "note-start-wakelock-from-source",
 		Short: "Call NoteStartWakelockFromSource(ws WorkSource, pid int32, name string, historyName string, type_ int32, unimportantForLogging bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6349,11 +6347,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStartWakelockFromSource() *cob
 
 			err = svcProxy.NoteStartWakelockFromSource(ctx, flagWs, flagPid, flagName, flagHistoryName, flagType_, flagUnimportantForLogging)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStartWakelockFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6379,7 +6377,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteChangeWakelockFromSource() *co
 		Use:   "note-change-wakelock-from-source",
 		Short: "Call NoteChangeWakelockFromSource(ws WorkSource, pid int32, name string, histyoryName string, type_ int32, newWs WorkSource, newPid int32, newName string, newHistoryName string, newType int32, newUnimportantForLogging bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6451,11 +6449,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteChangeWakelockFromSource() *co
 
 			err = svcProxy.NoteChangeWakelockFromSource(ctx, flagWs, flagPid, flagName, flagHistyoryName, flagType_, flagNewWs, flagNewPid, flagNewName, flagNewHistoryName, flagNewType, flagNewUnimportantForLogging)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteChangeWakelockFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6489,7 +6487,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopWakelockFromSource() *cobr
 		Use:   "note-stop-wakelock-from-source",
 		Short: "Call NoteStopWakelockFromSource(ws WorkSource, pid int32, name string, historyName string, type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6534,11 +6532,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteStopWakelockFromSource() *cobr
 
 			err = svcProxy.NoteStopWakelockFromSource(ctx, flagWs, flagPid, flagName, flagHistoryName, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteStopWakelockFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6562,7 +6560,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockStart() *co
 		Use:   "note-long-partial-wakelock-start",
 		Short: "Call NoteLongPartialWakelockStart(name string, historyName string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6600,11 +6598,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockStart() *co
 
 			err = svcProxy.NoteLongPartialWakelockStart(ctx, flagName, flagHistoryName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteLongPartialWakelockStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6626,7 +6624,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockStartFromSo
 		Use:   "note-long-partial-wakelock-start-from-source",
 		Short: "Call NoteLongPartialWakelockStartFromSource(name string, historyName string, workSource WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6661,11 +6659,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockStartFromSo
 
 			err = svcProxy.NoteLongPartialWakelockStartFromSource(ctx, flagName, flagHistoryName, flagWorkSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteLongPartialWakelockStartFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6685,7 +6683,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockFinish() *c
 		Use:   "note-long-partial-wakelock-finish",
 		Short: "Call NoteLongPartialWakelockFinish(name string, historyName string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6723,11 +6721,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockFinish() *c
 
 			err = svcProxy.NoteLongPartialWakelockFinish(ctx, flagName, flagHistoryName, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteLongPartialWakelockFinish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6749,7 +6747,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockFinishFromS
 		Use:   "note-long-partial-wakelock-finish-from-source",
 		Short: "Call NoteLongPartialWakelockFinishFromSource(name string, historyName string, workSource WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6784,11 +6782,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteLongPartialWakelockFinishFromS
 
 			err = svcProxy.NoteLongPartialWakelockFinishFromSource(ctx, flagName, flagHistoryName, flagWorkSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteLongPartialWakelockFinishFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6808,7 +6806,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteVibratorOn() *cobra.Command {
 		Use:   "note-vibrator-on",
 		Short: "Call NoteVibratorOn(uid int32, durationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6841,11 +6839,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteVibratorOn() *cobra.Command {
 
 			err = svcProxy.NoteVibratorOn(ctx, flagUid, flagDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteVibratorOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6865,7 +6863,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteVibratorOff() *cobra.Command {
 		Use:   "note-vibrator-off",
 		Short: "Call NoteVibratorOff(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6893,11 +6891,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteVibratorOff() *cobra.Command {
 
 			err = svcProxy.NoteVibratorOff(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteVibratorOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6915,7 +6913,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteGpsChanged() *cobra.Command {
 		Use:   "note-gps-changed",
 		Short: "Call NoteGpsChanged(oldSource WorkSource, newSource WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6942,11 +6940,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteGpsChanged() *cobra.Command {
 
 			err = svcProxy.NoteGpsChanged(ctx, flagOldSource, flagNewSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteGpsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6962,7 +6960,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteGpsSignalQuality() *cobra.Comm
 		Use:   "note-gps-signal-quality",
 		Short: "Call NoteGpsSignalQuality(signalLevel int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6990,11 +6988,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteGpsSignalQuality() *cobra.Comm
 
 			err = svcProxy.NoteGpsSignalQuality(ctx, flagSignalLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteGpsSignalQuality: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7012,7 +7010,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteScreenState() *cobra.Command {
 		Use:   "note-screen-state",
 		Short: "Call NoteScreenState(state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7040,11 +7038,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteScreenState() *cobra.Command {
 
 			err = svcProxy.NoteScreenState(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteScreenState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7062,7 +7060,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteScreenBrightness() *cobra.Comm
 		Use:   "note-screen-brightness",
 		Short: "Call NoteScreenBrightness(brightness int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7090,11 +7088,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteScreenBrightness() *cobra.Comm
 
 			err = svcProxy.NoteScreenBrightness(ctx, flagBrightness)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteScreenBrightness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7112,7 +7110,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteUserActivity() *cobra.Command 
 		Use:   "note-user-activity",
 		Short: "Call NoteUserActivity(uid int32, event int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7145,11 +7143,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteUserActivity() *cobra.Command 
 
 			err = svcProxy.NoteUserActivity(ctx, flagUid, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteUserActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7169,7 +7167,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWakeUp() *cobra.Command {
 		Use:   "note-wake-up",
 		Short: "Call NoteWakeUp(reason string, reasonUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7202,11 +7200,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWakeUp() *cobra.Command {
 
 			err = svcProxy.NoteWakeUp(ctx, flagReason, flagReasonUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWakeUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7226,7 +7224,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteInteractive() *cobra.Command {
 		Use:   "note-interactive",
 		Short: "Call NoteInteractive(interactive bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7254,11 +7252,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteInteractive() *cobra.Command {
 
 			err = svcProxy.NoteInteractive(ctx, flagInteractive)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteInteractive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7276,7 +7274,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteConnectivityChanged() *cobra.C
 		Use:   "note-connectivity-changed",
 		Short: "Call NoteConnectivityChanged(type_ int32, extra string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7309,11 +7307,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteConnectivityChanged() *cobra.C
 
 			err = svcProxy.NoteConnectivityChanged(ctx, flagType_, flagExtra)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteConnectivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7333,7 +7331,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteMobileRadioPowerState() *cobra
 		Use:   "note-mobile-radio-power-state",
 		Short: "Call NoteMobileRadioPowerState(powerState int32, timestampNs int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7371,11 +7369,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteMobileRadioPowerState() *cobra
 
 			err = svcProxy.NoteMobileRadioPowerState(ctx, flagPowerState, flagTimestampNs, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteMobileRadioPowerState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7397,7 +7395,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneOn() *cobra.Command {
 		Use:   "note-phone-on",
 		Short: "Call NotePhoneOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7420,11 +7418,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneOn() *cobra.Command {
 
 			err = svcProxy.NotePhoneOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NotePhoneOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7440,7 +7438,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneOff() *cobra.Command {
 		Use:   "note-phone-off",
 		Short: "Call NotePhoneOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7463,11 +7461,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneOff() *cobra.Command {
 
 			err = svcProxy.NotePhoneOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NotePhoneOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7483,7 +7481,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneSignalStrength() *cobra.C
 		Use:   "note-phone-signal-strength",
 		Short: "Call NotePhoneSignalStrength(signalStrength SignalStrength)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7508,11 +7506,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneSignalStrength() *cobra.C
 
 			err = svcProxy.NotePhoneSignalStrength(ctx, flagSignalStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NotePhoneSignalStrength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7528,7 +7526,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneDataConnectionState() *co
 		Use:   "note-phone-data-connection-state",
 		Short: "Call NotePhoneDataConnectionState(dataType int32, hasData bool, serviceType int32, nrState int32, nrFrequency int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7576,11 +7574,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneDataConnectionState() *co
 
 			err = svcProxy.NotePhoneDataConnectionState(ctx, flagDataType, flagHasData, flagServiceType, flagNrState, flagNrFrequency)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NotePhoneDataConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7606,7 +7604,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneState() *cobra.Command {
 		Use:   "note-phone-state",
 		Short: "Call NotePhoneState(phoneState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7634,11 +7632,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NotePhoneState() *cobra.Command {
 
 			err = svcProxy.NotePhoneState(ctx, flagPhoneState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NotePhoneState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7656,7 +7654,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiOn() *cobra.Command {
 		Use:   "note-wifi-on",
 		Short: "Call NoteWifiOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7679,11 +7677,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiOn() *cobra.Command {
 
 			err = svcProxy.NoteWifiOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7699,7 +7697,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiOff() *cobra.Command {
 		Use:   "note-wifi-off",
 		Short: "Call NoteWifiOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7722,11 +7720,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiOff() *cobra.Command {
 
 			err = svcProxy.NoteWifiOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7742,7 +7740,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRunning() *cobra.Command {
 		Use:   "note-wifi-running",
 		Short: "Call NoteWifiRunning(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7767,11 +7765,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRunning() *cobra.Command {
 
 			err = svcProxy.NoteWifiRunning(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiRunning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7787,7 +7785,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRunningChanged() *cobra.Co
 		Use:   "note-wifi-running-changed",
 		Short: "Call NoteWifiRunningChanged(oldWs WorkSource, newWs WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7814,11 +7812,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRunningChanged() *cobra.Co
 
 			err = svcProxy.NoteWifiRunningChanged(ctx, flagOldWs, flagNewWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiRunningChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7834,7 +7832,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiStopped() *cobra.Command {
 		Use:   "note-wifi-stopped",
 		Short: "Call NoteWifiStopped(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7859,11 +7857,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiStopped() *cobra.Command {
 
 			err = svcProxy.NoteWifiStopped(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7879,7 +7877,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiState() *cobra.Command {
 		Use:   "note-wifi-state",
 		Short: "Call NoteWifiState(wifiState int32, accessPoint string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7912,11 +7910,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiState() *cobra.Command {
 
 			err = svcProxy.NoteWifiState(ctx, flagWifiState, flagAccessPoint)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7936,7 +7934,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiSupplicantStateChanged() *
 		Use:   "note-wifi-supplicant-state-changed",
 		Short: "Call NoteWifiSupplicantStateChanged(supplState int32, failedAuth bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7969,11 +7967,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiSupplicantStateChanged() *
 
 			err = svcProxy.NoteWifiSupplicantStateChanged(ctx, flagSupplState, flagFailedAuth)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiSupplicantStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7993,7 +7991,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRssiChanged() *cobra.Comma
 		Use:   "note-wifi-rssi-changed",
 		Short: "Call NoteWifiRssiChanged(newRssi int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8021,11 +8019,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRssiChanged() *cobra.Comma
 
 			err = svcProxy.NoteWifiRssiChanged(ctx, flagNewRssi)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiRssiChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8043,7 +8041,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockAcquired() *cobra.
 		Use:   "note-full-wifi-lock-acquired",
 		Short: "Call NoteFullWifiLockAcquired(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8071,11 +8069,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockAcquired() *cobra.
 
 			err = svcProxy.NoteFullWifiLockAcquired(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFullWifiLockAcquired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8093,7 +8091,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockReleased() *cobra.
 		Use:   "note-full-wifi-lock-released",
 		Short: "Call NoteFullWifiLockReleased(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8121,11 +8119,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockReleased() *cobra.
 
 			err = svcProxy.NoteFullWifiLockReleased(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFullWifiLockReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8143,7 +8141,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStarted() *cobra.Comma
 		Use:   "note-wifi-scan-started",
 		Short: "Call NoteWifiScanStarted(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8171,11 +8169,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStarted() *cobra.Comma
 
 			err = svcProxy.NoteWifiScanStarted(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiScanStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8193,7 +8191,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStopped() *cobra.Comma
 		Use:   "note-wifi-scan-stopped",
 		Short: "Call NoteWifiScanStopped(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8221,11 +8219,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStopped() *cobra.Comma
 
 			err = svcProxy.NoteWifiScanStopped(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiScanStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8243,7 +8241,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiMulticastEnabled() *cobra.
 		Use:   "note-wifi-multicast-enabled",
 		Short: "Call NoteWifiMulticastEnabled(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8271,11 +8269,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiMulticastEnabled() *cobra.
 
 			err = svcProxy.NoteWifiMulticastEnabled(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiMulticastEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8293,7 +8291,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiMulticastDisabled() *cobra
 		Use:   "note-wifi-multicast-disabled",
 		Short: "Call NoteWifiMulticastDisabled(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8321,11 +8319,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiMulticastDisabled() *cobra
 
 			err = svcProxy.NoteWifiMulticastDisabled(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiMulticastDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8343,7 +8341,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockAcquiredFromSource
 		Use:   "note-full-wifi-lock-acquired-from-source",
 		Short: "Call NoteFullWifiLockAcquiredFromSource(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8368,11 +8366,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockAcquiredFromSource
 
 			err = svcProxy.NoteFullWifiLockAcquiredFromSource(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFullWifiLockAcquiredFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8388,7 +8386,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockReleasedFromSource
 		Use:   "note-full-wifi-lock-released-from-source",
 		Short: "Call NoteFullWifiLockReleasedFromSource(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8413,11 +8411,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteFullWifiLockReleasedFromSource
 
 			err = svcProxy.NoteFullWifiLockReleasedFromSource(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteFullWifiLockReleasedFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8433,7 +8431,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStartedFromSource() *c
 		Use:   "note-wifi-scan-started-from-source",
 		Short: "Call NoteWifiScanStartedFromSource(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8458,11 +8456,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStartedFromSource() *c
 
 			err = svcProxy.NoteWifiScanStartedFromSource(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiScanStartedFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8478,7 +8476,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStoppedFromSource() *c
 		Use:   "note-wifi-scan-stopped-from-source",
 		Short: "Call NoteWifiScanStoppedFromSource(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8503,11 +8501,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiScanStoppedFromSource() *c
 
 			err = svcProxy.NoteWifiScanStoppedFromSource(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiScanStoppedFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8523,7 +8521,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiBatchedScanStartedFromSour
 		Use:   "note-wifi-batched-scan-started-from-source",
 		Short: "Call NoteWifiBatchedScanStartedFromSource(ws WorkSource, csph int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8553,11 +8551,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiBatchedScanStartedFromSour
 
 			err = svcProxy.NoteWifiBatchedScanStartedFromSource(ctx, flagWs, flagCsph)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiBatchedScanStartedFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8575,7 +8573,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiBatchedScanStoppedFromSour
 		Use:   "note-wifi-batched-scan-stopped-from-source",
 		Short: "Call NoteWifiBatchedScanStoppedFromSource(ws WorkSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8600,11 +8598,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiBatchedScanStoppedFromSour
 
 			err = svcProxy.NoteWifiBatchedScanStoppedFromSource(ctx, flagWs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiBatchedScanStoppedFromSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8620,7 +8618,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRadioPowerState() *cobra.C
 		Use:   "note-wifi-radio-power-state",
 		Short: "Call NoteWifiRadioPowerState(powerState int32, timestampNs int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8658,11 +8656,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiRadioPowerState() *cobra.C
 
 			err = svcProxy.NoteWifiRadioPowerState(ctx, flagPowerState, flagTimestampNs, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiRadioPowerState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8684,7 +8682,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteNetworkInterfaceForTransports(
 		Use:   "note-network-interface-for-transports",
 		Short: "Call NoteNetworkInterfaceForTransports(iface string, transportTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8727,11 +8725,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteNetworkInterfaceForTransports(
 
 			err = svcProxy.NoteNetworkInterfaceForTransports(ctx, flagIface, flagTransportTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteNetworkInterfaceForTransports: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8751,7 +8749,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteNetworkStatsEnabled() *cobra.C
 		Use:   "note-network-stats-enabled",
 		Short: "Call NoteNetworkStatsEnabled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8774,11 +8772,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteNetworkStatsEnabled() *cobra.C
 
 			err = svcProxy.NoteNetworkStatsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteNetworkStatsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8794,7 +8792,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteDeviceIdleMode() *cobra.Comman
 		Use:   "note-device-idle-mode",
 		Short: "Call NoteDeviceIdleMode(mode int32, activeReason string, activeUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8832,11 +8830,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteDeviceIdleMode() *cobra.Comman
 
 			err = svcProxy.NoteDeviceIdleMode(ctx, flagMode, flagActiveReason, flagActiveUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteDeviceIdleMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8858,7 +8856,7 @@ func newCmdComAndroidInternalAppIBatteryStats_SetBatteryState() *cobra.Command {
 		Use:   "set-battery-state",
 		Short: "Call SetBatteryState(status int32, health int32, plugType int32, level int32, temp int32, volt int32, chargeUAh int32, chargeFullUAh int32, chargeTimeToFullSeconds int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8926,11 +8924,11 @@ func newCmdComAndroidInternalAppIBatteryStats_SetBatteryState() *cobra.Command {
 
 			err = svcProxy.SetBatteryState(ctx, flagStatus, flagHealth, flagPlugType, flagLevel, flagTemp, flagVolt, flagChargeUAh, flagChargeFullUAh, flagChargeTimeToFullSeconds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.SetBatteryState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8964,7 +8962,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetAwakeTimeBattery() *cobra.Comma
 		Use:   "get-awake-time-battery",
 		Short: "Call GetAwakeTimeBattery() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8987,11 +8985,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetAwakeTimeBattery() *cobra.Comma
 
 			result, err := svcProxy.GetAwakeTimeBattery(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetAwakeTimeBattery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9007,7 +9005,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetAwakeTimePlugged() *cobra.Comma
 		Use:   "get-awake-time-plugged",
 		Short: "Call GetAwakeTimePlugged() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9030,11 +9028,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetAwakeTimePlugged() *cobra.Comma
 
 			result, err := svcProxy.GetAwakeTimePlugged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetAwakeTimePlugged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9050,7 +9048,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanStarted() *cobra.Comman
 		Use:   "note-ble-scan-started",
 		Short: "Call NoteBleScanStarted(ws WorkSource, isUnoptimized bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9080,11 +9078,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanStarted() *cobra.Comman
 
 			err = svcProxy.NoteBleScanStarted(ctx, flagWs, flagIsUnoptimized)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteBleScanStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9102,7 +9100,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanStopped() *cobra.Comman
 		Use:   "note-ble-scan-stopped",
 		Short: "Call NoteBleScanStopped(ws WorkSource, isUnoptimized bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9132,11 +9130,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanStopped() *cobra.Comman
 
 			err = svcProxy.NoteBleScanStopped(ctx, flagWs, flagIsUnoptimized)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteBleScanStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9154,7 +9152,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanReset() *cobra.Command 
 		Use:   "note-ble-scan-reset",
 		Short: "Call NoteBleScanReset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9177,11 +9175,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanReset() *cobra.Command 
 
 			err = svcProxy.NoteBleScanReset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteBleScanReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9197,7 +9195,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanResults() *cobra.Comman
 		Use:   "note-ble-scan-results",
 		Short: "Call NoteBleScanResults(ws WorkSource, numNewResults int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9227,11 +9225,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBleScanResults() *cobra.Comman
 
 			err = svcProxy.NoteBleScanResults(ctx, flagWs, flagNumNewResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteBleScanResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9249,7 +9247,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetCellularBatteryStats() *cobra.C
 		Use:   "get-cellular-battery-stats",
 		Short: "Call GetCellularBatteryStats() -> CellularBatteryStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9272,11 +9270,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetCellularBatteryStats() *cobra.C
 
 			result, err := svcProxy.GetCellularBatteryStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetCellularBatteryStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9292,7 +9290,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetWifiBatteryStats() *cobra.Comma
 		Use:   "get-wifi-battery-stats",
 		Short: "Call GetWifiBatteryStats() -> WifiBatteryStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9315,11 +9313,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetWifiBatteryStats() *cobra.Comma
 
 			result, err := svcProxy.GetWifiBatteryStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetWifiBatteryStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9335,7 +9333,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetGpsBatteryStats() *cobra.Comman
 		Use:   "get-gps-battery-stats",
 		Short: "Call GetGpsBatteryStats() -> GpsBatteryStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9358,11 +9356,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetGpsBatteryStats() *cobra.Comman
 
 			result, err := svcProxy.GetGpsBatteryStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetGpsBatteryStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9378,7 +9376,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetWakeLockStats() *cobra.Command 
 		Use:   "get-wake-lock-stats",
 		Short: "Call GetWakeLockStats() -> WakeLockStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9401,11 +9399,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetWakeLockStats() *cobra.Command 
 
 			result, err := svcProxy.GetWakeLockStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetWakeLockStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9421,7 +9419,7 @@ func newCmdComAndroidInternalAppIBatteryStats_GetBluetoothBatteryStats() *cobra.
 		Use:   "get-bluetooth-battery-stats",
 		Short: "Call GetBluetoothBatteryStats() -> BluetoothBatteryStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9444,11 +9442,11 @@ func newCmdComAndroidInternalAppIBatteryStats_GetBluetoothBatteryStats() *cobra.
 
 			result, err := svcProxy.GetBluetoothBatteryStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.GetBluetoothBatteryStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9464,7 +9462,7 @@ func newCmdComAndroidInternalAppIBatteryStats_TakeUidSnapshot() *cobra.Command {
 		Use:   "take-uid-snapshot",
 		Short: "Call TakeUidSnapshot(uid int32) -> HealthStatsParceler",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9492,11 +9490,11 @@ func newCmdComAndroidInternalAppIBatteryStats_TakeUidSnapshot() *cobra.Command {
 
 			result, err := svcProxy.TakeUidSnapshot(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.TakeUidSnapshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9514,7 +9512,7 @@ func newCmdComAndroidInternalAppIBatteryStats_TakeUidSnapshots() *cobra.Command 
 		Use:   "take-uid-snapshots",
 		Short: "Call TakeUidSnapshots(uid []int32) -> []HealthStatsParceler",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9552,11 +9550,11 @@ func newCmdComAndroidInternalAppIBatteryStats_TakeUidSnapshots() *cobra.Command 
 
 			result, err := svcProxy.TakeUidSnapshots(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.TakeUidSnapshots: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9574,7 +9572,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBluetoothControllerActivity() 
 		Use:   "note-bluetooth-controller-activity",
 		Short: "Call NoteBluetoothControllerActivity(info BluetoothActivityEnergyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9599,11 +9597,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteBluetoothControllerActivity() 
 
 			err = svcProxy.NoteBluetoothControllerActivity(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteBluetoothControllerActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9619,7 +9617,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteModemControllerActivity() *cob
 		Use:   "note-modem-controller-activity",
 		Short: "Call NoteModemControllerActivity(info ModemActivityInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9644,11 +9642,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteModemControllerActivity() *cob
 
 			err = svcProxy.NoteModemControllerActivity(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteModemControllerActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9664,7 +9662,7 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiControllerActivity() *cobr
 		Use:   "note-wifi-controller-activity",
 		Short: "Call NoteWifiControllerActivity(info WifiActivityEnergyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9689,11 +9687,11 @@ func newCmdComAndroidInternalAppIBatteryStats_NoteWifiControllerActivity() *cobr
 
 			err = svcProxy.NoteWifiControllerActivity(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.NoteWifiControllerActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9709,7 +9707,7 @@ func newCmdComAndroidInternalAppIBatteryStats_SetChargingStateUpdateDelayMillis(
 		Use:   "set-charging-state-update-delay-millis",
 		Short: "Call SetChargingStateUpdateDelayMillis(delay int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9737,11 +9735,11 @@ func newCmdComAndroidInternalAppIBatteryStats_SetChargingStateUpdateDelayMillis(
 
 			result, err := svcProxy.SetChargingStateUpdateDelayMillis(ctx, flagDelay)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.SetChargingStateUpdateDelayMillis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9759,7 +9757,7 @@ func newCmdComAndroidInternalAppIBatteryStats_SetChargerAcOnline() *cobra.Comman
 		Use:   "set-charger-ac-online",
 		Short: "Call SetChargerAcOnline(online bool, forceUpdate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9792,11 +9790,11 @@ func newCmdComAndroidInternalAppIBatteryStats_SetChargerAcOnline() *cobra.Comman
 
 			err = svcProxy.SetChargerAcOnline(ctx, flagOnline, flagForceUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.SetChargerAcOnline: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9816,7 +9814,7 @@ func newCmdComAndroidInternalAppIBatteryStats_SetBatteryLevel() *cobra.Command {
 		Use:   "set-battery-level",
 		Short: "Call SetBatteryLevel(level int32, forceUpdate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9849,11 +9847,11 @@ func newCmdComAndroidInternalAppIBatteryStats_SetBatteryLevel() *cobra.Command {
 
 			err = svcProxy.SetBatteryLevel(ctx, flagLevel, flagForceUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.SetBatteryLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9873,7 +9871,7 @@ func newCmdComAndroidInternalAppIBatteryStats_UnplugBattery() *cobra.Command {
 		Use:   "unplug-battery",
 		Short: "Call UnplugBattery(forceUpdate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9901,11 +9899,11 @@ func newCmdComAndroidInternalAppIBatteryStats_UnplugBattery() *cobra.Command {
 
 			err = svcProxy.UnplugBattery(ctx, flagForceUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.UnplugBattery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9923,7 +9921,7 @@ func newCmdComAndroidInternalAppIBatteryStats_ResetBattery() *cobra.Command {
 		Use:   "reset-battery",
 		Short: "Call ResetBattery(forceUpdate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9951,11 +9949,11 @@ func newCmdComAndroidInternalAppIBatteryStats_ResetBattery() *cobra.Command {
 
 			err = svcProxy.ResetBattery(ctx, flagForceUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.ResetBattery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9973,7 +9971,7 @@ func newCmdComAndroidInternalAppIBatteryStats_SuspendBatteryInput() *cobra.Comma
 		Use:   "suspend-battery-input",
 		Short: "Call SuspendBatteryInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9996,11 +9994,11 @@ func newCmdComAndroidInternalAppIBatteryStats_SuspendBatteryInput() *cobra.Comma
 
 			err = svcProxy.SuspendBatteryInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IBatteryStats.SuspendBatteryInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10039,7 +10037,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDet
 		Use:   "on-keyphrase-detected",
 		Short: "Call OnKeyphraseDetected(recognitionEvent SoundTriggerKeyphraseRecognitionEvent, result HotwordDetectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10066,11 +10064,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDet
 
 			err = svcProxy.OnKeyphraseDetected(ctx, flagRecognitionEvent, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnKeyphraseDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10086,7 +10084,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDet
 		Use:   "on-keyphrase-detected-from-external-source",
 		Short: "Call OnKeyphraseDetectedFromExternalSource(result HotwordDetectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10111,11 +10109,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDet
 
 			err = svcProxy.OnKeyphraseDetectedFromExternalSource(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnKeyphraseDetectedFromExternalSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10131,7 +10129,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnGenericSound
 		Use:   "on-generic-sound-trigger-detected",
 		Short: "Call OnGenericSoundTriggerDetected(recognitionEvent SoundTriggerGenericRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10156,11 +10154,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnGenericSound
 
 			err = svcProxy.OnGenericSoundTriggerDetected(ctx, flagRecognitionEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnGenericSoundTriggerDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10176,7 +10174,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRejected() *
 		Use:   "on-rejected",
 		Short: "Call OnRejected(result HotwordRejectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10201,11 +10199,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRejected() *
 
 			err = svcProxy.OnRejected(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnRejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10221,7 +10219,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnHotwordDetec
 		Use:   "on-hotword-detection-service-failure",
 		Short: "Call OnHotwordDetectionServiceFailure(hotwordDetectionServiceFailure HotwordDetectionServiceFailure)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10246,11 +10244,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnHotwordDetec
 
 			err = svcProxy.OnHotwordDetectionServiceFailure(ctx, flagHotwordDetectionServiceFailure)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnHotwordDetectionServiceFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10266,7 +10264,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnVisualQueryD
 		Use:   "on-visual-query-detection-service-failure",
 		Short: "Call OnVisualQueryDetectionServiceFailure(visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10291,11 +10289,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnVisualQueryD
 
 			err = svcProxy.OnVisualQueryDetectionServiceFailure(ctx, flagVisualQueryDetectionServiceFailure)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnVisualQueryDetectionServiceFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10311,7 +10309,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnSoundTrigger
 		Use:   "on-sound-trigger-failure",
 		Short: "Call OnSoundTriggerFailure(soundTriggerFailure SoundTriggerFailure)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10336,11 +10334,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnSoundTrigger
 
 			err = svcProxy.OnSoundTriggerFailure(ctx, flagSoundTriggerFailure)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnSoundTriggerFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10356,7 +10354,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnUnknownFailu
 		Use:   "on-unknown-failure",
 		Short: "Call OnUnknownFailure(errorMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10384,11 +10382,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnUnknownFailu
 
 			err = svcProxy.OnUnknownFailure(ctx, flagErrorMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnUnknownFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10406,7 +10404,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionP
 		Use:   "on-recognition-paused",
 		Short: "Call OnRecognitionPaused()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10429,11 +10427,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionP
 
 			err = svcProxy.OnRecognitionPaused(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnRecognitionPaused: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10449,7 +10447,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionR
 		Use:   "on-recognition-resumed",
 		Short: "Call OnRecognitionResumed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10472,11 +10470,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionR
 
 			err = svcProxy.OnRecognitionResumed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnRecognitionResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10492,7 +10490,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnStatusReport
 		Use:   "on-status-reported",
 		Short: "Call OnStatusReported(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10520,11 +10518,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnStatusReport
 
 			err = svcProxy.OnStatusReported(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnStatusReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10542,7 +10540,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnProcessResta
 		Use:   "on-process-restarted",
 		Short: "Call OnProcessRestarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10565,11 +10563,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnProcessResta
 
 			err = svcProxy.OnProcessRestarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnProcessRestarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10585,7 +10583,7 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnOpenFile() *
 		Use:   "on-open-file",
 		Short: "Call OnOpenFile(filename string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10615,11 +10613,11 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnOpenFile() *
 
 			err = svcProxy.OnOpenFile(ctx, flagFilename, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IHotwordRecognitionStatusCallback.OnOpenFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10649,7 +10647,7 @@ func newCmdComAndroidInternalAppILogAccessDialogCallback_ApproveAccessForClient(
 		Use:   "approve-access-for-client",
 		Short: "Call ApproveAccessForClient(uid int32, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10682,11 +10680,11 @@ func newCmdComAndroidInternalAppILogAccessDialogCallback_ApproveAccessForClient(
 
 			err = svcProxy.ApproveAccessForClient(ctx, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ILogAccessDialogCallback.ApproveAccessForClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10706,7 +10704,7 @@ func newCmdComAndroidInternalAppILogAccessDialogCallback_DeclineAccessForClient(
 		Use:   "decline-access-for-client",
 		Short: "Call DeclineAccessForClient(uid int32, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10739,11 +10737,11 @@ func newCmdComAndroidInternalAppILogAccessDialogCallback_DeclineAccessForClient(
 
 			err = svcProxy.DeclineAccessForClient(ctx, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ILogAccessDialogCallback.DeclineAccessForClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10777,7 +10775,7 @@ func newCmdComAndroidInternalAppIMediaContainerService_CopyPackage() *cobra.Comm
 		Use:   "copy-package",
 		Short: "Call CopyPackage(packagePath string, target IParcelFileDescriptorFactory) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10815,11 +10813,11 @@ func newCmdComAndroidInternalAppIMediaContainerService_CopyPackage() *cobra.Comm
 
 			result, err := svcProxy.CopyPackage(ctx, flagPackagePath, flagTarget)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IMediaContainerService.CopyPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10839,7 +10837,7 @@ func newCmdComAndroidInternalAppIMediaContainerService_GetMinimalPackageInfo() *
 		Use:   "get-minimal-package-info",
 		Short: "Call GetMinimalPackageInfo(packagePath string, flags int32, abiOverride string) -> PackageInfoLite",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10877,11 +10875,11 @@ func newCmdComAndroidInternalAppIMediaContainerService_GetMinimalPackageInfo() *
 
 			result, err := svcProxy.GetMinimalPackageInfo(ctx, flagPackagePath, flagFlags, flagAbiOverride)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IMediaContainerService.GetMinimalPackageInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10903,7 +10901,7 @@ func newCmdComAndroidInternalAppIMediaContainerService_GetObbInfo() *cobra.Comma
 		Use:   "get-obb-info",
 		Short: "Call GetObbInfo(filename string) -> ObbInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10931,11 +10929,11 @@ func newCmdComAndroidInternalAppIMediaContainerService_GetObbInfo() *cobra.Comma
 
 			result, err := svcProxy.GetObbInfo(ctx, flagFilename)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IMediaContainerService.GetObbInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10953,7 +10951,7 @@ func newCmdComAndroidInternalAppIMediaContainerService_CalculateInstalledSize() 
 		Use:   "calculate-installed-size",
 		Short: "Call CalculateInstalledSize(packagePath string, abiOverride string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10986,11 +10984,11 @@ func newCmdComAndroidInternalAppIMediaContainerService_CalculateInstalledSize() 
 
 			result, err := svcProxy.CalculateInstalledSize(ctx, flagPackagePath, flagAbiOverride)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IMediaContainerService.CalculateInstalledSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11025,7 +11023,7 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachAsOriginator() *cobra
 		Use:   "attach-as-originator",
 		Short: "Call AttachAsOriginator(originatorIdentity Identity, moduleProperties SoundTriggerModuleProperties, client binder.IBinder) -> ISoundTriggerSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11065,11 +11063,11 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachAsOriginator() *cobra
 
 			result, err := svcProxy.AttachAsOriginator(ctx, flagOriginatorIdentity, flagModuleProperties, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerService.AttachAsOriginator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11091,7 +11089,7 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachAsMiddleman() *cobra.
 		Use:   "attach-as-middleman",
 		Short: "Call AttachAsMiddleman(middlemanIdentity Identity, originatorIdentity Identity, moduleProperties SoundTriggerModuleProperties, client binder.IBinder) -> ISoundTriggerSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11137,11 +11135,11 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachAsMiddleman() *cobra.
 
 			result, err := svcProxy.AttachAsMiddleman(ctx, flagMiddlemanIdentity, flagOriginatorIdentity, flagModuleProperties, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerService.AttachAsMiddleman: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11167,7 +11165,7 @@ func newCmdComAndroidInternalAppISoundTriggerService_ListModuleProperties() *cob
 		Use:   "list-module-properties",
 		Short: "Call ListModuleProperties(originatorIdentity Identity) -> []SoundTriggerModuleProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11196,11 +11194,11 @@ func newCmdComAndroidInternalAppISoundTriggerService_ListModuleProperties() *cob
 
 			result, err := svcProxy.ListModuleProperties(ctx, flagOriginatorIdentity)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerService.ListModuleProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11220,7 +11218,7 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachInjection() *cobra.Co
 		Use:   "attach-injection",
 		Short: "Call AttachInjection(injection ISoundTriggerInjection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11253,11 +11251,11 @@ func newCmdComAndroidInternalAppISoundTriggerService_AttachInjection() *cobra.Co
 
 			err = svcProxy.AttachInjection(ctx, flagInjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerService.AttachInjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11275,7 +11273,7 @@ func newCmdComAndroidInternalAppISoundTriggerService_SetInPhoneCallState() *cobr
 		Use:   "set-in-phone-call-state",
 		Short: "Call SetInPhoneCallState(isInPhoneCall bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11303,11 +11301,11 @@ func newCmdComAndroidInternalAppISoundTriggerService_SetInPhoneCallState() *cobr
 
 			err = svcProxy.SetInPhoneCallState(ctx, flagIsInPhoneCall)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerService.SetInPhoneCallState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11351,7 +11349,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetSoundModel() *cobra.Comm
 		Use:   "get-sound-model",
 		Short: "Call GetSoundModel(soundModelId ParcelUuid) -> SoundTriggerGenericSoundModel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11376,11 +11374,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetSoundModel() *cobra.Comm
 
 			result, err := svcProxy.GetSoundModel(ctx, flagSoundModelId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.GetSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11396,7 +11394,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_UpdateSoundModel() *cobra.C
 		Use:   "update-sound-model",
 		Short: "Call UpdateSoundModel(soundModel SoundTriggerGenericSoundModel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11421,11 +11419,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_UpdateSoundModel() *cobra.C
 
 			err = svcProxy.UpdateSoundModel(ctx, flagSoundModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.UpdateSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11441,7 +11439,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_DeleteSoundModel() *cobra.C
 		Use:   "delete-sound-model",
 		Short: "Call DeleteSoundModel(soundModelId ParcelUuid)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11466,11 +11464,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_DeleteSoundModel() *cobra.C
 
 			err = svcProxy.DeleteSoundModel(ctx, flagSoundModelId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.DeleteSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11486,7 +11484,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StartRecognition() *cobra.C
 		Use:   "start-recognition",
 		Short: "Call StartRecognition(soundModel SoundTriggerGenericSoundModel, callback IRecognitionStatusCallback, config SoundTriggerRecognitionConfig, runInBatterySaver bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11528,11 +11526,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StartRecognition() *cobra.C
 
 			result, err := svcProxy.StartRecognition(ctx, flagSoundModel, flagCallback, flagConfig, flagRunInBatterySaver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.StartRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11552,7 +11550,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StopRecognition() *cobra.Co
 		Use:   "stop-recognition",
 		Short: "Call StopRecognition(soundModelId ParcelUuid, callback IRecognitionStatusCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11587,11 +11585,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StopRecognition() *cobra.Co
 
 			result, err := svcProxy.StopRecognition(ctx, flagSoundModelId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.StopRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11609,7 +11607,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_LoadGenericSoundModel() *co
 		Use:   "load-generic-sound-model",
 		Short: "Call LoadGenericSoundModel(soundModel SoundTriggerGenericSoundModel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11634,11 +11632,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_LoadGenericSoundModel() *co
 
 			result, err := svcProxy.LoadGenericSoundModel(ctx, flagSoundModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.LoadGenericSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11654,7 +11652,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_LoadKeyphraseSoundModel() *
 		Use:   "load-keyphrase-sound-model",
 		Short: "Call LoadKeyphraseSoundModel(soundModel SoundTriggerKeyphraseSoundModel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11679,11 +11677,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_LoadKeyphraseSoundModel() *
 
 			result, err := svcProxy.LoadKeyphraseSoundModel(ctx, flagSoundModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.LoadKeyphraseSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11699,7 +11697,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StartRecognitionForService(
 		Use:   "start-recognition-for-service",
 		Short: "Call StartRecognitionForService(soundModelId ParcelUuid, params Bundle, callbackIntent ComponentName, config SoundTriggerRecognitionConfig) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11730,11 +11728,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StartRecognitionForService(
 
 			result, err := svcProxy.StartRecognitionForService(ctx, flagSoundModelId, flagParams, flagCallbackIntent, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.StartRecognitionForService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11750,7 +11748,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StopRecognitionForService()
 		Use:   "stop-recognition-for-service",
 		Short: "Call StopRecognitionForService(soundModelId ParcelUuid) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11775,11 +11773,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StopRecognitionForService()
 
 			result, err := svcProxy.StopRecognitionForService(ctx, flagSoundModelId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.StopRecognitionForService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11795,7 +11793,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_UnloadSoundModel() *cobra.C
 		Use:   "unload-sound-model",
 		Short: "Call UnloadSoundModel(soundModelId ParcelUuid) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11820,11 +11818,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_UnloadSoundModel() *cobra.C
 
 			result, err := svcProxy.UnloadSoundModel(ctx, flagSoundModelId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.UnloadSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11840,7 +11838,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_IsRecognitionActive() *cobr
 		Use:   "is-recognition-active",
 		Short: "Call IsRecognitionActive(parcelUuid ParcelUuid) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11865,11 +11863,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_IsRecognitionActive() *cobr
 
 			result, err := svcProxy.IsRecognitionActive(ctx, flagParcelUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.IsRecognitionActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11885,7 +11883,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetModelState() *cobra.Comm
 		Use:   "get-model-state",
 		Short: "Call GetModelState(soundModelId ParcelUuid) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11910,11 +11908,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetModelState() *cobra.Comm
 
 			result, err := svcProxy.GetModelState(ctx, flagSoundModelId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.GetModelState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11930,7 +11928,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetModuleProperties() *cobr
 		Use:   "get-module-properties",
 		Short: "Call GetModuleProperties() -> SoundTriggerModuleProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11953,11 +11951,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetModuleProperties() *cobr
 
 			result, err := svcProxy.GetModuleProperties(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.GetModuleProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11973,7 +11971,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_SetParameter() *cobra.Comma
 		Use:   "set-parameter",
 		Short: "Call SetParameter(soundModelId ParcelUuid, modelParam ModelParams, value int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12009,11 +12007,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_SetParameter() *cobra.Comma
 
 			result, err := svcProxy.SetParameter(ctx, flagSoundModelId, flagModelParam, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.SetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12033,7 +12031,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetParameter() *cobra.Comma
 		Use:   "get-parameter",
 		Short: "Call GetParameter(soundModelId ParcelUuid, modelParam ModelParams) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12064,11 +12062,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_GetParameter() *cobra.Comma
 
 			result, err := svcProxy.GetParameter(ctx, flagSoundModelId, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.GetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12086,7 +12084,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession_QueryParameter() *cobra.Com
 		Use:   "query-parameter",
 		Short: "Call QueryParameter(soundModelId ParcelUuid, modelParam ModelParams) -> SoundTriggerModelParamRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12117,11 +12115,11 @@ func newCmdComAndroidInternalAppISoundTriggerSession_QueryParameter() *cobra.Com
 
 			result, err := svcProxy.QueryParameter(ctx, flagSoundModelId, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.ISoundTriggerSession.QueryParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12151,7 +12149,7 @@ func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttenti
 		Use:   "on-attention-gained",
 		Short: "Call OnAttentionGained(attentionResult VisualQueryAttentionResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12176,11 +12174,11 @@ func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttenti
 
 			err = svcProxy.OnAttentionGained(ctx, flagAttentionResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVisualQueryDetectionAttentionListener.OnAttentionGained: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12196,7 +12194,7 @@ func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttenti
 		Use:   "on-attention-lost",
 		Short: "Call OnAttentionLost(interactionIntention int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12224,11 +12222,11 @@ func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttenti
 
 			err = svcProxy.OnAttentionLost(ctx, flagInteractionIntention)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVisualQueryDetectionAttentionListener.OnAttentionLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12258,7 +12256,7 @@ func newCmdComAndroidInternalAppIVisualQueryRecognitionStatusListener_OnStartPer
 		Use:   "on-start-perceiving",
 		Short: "Call OnStartPerceiving()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12281,11 +12279,11 @@ func newCmdComAndroidInternalAppIVisualQueryRecognitionStatusListener_OnStartPer
 
 			err = svcProxy.OnStartPerceiving(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVisualQueryRecognitionStatusListener.OnStartPerceiving: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12301,7 +12299,7 @@ func newCmdComAndroidInternalAppIVisualQueryRecognitionStatusListener_OnStopPerc
 		Use:   "on-stop-perceiving",
 		Short: "Call OnStopPerceiving()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12324,11 +12322,11 @@ func newCmdComAndroidInternalAppIVisualQueryRecognitionStatusListener_OnStopPerc
 
 			err = svcProxy.OnStopPerceiving(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVisualQueryRecognitionStatusListener.OnStopPerceiving: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12355,7 +12353,7 @@ func newCmdComAndroidInternalAppIVoiceActionCheckCallback_OnComplete() *cobra.Co
 		Use:   "on-complete",
 		Short: "Call OnComplete(voiceActions []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12387,11 +12385,11 @@ func newCmdComAndroidInternalAppIVoiceActionCheckCallback_OnComplete() *cobra.Co
 
 			err = svcProxy.OnComplete(ctx, flagVoiceActions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceActionCheckCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12420,7 +12418,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionAccessibilitySettingsListener_O
 		Use:   "on-accessibility-detection-changed",
 		Short: "Call OnAccessibilityDetectionChanged(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12448,11 +12446,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionAccessibilitySettingsListener_O
 
 			err = svcProxy.OnAccessibilityDetectionChanged(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionAccessibilitySettingsListener.OnAccessibilityDetectionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12534,7 +12532,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSession() *c
 		Use:   "show-session",
 		Short: "Call ShowSession(sessionArgs Bundle, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12564,11 +12562,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSession() *c
 
 			err = svcProxy.ShowSession(ctx, flagSessionArgs, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ShowSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12586,7 +12584,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeliverNewSessio
 		Use:   "deliver-new-session",
 		Short: "Call DeliverNewSession(token binder.IBinder, session IVoiceInteractionSession, interactor IVoiceInteractor) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12638,11 +12636,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeliverNewSessio
 
 			result, err := svcProxy.DeliverNewSession(ctx, flagToken, flagSession, flagInteractor)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.DeliverNewSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12664,7 +12662,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSessionFromS
 		Use:   "show-session-from-session",
 		Short: "Call ShowSessionFromSession(token binder.IBinder, sessionArgs Bundle, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12703,11 +12701,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSessionFromS
 
 			result, err := svcProxy.ShowSessionFromSession(ctx, flagToken, flagSessionArgs, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ShowSessionFromSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12727,7 +12725,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_HideSessionFromS
 		Use:   "hide-session-from-session",
 		Short: "Call HideSessionFromSession(token binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12759,11 +12757,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_HideSessionFromS
 
 			result, err := svcProxy.HideSessionFromSession(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.HideSessionFromSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12781,7 +12779,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartVoiceActivi
 		Use:   "start-voice-activity",
 		Short: "Call StartVoiceActivity(token binder.IBinder, intent Intent, resolvedType string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12820,11 +12818,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartVoiceActivi
 
 			result, err := svcProxy.StartVoiceActivity(ctx, flagToken, flagIntent, flagResolvedType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartVoiceActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12844,7 +12842,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartAssistantAc
 		Use:   "start-assistant-activity",
 		Short: "Call StartAssistantActivity(token binder.IBinder, intent Intent, resolvedType string, bundle Bundle) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12885,11 +12883,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartAssistantAc
 
 			result, err := svcProxy.StartAssistantActivity(ctx, flagToken, flagIntent, flagResolvedType, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartAssistantActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12909,7 +12907,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetKeepAwake() *
 		Use:   "set-keep-awake",
 		Short: "Call SetKeepAwake(token binder.IBinder, keepAwake bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12946,11 +12944,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetKeepAwake() *
 
 			err = svcProxy.SetKeepAwake(ctx, flagToken, flagKeepAwake)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetKeepAwake: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12970,7 +12968,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_CloseSystemDialo
 		Use:   "close-system-dialogs",
 		Short: "Call CloseSystemDialogs(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13002,11 +13000,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_CloseSystemDialo
 
 			err = svcProxy.CloseSystemDialogs(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.CloseSystemDialogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13024,7 +13022,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_Finish() *cobra.
 		Use:   "finish",
 		Short: "Call Finish(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13056,11 +13054,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_Finish() *cobra.
 
 			err = svcProxy.Finish(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13078,7 +13076,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetDisabledShowC
 		Use:   "set-disabled-show-context",
 		Short: "Call SetDisabledShowContext(flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13106,11 +13104,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetDisabledShowC
 
 			err = svcProxy.SetDisabledShowContext(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetDisabledShowContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13128,7 +13126,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetDisabledShowC
 		Use:   "get-disabled-show-context",
 		Short: "Call GetDisabledShowContext() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13151,11 +13149,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetDisabledShowC
 
 			result, err := svcProxy.GetDisabledShowContext(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetDisabledShowContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13171,7 +13169,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetUserDisabledS
 		Use:   "get-user-disabled-show-context",
 		Short: "Call GetUserDisabledShowContext() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13194,11 +13192,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetUserDisabledS
 
 			result, err := svcProxy.GetUserDisabledShowContext(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetUserDisabledShowContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13214,7 +13212,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetKeyphraseSoun
 		Use:   "get-keyphrase-sound-model",
 		Short: "Call GetKeyphraseSoundModel(keyphraseId int32, bcp47Locale string) -> SoundTriggerKeyphraseSoundModel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13247,11 +13245,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetKeyphraseSoun
 
 			result, err := svcProxy.GetKeyphraseSoundModel(ctx, flagKeyphraseId, flagBcp47Locale)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetKeyphraseSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13271,7 +13269,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UpdateKeyphraseS
 		Use:   "update-keyphrase-sound-model",
 		Short: "Call UpdateKeyphraseSoundModel(model SoundTriggerKeyphraseSoundModel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13296,11 +13294,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UpdateKeyphraseS
 
 			result, err := svcProxy.UpdateKeyphraseSoundModel(ctx, flagModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.UpdateKeyphraseSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13316,7 +13314,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeleteKeyphraseS
 		Use:   "delete-keyphrase-sound-model",
 		Short: "Call DeleteKeyphraseSoundModel(keyphraseId int32, bcp47Locale string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13349,11 +13347,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeleteKeyphraseS
 
 			result, err := svcProxy.DeleteKeyphraseSoundModel(ctx, flagKeyphraseId, flagBcp47Locale)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.DeleteKeyphraseSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13373,7 +13371,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetModelDatabase
 		Use:   "set-model-database-for-test-enabled",
 		Short: "Call SetModelDatabaseForTestEnabled(enabled bool, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13410,11 +13408,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetModelDatabase
 
 			err = svcProxy.SetModelDatabaseForTestEnabled(ctx, flagEnabled, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetModelDatabaseForTestEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13434,7 +13432,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_IsEnrolledForKey
 		Use:   "is-enrolled-for-keyphrase",
 		Short: "Call IsEnrolledForKeyphrase(keyphraseId int32, bcp47Locale string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13467,11 +13465,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_IsEnrolledForKey
 
 			result, err := svcProxy.IsEnrolledForKeyphrase(ctx, flagKeyphraseId, flagBcp47Locale)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.IsEnrolledForKeyphrase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13491,7 +13489,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetEnrolledKeyph
 		Use:   "get-enrolled-keyphrase-metadata",
 		Short: "Call GetEnrolledKeyphraseMetadata(keyphrase string, bcp47Locale string) -> KeyphraseMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13524,11 +13522,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetEnrolledKeyph
 
 			result, err := svcProxy.GetEnrolledKeyphraseMetadata(ctx, flagKeyphrase, flagBcp47Locale)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetEnrolledKeyphraseMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13548,7 +13546,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetActiveService
 		Use:   "get-active-service-component-name",
 		Short: "Call GetActiveServiceComponentName() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13571,11 +13569,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetActiveService
 
 			result, err := svcProxy.GetActiveServiceComponentName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetActiveServiceComponentName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13591,7 +13589,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSessionForAc
 		Use:   "show-session-for-active-service",
 		Short: "Call ShowSessionForActiveService(args Bundle, sourceFlags int32, showCallback IVoiceInteractionSessionShowCallback, activityToken binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13640,11 +13638,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSessionForAc
 
 			result, err := svcProxy.ShowSessionForActiveService(ctx, flagArgs, flagSourceFlags, flagShowCallback, flagActivityToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ShowSessionForActiveService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13666,7 +13664,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_HideCurrentSessi
 		Use:   "hide-current-session",
 		Short: "Call HideCurrentSession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13689,11 +13687,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_HideCurrentSessi
 
 			err = svcProxy.HideCurrentSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.HideCurrentSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13709,7 +13707,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_LaunchVoiceAssis
 		Use:   "launch-voice-assist-from-keyguard",
 		Short: "Call LaunchVoiceAssistFromKeyguard()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13732,11 +13730,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_LaunchVoiceAssis
 
 			err = svcProxy.LaunchVoiceAssistFromKeyguard(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.LaunchVoiceAssistFromKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13752,7 +13750,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_IsSessionRunning
 		Use:   "is-session-running",
 		Short: "Call IsSessionRunning() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13775,11 +13773,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_IsSessionRunning
 
 			result, err := svcProxy.IsSessionRunning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.IsSessionRunning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13795,7 +13793,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ActiveServiceSup
 		Use:   "active-service-supports-assist",
 		Short: "Call ActiveServiceSupportsAssist() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13818,11 +13816,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ActiveServiceSup
 
 			result, err := svcProxy.ActiveServiceSupportsAssist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ActiveServiceSupportsAssist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13838,7 +13836,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ActiveServiceSup
 		Use:   "active-service-supports-launch-from-keyguard",
 		Short: "Call ActiveServiceSupportsLaunchFromKeyguard() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13861,11 +13859,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ActiveServiceSup
 
 			result, err := svcProxy.ActiveServiceSupportsLaunchFromKeyguard(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ActiveServiceSupportsLaunchFromKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13881,7 +13879,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_OnLockscreenShow
 		Use:   "on-lockscreen-shown",
 		Short: "Call OnLockscreenShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13904,11 +13902,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_OnLockscreenShow
 
 			err = svcProxy.OnLockscreenShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.OnLockscreenShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13924,7 +13922,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RegisterVoiceInt
 		Use:   "register-voice-interaction-session-listener",
 		Short: "Call RegisterVoiceInteractionSessionListener(listener IVoiceInteractionSessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13957,11 +13955,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RegisterVoiceInt
 
 			err = svcProxy.RegisterVoiceInteractionSessionListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.RegisterVoiceInteractionSessionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13979,7 +13977,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetActiveService
 		Use:   "get-active-service-supported-actions",
 		Short: "Call GetActiveServiceSupportedActions(voiceActions []string, callback IVoiceActionCheckCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14021,11 +14019,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetActiveService
 
 			err = svcProxy.GetActiveServiceSupportedActions(ctx, flagVoiceActions, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetActiveServiceSupportedActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14045,7 +14043,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetUiHints() *co
 		Use:   "set-ui-hints",
 		Short: "Call SetUiHints(hints Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14070,11 +14068,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetUiHints() *co
 
 			err = svcProxy.SetUiHints(ctx, flagHints)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetUiHints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14090,7 +14088,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RequestDirectAct
 		Use:   "request-direct-actions",
 		Short: "Call RequestDirectActions(token binder.IBinder, taskId int32, assistToken binder.IBinder, cancellationCallback RemoteCallback, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14140,11 +14138,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RequestDirectAct
 
 			err = svcProxy.RequestDirectActions(ctx, flagToken, flagTaskId, flagAssistToken, flagCancellationCallback, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.RequestDirectActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14166,7 +14164,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_PerformDirectAct
 		Use:   "perform-direct-action",
 		Short: "Call PerformDirectAction(token binder.IBinder, actionId string, arguments Bundle, taskId int32, assistToken binder.IBinder, cancellationCallback RemoteCallback, resultCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14223,11 +14221,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_PerformDirectAct
 
 			err = svcProxy.PerformDirectAction(ctx, flagToken, flagActionId, flagArguments, flagTaskId, flagAssistToken, flagCancellationCallback, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.PerformDirectAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14251,7 +14249,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetDisabled() *c
 		Use:   "set-disabled",
 		Short: "Call SetDisabled(disabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14279,11 +14277,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetDisabled() *c
 
 			err = svcProxy.SetDisabled(ctx, flagDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14301,7 +14299,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_CreateSoundTrigg
 		Use:   "create-sound-trigger-session-as-originator",
 		Short: "Call CreateSoundTriggerSessionAsOriginator(originatorIdentity Identity, client binder.IBinder, moduleProperties SoundTriggerModuleProperties) -> IVoiceInteractionSoundTriggerSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14341,11 +14339,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_CreateSoundTrigg
 
 			result, err := svcProxy.CreateSoundTriggerSessionAsOriginator(ctx, flagOriginatorIdentity, flagClient, flagModuleProperties)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.CreateSoundTriggerSessionAsOriginator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14367,7 +14365,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ListModuleProper
 		Use:   "list-module-properties",
 		Short: "Call ListModuleProperties(originatorIdentity Identity) -> []SoundTriggerModuleProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14396,11 +14394,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ListModuleProper
 
 			result, err := svcProxy.ListModuleProperties(ctx, flagOriginatorIdentity)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ListModuleProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14420,7 +14418,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UpdateState() *c
 		Use:   "update-state",
 		Short: "Call UpdateState(options PersistableBundle, sharedMemory SharedMemory, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14456,11 +14454,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UpdateState() *c
 
 			err = svcProxy.UpdateState(ctx, flagOptions, flagSharedMemory, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.UpdateState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14478,7 +14476,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_InitAndVerifyDet
 		Use:   "init-and-verify-detector",
 		Short: "Call InitAndVerifyDetector(originatorIdentity Identity, options PersistableBundle, sharedMemory SharedMemory, token binder.IBinder, callback IHotwordRecognitionStatusCallback, detectorType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14535,11 +14533,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_InitAndVerifyDet
 
 			err = svcProxy.InitAndVerifyDetector(ctx, flagOriginatorIdentity, flagOptions, flagSharedMemory, flagToken, flagCallback, flagDetectorType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.InitAndVerifyDetector: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14565,7 +14563,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DestroyDetector(
 		Use:   "destroy-detector",
 		Short: "Call DestroyDetector(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14597,11 +14595,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DestroyDetector(
 
 			err = svcProxy.DestroyDetector(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.DestroyDetector: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14619,7 +14617,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShutdownHotwordD
 		Use:   "shutdown-hotword-detection-service",
 		Short: "Call ShutdownHotwordDetectionService()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14642,11 +14640,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShutdownHotwordD
 
 			err = svcProxy.ShutdownHotwordDetectionService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.ShutdownHotwordDetectionService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14662,7 +14660,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SubscribeVisualQ
 		Use:   "subscribe-visual-query-recognition-status",
 		Short: "Call SubscribeVisualQueryRecognitionStatus(listener IVisualQueryRecognitionStatusListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14695,11 +14693,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SubscribeVisualQ
 
 			err = svcProxy.SubscribeVisualQueryRecognitionStatus(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SubscribeVisualQueryRecognitionStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14717,7 +14715,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_EnableVisualQuer
 		Use:   "enable-visual-query-detection",
 		Short: "Call EnableVisualQueryDetection(Listener IVisualQueryDetectionAttentionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14750,11 +14748,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_EnableVisualQuer
 
 			err = svcProxy.EnableVisualQueryDetection(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.EnableVisualQueryDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14772,7 +14770,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DisableVisualQue
 		Use:   "disable-visual-query-detection",
 		Short: "Call DisableVisualQueryDetection()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14795,11 +14793,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DisableVisualQue
 
 			err = svcProxy.DisableVisualQueryDetection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.DisableVisualQueryDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14815,7 +14813,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartPerceiving(
 		Use:   "start-perceiving",
 		Short: "Call StartPerceiving(callback IVisualQueryDetectionVoiceInteractionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14848,11 +14846,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartPerceiving(
 
 			err = svcProxy.StartPerceiving(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartPerceiving: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14870,7 +14868,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopPerceiving()
 		Use:   "stop-perceiving",
 		Short: "Call StopPerceiving()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14893,11 +14891,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopPerceiving()
 
 			err = svcProxy.StopPerceiving(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StopPerceiving: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14913,7 +14911,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFr
 		Use:   "start-listening-from-mic",
 		Short: "Call StartListeningFromMic(audioFormat AudioFormat, callback IMicrophoneHotwordDetectionVoiceInteractionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14948,11 +14946,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFr
 
 			err = svcProxy.StartListeningFromMic(ctx, flagAudioFormat, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartListeningFromMic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14970,7 +14968,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningFro
 		Use:   "stop-listening-from-mic",
 		Short: "Call StopListeningFromMic()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14993,11 +14991,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningFro
 
 			err = svcProxy.StopListeningFromMic(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StopListeningFromMic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15013,7 +15011,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFr
 		Use:   "start-listening-from-external-source",
 		Short: "Call StartListeningFromExternalSource(audioStream int32, audioFormat AudioFormat, options PersistableBundle, token binder.IBinder, callback IMicrophoneHotwordDetectionVoiceInteractionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15064,11 +15062,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFr
 
 			err = svcProxy.StartListeningFromExternalSource(ctx, flagAudioStream, flagAudioFormat, flagOptions, flagToken, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartListeningFromExternalSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15090,7 +15088,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_TriggerHardwareR
 		Use:   "trigger-hardware-recognition-event-for-test",
 		Short: "Call TriggerHardwareRecognitionEventForTest(event SoundTriggerKeyphraseRecognitionEvent, callback IHotwordRecognitionStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15125,11 +15123,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_TriggerHardwareR
 
 			err = svcProxy.TriggerHardwareRecognitionEventForTest(ctx, flagEvent, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.TriggerHardwareRecognitionEventForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15147,7 +15145,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningVi
 		Use:   "start-listening-visible-activity-changed",
 		Short: "Call StartListeningVisibleActivityChanged(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15179,11 +15177,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningVi
 
 			err = svcProxy.StartListeningVisibleActivityChanged(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StartListeningVisibleActivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15201,7 +15199,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningVis
 		Use:   "stop-listening-visible-activity-changed",
 		Short: "Call StopListeningVisibleActivityChanged(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15233,11 +15231,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningVis
 
 			err = svcProxy.StopListeningVisibleActivityChanged(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.StopListeningVisibleActivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15255,7 +15253,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetSessionWindow
 		Use:   "set-session-window-visible",
 		Short: "Call SetSessionWindowVisible(token binder.IBinder, visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15292,11 +15290,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_SetSessionWindow
 
 			err = svcProxy.SetSessionWindowVisible(ctx, flagToken, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.SetSessionWindowVisible: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15316,7 +15314,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_NotifyActivityEv
 		Use:   "notify-activity-event-changed",
 		Short: "Call NotifyActivityEventChanged(activityToken binder.IBinder, type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15353,11 +15351,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_NotifyActivityEv
 
 			err = svcProxy.NotifyActivityEventChanged(ctx, flagActivityToken, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.NotifyActivityEventChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15377,7 +15375,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetAccessibility
 		Use:   "get-accessibility-detection-enabled",
 		Short: "Call GetAccessibilityDetectionEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15400,11 +15398,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_GetAccessibility
 
 			result, err := svcProxy.GetAccessibilityDetectionEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.GetAccessibilityDetectionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15420,7 +15418,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RegisterAccessib
 		Use:   "register-accessibility-detection-settings-listener",
 		Short: "Call RegisterAccessibilityDetectionSettingsListener(listener IVoiceInteractionAccessibilitySettingsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15453,11 +15451,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_RegisterAccessib
 
 			err = svcProxy.RegisterAccessibilityDetectionSettingsListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.RegisterAccessibilityDetectionSettingsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15475,7 +15473,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UnregisterAccess
 		Use:   "unregister-accessibility-detection-settings-listener",
 		Short: "Call UnregisterAccessibilityDetectionSettingsListener(listener IVoiceInteractionAccessibilitySettingsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15508,11 +15506,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_UnregisterAccess
 
 			err = svcProxy.UnregisterAccessibilityDetectionSettingsListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionManagerService.UnregisterAccessibilityDetectionSettingsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15544,7 +15542,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionS
 		Use:   "on-voice-session-shown",
 		Short: "Call OnVoiceSessionShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15567,11 +15565,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionS
 
 			err = svcProxy.OnVoiceSessionShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionListener.OnVoiceSessionShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15587,7 +15585,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionH
 		Use:   "on-voice-session-hidden",
 		Short: "Call OnVoiceSessionHidden()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15610,11 +15608,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionH
 
 			err = svcProxy.OnVoiceSessionHidden(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionListener.OnVoiceSessionHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15630,7 +15628,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionW
 		Use:   "on-voice-session-window-visibility-changed",
 		Short: "Call OnVoiceSessionWindowVisibilityChanged(visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15658,11 +15656,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnVoiceSessionW
 
 			err = svcProxy.OnVoiceSessionWindowVisibilityChanged(ctx, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionListener.OnVoiceSessionWindowVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15680,7 +15678,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnSetUiHints() 
 		Use:   "on-set-ui-hints",
 		Short: "Call OnSetUiHints(args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15705,11 +15703,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionListener_OnSetUiHints() 
 
 			err = svcProxy.OnSetUiHints(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionListener.OnSetUiHints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15737,7 +15735,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionShowCallback_OnFailed() 
 		Use:   "on-failed",
 		Short: "Call OnFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15760,11 +15758,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionShowCallback_OnFailed() 
 
 			err = svcProxy.OnFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionShowCallback.OnFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15780,7 +15778,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionShowCallback_OnShown() *
 		Use:   "on-shown",
 		Short: "Call OnShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15803,11 +15801,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSessionShowCallback_OnShown() *
 
 			err = svcProxy.OnShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSessionShowCallback.OnShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15840,7 +15838,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_GetDspModul
 		Use:   "get-dsp-module-properties",
 		Short: "Call GetDspModuleProperties() -> SoundTriggerModuleProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15863,11 +15861,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_GetDspModul
 
 			result, err := svcProxy.GetDspModuleProperties(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.GetDspModuleProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15883,7 +15881,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_StartRecogn
 		Use:   "start-recognition",
 		Short: "Call StartRecognition(keyphraseId int32, bcp47Locale string, callback IHotwordRecognitionStatusCallback, recognitionConfig SoundTriggerRecognitionConfig, runInBatterySaver bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15933,11 +15931,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_StartRecogn
 
 			result, err := svcProxy.StartRecognition(ctx, flagKeyphraseId, flagBcp47Locale, flagCallback, flagRecognitionConfig, flagRunInBatterySaver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.StartRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15961,7 +15959,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_StopRecogni
 		Use:   "stop-recognition",
 		Short: "Call StopRecognition(keyphraseId int32, callback IHotwordRecognitionStatusCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15999,11 +15997,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_StopRecogni
 
 			result, err := svcProxy.StopRecognition(ctx, flagKeyphraseId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.StopRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16023,7 +16021,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_SetParamete
 		Use:   "set-parameter",
 		Short: "Call SetParameter(keyphraseId int32, modelParam ModelParams, value int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16062,11 +16060,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_SetParamete
 
 			result, err := svcProxy.SetParameter(ctx, flagKeyphraseId, flagModelParam, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.SetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16088,7 +16086,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_GetParamete
 		Use:   "get-parameter",
 		Short: "Call GetParameter(keyphraseId int32, modelParam ModelParams) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16122,11 +16120,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_GetParamete
 
 			result, err := svcProxy.GetParameter(ctx, flagKeyphraseId, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.GetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16146,7 +16144,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_QueryParame
 		Use:   "query-parameter",
 		Short: "Call QueryParameter(keyphraseId int32, modelParam ModelParams) -> SoundTriggerModelParamRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16180,11 +16178,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_QueryParame
 
 			result, err := svcProxy.QueryParameter(ctx, flagKeyphraseId, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.QueryParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16204,7 +16202,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_Detach() *c
 		Use:   "detach",
 		Short: "Call Detach()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16227,11 +16225,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionSoundTriggerSession_Detach() *c
 
 			err = svcProxy.Detach(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractionSoundTriggerSession.Detach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16265,7 +16263,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartConfirmation() *cobra.Comm
 		Use:   "start-confirmation",
 		Short: "Call StartConfirmation(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16302,11 +16300,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartConfirmation() *cobra.Comm
 
 			result, err := svcProxy.StartConfirmation(ctx, flagCallback, flagPrompt, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.StartConfirmation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16324,7 +16322,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartPickOption() *cobra.Comman
 		Use:   "start-pick-option",
 		Short: "Call StartPickOption(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, options []VoiceInteractorPickOptionRequestOption, extras Bundle) -> IVoiceInteractorRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16372,11 +16370,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartPickOption() *cobra.Comman
 
 			result, err := svcProxy.StartPickOption(ctx, flagCallback, flagPrompt, flagOptions, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.StartPickOption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16396,7 +16394,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartCompleteVoice() *cobra.Com
 		Use:   "start-complete-voice",
 		Short: "Call StartCompleteVoice(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16433,11 +16431,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartCompleteVoice() *cobra.Com
 
 			result, err := svcProxy.StartCompleteVoice(ctx, flagCallback, flagPrompt, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.StartCompleteVoice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16455,7 +16453,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartAbortVoice() *cobra.Comman
 		Use:   "start-abort-voice",
 		Short: "Call StartAbortVoice(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16492,11 +16490,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartAbortVoice() *cobra.Comman
 
 			result, err := svcProxy.StartAbortVoice(ctx, flagCallback, flagPrompt, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.StartAbortVoice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16514,7 +16512,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartCommand() *cobra.Command {
 		Use:   "start-command",
 		Short: "Call StartCommand(callback IVoiceInteractorCallback, command string, extras Bundle) -> IVoiceInteractorRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16554,11 +16552,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_StartCommand() *cobra.Command {
 
 			result, err := svcProxy.StartCommand(ctx, flagCallback, flagCommand, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.StartCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16578,7 +16576,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_SupportsCommands() *cobra.Comma
 		Use:   "supports-commands",
 		Short: "Call SupportsCommands(commands []string) -> []bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16610,11 +16608,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_SupportsCommands() *cobra.Comma
 
 			result, err := svcProxy.SupportsCommands(ctx, flagCommands)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.SupportsCommands: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16632,7 +16630,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_NotifyDirectActionsChanged() *c
 		Use:   "notify-direct-actions-changed",
 		Short: "Call NotifyDirectActionsChanged(taskId int32, assistToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16669,11 +16667,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_NotifyDirectActionsChanged() *c
 
 			err = svcProxy.NotifyDirectActionsChanged(ctx, flagTaskId, flagAssistToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.NotifyDirectActionsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16693,7 +16691,7 @@ func newCmdComAndroidInternalAppIVoiceInteractor_SetKillCallback() *cobra.Comman
 		Use:   "set-kill-callback",
 		Short: "Call SetKillCallback(callback ICancellationSignal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16726,11 +16724,11 @@ func newCmdComAndroidInternalAppIVoiceInteractor_SetKillCallback() *cobra.Comman
 
 			err = svcProxy.SetKillCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractor.SetKillCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16765,7 +16763,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverConfirmationResu
 		Use:   "deliver-confirmation-result",
 		Short: "Call DeliverConfirmationResult(request IVoiceInteractorRequest, confirmed bool, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16805,11 +16803,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverConfirmationResu
 
 			err = svcProxy.DeliverConfirmationResult(ctx, flagRequest, flagConfirmed, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverConfirmationResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16829,7 +16827,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverPickOptionResult
 		Use:   "deliver-pick-option-result",
 		Short: "Call DeliverPickOptionResult(request IVoiceInteractorRequest, finished bool, selections []VoiceInteractorPickOptionRequestOption, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16880,11 +16878,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverPickOptionResult
 
 			err = svcProxy.DeliverPickOptionResult(ctx, flagRequest, flagFinished, flagSelections, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverPickOptionResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16906,7 +16904,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCompleteVoiceRes
 		Use:   "deliver-complete-voice-result",
 		Short: "Call DeliverCompleteVoiceResult(request IVoiceInteractorRequest, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16941,11 +16939,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCompleteVoiceRes
 
 			err = svcProxy.DeliverCompleteVoiceResult(ctx, flagRequest, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverCompleteVoiceResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16963,7 +16961,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverAbortVoiceResult
 		Use:   "deliver-abort-voice-result",
 		Short: "Call DeliverAbortVoiceResult(request IVoiceInteractorRequest, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16998,11 +16996,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverAbortVoiceResult
 
 			err = svcProxy.DeliverAbortVoiceResult(ctx, flagRequest, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverAbortVoiceResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17020,7 +17018,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCommandResult() 
 		Use:   "deliver-command-result",
 		Short: "Call DeliverCommandResult(request IVoiceInteractorRequest, finished bool, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17060,11 +17058,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCommandResult() 
 
 			err = svcProxy.DeliverCommandResult(ctx, flagRequest, flagFinished, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverCommandResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17084,7 +17082,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCancel() *cobra.
 		Use:   "deliver-cancel",
 		Short: "Call DeliverCancel(request IVoiceInteractorRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17117,11 +17115,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCancel() *cobra.
 
 			err = svcProxy.DeliverCancel(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.DeliverCancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17139,7 +17137,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_Destroy() *cobra.Comman
 		Use:   "destroy",
 		Short: "Call Destroy()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17162,11 +17160,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_Destroy() *cobra.Comman
 
 			err = svcProxy.Destroy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorCallback.Destroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17193,7 +17191,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorRequest_Cancel() *cobra.Command 
 		Use:   "cancel",
 		Short: "Call Cancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17216,11 +17214,11 @@ func newCmdComAndroidInternalAppIVoiceInteractorRequest_Cancel() *cobra.Command 
 
 			err = svcProxy.Cancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.IVoiceInteractorRequest.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package com_android_wm_shell_bubbles
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_RegisterBubbleListener() *cobra.Comm
 		Use:   "register-bubble-listener",
 		Short: "Call RegisterBubbleListener(listener IBubblesListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_RegisterBubbleListener() *cobra.Comm
 
 			err = svcProxy.RegisterBubbleListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.RegisterBubbleListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_UnregisterBubbleListener() *cobra.Co
 		Use:   "unregister-bubble-listener",
 		Short: "Call UnregisterBubbleListener(listener IBubblesListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -137,11 +135,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_UnregisterBubbleListener() *cobra.Co
 
 			err = svcProxy.UnregisterBubbleListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.UnregisterBubbleListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -159,7 +157,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_ShowBubble() *cobra.Command {
 		Use:   "show-bubble",
 		Short: "Call ShowBubble(key string, bubbleBarBounds Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_ShowBubble() *cobra.Command {
 
 			err = svcProxy.ShowBubble(ctx, flagKey, flagBubbleBarBounds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.ShowBubble: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -211,7 +209,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_RemoveBubble() *cobra.Command {
 		Use:   "remove-bubble",
 		Short: "Call RemoveBubble(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_RemoveBubble() *cobra.Command {
 
 			err = svcProxy.RemoveBubble(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.RemoveBubble: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -261,7 +259,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_RemoveAllBubbles() *cobra.Command {
 		Use:   "remove-all-bubbles",
 		Short: "Call RemoveAllBubbles()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -284,11 +282,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_RemoveAllBubbles() *cobra.Command {
 
 			err = svcProxy.RemoveAllBubbles(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.RemoveAllBubbles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -304,7 +302,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_CollapseBubbles() *cobra.Command {
 		Use:   "collapse-bubbles",
 		Short: "Call CollapseBubbles()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -327,11 +325,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_CollapseBubbles() *cobra.Command {
 
 			err = svcProxy.CollapseBubbles(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.CollapseBubbles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -347,7 +345,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_OnBubbleDrag() *cobra.Command {
 		Use:   "on-bubble-drag",
 		Short: "Call OnBubbleDrag(key string, isBeingDragged bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -380,11 +378,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_OnBubbleDrag() *cobra.Command {
 
 			err = svcProxy.OnBubbleDrag(ctx, flagKey, flagIsBeingDragged)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.OnBubbleDrag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -404,7 +402,7 @@ func newCmdComAndroidWmShellBubblesIBubbles_ShowUserEducation() *cobra.Command {
 		Use:   "show-user-education",
 		Short: "Call ShowUserEducation(positionX int32, positionY int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -437,11 +435,11 @@ func newCmdComAndroidWmShellBubblesIBubbles_ShowUserEducation() *cobra.Command {
 
 			err = svcProxy.ShowUserEducation(ctx, flagPositionX, flagPositionY)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubbles.ShowUserEducation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -472,7 +470,7 @@ func newCmdComAndroidWmShellBubblesIBubblesListener_OnBubbleStateChange() *cobra
 		Use:   "on-bubble-state-change",
 		Short: "Call OnBubbleStateChange(update Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -497,11 +495,11 @@ func newCmdComAndroidWmShellBubblesIBubblesListener_OnBubbleStateChange() *cobra
 
 			err = svcProxy.OnBubbleStateChange(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.bubbles.IBubblesListener.OnBubbleStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package com_android_wm_shell_transition
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdComAndroidWmShellTransitionIHomeTransitionListener_OnHomeVisibilityCh
 		Use:   "on-home-visibility-changed",
 		Short: "Call OnHomeVisibilityChanged(isVisible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdComAndroidWmShellTransitionIHomeTransitionListener_OnHomeVisibilityCh
 
 			err = svcProxy.OnHomeVisibilityChanged(ctx, flagIsVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IHomeTransitionListener.OnHomeVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_RegisterRemote() *cobra.
 		Use:   "register-remote",
 		Short: "Call RegisterRemote(filter TransitionFilter, remoteTransition RemoteTransition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_RegisterRemote() *cobra.
 
 			err = svcProxy.RegisterRemote(ctx, flagFilter, flagRemoteTransition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IShellTransitions.RegisterRemote: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_UnregisterRemote() *cobr
 		Use:   "unregister-remote",
 		Short: "Call UnregisterRemote(remoteTransition RemoteTransition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -178,11 +176,11 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_UnregisterRemote() *cobr
 
 			err = svcProxy.UnregisterRemote(ctx, flagRemoteTransition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IShellTransitions.UnregisterRemote: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -198,7 +196,7 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_GetShellApplyToken() *co
 		Use:   "get-shell-apply-token",
 		Short: "Call GetShellApplyToken() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_GetShellApplyToken() *co
 
 			result, err := svcProxy.GetShellApplyToken(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IShellTransitions.GetShellApplyToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_SetHomeTransitionListene
 		Use:   "set-home-transition-listener",
 		Short: "Call SetHomeTransitionListener(listener IHomeTransitionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_SetHomeTransitionListene
 
 			err = svcProxy.SetHomeTransitionListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IShellTransitions.SetHomeTransitionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -296,7 +294,7 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_GetHomeTaskOverlayContai
 		Use:   "get-home-task-overlay-container",
 		Short: "Call GetHomeTaskOverlayContainer() -> SurfaceControl",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -319,11 +317,11 @@ func newCmdComAndroidWmShellTransitionIShellTransitions_GetHomeTaskOverlayContai
 
 			result, err := svcProxy.GetHomeTaskOverlayContainer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.transition.IShellTransitions.GetHomeTaskOverlayContainer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

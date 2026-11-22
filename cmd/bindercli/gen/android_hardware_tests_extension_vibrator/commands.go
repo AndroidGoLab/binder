@@ -5,9 +5,7 @@
 package android_hardware_tests_extension_vibrator
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_GetVendorCapabil
 		Use:   "get-vendor-capabilities",
 		Short: "Call GetVendorCapabilities() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_GetVendorCapabil
 
 			result, err := svcProxy.GetVendorCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tests.extension.vibrator.ICustomVibrator.GetVendorCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +83,7 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_SetDirectionalit
 		Use:   "set-directionality",
 		Short: "Call SetDirectionality(directionality Directionality)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_SetDirectionalit
 
 			err = svcProxy.SetDirectionality(ctx, flagDirectionality)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tests.extension.vibrator.ICustomVibrator.SetDirectionality: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -136,7 +134,7 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_Perform() *cobra
 		Use:   "perform",
 		Short: "Call Perform(effect VendorEffect, callback IVibratorCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -175,11 +173,11 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_Perform() *cobra
 
 			result, err := svcProxy.Perform(ctx, flagEffect, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tests.extension.vibrator.ICustomVibrator.Perform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

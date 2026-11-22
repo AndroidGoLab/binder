@@ -5,9 +5,7 @@
 package android_system_suspend_internal
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_EnableAuto
 		Use:   "enable-autosuspend",
 		Short: "Call EnableAutosuspend(token binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_EnableAuto
 
 			result, err := svcProxy.EnableAutosuspend(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.internal.ISuspendControlServiceInternal.EnableAutosuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -97,7 +95,7 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_ForceSuspe
 		Use:   "force-suspend",
 		Short: "Call ForceSuspend() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -120,11 +118,11 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_ForceSuspe
 
 			result, err := svcProxy.ForceSuspend(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.internal.ISuspendControlServiceInternal.ForceSuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -140,7 +138,7 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetWakeLoc
 		Use:   "get-wake-lock-stats",
 		Short: "Call GetWakeLockStats() -> []WakeLockInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -163,11 +161,11 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetWakeLoc
 
 			result, err := svcProxy.GetWakeLockStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.internal.ISuspendControlServiceInternal.GetWakeLockStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetWakeupS
 		Use:   "get-wakeup-stats",
 		Short: "Call GetWakeupStats() -> []WakeupInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetWakeupS
 
 			result, err := svcProxy.GetWakeupStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.internal.ISuspendControlServiceInternal.GetWakeupStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetSuspend
 		Use:   "get-suspend-stats",
 		Short: "Call GetSuspendStats() -> SuspendInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidSystemSuspendInternalISuspendControlServiceInternal_GetSuspend
 
 			result, err := svcProxy.GetSuspendStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.internal.ISuspendControlServiceInternal.GetSuspendStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

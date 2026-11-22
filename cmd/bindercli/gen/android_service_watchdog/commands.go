@@ -5,9 +5,7 @@
 package android_service_watchdog
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_SetCallback() *cobr
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback *RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -70,11 +68,11 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_SetCallback() *cobr
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.watchdog.IExplicitHealthCheckService.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -90,7 +88,7 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_Request() *cobra.Co
 		Use:   "request",
 		Short: "Call Request(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_Request() *cobra.Co
 
 			err = svcProxy.Request(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.watchdog.IExplicitHealthCheckService.Request: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -140,7 +138,7 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_Cancel() *cobra.Com
 		Use:   "cancel",
 		Short: "Call Cancel(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -168,11 +166,11 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_Cancel() *cobra.Com
 
 			err = svcProxy.Cancel(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.watchdog.IExplicitHealthCheckService.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -190,7 +188,7 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_GetSupportedPackage
 		Use:   "get-supported-packages",
 		Short: "Call GetSupportedPackages(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_GetSupportedPackage
 
 			err = svcProxy.GetSupportedPackages(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.watchdog.IExplicitHealthCheckService.GetSupportedPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_GetRequestedPackage
 		Use:   "get-requested-packages",
 		Short: "Call GetRequestedPackages(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidServiceWatchdogIExplicitHealthCheckService_GetRequestedPackage
 
 			err = svcProxy.GetRequestedPackages(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.watchdog.IExplicitHealthCheckService.GetRequestedPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

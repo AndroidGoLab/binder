@@ -5,10 +5,8 @@
 package android_hardware_rebootescrow
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidHardwareRebootescrowIRebootEscrow_StoreKey() *cobra.Command {
 		Use:   "store-key",
 		Short: "Call StoreKey(kek []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidHardwareRebootescrowIRebootEscrow_StoreKey() *cobra.Command {
 
 			err = svcProxy.StoreKey(ctx, flagKek)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.rebootescrow.IRebootEscrow.StoreKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -95,7 +93,7 @@ func newCmdAndroidHardwareRebootescrowIRebootEscrow_RetrieveKey() *cobra.Command
 		Use:   "retrieve-key",
 		Short: "Call RetrieveKey() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidHardwareRebootescrowIRebootEscrow_RetrieveKey() *cobra.Command
 
 			result, err := svcProxy.RetrieveKey(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.rebootescrow.IRebootEscrow.RetrieveKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

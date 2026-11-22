@@ -5,10 +5,8 @@
 package android_speech
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidSpeechIModelDownloadListener_OnProgress() *cobra.Command {
 		Use:   "on-progress",
 		Short: "Call OnProgress(completedPercent int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidSpeechIModelDownloadListener_OnProgress() *cobra.Command {
 
 			err = svcProxy.OnProgress(ctx, flagCompletedPercent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IModelDownloadListener.OnProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidSpeechIModelDownloadListener_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -123,11 +121,11 @@ func newCmdAndroidSpeechIModelDownloadListener_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IModelDownloadListener.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -143,7 +141,7 @@ func newCmdAndroidSpeechIModelDownloadListener_OnScheduled() *cobra.Command {
 		Use:   "on-scheduled",
 		Short: "Call OnScheduled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -166,11 +164,11 @@ func newCmdAndroidSpeechIModelDownloadListener_OnScheduled() *cobra.Command {
 
 			err = svcProxy.OnScheduled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IModelDownloadListener.OnScheduled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -186,7 +184,7 @@ func newCmdAndroidSpeechIModelDownloadListener_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -214,11 +212,11 @@ func newCmdAndroidSpeechIModelDownloadListener_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IModelDownloadListener.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -258,7 +256,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnReadyForSpeech() *cobra.Command {
 		Use:   "on-ready-for-speech",
 		Short: "Call OnReadyForSpeech(params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -283,11 +281,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnReadyForSpeech() *cobra.Command {
 
 			err = svcProxy.OnReadyForSpeech(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnReadyForSpeech: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnBeginningOfSpeech() *cobra.Comman
 		Use:   "on-beginning-of-speech",
 		Short: "Call OnBeginningOfSpeech()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -326,11 +324,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnBeginningOfSpeech() *cobra.Comman
 
 			err = svcProxy.OnBeginningOfSpeech(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnBeginningOfSpeech: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -346,7 +344,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnRmsChanged() *cobra.Command {
 		Use:   "on-rms-changed",
 		Short: "Call OnRmsChanged(rmsdB float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -374,11 +372,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnRmsChanged() *cobra.Command {
 
 			err = svcProxy.OnRmsChanged(ctx, flagRmsdB)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnRmsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -396,7 +394,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnBufferReceived() *cobra.Command {
 		Use:   "on-buffer-received",
 		Short: "Call OnBufferReceived(buffer []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -428,11 +426,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnBufferReceived() *cobra.Command {
 
 			err = svcProxy.OnBufferReceived(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnBufferReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -450,7 +448,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnEndOfSpeech() *cobra.Command {
 		Use:   "on-end-of-speech",
 		Short: "Call OnEndOfSpeech()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -473,11 +471,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnEndOfSpeech() *cobra.Command {
 
 			err = svcProxy.OnEndOfSpeech(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnEndOfSpeech: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -493,7 +491,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -521,11 +519,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -543,7 +541,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnResults() *cobra.Command {
 		Use:   "on-results",
 		Short: "Call OnResults(results Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -568,11 +566,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnResults() *cobra.Command {
 
 			err = svcProxy.OnResults(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnPartialResults() *cobra.Command {
 		Use:   "on-partial-results",
 		Short: "Call OnPartialResults(results Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -613,11 +611,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnPartialResults() *cobra.Command {
 
 			err = svcProxy.OnPartialResults(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnPartialResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -633,7 +631,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnSegmentResults() *cobra.Command {
 		Use:   "on-segment-results",
 		Short: "Call OnSegmentResults(results Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -658,11 +656,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnSegmentResults() *cobra.Command {
 
 			err = svcProxy.OnSegmentResults(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnSegmentResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -678,7 +676,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnEndOfSegmentedSession() *cobra.Co
 		Use:   "on-end-of-segmented-session",
 		Short: "Call OnEndOfSegmentedSession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -701,11 +699,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnEndOfSegmentedSession() *cobra.Co
 
 			err = svcProxy.OnEndOfSegmentedSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnEndOfSegmentedSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnLanguageDetection() *cobra.Comman
 		Use:   "on-language-detection",
 		Short: "Call OnLanguageDetection(results Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -746,11 +744,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnLanguageDetection() *cobra.Comman
 
 			err = svcProxy.OnLanguageDetection(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnLanguageDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -766,7 +764,7 @@ func newCmdAndroidSpeechIRecognitionListener_OnEvent() *cobra.Command {
 		Use:   "on-event",
 		Short: "Call OnEvent(eventType int32, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -796,11 +794,11 @@ func newCmdAndroidSpeechIRecognitionListener_OnEvent() *cobra.Command {
 
 			err = svcProxy.OnEvent(ctx, flagEventType, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionListener.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -833,7 +831,7 @@ func newCmdAndroidSpeechIRecognitionService_StartListening() *cobra.Command {
 		Use:   "start-listening",
 		Short: "Call StartListening(recognizerIntent Intent, listener IRecognitionListener, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -870,11 +868,11 @@ func newCmdAndroidSpeechIRecognitionService_StartListening() *cobra.Command {
 
 			err = svcProxy.StartListening(ctx, flagRecognizerIntent, flagListener, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionService.StartListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -892,7 +890,7 @@ func newCmdAndroidSpeechIRecognitionService_StopListening() *cobra.Command {
 		Use:   "stop-listening",
 		Short: "Call StopListening(listener IRecognitionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -925,11 +923,11 @@ func newCmdAndroidSpeechIRecognitionService_StopListening() *cobra.Command {
 
 			err = svcProxy.StopListening(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionService.StopListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -947,7 +945,7 @@ func newCmdAndroidSpeechIRecognitionService_Cancel() *cobra.Command {
 		Use:   "cancel",
 		Short: "Call Cancel(listener IRecognitionListener, isShutdown bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -985,11 +983,11 @@ func newCmdAndroidSpeechIRecognitionService_Cancel() *cobra.Command {
 
 			err = svcProxy.Cancel(ctx, flagListener, flagIsShutdown)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionService.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1009,7 +1007,7 @@ func newCmdAndroidSpeechIRecognitionService_CheckRecognitionSupport() *cobra.Com
 		Use:   "check-recognition-support",
 		Short: "Call CheckRecognitionSupport(recognizerIntent Intent, attributionSource AttributionSource, listener IRecognitionSupportCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1046,11 +1044,11 @@ func newCmdAndroidSpeechIRecognitionService_CheckRecognitionSupport() *cobra.Com
 
 			err = svcProxy.CheckRecognitionSupport(ctx, flagRecognizerIntent, flagAttributionSource, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionService.CheckRecognitionSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1068,7 +1066,7 @@ func newCmdAndroidSpeechIRecognitionService_TriggerModelDownload() *cobra.Comman
 		Use:   "trigger-model-download",
 		Short: "Call TriggerModelDownload(recognizerIntent Intent, attributionSource AttributionSource, listener IModelDownloadListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1105,11 +1103,11 @@ func newCmdAndroidSpeechIRecognitionService_TriggerModelDownload() *cobra.Comman
 
 			err = svcProxy.TriggerModelDownload(ctx, flagRecognizerIntent, flagAttributionSource, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionService.TriggerModelDownload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1139,7 +1137,7 @@ func newCmdAndroidSpeechIRecognitionServiceManager_CreateSession() *cobra.Comman
 		Use:   "create-session",
 		Short: "Call CreateSession(componentName ComponentName, clientToken binder.IBinder, onDevice bool, callback IRecognitionServiceManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1188,11 +1186,11 @@ func newCmdAndroidSpeechIRecognitionServiceManager_CreateSession() *cobra.Comman
 
 			err = svcProxy.CreateSession(ctx, flagComponentName, flagClientToken, flagOnDevice, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionServiceManager.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1214,7 +1212,7 @@ func newCmdAndroidSpeechIRecognitionServiceManager_SetTemporaryComponent() *cobr
 		Use:   "set-temporary-component",
 		Short: "Call SetTemporaryComponent(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1239,11 +1237,11 @@ func newCmdAndroidSpeechIRecognitionServiceManager_SetTemporaryComponent() *cobr
 
 			err = svcProxy.SetTemporaryComponent(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionServiceManager.SetTemporaryComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1271,7 +1269,7 @@ func newCmdAndroidSpeechIRecognitionServiceManagerCallback_OnSuccess() *cobra.Co
 		Use:   "on-success",
 		Short: "Call OnSuccess(service IRecognitionService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1304,11 +1302,11 @@ func newCmdAndroidSpeechIRecognitionServiceManagerCallback_OnSuccess() *cobra.Co
 
 			err = svcProxy.OnSuccess(ctx, flagService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionServiceManagerCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1326,7 +1324,7 @@ func newCmdAndroidSpeechIRecognitionServiceManagerCallback_OnError() *cobra.Comm
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1354,11 +1352,11 @@ func newCmdAndroidSpeechIRecognitionServiceManagerCallback_OnError() *cobra.Comm
 
 			err = svcProxy.OnError(ctx, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionServiceManagerCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1388,7 +1386,7 @@ func newCmdAndroidSpeechIRecognitionSupportCallback_OnSupportResult() *cobra.Com
 		Use:   "on-support-result",
 		Short: "Call OnSupportResult(recognitionSupport RecognitionSupport)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1413,11 +1411,11 @@ func newCmdAndroidSpeechIRecognitionSupportCallback_OnSupportResult() *cobra.Com
 
 			err = svcProxy.OnSupportResult(ctx, flagRecognitionSupport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionSupportCallback.OnSupportResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1433,7 +1431,7 @@ func newCmdAndroidSpeechIRecognitionSupportCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1461,11 +1459,11 @@ func newCmdAndroidSpeechIRecognitionSupportCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.IRecognitionSupportCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

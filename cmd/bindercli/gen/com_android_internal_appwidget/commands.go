@@ -5,10 +5,8 @@
 package com_android_internal_appwidget
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -52,7 +50,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_UpdateAppWidget() *cobra.Co
 		Use:   "update-app-widget",
 		Short: "Call UpdateAppWidget(appWidgetId int32, views RemoteViews)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_UpdateAppWidget() *cobra.Co
 
 			err = svcProxy.UpdateAppWidget(ctx, flagAppWidgetId, flagViews)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetHost.UpdateAppWidget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProviderChanged() *cobra.Co
 		Use:   "provider-changed",
 		Short: "Call ProviderChanged(appWidgetId int32, info AppWidgetProviderInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProviderChanged() *cobra.Co
 
 			err = svcProxy.ProviderChanged(ctx, flagAppWidgetId, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetHost.ProviderChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -156,7 +154,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProvidersChanged() *cobra.C
 		Use:   "providers-changed",
 		Short: "Call ProvidersChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProvidersChanged() *cobra.C
 
 			err = svcProxy.ProvidersChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetHost.ProvidersChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ViewDataChanged() *cobra.Co
 		Use:   "view-data-changed",
 		Short: "Call ViewDataChanged(appWidgetId int32, viewId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ViewDataChanged() *cobra.Co
 
 			err = svcProxy.ViewDataChanged(ctx, flagAppWidgetId, flagViewId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetHost.ViewDataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -256,7 +254,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_AppWidgetRemoved() *cobra.C
 		Use:   "app-widget-removed",
 		Short: "Call AppWidgetRemoved(appWidgetId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -284,11 +282,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_AppWidgetRemoved() *cobra.C
 
 			err = svcProxy.AppWidgetRemoved(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetHost.AppWidgetRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -348,7 +346,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_StartListening() *cobra.
 		Use:   "start-listening",
 		Short: "Call StartListening(host IAppWidgetHost, hostId int32, appWidgetIds []int32) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -401,11 +399,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_StartListening() *cobra.
 
 			result, err := svcProxy.StartListening(ctx, flagHost, flagHostId, flagAppWidgetIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.StartListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -427,7 +425,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_StopListening() *cobra.C
 		Use:   "stop-listening",
 		Short: "Call StopListening(hostId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_StopListening() *cobra.C
 
 			err = svcProxy.StopListening(ctx, flagHostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.StopListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_AllocateAppWidgetId() *c
 		Use:   "allocate-app-widget-id",
 		Short: "Call AllocateAppWidgetId(hostId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -505,11 +503,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_AllocateAppWidgetId() *c
 
 			result, err := svcProxy.AllocateAppWidgetId(ctx, flagHostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.AllocateAppWidgetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -527,7 +525,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteAppWidgetId() *cob
 		Use:   "delete-app-widget-id",
 		Short: "Call DeleteAppWidgetId(appWidgetId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -555,11 +553,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteAppWidgetId() *cob
 
 			err = svcProxy.DeleteAppWidgetId(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.DeleteAppWidgetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -577,7 +575,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteHost() *cobra.Comm
 		Use:   "delete-host",
 		Short: "Call DeleteHost(packageName string, hostId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -610,11 +608,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteHost() *cobra.Comm
 
 			err = svcProxy.DeleteHost(ctx, flagPackageName, flagHostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.DeleteHost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -634,7 +632,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteAllHosts() *cobra.
 		Use:   "delete-all-hosts",
 		Short: "Call DeleteAllHosts()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -657,11 +655,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_DeleteAllHosts() *cobra.
 
 			err = svcProxy.DeleteAllHosts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.DeleteAllHosts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -677,7 +675,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetViews() *cob
 		Use:   "get-app-widget-views",
 		Short: "Call GetAppWidgetViews(appWidgetId int32) -> RemoteViews",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetViews() *cob
 
 			result, err := svcProxy.GetAppWidgetViews(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetAppWidgetViews: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -727,7 +725,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetIdsForHost()
 		Use:   "get-app-widget-ids-for-host",
 		Short: "Call GetAppWidgetIdsForHost(hostId int32) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -755,11 +753,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetIdsForHost()
 
 			result, err := svcProxy.GetAppWidgetIdsForHost(ctx, flagHostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetAppWidgetIdsForHost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -777,7 +775,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetAppWidgetHidden() *co
 		Use:   "set-app-widget-hidden",
 		Short: "Call SetAppWidgetHidden(hostId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -805,11 +803,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetAppWidgetHidden() *co
 
 			err = svcProxy.SetAppWidgetHidden(ctx, flagHostId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.SetAppWidgetHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -827,7 +825,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_CreateAppWidgetConfigInt
 		Use:   "create-app-widget-config-intent-sender",
 		Short: "Call CreateAppWidgetConfigIntentSender(appWidgetId int32, intentFlags int32) -> IntentSender",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -860,11 +858,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_CreateAppWidgetConfigInt
 
 			result, err := svcProxy.CreateAppWidgetConfigIntentSender(ctx, flagAppWidgetId, flagIntentFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.CreateAppWidgetConfigIntentSender: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -884,7 +882,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetIds() *co
 		Use:   "update-app-widget-ids",
 		Short: "Call UpdateAppWidgetIds(appWidgetIds []int32, views RemoteViews)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -924,11 +922,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetIds() *co
 
 			err = svcProxy.UpdateAppWidgetIds(ctx, flagAppWidgetIds, flagViews)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.UpdateAppWidgetIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -946,7 +944,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetOptions()
 		Use:   "update-app-widget-options",
 		Short: "Call UpdateAppWidgetOptions(appWidgetId int32, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -976,11 +974,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetOptions()
 
 			err = svcProxy.UpdateAppWidgetOptions(ctx, flagAppWidgetId, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.UpdateAppWidgetOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -998,7 +996,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetOptions() *c
 		Use:   "get-app-widget-options",
 		Short: "Call GetAppWidgetOptions(appWidgetId int32) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1026,11 +1024,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetOptions() *c
 
 			result, err := svcProxy.GetAppWidgetOptions(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetAppWidgetOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1048,7 +1046,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_PartiallyUpdateAppWidget
 		Use:   "partially-update-app-widget-ids",
 		Short: "Call PartiallyUpdateAppWidgetIds(appWidgetIds []int32, views RemoteViews)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1088,11 +1086,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_PartiallyUpdateAppWidget
 
 			err = svcProxy.PartiallyUpdateAppWidgetIds(ctx, flagAppWidgetIds, flagViews)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.PartiallyUpdateAppWidgetIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1110,7 +1108,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetProvider(
 		Use:   "update-app-widget-provider",
 		Short: "Call UpdateAppWidgetProvider(provider ComponentName, views RemoteViews)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1137,11 +1135,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetProvider(
 
 			err = svcProxy.UpdateAppWidgetProvider(ctx, flagProvider, flagViews)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.UpdateAppWidgetProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1157,7 +1155,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetProviderI
 		Use:   "update-app-widget-provider-info",
 		Short: "Call UpdateAppWidgetProviderInfo(provider ComponentName, metadataKey string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1187,11 +1185,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_UpdateAppWidgetProviderI
 
 			err = svcProxy.UpdateAppWidgetProviderInfo(ctx, flagProvider, flagMetadataKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.UpdateAppWidgetProviderInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1209,7 +1207,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NotifyAppWidgetViewDataC
 		Use:   "notify-app-widget-view-data-changed",
 		Short: "Call NotifyAppWidgetViewDataChanged(packageName string, appWidgetIds []int32, viewId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1257,11 +1255,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NotifyAppWidgetViewDataC
 
 			err = svcProxy.NotifyAppWidgetViewDataChanged(ctx, flagPackageName, flagAppWidgetIds, flagViewId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.NotifyAppWidgetViewDataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1283,7 +1281,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetInstalledProvidersFor
 		Use:   "get-installed-providers-for-profile",
 		Short: "Call GetInstalledProvidersForProfile(categoryFilter int32, profileId int32, packageName string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1321,11 +1319,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetInstalledProvidersFor
 
 			result, err := svcProxy.GetInstalledProvidersForProfile(ctx, flagCategoryFilter, flagProfileId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetInstalledProvidersForProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1347,7 +1345,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetInfo() *cobr
 		Use:   "get-app-widget-info",
 		Short: "Call GetAppWidgetInfo(appWidgetId int32) -> AppWidgetProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1375,11 +1373,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetInfo() *cobr
 
 			result, err := svcProxy.GetAppWidgetInfo(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetAppWidgetInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1397,7 +1395,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_HasBindAppWidgetPermissi
 		Use:   "has-bind-app-widget-permission",
 		Short: "Call HasBindAppWidgetPermission(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1425,11 +1423,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_HasBindAppWidgetPermissi
 
 			result, err := svcProxy.HasBindAppWidgetPermission(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.HasBindAppWidgetPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1447,7 +1445,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetBindAppWidgetPermissi
 		Use:   "set-bind-app-widget-permission",
 		Short: "Call SetBindAppWidgetPermission(packageName string, permission bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1480,11 +1478,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetBindAppWidgetPermissi
 
 			err = svcProxy.SetBindAppWidgetPermission(ctx, flagPackageName, flagPermission)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.SetBindAppWidgetPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1504,7 +1502,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_BindAppWidgetId() *cobra
 		Use:   "bind-app-widget-id",
 		Short: "Call BindAppWidgetId(appWidgetId int32, providerProfileId int32, providerComponent ComponentName, options Bundle) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1541,11 +1539,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_BindAppWidgetId() *cobra
 
 			result, err := svcProxy.BindAppWidgetId(ctx, flagAppWidgetId, flagProviderProfileId, flagProviderComponent, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.BindAppWidgetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1565,7 +1563,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_BindRemoteViewsService()
 		Use:   "bind-remote-views-service",
 		Short: "Call BindRemoteViewsService(appWidgetId int32, intent Intent, caller IApplicationThread, token binder.IBinder, connection IServiceConnection, flags int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1629,11 +1627,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_BindRemoteViewsService()
 
 			result, err := svcProxy.BindRemoteViewsService(ctx, flagAppWidgetId, flagIntent, flagCaller, flagToken, flagConnection, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.BindRemoteViewsService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1659,7 +1657,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NotifyProviderInheritanc
 		Use:   "notify-provider-inheritance",
 		Short: "Call NotifyProviderInheritance(componentNames []ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1693,11 +1691,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NotifyProviderInheritanc
 
 			err = svcProxy.NotifyProviderInheritance(ctx, flagComponentNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.NotifyProviderInheritance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1715,7 +1713,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetIds() *cobra
 		Use:   "get-app-widget-ids",
 		Short: "Call GetAppWidgetIds(providerComponent ComponentName) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1740,11 +1738,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetAppWidgetIds() *cobra
 
 			result, err := svcProxy.GetAppWidgetIds(ctx, flagProviderComponent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetAppWidgetIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1760,7 +1758,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_IsBoundWidgetPackage() *
 		Use:   "is-bound-widget-package",
 		Short: "Call IsBoundWidgetPackage(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1788,11 +1786,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_IsBoundWidgetPackage() *
 
 			result, err := svcProxy.IsBoundWidgetPackage(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.IsBoundWidgetPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1810,7 +1808,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_RequestPinAppWidget() *c
 		Use:   "request-pin-app-widget",
 		Short: "Call RequestPinAppWidget(packageName string, providerComponent ComponentName, extras Bundle, resultIntent IntentSender) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1844,11 +1842,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_RequestPinAppWidget() *c
 
 			result, err := svcProxy.RequestPinAppWidget(ctx, flagPackageName, flagProviderComponent, flagExtras, flagResultIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.RequestPinAppWidget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1866,7 +1864,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_IsRequestPinAppWidgetSup
 		Use:   "is-request-pin-app-widget-supported",
 		Short: "Call IsRequestPinAppWidgetSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1889,11 +1887,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_IsRequestPinAppWidgetSup
 
 			result, err := svcProxy.IsRequestPinAppWidgetSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.IsRequestPinAppWidgetSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1909,7 +1907,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NoteAppWidgetTapped() *c
 		Use:   "note-app-widget-tapped",
 		Short: "Call NoteAppWidgetTapped(appWidgetId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1937,11 +1935,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_NoteAppWidgetTapped() *c
 
 			err = svcProxy.NoteAppWidgetTapped(ctx, flagAppWidgetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.NoteAppWidgetTapped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1959,7 +1957,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetWidgetPreview() *cobr
 		Use:   "set-widget-preview",
 		Short: "Call SetWidgetPreview(providerComponent ComponentName, widgetCategories int32, preview RemoteViews)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1991,11 +1989,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_SetWidgetPreview() *cobr
 
 			err = svcProxy.SetWidgetPreview(ctx, flagProviderComponent, flagWidgetCategories, flagPreview)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.SetWidgetPreview: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2013,7 +2011,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetWidgetPreview() *cobr
 		Use:   "get-widget-preview",
 		Short: "Call GetWidgetPreview(providerComponent ComponentName, profileId int32, widgetCategory int32) -> RemoteViews",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2048,11 +2046,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_GetWidgetPreview() *cobr
 
 			result, err := svcProxy.GetWidgetPreview(ctx, flagProviderComponent, flagProfileId, flagWidgetCategory)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.GetWidgetPreview: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2072,7 +2070,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_RemoveWidgetPreview() *c
 		Use:   "remove-widget-preview",
 		Short: "Call RemoveWidgetPreview(providerComponent ComponentName, widgetCategories int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2102,11 +2100,11 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetService_RemoveWidgetPreview() *c
 
 			err = svcProxy.RemoveWidgetPreview(ctx, flagProviderComponent, flagWidgetCategories)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.appwidget.IAppWidgetService.RemoveWidgetPreview: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

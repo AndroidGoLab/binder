@@ -5,9 +5,7 @@
 package android_tracing
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidTracingITracingServiceProxy_NotifyTraceSessionEnded() *cobra.C
 		Use:   "notify-trace-session-ended",
 		Short: "Call NotifyTraceSessionEnded(sessionStolen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidTracingITracingServiceProxy_NotifyTraceSessionEnded() *cobra.C
 
 			err = svcProxy.NotifyTraceSessionEnded(ctx, flagSessionStolen)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tracing.ITracingServiceProxy.NotifyTraceSessionEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -90,7 +88,7 @@ func newCmdAndroidTracingITracingServiceProxy_ReportTrace() *cobra.Command {
 		Use:   "report-trace",
 		Short: "Call ReportTrace(params TraceReportParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -121,11 +119,11 @@ func newCmdAndroidTracingITracingServiceProxy_ReportTrace() *cobra.Command {
 
 			err = svcProxy.ReportTrace(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.tracing.ITracingServiceProxy.ReportTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

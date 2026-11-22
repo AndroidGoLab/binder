@@ -5,10 +5,8 @@
 package android_app_usage
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -46,7 +44,7 @@ func newCmdAndroidAppUsageICacheQuotaService_ComputeCacheQuotaHints() *cobra.Com
 		Use:   "compute-cache-quota-hints",
 		Short: "Call ComputeCacheQuotaHints(callback RemoteCallback, requests []CacheQuotaHint)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidAppUsageICacheQuotaService_ComputeCacheQuotaHints() *cobra.Com
 
 			err = svcProxy.ComputeCacheQuotaHints(ctx, flagCallback, flagRequests)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.ICacheQuotaService.ComputeCacheQuotaHints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -127,7 +125,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_IsQuotaSupported() *cobra.Command
 		Use:   "is-quota-supported",
 		Short: "Call IsQuotaSupported(volumeUuid string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -155,11 +153,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_IsQuotaSupported() *cobra.Command
 
 			result, err := svcProxy.IsQuotaSupported(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.IsQuotaSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -177,7 +175,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_IsReservedSupported() *cobra.Comm
 		Use:   "is-reserved-supported",
 		Short: "Call IsReservedSupported(volumeUuid string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -205,11 +203,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_IsReservedSupported() *cobra.Comm
 
 			result, err := svcProxy.IsReservedSupported(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.IsReservedSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -227,7 +225,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetTotalBytes() *cobra.Command {
 		Use:   "get-total-bytes",
 		Short: "Call GetTotalBytes(volumeUuid string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -255,11 +253,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetTotalBytes() *cobra.Command {
 
 			result, err := svcProxy.GetTotalBytes(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.GetTotalBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -277,7 +275,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetFreeBytes() *cobra.Command {
 		Use:   "get-free-bytes",
 		Short: "Call GetFreeBytes(volumeUuid string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -305,11 +303,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetFreeBytes() *cobra.Command {
 
 			result, err := svcProxy.GetFreeBytes(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.GetFreeBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetCacheBytes() *cobra.Command {
 		Use:   "get-cache-bytes",
 		Short: "Call GetCacheBytes(volumeUuid string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetCacheBytes() *cobra.Command {
 
 			result, err := svcProxy.GetCacheBytes(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.GetCacheBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetCacheQuotaBytes() *cobra.Comma
 		Use:   "get-cache-quota-bytes",
 		Short: "Call GetCacheQuotaBytes(volumeUuid string, uid int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -410,11 +408,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_GetCacheQuotaBytes() *cobra.Comma
 
 			result, err := svcProxy.GetCacheQuotaBytes(ctx, flagVolumeUuid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.GetCacheQuotaBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -434,7 +432,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForPackage() *cobra.Com
 		Use:   "query-stats-for-package",
 		Short: "Call QueryStatsForPackage(volumeUuid string, packageName string) -> StorageStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -467,11 +465,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForPackage() *cobra.Com
 
 			result, err := svcProxy.QueryStatsForPackage(ctx, flagVolumeUuid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryStatsForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -491,7 +489,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForUid() *cobra.Command
 		Use:   "query-stats-for-uid",
 		Short: "Call QueryStatsForUid(volumeUuid string, uid int32) -> StorageStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -524,11 +522,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForUid() *cobra.Command
 
 			result, err := svcProxy.QueryStatsForUid(ctx, flagVolumeUuid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryStatsForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -548,7 +546,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForUser() *cobra.Comman
 		Use:   "query-stats-for-user",
 		Short: "Call QueryStatsForUser(volumeUuid string) -> StorageStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -576,11 +574,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryStatsForUser() *cobra.Comman
 
 			result, err := svcProxy.QueryStatsForUser(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryStatsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -598,7 +596,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryExternalStatsForUser() *cobr
 		Use:   "query-external-stats-for-user",
 		Short: "Call QueryExternalStatsForUser(volumeUuid string) -> ExternalStorageStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -626,11 +624,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryExternalStatsForUser() *cobr
 
 			result, err := svcProxy.QueryExternalStatsForUser(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryExternalStatsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -648,7 +646,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForPackage() *cobra.Co
 		Use:   "query-crates-for-package",
 		Short: "Call QueryCratesForPackage(volumeUuid string, packageName string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -681,11 +679,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForPackage() *cobra.Co
 
 			result, err := svcProxy.QueryCratesForPackage(ctx, flagVolumeUuid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryCratesForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -705,7 +703,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForUid() *cobra.Comman
 		Use:   "query-crates-for-uid",
 		Short: "Call QueryCratesForUid(volumeUuid string, uid int32) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -738,11 +736,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForUid() *cobra.Comman
 
 			result, err := svcProxy.QueryCratesForUid(ctx, flagVolumeUuid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryCratesForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForUser() *cobra.Comma
 		Use:   "query-crates-for-user",
 		Short: "Call QueryCratesForUser(volumeUuid string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -790,11 +788,11 @@ func newCmdAndroidAppUsageIStorageStatsManager_QueryCratesForUser() *cobra.Comma
 
 			result, err := svcProxy.QueryCratesForUser(ctx, flagVolumeUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IStorageStatsManager.QueryCratesForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -861,7 +859,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryUsageStats() *cobra.Command {
 		Use:   "query-usage-stats",
 		Short: "Call QueryUsageStats(bucketType int32, beginTime int64, endTime int64) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -899,11 +897,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryUsageStats() *cobra.Command {
 
 			result, err := svcProxy.QueryUsageStats(ctx, flagBucketType, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryUsageStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -925,7 +923,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryConfigurationStats() *cobra.Co
 		Use:   "query-configuration-stats",
 		Short: "Call QueryConfigurationStats(bucketType int32, beginTime int64, endTime int64) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -963,11 +961,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryConfigurationStats() *cobra.Co
 
 			result, err := svcProxy.QueryConfigurationStats(ctx, flagBucketType, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryConfigurationStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -989,7 +987,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventStats() *cobra.Command {
 		Use:   "query-event-stats",
 		Short: "Call QueryEventStats(bucketType int32, beginTime int64, endTime int64) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1027,11 +1025,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventStats() *cobra.Command {
 
 			result, err := svcProxy.QueryEventStats(ctx, flagBucketType, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEventStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1053,7 +1051,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEvents() *cobra.Command {
 		Use:   "query-events",
 		Short: "Call QueryEvents(beginTime int64, endTime int64) -> UsageEvents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1086,11 +1084,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEvents() *cobra.Command {
 
 			result, err := svcProxy.QueryEvents(ctx, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1110,7 +1108,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForPackage() *cobra.Comm
 		Use:   "query-events-for-package",
 		Short: "Call QueryEventsForPackage(beginTime int64, endTime int64) -> UsageEvents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1143,11 +1141,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForPackage() *cobra.Comm
 
 			result, err := svcProxy.QueryEventsForPackage(ctx, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEventsForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1167,7 +1165,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForUser() *cobra.Command
 		Use:   "query-events-for-user",
 		Short: "Call QueryEventsForUser(beginTime int64, endTime int64) -> UsageEvents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1200,11 +1198,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForUser() *cobra.Command
 
 			result, err := svcProxy.QueryEventsForUser(ctx, flagBeginTime, flagEndTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEventsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1224,7 +1222,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForPackageForUser() *cob
 		Use:   "query-events-for-package-for-user",
 		Short: "Call QueryEventsForPackageForUser(beginTime int64, endTime int64, pkg string) -> UsageEvents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1262,11 +1260,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsForPackageForUser() *cob
 
 			result, err := svcProxy.QueryEventsForPackageForUser(ctx, flagBeginTime, flagEndTime, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEventsForPackageForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1288,7 +1286,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsWithFilter() *cobra.Comm
 		Use:   "query-events-with-filter",
 		Short: "Call QueryEventsWithFilter(query UsageEventsQuery) -> UsageEvents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1313,11 +1311,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryEventsWithFilter() *cobra.Comm
 
 			result, err := svcProxy.QueryEventsWithFilter(ctx, flagQuery)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryEventsWithFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1333,7 +1331,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppInactive() *cobra.Command {
 		Use:   "set-app-inactive",
 		Short: "Call SetAppInactive(packageName string, inactive bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1366,11 +1364,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppInactive() *cobra.Command {
 
 			err = svcProxy.SetAppInactive(ctx, flagPackageName, flagInactive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.SetAppInactive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1390,7 +1388,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsAppStandbyEnabled() *cobra.Comman
 		Use:   "is-app-standby-enabled",
 		Short: "Call IsAppStandbyEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1413,11 +1411,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsAppStandbyEnabled() *cobra.Comman
 
 			result, err := svcProxy.IsAppStandbyEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.IsAppStandbyEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1433,7 +1431,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsAppInactive() *cobra.Command {
 		Use:   "is-app-inactive",
 		Short: "Call IsAppInactive(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1461,11 +1459,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsAppInactive() *cobra.Command {
 
 			result, err := svcProxy.IsAppInactive(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.IsAppInactive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1483,7 +1481,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_OnCarrierPrivilegedAppsChanged() *c
 		Use:   "on-carrier-privileged-apps-changed",
 		Short: "Call OnCarrierPrivilegedAppsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1506,11 +1504,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_OnCarrierPrivilegedAppsChanged() *c
 
 			err = svcProxy.OnCarrierPrivilegedAppsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.OnCarrierPrivilegedAppsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1526,7 +1524,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportChooserSelection() *cobra.Com
 		Use:   "report-chooser-selection",
 		Short: "Call ReportChooserSelection(packageName string, contentType string, annotations []string, action string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1573,11 +1571,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportChooserSelection() *cobra.Com
 
 			err = svcProxy.ReportChooserSelection(ctx, flagPackageName, flagContentType, flagAnnotations, flagAction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportChooserSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1601,7 +1599,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyBucket() *cobra.Comman
 		Use:   "get-app-standby-bucket",
 		Short: "Call GetAppStandbyBucket(packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1629,11 +1627,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyBucket() *cobra.Comman
 
 			result, err := svcProxy.GetAppStandbyBucket(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetAppStandbyBucket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1651,7 +1649,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppStandbyBucket() *cobra.Comman
 		Use:   "set-app-standby-bucket",
 		Short: "Call SetAppStandbyBucket(packageName string, bucket int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1684,11 +1682,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppStandbyBucket() *cobra.Comman
 
 			err = svcProxy.SetAppStandbyBucket(ctx, flagPackageName, flagBucket)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.SetAppStandbyBucket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1708,7 +1706,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyBuckets() *cobra.Comma
 		Use:   "get-app-standby-buckets",
 		Short: "Call GetAppStandbyBuckets() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1731,11 +1729,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyBuckets() *cobra.Comma
 
 			result, err := svcProxy.GetAppStandbyBuckets(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetAppStandbyBuckets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1751,7 +1749,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppStandbyBuckets() *cobra.Comma
 		Use:   "set-app-standby-buckets",
 		Short: "Call SetAppStandbyBuckets(appBuckets ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1776,11 +1774,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetAppStandbyBuckets() *cobra.Comma
 
 			err = svcProxy.SetAppStandbyBuckets(ctx, flagAppBuckets)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.SetAppStandbyBuckets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1796,7 +1794,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppMinStandbyBucket() *cobra.Com
 		Use:   "get-app-min-standby-bucket",
 		Short: "Call GetAppMinStandbyBucket(packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1824,11 +1822,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppMinStandbyBucket() *cobra.Com
 
 			result, err := svcProxy.GetAppMinStandbyBucket(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetAppMinStandbyBucket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1846,7 +1844,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTime() *cobra.Com
 		Use:   "set-estimated-launch-time",
 		Short: "Call SetEstimatedLaunchTime(packageName string, estimatedLaunchTime int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1879,11 +1877,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTime() *cobra.Com
 
 			err = svcProxy.SetEstimatedLaunchTime(ctx, flagPackageName, flagEstimatedLaunchTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.SetEstimatedLaunchTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1903,7 +1901,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTimes() *cobra.Co
 		Use:   "set-estimated-launch-times",
 		Short: "Call SetEstimatedLaunchTimes(appLaunchTimes ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1928,11 +1926,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTimes() *cobra.Co
 
 			err = svcProxy.SetEstimatedLaunchTimes(ctx, flagAppLaunchTimes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.SetEstimatedLaunchTimes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1948,7 +1946,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageObserver() *cobra.C
 		Use:   "register-app-usage-observer",
 		Short: "Call RegisterAppUsageObserver(observerId int32, packages []string, timeLimitMs int64, callback PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1992,11 +1990,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageObserver() *cobra.C
 
 			err = svcProxy.RegisterAppUsageObserver(ctx, flagObserverId, flagPackages, flagTimeLimitMs, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.RegisterAppUsageObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2018,7 +2016,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageObserver() *cobra
 		Use:   "unregister-app-usage-observer",
 		Short: "Call UnregisterAppUsageObserver(observerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2046,11 +2044,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageObserver() *cobra
 
 			err = svcProxy.UnregisterAppUsageObserver(ctx, flagObserverId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.UnregisterAppUsageObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2068,7 +2066,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterUsageSessionObserver() *cob
 		Use:   "register-usage-session-observer",
 		Short: "Call RegisterUsageSessionObserver(sessionObserverId int32, observed []string, timeLimitMs int64, sessionThresholdTimeMs int64, limitReachedCallbackIntent PendingIntent, sessionEndCallbackIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2119,11 +2117,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterUsageSessionObserver() *cob
 
 			err = svcProxy.RegisterUsageSessionObserver(ctx, flagSessionObserverId, flagObserved, flagTimeLimitMs, flagSessionThresholdTimeMs, flagLimitReachedCallbackIntent, flagSessionEndCallbackIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.RegisterUsageSessionObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2147,7 +2145,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterUsageSessionObserver() *c
 		Use:   "unregister-usage-session-observer",
 		Short: "Call UnregisterUsageSessionObserver(sessionObserverId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2175,11 +2173,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterUsageSessionObserver() *c
 
 			err = svcProxy.UnregisterUsageSessionObserver(ctx, flagSessionObserverId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.UnregisterUsageSessionObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2197,7 +2195,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageLimitObserver() *co
 		Use:   "register-app-usage-limit-observer",
 		Short: "Call RegisterAppUsageLimitObserver(observerId int32, packages []string, timeLimitMs int64, timeUsedMs int64, callback PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2246,11 +2244,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageLimitObserver() *co
 
 			err = svcProxy.RegisterAppUsageLimitObserver(ctx, flagObserverId, flagPackages, flagTimeLimitMs, flagTimeUsedMs, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.RegisterAppUsageLimitObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2274,7 +2272,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageLimitObserver() *
 		Use:   "unregister-app-usage-limit-observer",
 		Short: "Call UnregisterAppUsageLimitObserver(observerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2302,11 +2300,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageLimitObserver() *
 
 			err = svcProxy.UnregisterAppUsageLimitObserver(ctx, flagObserverId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.UnregisterAppUsageLimitObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2324,7 +2322,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUsageStart() *cobra.Command {
 		Use:   "report-usage-start",
 		Short: "Call ReportUsageStart(activity binder.IBinder, token string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2361,11 +2359,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUsageStart() *cobra.Command {
 
 			err = svcProxy.ReportUsageStart(ctx, flagActivity, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportUsageStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2385,7 +2383,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportPastUsageStart() *cobra.Comma
 		Use:   "report-past-usage-start",
 		Short: "Call ReportPastUsageStart(activity binder.IBinder, token string, timeAgoMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2427,11 +2425,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportPastUsageStart() *cobra.Comma
 
 			err = svcProxy.ReportPastUsageStart(ctx, flagActivity, flagToken, flagTimeAgoMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportPastUsageStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2453,7 +2451,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUsageStop() *cobra.Command {
 		Use:   "report-usage-stop",
 		Short: "Call ReportUsageStop(activity binder.IBinder, token string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2490,11 +2488,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUsageStop() *cobra.Command {
 
 			err = svcProxy.ReportUsageStop(ctx, flagActivity, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportUsageStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2514,7 +2512,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUserInteraction() *cobra.Comm
 		Use:   "report-user-interaction",
 		Short: "Call ReportUserInteraction(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2542,11 +2540,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUserInteraction() *cobra.Comm
 
 			err = svcProxy.ReportUserInteraction(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportUserInteraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2564,7 +2562,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUserInteractionWithBundle() *
 		Use:   "report-user-interaction-with-bundle",
 		Short: "Call ReportUserInteractionWithBundle(packageName string, eventExtras PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2594,11 +2592,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ReportUserInteractionWithBundle() *
 
 			err = svcProxy.ReportUserInteractionWithBundle(ctx, flagPackageName, flagEventExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ReportUserInteractionWithBundle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2616,7 +2614,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetUsageSource() *cobra.Command {
 		Use:   "get-usage-source",
 		Short: "Call GetUsageSource() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2639,11 +2637,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetUsageSource() *cobra.Command {
 
 			result, err := svcProxy.GetUsageSource(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetUsageSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2659,7 +2657,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ForceUsageSourceSettingRead() *cobr
 		Use:   "force-usage-source-setting-read",
 		Short: "Call ForceUsageSourceSettingRead()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2682,11 +2680,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ForceUsageSourceSettingRead() *cobr
 
 			err = svcProxy.ForceUsageSourceSettingRead(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ForceUsageSourceSettingRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2702,7 +2700,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetLastTimeAnyComponentUsed() *cobr
 		Use:   "get-last-time-any-component-used",
 		Short: "Call GetLastTimeAnyComponentUsed(packageName string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2730,11 +2728,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetLastTimeAnyComponentUsed() *cobr
 
 			result, err := svcProxy.GetLastTimeAnyComponentUsed(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetLastTimeAnyComponentUsed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2752,7 +2750,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryBroadcastResponseStats() *cobr
 		Use:   "query-broadcast-response-stats",
 		Short: "Call QueryBroadcastResponseStats(packageName string, id int64) -> BroadcastResponseStatsList",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2785,11 +2783,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_QueryBroadcastResponseStats() *cobr
 
 			result, err := svcProxy.QueryBroadcastResponseStats(ctx, flagPackageName, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.QueryBroadcastResponseStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2809,7 +2807,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ClearBroadcastResponseStats() *cobr
 		Use:   "clear-broadcast-response-stats",
 		Short: "Call ClearBroadcastResponseStats(packageName string, id int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2842,11 +2840,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ClearBroadcastResponseStats() *cobr
 
 			err = svcProxy.ClearBroadcastResponseStats(ctx, flagPackageName, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ClearBroadcastResponseStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2866,7 +2864,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_ClearBroadcastEvents() *cobra.Comma
 		Use:   "clear-broadcast-events",
 		Short: "Call ClearBroadcastEvents()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2889,11 +2887,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_ClearBroadcastEvents() *cobra.Comma
 
 			err = svcProxy.ClearBroadcastEvents(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.ClearBroadcastEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2909,7 +2907,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsPackageExemptedFromBroadcastRespo
 		Use:   "is-package-exempted-from-broadcast-response-stats",
 		Short: "Call IsPackageExemptedFromBroadcastResponseStats(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2937,11 +2935,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_IsPackageExemptedFromBroadcastRespo
 
 			result, err := svcProxy.IsPackageExemptedFromBroadcastResponseStats(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.IsPackageExemptedFromBroadcastResponseStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2959,7 +2957,7 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyConstant() *cobra.Comm
 		Use:   "get-app-standby-constant",
 		Short: "Call GetAppStandbyConstant(key string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2987,11 +2985,11 @@ func newCmdAndroidAppUsageIUsageStatsManager_GetAppStandbyConstant() *cobra.Comm
 
 			result, err := svcProxy.GetAppStandbyConstant(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.usage.IUsageStatsManager.GetAppStandbyConstant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

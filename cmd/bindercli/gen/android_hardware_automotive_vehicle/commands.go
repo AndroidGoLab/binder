@@ -5,10 +5,8 @@
 package android_hardware_automotive_vehicle
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -49,7 +47,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetAllPropConfigs() *cobra.C
 		Use:   "get-all-prop-configs",
 		Short: "Call GetAllPropConfigs() -> VehiclePropConfigs",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetAllPropConfigs() *cobra.C
 
 			result, err := svcProxy.GetAllPropConfigs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.GetAllPropConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetPropConfigs() *cobra.Comm
 		Use:   "get-prop-configs",
 		Short: "Call GetPropConfigs(props []int32) -> VehiclePropConfigs",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetPropConfigs() *cobra.Comm
 
 			result, err := svcProxy.GetPropConfigs(ctx, flagProps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.GetPropConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetValues() *cobra.Command {
 		Use:   "get-values",
 		Short: "Call GetValues(callback IVehicleCallback, requests GetValueRequests)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -193,11 +191,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_GetValues() *cobra.Command {
 
 			err = svcProxy.GetValues(ctx, flagCallback, flagRequests)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.GetValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -217,7 +215,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_SetValues() *cobra.Command {
 		Use:   "set-values",
 		Short: "Call SetValues(callback IVehicleCallback, requests SetValueRequests)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_SetValues() *cobra.Command {
 
 			err = svcProxy.SetValues(ctx, flagCallback, flagRequests)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.SetValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -282,7 +280,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_Subscribe() *cobra.Command {
 		Use:   "subscribe",
 		Short: "Call Subscribe(callback IVehicleCallback, options []SubscribeOptions, maxSharedMemoryFileCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_Subscribe() *cobra.Command {
 
 			err = svcProxy.Subscribe(ctx, flagCallback, flagOptions, flagMaxSharedMemoryFileCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.Subscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -357,7 +355,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_Unsubscribe() *cobra.Command
 		Use:   "unsubscribe",
 		Short: "Call Unsubscribe(callback IVehicleCallback, propIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_Unsubscribe() *cobra.Command
 
 			err = svcProxy.Unsubscribe(ctx, flagCallback, flagPropIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.Unsubscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_ReturnSharedMemory() *cobra.
 		Use:   "return-shared-memory",
 		Short: "Call ReturnSharedMemory(callback IVehicleCallback, sharedMemoryId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -467,11 +465,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicle_ReturnSharedMemory() *cobra.
 
 			err = svcProxy.ReturnSharedMemory(ctx, flagCallback, flagSharedMemoryId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicle.ReturnSharedMemory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -505,7 +503,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnGetValues() *cobra
 		Use:   "on-get-values",
 		Short: "Call OnGetValues(responses GetValueResults)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -536,11 +534,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnGetValues() *cobra
 
 			err = svcProxy.OnGetValues(ctx, flagResponses)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicleCallback.OnGetValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -558,7 +556,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnSetValues() *cobra
 		Use:   "on-set-values",
 		Short: "Call OnSetValues(responses SetValueResults)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -589,11 +587,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnSetValues() *cobra
 
 			err = svcProxy.OnSetValues(ctx, flagResponses)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicleCallback.OnSetValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -611,7 +609,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnPropertyEvent() *c
 		Use:   "on-property-event",
 		Short: "Call OnPropertyEvent(propValues VehiclePropValues, sharedMemoryFileCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -648,11 +646,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnPropertyEvent() *c
 
 			err = svcProxy.OnPropertyEvent(ctx, flagPropValues, flagSharedMemoryFileCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicleCallback.OnPropertyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -673,7 +671,7 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnPropertySetError()
 		Use:   "on-property-set-error",
 		Short: "Call OnPropertySetError(errors VehiclePropErrors)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -704,11 +702,11 @@ func newCmdAndroidHardwareAutomotiveVehicleIVehicleCallback_OnPropertySetError()
 
 			err = svcProxy.OnPropertySetError(ctx, flagErrors)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.vehicle.IVehicleCallback.OnPropertySetError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

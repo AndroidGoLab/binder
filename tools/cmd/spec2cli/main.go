@@ -81,10 +81,10 @@ type interfaceInfo struct {
 }
 
 type methodInfo struct {
-	Name       string
-	Params     []paramInfo // excluding ctx
-	ReturnType string      // empty if error-only
-	IncompleteResult bool // single confined return, not a list
+	Name                string
+	Params              []paramInfo // excluding ctx
+	ReturnType          string      // empty if error-only
+	DisplayModePresence bool
 }
 
 type paramInfo struct {
@@ -1071,7 +1071,7 @@ func typeRefToGoType(
 		if tr.IsArray {
 			return "[]" + name
 		}
-		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] {
+		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] || isRequiredScannerCLI(&tr) || isOptionalDisplayModeCLI(&tr) {
 			return "*" + name
 		}
 		return name
@@ -1279,7 +1279,9 @@ func convertMethodSpec(
 	}
 	if returnName != "" && returnName != "void" {
 		mi.ReturnType = typeRefToGoType(m.ReturnType, aidlPackage)
-		mi.IncompleteResult = isIncompleteCLIScalar(&m.ReturnType)
+		mi.DisplayModePresence = aidlPackage == "android.hardware.display" &&
+			returnName == "android.view.Display.Mode" && !m.ReturnType.IsArray &&
+			(m.Name == "getUserPreferredDisplayMode" || m.Name == "getSystemPreferredDisplayMode")
 	}
 
 	return mi
@@ -2672,7 +2674,7 @@ func writeMethodCmd(
 	fmt.Fprintf(buf, "\t\tShort: %q,\n", shortDesc)
 
 	buf.WriteString("\t\tRunE: func(cmd *cobra.Command, args []string) error {\n")
-	buf.WriteString("\t\t\tctx := context.Background()\n\n")
+	buf.WriteString("\t\t\tctx := cmd.Context()\n\n")
 	buf.WriteString("\t\t\tconn, err := conn.Open(ctx, cmd)\n")
 	buf.WriteString("\t\t\tif err != nil {\n")
 	buf.WriteString("\t\t\t\treturn err\n")
@@ -2681,11 +2683,16 @@ func writeMethodCmd(
 
 	buf.WriteString("\t\t\tserviceName, _ := cmd.Flags().GetString(\"service-name\")\n")
 	buf.WriteString("\t\t\tvar svc binder.IBinder\n")
-	buf.WriteString("\t\t\tif serviceName != \"\" {\n")
-	buf.WriteString("\t\t\t\tsvc, err = conn.GetService(ctx, serviceName)\n")
-	buf.WriteString("\t\t\t} else {\n")
-	fmt.Fprintf(buf, "\t\t\t\tsvc, err = discovery.FindServiceByDescriptor(ctx, conn, %q)\n", iface.Descriptor)
-	buf.WriteString("\t\t\t}\n")
+	if iface.Descriptor == scannerDescriptor {
+		buf.WriteString("\t\t\tinterfaceName, _ := cmd.Flags().GetString(\"interface\")\n")
+		buf.WriteString("\t\t\tsvc, err = discovery.FindWifiScanner(ctx, conn, serviceName, interfaceName)\n")
+	} else {
+		buf.WriteString("\t\t\tif serviceName != \"\" {\n")
+		buf.WriteString("\t\t\t\tsvc, err = conn.GetService(ctx, serviceName)\n")
+		buf.WriteString("\t\t\t} else {\n")
+		fmt.Fprintf(buf, "\t\t\t\tsvc, err = discovery.FindServiceByDescriptor(ctx, conn, %q)\n", iface.Descriptor)
+		buf.WriteString("\t\t\t}\n")
+	}
 	buf.WriteString("\t\t\tif err != nil {\n")
 	buf.WriteString("\t\t\t\treturn err\n")
 	buf.WriteString("\t\t\t}\n\n")
@@ -2703,8 +2710,6 @@ func writeMethodCmd(
 	}
 
 	switch {
-	case m.IncompleteResult:
-		fmt.Fprintf(buf, "\t\t\t_, err = svcProxy.%s(ctx", m.Name)
 	case m.ReturnType != "":
 		fmt.Fprintf(buf, "\t\t\tresult, err := svcProxy.%s(ctx", m.Name)
 	default:
@@ -2714,22 +2719,15 @@ func writeMethodCmd(
 		fmt.Fprintf(buf, ", %s", paramVarName(p))
 	}
 	buf.WriteString(")\n")
-	if m.IncompleteResult {
-		errorsAlias := gc.ensureImport("errors")
-		parcelAlias := gc.ensureImport(modulePath + "/parcel")
-		fmt.Fprintf(buf, "\t\t\tpresent := %s.Is(err, %s.ErrIncompleteResult)\n", errorsAlias, parcelAlias)
-		buf.WriteString("\t\t\tif err != nil && !present {\n")
-	} else {
-		buf.WriteString("\t\t\tif err != nil {\n")
-	}
-	buf.WriteString("\t\t\t\treturn err\n")
+	buf.WriteString("\t\t\tif err != nil {\n")
+	fmt.Fprintf(buf, "\t\t\t\treturn fmt.Errorf(%q, err)\n", iface.Descriptor+"."+m.Name+": %w")
 	buf.WriteString("\t\t\t}\n\n")
 
 	buf.WriteString("\t\t\tmode, _ := cmd.Root().PersistentFlags().GetString(\"format\")\n")
-	buf.WriteString("\t\t\tf := output.NewFormatter(mode, os.Stdout)\n")
+	buf.WriteString("\t\t\tf := output.NewFormatter(mode, cmd.OutOrStdout())\n")
 	switch {
-	case m.IncompleteResult:
-		buf.WriteString("\t\t\tf.Value(\"present\", present)\n")
+	case m.DisplayModePresence:
+		buf.WriteString("\t\t\tf.Value(\"present\", result != nil)\n")
 	case m.ReturnType != "":
 		buf.WriteString("\t\t\tf.Value(\"result\", result)\n")
 	default:
@@ -2740,7 +2738,12 @@ func writeMethodCmd(
 	buf.WriteString("\t\t},\n")
 	buf.WriteString("\t}\n\n")
 
-	buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name to use instead of descriptor discovery\")\n")
+	if iface.Descriptor == scannerDescriptor {
+		buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name of wificond (default wifinl80211)\")\n")
+		buf.WriteString("\tcmd.Flags().String(\"interface\", \"\", \"Existing wificond client interface; required when more than one exists\")\n")
+	} else {
+		buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name to use instead of descriptor discovery\")\n")
+	}
 
 	for _, p := range m.Params {
 		if p.IsOut {
@@ -2760,6 +2763,16 @@ func writeParamFlag(
 	p paramInfo,
 	gc *genContext,
 ) {
+	if isRequiredScannerCLI(p.Ref) {
+		flagName := camelToKebab(p.Name)
+		fmt.Fprintf(buf, "\tcmd.Flags().String(%q, \"\", %q)\n", flagName, p.Name+" (required JSON object; byte arrays are base64)")
+		fmt.Fprintf(buf, "\t_ = cmd.MarkFlagRequired(%q)\n", flagName)
+		return
+	}
+	if isOptionalDisplayModeCLI(p.Ref) {
+		fmt.Fprintf(buf, "\tcmd.Flags().String(%q, \"\", %q)\n", p.Name, p.Name+" (optional JSON object; omit to clear)")
+		return
+	}
 	if strings.HasPrefix(p.Type, "*") && isIncompleteCLIScalar(p.Ref) {
 		return
 	}
@@ -2897,6 +2910,17 @@ func writeParamExtraction(
 	p paramInfo,
 	gc *genContext,
 ) {
+	if isRequiredScannerCLI(p.Ref) {
+		varName := paramVarName(p)
+		flagName := camelToKebab(p.Name)
+		writeJSONExtraction(buf, p.Type, flagName, varName, gc, p.Ref)
+		fmt.Fprintf(buf, "\t\t\tif %s == nil { return fmt.Errorf(%q) }\n\n", varName, "--"+flagName+" requires a JSON object")
+		return
+	}
+	if isOptionalDisplayModeCLI(p.Ref) {
+		writeJSONExtraction(buf, p.Type, p.Name, paramVarName(p), gc, p.Ref)
+		return
+	}
 	kind := classifyType(p.Type, gc.iface, p.Ref)
 	flagName := p.Name
 	varName := paramVarName(p)
@@ -3357,6 +3381,13 @@ func writeNullablePrimitiveExtraction(
 
 	fmt.Fprintf(buf, "\t\t\t\t%s = &_v\n", varName)
 	buf.WriteString("\t\t\t}\n\n")
+}
+
+// isOptionalDisplayModeCLI identifies the bound Java preference parcelable.
+//
+// Example: an omitted Display.Mode object clears the current display preference.
+func isOptionalDisplayModeCLI(ref *spec.TypeRef) bool {
+	return ref != nil && !ref.IsArray && ref.Binding != nil && ref.Binding.Canonical == "android.view.Display.Mode"
 }
 
 func writeJSONExtraction(

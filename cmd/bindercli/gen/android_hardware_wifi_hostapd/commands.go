@@ -5,11 +5,9 @@
 package android_hardware_wifi_hostapd
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -47,7 +45,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_AddAccessPoint() *cobra.Command {
 		Use:   "add-access-point",
 		Short: "Call AddAccessPoint(ifaceParams IfaceParams, nwParams NetworkParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -116,11 +114,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_AddAccessPoint() *cobra.Command {
 
 			err = svcProxy.AddAccessPoint(ctx, flagIfaceParams, flagNwParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.AddAccessPoint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -156,7 +154,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_ForceClientDisconnect() *cobra.Com
 		Use:   "force-client-disconnect",
 		Short: "Call ForceClientDisconnect(ifaceName string, clientAddress []byte, reasonCode Ieee80211ReasonCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -199,11 +197,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_ForceClientDisconnect() *cobra.Com
 
 			err = svcProxy.ForceClientDisconnect(ctx, flagIfaceName, flagClientAddress, flagReasonCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.ForceClientDisconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -225,7 +223,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_RegisterCallback() *cobra.Command 
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IHostapdCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_RegisterCallback() *cobra.Command 
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_RemoveAccessPoint() *cobra.Command
 		Use:   "remove-access-point",
 		Short: "Call RemoveAccessPoint(ifaceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -308,11 +306,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_RemoveAccessPoint() *cobra.Command
 
 			err = svcProxy.RemoveAccessPoint(ctx, flagIfaceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.RemoveAccessPoint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -330,7 +328,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_SetDebugParams() *cobra.Command {
 		Use:   "set-debug-params",
 		Short: "Call SetDebugParams(level DebugLevel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -359,11 +357,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_SetDebugParams() *cobra.Command {
 
 			err = svcProxy.SetDebugParams(ctx, flagLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.SetDebugParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -381,7 +379,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_Terminate() *cobra.Command {
 		Use:   "terminate",
 		Short: "Call Terminate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -404,11 +402,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapd_Terminate() *cobra.Command {
 
 			err = svcProxy.Terminate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapd.Terminate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -437,7 +435,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnApInstanceInfoChanged() 
 		Use:   "on-ap-instance-info-changed",
 		Short: "Call OnApInstanceInfoChanged(apInfo ApInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -481,11 +479,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnApInstanceInfoChanged() 
 
 			err = svcProxy.OnApInstanceInfoChanged(ctx, flagApInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapdCallback.OnApInstanceInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnConnectedClientsChanged(
 		Use:   "on-connected-clients-changed",
 		Short: "Call OnConnectedClientsChanged(clientInfo ClientInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnConnectedClientsChanged(
 
 			err = svcProxy.OnConnectedClientsChanged(ctx, flagClientInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapdCallback.OnConnectedClientsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -567,7 +565,7 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnFailure() *cobra.Command
 		Use:   "on-failure",
 		Short: "Call OnFailure(ifaceName string, instanceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -600,11 +598,11 @@ func newCmdAndroidHardwareWifiHostapdIHostapdCallback_OnFailure() *cobra.Command
 
 			err = svcProxy.OnFailure(ctx, flagIfaceName, flagInstanceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.wifi.hostapd.IHostapdCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

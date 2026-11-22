@@ -2128,9 +2128,6 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	displayId int32,
 	mode *view.DisplayMode,
 ) error {
-	if mode != nil {
-		return fmt.Errorf("android.view.Display.Mode mode: %w", parcel.ErrIncompleteCodec)
-	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
@@ -2141,7 +2138,14 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		_data.WriteInt32(0)
+		if mode != nil {
+			_data.WriteInt32(1)
+			if _err := (*mode).MarshalParcel(ctx, _data); _err != nil {
+				return _err
+			}
+		} else {
+			_data.WriteInt32(0)
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2149,7 +2153,14 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				_data.WriteInt32(0)
+				if mode != nil {
+					_data.WriteInt32(1)
+					if _err := (*mode).MarshalParcel(ctx, _data); _err != nil {
+						return _err
+					}
+				} else {
+					_data.WriteInt32(0)
+				}
 			}
 		}
 	}
@@ -2211,14 +2222,16 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		return _result, _err
 	}
 
-	{
-		_marker, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
+	_nullIndicator, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	if _nullIndicator != 0 {
+		_value := new(view.DisplayMode)
+		if _err = _value.UnmarshalParcel(_reply); _err != nil {
+			return nil, _err
 		}
-		if _marker != 0 {
-			return _result, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteResult)
-		}
+		_result = _value
 	}
 
 	return _result, nil
@@ -2263,14 +2276,16 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		return _result, _err
 	}
 
-	{
-		_marker, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
+	_nullIndicator, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	if _nullIndicator != 0 {
+		_value := new(view.DisplayMode)
+		if _err = _value.UnmarshalParcel(_reply); _err != nil {
+			return nil, _err
 		}
-		if _marker != 0 {
-			return _result, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteResult)
-		}
+		_result = _value
 	}
 
 	return _result, nil
@@ -3651,12 +3666,15 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		var _arg_mode *view.DisplayMode
 		{
-			_marker, _err := _data.ReadInt32()
+			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _marker != 0 {
-				return nil, fmt.Errorf("android.view.Display.Mode _arg_mode: %w", parcel.ErrIncompleteCodec)
+			if _nullInd != 0 {
+				_arg_mode = new(view.DisplayMode)
+				if _err = _arg_mode.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
 			}
 		}
 		_err = s.Impl.SetUserPreferredDisplayMode(ctx, _arg_displayId, _arg_mode)
@@ -3679,10 +3697,14 @@ func (s *DisplayManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteCodec)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteInt32(1)
+			if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
+				return nil, _err
+			}
 		}
-		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIDisplayManagerGetSystemPreferredDisplayMode:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -3696,10 +3718,14 @@ func (s *DisplayManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteCodec)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteInt32(1)
+			if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
+				return nil, _err
+			}
 		}
-		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIDisplayManagerSetHdrConversionMode:
 		var _arg_hdrConversionMode HdrConversionMode

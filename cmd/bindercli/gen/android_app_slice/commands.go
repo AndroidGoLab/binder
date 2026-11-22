@@ -5,11 +5,9 @@
 package android_app_slice
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -44,7 +42,7 @@ func newCmdAndroidAppSliceISliceListener_OnSliceUpdated() *cobra.Command {
 		Use:   "on-slice-updated",
 		Short: "Call OnSliceUpdated(s_ Slice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidAppSliceISliceListener_OnSliceUpdated() *cobra.Command {
 
 			err = svcProxy.OnSliceUpdated(ctx, flagS_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceListener.OnSliceUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidAppSliceISliceManager_PinSlice() *cobra.Command {
 		Use:   "pin-slice",
 		Short: "Call PinSlice(pkg string, uri Uri, specs []SliceSpec, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -160,11 +158,11 @@ func newCmdAndroidAppSliceISliceManager_PinSlice() *cobra.Command {
 
 			err = svcProxy.PinSlice(ctx, flagPkg, flagUri, flagSpecs, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.PinSlice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -186,7 +184,7 @@ func newCmdAndroidAppSliceISliceManager_UnpinSlice() *cobra.Command {
 		Use:   "unpin-slice",
 		Short: "Call UnpinSlice(pkg string, uri Uri, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -225,11 +223,11 @@ func newCmdAndroidAppSliceISliceManager_UnpinSlice() *cobra.Command {
 
 			err = svcProxy.UnpinSlice(ctx, flagPkg, flagUri, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.UnpinSlice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -249,7 +247,7 @@ func newCmdAndroidAppSliceISliceManager_HasSliceAccess() *cobra.Command {
 		Use:   "has-slice-access",
 		Short: "Call HasSliceAccess(pkg string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -277,11 +275,11 @@ func newCmdAndroidAppSliceISliceManager_HasSliceAccess() *cobra.Command {
 
 			result, err := svcProxy.HasSliceAccess(ctx, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.HasSliceAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -299,7 +297,7 @@ func newCmdAndroidAppSliceISliceManager_GetPinnedSpecs() *cobra.Command {
 		Use:   "get-pinned-specs",
 		Short: "Call GetPinnedSpecs(uri Uri, pkg string) -> []SliceSpec",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -329,11 +327,11 @@ func newCmdAndroidAppSliceISliceManager_GetPinnedSpecs() *cobra.Command {
 
 			result, err := svcProxy.GetPinnedSpecs(ctx, flagUri, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.GetPinnedSpecs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -351,7 +349,7 @@ func newCmdAndroidAppSliceISliceManager_GetPinnedSlices() *cobra.Command {
 		Use:   "get-pinned-slices",
 		Short: "Call GetPinnedSlices(pkg string) -> []Uri",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -379,11 +377,11 @@ func newCmdAndroidAppSliceISliceManager_GetPinnedSlices() *cobra.Command {
 
 			result, err := svcProxy.GetPinnedSlices(ctx, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.GetPinnedSlices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -401,7 +399,7 @@ func newCmdAndroidAppSliceISliceManager_GetBackupPayload() *cobra.Command {
 		Use:   "get-backup-payload",
 		Short: "Call GetBackupPayload(user int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -429,11 +427,11 @@ func newCmdAndroidAppSliceISliceManager_GetBackupPayload() *cobra.Command {
 
 			result, err := svcProxy.GetBackupPayload(ctx, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.GetBackupPayload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -451,7 +449,7 @@ func newCmdAndroidAppSliceISliceManager_ApplyRestore() *cobra.Command {
 		Use:   "apply-restore",
 		Short: "Call ApplyRestore(payload []byte, user int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -488,11 +486,11 @@ func newCmdAndroidAppSliceISliceManager_ApplyRestore() *cobra.Command {
 
 			err = svcProxy.ApplyRestore(ctx, flagPayload, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.ApplyRestore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -512,7 +510,7 @@ func newCmdAndroidAppSliceISliceManager_GrantSlicePermission() *cobra.Command {
 		Use:   "grant-slice-permission",
 		Short: "Call GrantSlicePermission(callingPkg string, toPkg string, uri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -547,11 +545,11 @@ func newCmdAndroidAppSliceISliceManager_GrantSlicePermission() *cobra.Command {
 
 			err = svcProxy.GrantSlicePermission(ctx, flagCallingPkg, flagToPkg, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.GrantSlicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -571,7 +569,7 @@ func newCmdAndroidAppSliceISliceManager_RevokeSlicePermission() *cobra.Command {
 		Use:   "revoke-slice-permission",
 		Short: "Call RevokeSlicePermission(callingPkg string, toPkg string, uri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -606,11 +604,11 @@ func newCmdAndroidAppSliceISliceManager_RevokeSlicePermission() *cobra.Command {
 
 			err = svcProxy.RevokeSlicePermission(ctx, flagCallingPkg, flagToPkg, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.RevokeSlicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -630,7 +628,7 @@ func newCmdAndroidAppSliceISliceManager_CheckSlicePermission() *cobra.Command {
 		Use:   "check-slice-permission",
 		Short: "Call CheckSlicePermission(uri Uri, callingPkg string, pid int32, uid int32, autoGrantPermissions []string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -679,11 +677,11 @@ func newCmdAndroidAppSliceISliceManager_CheckSlicePermission() *cobra.Command {
 
 			result, err := svcProxy.CheckSlicePermission(ctx, flagUri, flagCallingPkg, flagPid, flagUid, flagAutoGrantPermissions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.CheckSlicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -707,7 +705,7 @@ func newCmdAndroidAppSliceISliceManager_GrantPermissionFromUser() *cobra.Command
 		Use:   "grant-permission-from-user",
 		Short: "Call GrantPermissionFromUser(uri Uri, pkg string, callingPkg string, allSlices bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -747,11 +745,11 @@ func newCmdAndroidAppSliceISliceManager_GrantPermissionFromUser() *cobra.Command
 
 			err = svcProxy.GrantPermissionFromUser(ctx, flagUri, flagPkg, flagCallingPkg, flagAllSlices)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.slice.ISliceManager.GrantPermissionFromUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

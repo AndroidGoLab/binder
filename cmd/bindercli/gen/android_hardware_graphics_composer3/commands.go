@@ -5,10 +5,8 @@
 package android_hardware_graphics_composer3
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -47,7 +45,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposer_CreateClient() *cobra.Comma
 		Use:   "create-client",
 		Short: "Call CreateClient() -> IComposerClient",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -70,11 +68,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposer_CreateClient() *cobra.Comma
 
 			result, err := svcProxy.CreateClient(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposer.CreateClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -90,7 +88,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposer_GetCapabilities() *cobra.Co
 		Use:   "get-capabilities",
 		Short: "Call GetCapabilities() -> []Capability",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -113,11 +111,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposer_GetCapabilities() *cobra.Co
 
 			result, err := svcProxy.GetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposer.GetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnHotplug() *cobra.
 		Use:   "on-hotplug",
 		Short: "Call OnHotplug(display int64, connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnHotplug() *cobra.
 
 			err = svcProxy.OnHotplug(ctx, flagDisplay, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnHotplug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -208,7 +206,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnRefresh() *cobra.
 		Use:   "on-refresh",
 		Short: "Call OnRefresh(display int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -236,11 +234,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnRefresh() *cobra.
 
 			err = svcProxy.OnRefresh(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnRefresh: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -258,7 +256,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnSeamlessPossible(
 		Use:   "on-seamless-possible",
 		Short: "Call OnSeamlessPossible(display int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -286,11 +284,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnSeamlessPossible(
 
 			err = svcProxy.OnSeamlessPossible(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnSeamlessPossible: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -308,7 +306,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsync() *cobra.Co
 		Use:   "on-vsync",
 		Short: "Call OnVsync(display int64, timestamp int64, vsyncPeriodNanos int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -346,11 +344,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsync() *cobra.Co
 
 			err = svcProxy.OnVsync(ctx, flagDisplay, flagTimestamp, flagVsyncPeriodNanos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnVsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -372,7 +370,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsyncPeriodTiming
 		Use:   "on-vsync-period-timing-changed",
 		Short: "Call OnVsyncPeriodTimingChanged(display int64, updatedTimeline VsyncPeriodChangeTimeline)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsyncPeriodTiming
 
 			err = svcProxy.OnVsyncPeriodTimingChanged(ctx, flagDisplay, flagUpdatedTimeline)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnVsyncPeriodTimingChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -430,7 +428,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsyncIdle() *cobr
 		Use:   "on-vsync-idle",
 		Short: "Call OnVsyncIdle(display int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -458,11 +456,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnVsyncIdle() *cobr
 
 			err = svcProxy.OnVsyncIdle(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnVsyncIdle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -480,7 +478,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnRefreshRateChange
 		Use:   "on-refresh-rate-changed-debug",
 		Short: "Call OnRefreshRateChangedDebug(data RefreshRateChangedDebugData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -508,11 +506,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnRefreshRateChange
 
 			err = svcProxy.OnRefreshRateChangedDebug(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnRefreshRateChangedDebug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -531,7 +529,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnHotplugEvent() *c
 		Use:   "on-hotplug-event",
 		Short: "Call OnHotplugEvent(display int64, event DisplayHotplugEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -565,11 +563,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerCallback_OnHotplugEvent() *c
 
 			err = svcProxy.OnHotplugEvent(ctx, flagDisplay, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerCallback.OnHotplugEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -646,7 +644,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateLayer() *cobra.
 		Use:   "create-layer",
 		Short: "Call CreateLayer(display int64, bufferSlotCount int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -679,11 +677,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateLayer() *cobra.
 
 			result, err := svcProxy.CreateLayer(ctx, flagDisplay, flagBufferSlotCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.CreateLayer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -703,7 +701,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateVirtualDisplay(
 		Use:   "create-virtual-display",
 		Short: "Call CreateVirtualDisplay(width int32, height int32, formatHint PixelFormat, outputBufferSlotCount int32) -> VirtualDisplay",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -747,11 +745,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateVirtualDisplay(
 
 			result, err := svcProxy.CreateVirtualDisplay(ctx, flagWidth, flagHeight, flagFormatHint, flagOutputBufferSlotCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.CreateVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -775,7 +773,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyLayer() *cobra
 		Use:   "destroy-layer",
 		Short: "Call DestroyLayer(display int64, layer int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -808,11 +806,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyLayer() *cobra
 
 			err = svcProxy.DestroyLayer(ctx, flagDisplay, flagLayer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.DestroyLayer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -832,7 +830,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyVirtualDisplay
 		Use:   "destroy-virtual-display",
 		Short: "Call DestroyVirtualDisplay(display int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -860,11 +858,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyVirtualDisplay
 
 			err = svcProxy.DestroyVirtualDisplay(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.DestroyVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -882,7 +880,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_ExecuteCommands() *co
 		Use:   "execute-commands",
 		Short: "Call ExecuteCommands(commands []DisplayCommand) -> []CommandResultPayload",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -916,11 +914,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_ExecuteCommands() *co
 
 			result, err := svcProxy.ExecuteCommands(ctx, flagCommands)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.ExecuteCommands: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -938,7 +936,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetActiveConfig() *co
 		Use:   "get-active-config",
 		Short: "Call GetActiveConfig(display int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -966,11 +964,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetActiveConfig() *co
 
 			result, err := svcProxy.GetActiveConfig(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetActiveConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -988,7 +986,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetColorModes() *cobr
 		Use:   "get-color-modes",
 		Short: "Call GetColorModes(display int64) -> []ColorMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1016,11 +1014,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetColorModes() *cobr
 
 			result, err := svcProxy.GetColorModes(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetColorModes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1038,7 +1036,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDataspaceSaturatio
 		Use:   "get-dataspace-saturation-matrix",
 		Short: "Call GetDataspaceSaturationMatrix(dataspace Dataspace) -> []float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1067,11 +1065,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDataspaceSaturatio
 
 			result, err := svcProxy.GetDataspaceSaturationMatrix(ctx, flagDataspace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDataspaceSaturationMatrix: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1089,7 +1087,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayAttribute()
 		Use:   "get-display-attribute",
 		Short: "Call GetDisplayAttribute(display int64, config int32, attribute DisplayAttribute) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1128,11 +1126,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayAttribute()
 
 			result, err := svcProxy.GetDisplayAttribute(ctx, flagDisplay, flagConfig, flagAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayAttribute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1154,7 +1152,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayCapabilitie
 		Use:   "get-display-capabilities",
 		Short: "Call GetDisplayCapabilities(display int64) -> []DisplayCapability",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1182,11 +1180,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayCapabilitie
 
 			result, err := svcProxy.GetDisplayCapabilities(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1204,7 +1202,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConfigs() *
 		Use:   "get-display-configs",
 		Short: "Call GetDisplayConfigs(display int64) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1232,11 +1230,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConfigs() *
 
 			result, err := svcProxy.GetDisplayConfigs(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayConfigs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1254,7 +1252,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConnectionT
 		Use:   "get-display-connection-type",
 		Short: "Call GetDisplayConnectionType(display int64) -> DisplayConnectionType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1282,11 +1280,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConnectionT
 
 			result, err := svcProxy.GetDisplayConnectionType(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayConnectionType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1304,7 +1302,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayIdentificat
 		Use:   "get-display-identification-data",
 		Short: "Call GetDisplayIdentificationData(display int64) -> DisplayIdentification",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1332,11 +1330,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayIdentificat
 
 			result, err := svcProxy.GetDisplayIdentificationData(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayIdentificationData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1354,7 +1352,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayName() *cob
 		Use:   "get-display-name",
 		Short: "Call GetDisplayName(display int64) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1382,11 +1380,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayName() *cob
 
 			result, err := svcProxy.GetDisplayName(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1404,7 +1402,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayVsyncPeriod
 		Use:   "get-display-vsync-period",
 		Short: "Call GetDisplayVsyncPeriod(display int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1432,11 +1430,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayVsyncPeriod
 
 			result, err := svcProxy.GetDisplayVsyncPeriod(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayVsyncPeriod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1454,7 +1452,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayedContentSa
 		Use:   "get-displayed-content-sample",
 		Short: "Call GetDisplayedContentSample(display int64, maxFrames int64, timestamp int64) -> DisplayContentSample",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1492,11 +1490,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayedContentSa
 
 			result, err := svcProxy.GetDisplayedContentSample(ctx, flagDisplay, flagMaxFrames, flagTimestamp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayedContentSample: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1518,7 +1516,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayedContentSa
 		Use:   "get-displayed-content-sampling-attributes",
 		Short: "Call GetDisplayedContentSamplingAttributes(display int64) -> DisplayContentSamplingAttributes",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1546,11 +1544,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayedContentSa
 
 			result, err := svcProxy.GetDisplayedContentSamplingAttributes(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayedContentSamplingAttributes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1568,7 +1566,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayPhysicalOri
 		Use:   "get-display-physical-orientation",
 		Short: "Call GetDisplayPhysicalOrientation(display int64) -> Transform",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1596,11 +1594,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayPhysicalOri
 
 			result, err := svcProxy.GetDisplayPhysicalOrientation(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayPhysicalOrientation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1618,7 +1616,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetHdrCapabilities() 
 		Use:   "get-hdr-capabilities",
 		Short: "Call GetHdrCapabilities(display int64) -> HdrCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1646,11 +1644,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetHdrCapabilities() 
 
 			result, err := svcProxy.GetHdrCapabilities(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetHdrCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1668,7 +1666,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetMaxVirtualDisplayC
 		Use:   "get-max-virtual-display-count",
 		Short: "Call GetMaxVirtualDisplayCount() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1691,11 +1689,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetMaxVirtualDisplayC
 
 			result, err := svcProxy.GetMaxVirtualDisplayCount(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetMaxVirtualDisplayCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1711,7 +1709,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetPerFrameMetadataKe
 		Use:   "get-per-frame-metadata-keys",
 		Short: "Call GetPerFrameMetadataKeys(display int64) -> []PerFrameMetadataKey",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1739,11 +1737,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetPerFrameMetadataKe
 
 			result, err := svcProxy.GetPerFrameMetadataKeys(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetPerFrameMetadataKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1761,7 +1759,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetReadbackBufferAttr
 		Use:   "get-readback-buffer-attributes",
 		Short: "Call GetReadbackBufferAttributes(display int64) -> ReadbackBufferAttributes",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1789,11 +1787,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetReadbackBufferAttr
 
 			result, err := svcProxy.GetReadbackBufferAttributes(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetReadbackBufferAttributes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1811,7 +1809,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetReadbackBufferFenc
 		Use:   "get-readback-buffer-fence",
 		Short: "Call GetReadbackBufferFence(display int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1839,11 +1837,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetReadbackBufferFenc
 
 			result, err := svcProxy.GetReadbackBufferFence(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetReadbackBufferFence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1861,7 +1859,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetRenderIntents() *c
 		Use:   "get-render-intents",
 		Short: "Call GetRenderIntents(display int64, mode ColorMode) -> []RenderIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1895,11 +1893,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetRenderIntents() *c
 
 			result, err := svcProxy.GetRenderIntents(ctx, flagDisplay, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetRenderIntents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1919,7 +1917,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetSupportedContentTy
 		Use:   "get-supported-content-types",
 		Short: "Call GetSupportedContentTypes(display int64) -> []ContentType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1947,11 +1945,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetSupportedContentTy
 
 			result, err := svcProxy.GetSupportedContentTypes(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetSupportedContentTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1969,7 +1967,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayDecorationS
 		Use:   "get-display-decoration-support",
 		Short: "Call GetDisplayDecorationSupport(display int64) -> DisplayDecorationSupport",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1997,11 +1995,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayDecorationS
 
 			result, err := svcProxy.GetDisplayDecorationSupport(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayDecorationSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2019,7 +2017,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_RegisterCallback() *c
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IComposerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2052,11 +2050,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_RegisterCallback() *c
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2074,7 +2072,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetActiveConfig() *co
 		Use:   "set-active-config",
 		Short: "Call SetActiveConfig(display int64, config int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2107,11 +2105,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetActiveConfig() *co
 
 			err = svcProxy.SetActiveConfig(ctx, flagDisplay, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetActiveConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2131,7 +2129,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetActiveConfigWithCo
 		Use:   "set-active-config-with-constraints",
 		Short: "Call SetActiveConfigWithConstraints(display int64, config int32, vsyncPeriodChangeConstraints VsyncPeriodChangeConstraints) -> VsyncPeriodChangeTimeline",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2168,11 +2166,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetActiveConfigWithCo
 
 			result, err := svcProxy.SetActiveConfigWithConstraints(ctx, flagDisplay, flagConfig, flagVsyncPeriodChangeConstraints)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetActiveConfigWithConstraints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2194,7 +2192,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetBootDisplayConfig(
 		Use:   "set-boot-display-config",
 		Short: "Call SetBootDisplayConfig(display int64, config int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2227,11 +2225,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetBootDisplayConfig(
 
 			err = svcProxy.SetBootDisplayConfig(ctx, flagDisplay, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetBootDisplayConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2251,7 +2249,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_ClearBootDisplayConfi
 		Use:   "clear-boot-display-config",
 		Short: "Call ClearBootDisplayConfig(display int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2279,11 +2277,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_ClearBootDisplayConfi
 
 			err = svcProxy.ClearBootDisplayConfig(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.ClearBootDisplayConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2301,7 +2299,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetPreferredBootDispl
 		Use:   "get-preferred-boot-display-config",
 		Short: "Call GetPreferredBootDisplayConfig(display int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2329,11 +2327,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetPreferredBootDispl
 
 			result, err := svcProxy.GetPreferredBootDisplayConfig(ctx, flagDisplay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetPreferredBootDisplayConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2351,7 +2349,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetAutoLowLatencyMode
 		Use:   "set-auto-low-latency-mode",
 		Short: "Call SetAutoLowLatencyMode(display int64, on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2384,11 +2382,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetAutoLowLatencyMode
 
 			err = svcProxy.SetAutoLowLatencyMode(ctx, flagDisplay, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetAutoLowLatencyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2408,7 +2406,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetClientTargetSlotCo
 		Use:   "set-client-target-slot-count",
 		Short: "Call SetClientTargetSlotCount(display int64, clientTargetSlotCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2441,11 +2439,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetClientTargetSlotCo
 
 			err = svcProxy.SetClientTargetSlotCount(ctx, flagDisplay, flagClientTargetSlotCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetClientTargetSlotCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2465,7 +2463,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetColorMode() *cobra
 		Use:   "set-color-mode",
 		Short: "Call SetColorMode(display int64, mode ColorMode, intent RenderIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2505,11 +2503,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetColorMode() *cobra
 
 			err = svcProxy.SetColorMode(ctx, flagDisplay, flagMode, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetColorMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2531,7 +2529,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetContentType() *cob
 		Use:   "set-content-type",
 		Short: "Call SetContentType(display int64, type_ ContentType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2565,11 +2563,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetContentType() *cob
 
 			err = svcProxy.SetContentType(ctx, flagDisplay, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetContentType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2589,7 +2587,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetDisplayedContentSa
 		Use:   "set-displayed-content-sampling-enabled",
 		Short: "Call SetDisplayedContentSamplingEnabled(display int64, enable bool, componentMask FormatColorComponent, maxFrames int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2633,11 +2631,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetDisplayedContentSa
 
 			err = svcProxy.SetDisplayedContentSamplingEnabled(ctx, flagDisplay, flagEnable, flagComponentMask, flagMaxFrames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetDisplayedContentSamplingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2661,7 +2659,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetPowerMode() *cobra
 		Use:   "set-power-mode",
 		Short: "Call SetPowerMode(display int64, mode PowerMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2695,11 +2693,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetPowerMode() *cobra
 
 			err = svcProxy.SetPowerMode(ctx, flagDisplay, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetPowerMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2719,7 +2717,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetReadbackBuffer() *
 		Use:   "set-readback-buffer",
 		Short: "Call SetReadbackBuffer(display int64, buffer NativeHandle, releaseFence *int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2778,11 +2776,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetReadbackBuffer() *
 
 			err = svcProxy.SetReadbackBuffer(ctx, flagDisplay, flagBuffer, flagReleaseFence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetReadbackBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2803,7 +2801,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetVsyncEnabled() *co
 		Use:   "set-vsync-enabled",
 		Short: "Call SetVsyncEnabled(display int64, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2836,11 +2834,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetVsyncEnabled() *co
 
 			err = svcProxy.SetVsyncEnabled(ctx, flagDisplay, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetVsyncEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2860,7 +2858,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetIdleTimerEnabled()
 		Use:   "set-idle-timer-enabled",
 		Short: "Call SetIdleTimerEnabled(display int64, timeoutMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2893,11 +2891,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetIdleTimerEnabled()
 
 			err = svcProxy.SetIdleTimerEnabled(ctx, flagDisplay, flagTimeoutMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetIdleTimerEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2917,7 +2915,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetOverlaySupport() *
 		Use:   "get-overlay-support",
 		Short: "Call GetOverlaySupport() -> OverlayProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2940,11 +2938,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetOverlaySupport() *
 
 			result, err := svcProxy.GetOverlaySupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetOverlaySupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2960,7 +2958,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetHdrConversionCapab
 		Use:   "get-hdr-conversion-capabilities",
 		Short: "Call GetHdrConversionCapabilities() -> []HdrConversionCapability",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2983,11 +2981,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetHdrConversionCapab
 
 			result, err := svcProxy.GetHdrConversionCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetHdrConversionCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3003,7 +3001,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetHdrConversionStrat
 		Use:   "set-hdr-conversion-strategy",
 		Short: "Call SetHdrConversionStrategy(conversionStrategy HdrConversionStrategy) -> Hdr",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3038,11 +3036,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetHdrConversionStrat
 
 			result, err := svcProxy.SetHdrConversionStrategy(ctx, flagConversionStrategy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetHdrConversionStrategy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3062,7 +3060,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetRefreshRateChanged
 		Use:   "set-refresh-rate-changed-callback-debug-enabled",
 		Short: "Call SetRefreshRateChangedCallbackDebugEnabled(display int64, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3095,11 +3093,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetRefreshRateChanged
 
 			err = svcProxy.SetRefreshRateChangedCallbackDebugEnabled(ctx, flagDisplay, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.SetRefreshRateChangedCallbackDebugEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3119,7 +3117,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConfigurati
 		Use:   "get-display-configurations",
 		Short: "Call GetDisplayConfigurations(display int64, maxFrameIntervalNs int32) -> []DisplayConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3152,11 +3150,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConfigurati
 
 			result, err := svcProxy.GetDisplayConfigurations(ctx, flagDisplay, flagMaxFrameIntervalNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.GetDisplayConfigurations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3176,7 +3174,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_NotifyExpectedPresent
 		Use:   "notify-expected-present",
 		Short: "Call NotifyExpectedPresent(display int64, expectedPresentTime ClockMonotonicTimestamp, frameIntervalNs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3212,11 +3210,11 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_NotifyExpectedPresent
 
 			err = svcProxy.NotifyExpectedPresent(ctx, flagDisplay, flagExpectedPresentTime, flagFrameIntervalNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.graphics.composer3.IComposerClient.NotifyExpectedPresent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_hardware_authsecret
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidHardwareAuthsecretIAuthSecret_SetPrimaryUserCredential() *cobr
 		Use:   "set-primary-user-credential",
 		Short: "Call SetPrimaryUserCredential(secret []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidHardwareAuthsecretIAuthSecret_SetPrimaryUserCredential() *cobr
 
 			err = svcProxy.SetPrimaryUserCredential(ctx, flagSecret)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.authsecret.IAuthSecret.SetPrimaryUserCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

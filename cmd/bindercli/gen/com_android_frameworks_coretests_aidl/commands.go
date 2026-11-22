@@ -5,9 +5,7 @@
 package com_android_frameworks_coretests_aidl
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBinderProxyCountingService_Register
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback ITestRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBinderProxyCountingService_Register
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBinderProxyCountingService.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBinderProxyCountingService_Unregist
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback ITestRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBinderProxyCountingService_Unregist
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBinderProxyCountingService.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -167,7 +165,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcCallbackObserver_OnCallback() *c
 		Use:   "on-callback",
 		Short: "Call OnCallback(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -195,11 +193,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcCallbackObserver_OnCallback() *c
 
 			err = svcProxy.OnCallback(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcCallbackObserver.OnCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -234,7 +232,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_CreateSystemBi
 		Use:   "create-system-binders",
 		Short: "Call CreateSystemBinders(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -262,11 +260,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_CreateSystemBi
 
 			err = svcProxy.CreateSystemBinders(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.CreateSystemBinders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -284,7 +282,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseSystemB
 		Use:   "release-system-binders",
 		Short: "Call ReleaseSystemBinders(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -312,11 +310,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseSystemB
 
 			err = svcProxy.ReleaseSystemBinders(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.ReleaseSystemBinders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_CreateTestBind
 		Use:   "create-test-binders",
 		Short: "Call CreateTestBinders(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -362,11 +360,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_CreateTestBind
 
 			err = svcProxy.CreateTestBinders(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.CreateTestBinders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseTestBin
 		Use:   "release-test-binders",
 		Short: "Call ReleaseTestBinders(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -412,11 +410,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseTestBin
 
 			err = svcProxy.ReleaseTestBinders(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.ReleaseTestBinders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -434,7 +432,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseAllBind
 		Use:   "release-all-binders",
 		Short: "Call ReleaseAllBinders()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -457,11 +455,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_ReleaseAllBind
 
 			err = svcProxy.ReleaseAllBinders(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.ReleaseAllBinders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_BindToTestServ
 		Use:   "bind-to-test-service",
 		Short: "Call BindToTestService() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -500,11 +498,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_BindToTestServ
 
 			result, err := svcProxy.BindToTestService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.BindToTestService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -520,7 +518,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_UnbindFromTest
 		Use:   "unbind-from-test-service",
 		Short: "Call UnbindFromTestService()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestAppCmdService_UnbindFromTest
 
 			err = svcProxy.UnbindFromTestService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestAppCmdService.UnbindFromTestService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -578,7 +576,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_ForceGc() 
 		Use:   "force-gc",
 		Short: "Call ForceGc()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -601,11 +599,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_ForceGc() 
 
 			err = svcProxy.ForceGc(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService.ForceGc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -621,7 +619,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_GetBinderP
 		Use:   "get-binder-proxy-count",
 		Short: "Call GetBinderProxyCount(uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -649,11 +647,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_GetBinderP
 
 			result, err := svcProxy.GetBinderProxyCount(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService.GetBinderProxyCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -671,7 +669,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_SetBinderP
 		Use:   "set-binder-proxy-watermarks",
 		Short: "Call SetBinderProxyWatermarks(high int32, low int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -704,11 +702,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_SetBinderP
 
 			err = svcProxy.SetBinderProxyWatermarks(ctx, flagHigh, flagLow)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService.SetBinderProxyWatermarks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -728,7 +726,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_EnableBind
 		Use:   "enable-binder-proxy-limit",
 		Short: "Call EnableBinderProxyLimit(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -756,11 +754,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_EnableBind
 
 			err = svcProxy.EnableBinderProxyLimit(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService.EnableBinderProxyLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -778,7 +776,7 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_SetBinderP
 		Use:   "set-binder-proxy-count-callback",
 		Short: "Call SetBinderProxyCountCallback(observer IBpcCallbackObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -811,11 +809,11 @@ func newCmdComAndroidFrameworksCoretestsAidlIBpcTestServiceCmdService_SetBinderP
 
 			err = svcProxy.SetBinderProxyCountCallback(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService.SetBinderProxyCountCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -844,7 +842,7 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdCallback_OnLaunched() *cobra.Com
 		Use:   "on-launched",
 		Short: "Call OnLaunched(receiver binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -876,11 +874,11 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdCallback_OnLaunched() *cobra.Com
 
 			err = svcProxy.OnLaunched(ctx, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.ICmdCallback.OnLaunched: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -911,7 +909,7 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_DoSomeWork() *cobra.Com
 		Use:   "do-some-work",
 		Short: "Call DoSomeWork(durationMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -939,11 +937,11 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_DoSomeWork() *cobra.Com
 
 			err = svcProxy.DoSomeWork(ctx, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.ICmdReceiver.DoSomeWork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -961,7 +959,7 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_ShowApplicationOverlay(
 		Use:   "show-application-overlay",
 		Short: "Call ShowApplicationOverlay()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -984,11 +982,11 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_ShowApplicationOverlay(
 
 			err = svcProxy.ShowApplicationOverlay(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.ICmdReceiver.ShowApplicationOverlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1004,7 +1002,7 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_FinishHost() *cobra.Com
 		Use:   "finish-host",
 		Short: "Call FinishHost()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1027,11 +1025,11 @@ func newCmdComAndroidFrameworksCoretestsAidlICmdReceiver_FinishHost() *cobra.Com
 
 			err = svcProxy.FinishHost(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.ICmdReceiver.FinishHost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1058,7 +1056,7 @@ func newCmdComAndroidFrameworksCoretestsAidlITestServiceConnectorService_CrashPr
 		Use:   "crash-process",
 		Short: "Call CrashProcess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1081,11 +1079,11 @@ func newCmdComAndroidFrameworksCoretestsAidlITestServiceConnectorService_CrashPr
 
 			err = svcProxy.CrashProcess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.coretests.aidl.ITestServiceConnectorService.CrashProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

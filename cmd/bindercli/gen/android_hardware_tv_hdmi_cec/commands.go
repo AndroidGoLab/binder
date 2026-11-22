@@ -5,10 +5,8 @@
 package android_hardware_tv_hdmi_cec
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_AddLogicalAddress() *cobra.Command {
 		Use:   "add-logical-address",
 		Short: "Call AddLogicalAddress(addr CecLogicalAddress) -> Result",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_AddLogicalAddress() *cobra.Command {
 
 			result, err := svcProxy.AddLogicalAddress(ctx, flagAddr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.AddLogicalAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_ClearLogicalAddress() *cobra.Command
 		Use:   "clear-logical-address",
 		Short: "Call ClearLogicalAddress()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_ClearLogicalAddress() *cobra.Command
 
 			err = svcProxy.ClearLogicalAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.ClearLogicalAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableAudioReturnChannel() *cobra.Co
 		Use:   "enable-audio-return-channel",
 		Short: "Call EnableAudioReturnChannel(portId int32, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableAudioReturnChannel() *cobra.Co
 
 			err = svcProxy.EnableAudioReturnChannel(ctx, flagPortId, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.EnableAudioReturnChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -203,7 +201,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetCecVersion() *cobra.Command {
 		Use:   "get-cec-version",
 		Short: "Call GetCecVersion() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -226,11 +224,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetCecVersion() *cobra.Command {
 
 			result, err := svcProxy.GetCecVersion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.GetCecVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -246,7 +244,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetPhysicalAddress() *cobra.Command 
 		Use:   "get-physical-address",
 		Short: "Call GetPhysicalAddress() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -269,11 +267,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetPhysicalAddress() *cobra.Command 
 
 			result, err := svcProxy.GetPhysicalAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.GetPhysicalAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -289,7 +287,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetVendorId() *cobra.Command {
 		Use:   "get-vendor-id",
 		Short: "Call GetVendorId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -312,11 +310,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_GetVendorId() *cobra.Command {
 
 			result, err := svcProxy.GetVendorId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.GetVendorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SendMessage() *cobra.Command {
 		Use:   "send-message",
 		Short: "Call SendMessage(message CecMessage) -> SendMessageResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -368,11 +366,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SendMessage() *cobra.Command {
 
 			result, err := svcProxy.SendMessage(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.SendMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -391,7 +389,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback *IHdmiCecCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -424,11 +422,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SetLanguage() *cobra.Command {
 		Use:   "set-language",
 		Short: "Call SetLanguage(language string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +472,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_SetLanguage() *cobra.Command {
 
 			err = svcProxy.SetLanguage(ctx, flagLanguage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.SetLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -496,7 +494,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableWakeupByOtp() *cobra.Command {
 		Use:   "enable-wakeup-by-otp",
 		Short: "Call EnableWakeupByOtp(value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -524,11 +522,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableWakeupByOtp() *cobra.Command {
 
 			err = svcProxy.EnableWakeupByOtp(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.EnableWakeupByOtp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -546,7 +544,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableCec() *cobra.Command {
 		Use:   "enable-cec",
 		Short: "Call EnableCec(value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -574,11 +572,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableCec() *cobra.Command {
 
 			err = svcProxy.EnableCec(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.EnableCec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -596,7 +594,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableSystemCecControl() *cobra.Comm
 		Use:   "enable-system-cec-control",
 		Short: "Call EnableSystemCecControl(value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -624,11 +622,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCec_EnableSystemCecControl() *cobra.Comm
 
 			err = svcProxy.EnableSystemCecControl(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCec.EnableSystemCecControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -657,7 +655,7 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCecCallback_OnCecMessage() *cobra.Comman
 		Use:   "on-cec-message",
 		Short: "Call OnCecMessage(message CecMessage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -693,11 +691,11 @@ func newCmdAndroidHardwareTvHdmiCecIHdmiCecCallback_OnCecMessage() *cobra.Comman
 
 			err = svcProxy.OnCecMessage(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.cec.IHdmiCecCallback.OnCecMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

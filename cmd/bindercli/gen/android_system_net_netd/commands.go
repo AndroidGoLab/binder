@@ -5,9 +5,7 @@
 package android_system_net_netd
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidSystemNetNetdINetd_AddInterfaceToOemNetwork() *cobra.Command {
 		Use:   "add-interface-to-oem-network",
 		Short: "Call AddInterfaceToOemNetwork(networkHandle int64, ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidSystemNetNetdINetd_AddInterfaceToOemNetwork() *cobra.Command {
 
 			err = svcProxy.AddInterfaceToOemNetwork(ctx, flagNetworkHandle, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.AddInterfaceToOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidSystemNetNetdINetd_AddRouteToOemNetwork() *cobra.Command {
 		Use:   "add-route-to-oem-network",
 		Short: "Call AddRouteToOemNetwork(networkHandle int64, ifname string, destination string, nexthop string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidSystemNetNetdINetd_AddRouteToOemNetwork() *cobra.Command {
 
 			err = svcProxy.AddRouteToOemNetwork(ctx, flagNetworkHandle, flagIfname, flagDestination, flagNexthop)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.AddRouteToOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -174,7 +172,7 @@ func newCmdAndroidSystemNetNetdINetd_CreateOemNetwork() *cobra.Command {
 		Use:   "create-oem-network",
 		Short: "Call CreateOemNetwork() -> INetdOemNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -197,11 +195,11 @@ func newCmdAndroidSystemNetNetdINetd_CreateOemNetwork() *cobra.Command {
 
 			result, err := svcProxy.CreateOemNetwork(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.CreateOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -217,7 +215,7 @@ func newCmdAndroidSystemNetNetdINetd_DestroyOemNetwork() *cobra.Command {
 		Use:   "destroy-oem-network",
 		Short: "Call DestroyOemNetwork(networkHandle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -245,11 +243,11 @@ func newCmdAndroidSystemNetNetdINetd_DestroyOemNetwork() *cobra.Command {
 
 			err = svcProxy.DestroyOemNetwork(ctx, flagNetworkHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.DestroyOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -267,7 +265,7 @@ func newCmdAndroidSystemNetNetdINetd_RemoveInterfaceFromOemNetwork() *cobra.Comm
 		Use:   "remove-interface-from-oem-network",
 		Short: "Call RemoveInterfaceFromOemNetwork(networkHandle int64, ifname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -300,11 +298,11 @@ func newCmdAndroidSystemNetNetdINetd_RemoveInterfaceFromOemNetwork() *cobra.Comm
 
 			err = svcProxy.RemoveInterfaceFromOemNetwork(ctx, flagNetworkHandle, flagIfname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.RemoveInterfaceFromOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -324,7 +322,7 @@ func newCmdAndroidSystemNetNetdINetd_RemoveRouteFromOemNetwork() *cobra.Command 
 		Use:   "remove-route-from-oem-network",
 		Short: "Call RemoveRouteFromOemNetwork(networkHandle int64, ifname string, destination string, nexthop string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -367,11 +365,11 @@ func newCmdAndroidSystemNetNetdINetd_RemoveRouteFromOemNetwork() *cobra.Command 
 
 			err = svcProxy.RemoveRouteFromOemNetwork(ctx, flagNetworkHandle, flagIfname, flagDestination, flagNexthop)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.RemoveRouteFromOemNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -395,7 +393,7 @@ func newCmdAndroidSystemNetNetdINetd_SetForwardingBetweenInterfaces() *cobra.Com
 		Use:   "set-forwarding-between-interfaces",
 		Short: "Call SetForwardingBetweenInterfaces(inputIfName string, outputIfName string, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -433,11 +431,11 @@ func newCmdAndroidSystemNetNetdINetd_SetForwardingBetweenInterfaces() *cobra.Com
 
 			err = svcProxy.SetForwardingBetweenInterfaces(ctx, flagInputIfName, flagOutputIfName, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.SetForwardingBetweenInterfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -459,7 +457,7 @@ func newCmdAndroidSystemNetNetdINetd_SetIpForwardEnable() *cobra.Command {
 		Use:   "set-ip-forward-enable",
 		Short: "Call SetIpForwardEnable(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -487,11 +485,11 @@ func newCmdAndroidSystemNetNetdINetd_SetIpForwardEnable() *cobra.Command {
 
 			err = svcProxy.SetIpForwardEnable(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.net.netd.INetd.SetIpForwardEnable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

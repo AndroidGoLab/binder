@@ -5,9 +5,7 @@
 package android_hardware_security_secureclock
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -39,7 +37,7 @@ func newCmdAndroidHardwareSecuritySecureclockISecureClock_GenerateTimeStamp() *c
 		Use:   "generate-time-stamp",
 		Short: "Call GenerateTimeStamp(challenge int64) -> TimeStampToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareSecuritySecureclockISecureClock_GenerateTimeStamp() *c
 
 			result, err := svcProxy.GenerateTimeStamp(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.secureclock.ISecureClock.GenerateTimeStamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

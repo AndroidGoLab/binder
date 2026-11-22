@@ -5,10 +5,8 @@
 package com_android_internal_statusbar
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -58,7 +56,7 @@ func newCmdComAndroidInternalStatusbarIAddTileResultCallback_OnTileRequest() *co
 		Use:   "on-tile-request",
 		Short: "Call OnTileRequest(userResponse int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -86,11 +84,11 @@ func newCmdComAndroidInternalStatusbarIAddTileResultCallback_OnTileRequest() *co
 
 			err = svcProxy.OnTileRequest(ctx, flagUserResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IAddTileResultCallback.OnTileRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -120,7 +118,7 @@ func newCmdComAndroidInternalStatusbarIAppClipsService_CanLaunchCaptureContentAc
 		Use:   "can-launch-capture-content-activity-for-note",
 		Short: "Call CanLaunchCaptureContentActivityForNote(taskId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -148,11 +146,11 @@ func newCmdComAndroidInternalStatusbarIAppClipsService_CanLaunchCaptureContentAc
 
 			result, err := svcProxy.CanLaunchCaptureContentActivityForNote(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IAppClipsService.CanLaunchCaptureContentActivityForNote: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -170,7 +168,7 @@ func newCmdComAndroidInternalStatusbarIAppClipsService_CanLaunchCaptureContentAc
 		Use:   "can-launch-capture-content-activity-for-note-internal",
 		Short: "Call CanLaunchCaptureContentActivityForNoteInternal(taskId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdComAndroidInternalStatusbarIAppClipsService_CanLaunchCaptureContentAc
 
 			result, err := svcProxy.CanLaunchCaptureContentActivityForNoteInternal(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IAppClipsService.CanLaunchCaptureContentActivityForNoteInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -232,7 +230,7 @@ func newCmdComAndroidInternalStatusbarISessionListener_OnSessionStarted() *cobra
 		Use:   "on-session-started",
 		Short: "Call OnSessionStarted(sessionType int32, instance InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -262,11 +260,11 @@ func newCmdComAndroidInternalStatusbarISessionListener_OnSessionStarted() *cobra
 
 			err = svcProxy.OnSessionStarted(ctx, flagSessionType, flagInstance)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.ISessionListener.OnSessionStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -284,7 +282,7 @@ func newCmdComAndroidInternalStatusbarISessionListener_OnSessionEnded() *cobra.C
 		Use:   "on-session-ended",
 		Short: "Call OnSessionEnded(sessionType int32, instance InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -314,11 +312,11 @@ func newCmdComAndroidInternalStatusbarISessionListener_OnSessionEnded() *cobra.C
 
 			err = svcProxy.OnSessionEnded(ctx, flagSessionType, flagInstance)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.ISessionListener.OnSessionEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -425,7 +423,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetIcon() *cobra.Command {
 		Use:   "set-icon",
 		Short: "Call SetIcon(slot string, icon StatusBarIcon)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetIcon() *cobra.Command {
 
 			err = svcProxy.SetIcon(ctx, flagSlot, flagIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RemoveIcon() *cobra.Command {
 		Use:   "remove-icon",
 		Short: "Call RemoveIcon(slot string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -505,11 +503,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RemoveIcon() *cobra.Command {
 
 			err = svcProxy.RemoveIcon(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RemoveIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -527,7 +525,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_Disable() *cobra.Command {
 		Use:   "disable",
 		Short: "Call Disable(displayId int32, state1 int32, state2 int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -565,11 +563,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_Disable() *cobra.Command {
 
 			err = svcProxy.Disable(ctx, flagDisplayId, flagState1, flagState2)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.Disable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -591,7 +589,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateExpandNotificationsPanel
 		Use:   "animate-expand-notifications-panel",
 		Short: "Call AnimateExpandNotificationsPanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -614,11 +612,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateExpandNotificationsPanel
 
 			err = svcProxy.AnimateExpandNotificationsPanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AnimateExpandNotificationsPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -634,7 +632,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateExpandSettingsPanel() *c
 		Use:   "animate-expand-settings-panel",
 		Short: "Call AnimateExpandSettingsPanel(subPanel string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -662,11 +660,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateExpandSettingsPanel() *c
 
 			err = svcProxy.AnimateExpandSettingsPanel(ctx, flagSubPanel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AnimateExpandSettingsPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -684,7 +682,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateCollapsePanels() *cobra.
 		Use:   "animate-collapse-panels",
 		Short: "Call AnimateCollapsePanels()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -707,11 +705,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AnimateCollapsePanels() *cobra.
 
 			err = svcProxy.AnimateCollapsePanels(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AnimateCollapsePanels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -727,7 +725,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_TogglePanel() *cobra.Command {
 		Use:   "toggle-panel",
 		Short: "Call TogglePanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_TogglePanel() *cobra.Command {
 
 			err = svcProxy.TogglePanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.TogglePanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -770,7 +768,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowWirelessChargingAnimation()
 		Use:   "show-wireless-charging-animation",
 		Short: "Call ShowWirelessChargingAnimation(batteryLevel int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -798,11 +796,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowWirelessChargingAnimation()
 
 			err = svcProxy.ShowWirelessChargingAnimation(ctx, flagBatteryLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowWirelessChargingAnimation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -820,7 +818,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetImeWindowStatus() *cobra.Com
 		Use:   "set-ime-window-status",
 		Short: "Call SetImeWindowStatus(displayId int32, token binder.IBinder, vis int32, backDisposition int32, showImeSwitcher bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -872,11 +870,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetImeWindowStatus() *cobra.Com
 
 			err = svcProxy.SetImeWindowStatus(ctx, flagDisplayId, flagToken, flagVis, flagBackDisposition, flagShowImeSwitcher)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetImeWindowStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -902,7 +900,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetWindowState() *cobra.Command
 		Use:   "set-window-state",
 		Short: "Call SetWindowState(display int32, window int32, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -940,11 +938,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetWindowState() *cobra.Command
 
 			err = svcProxy.SetWindowState(ctx, flagDisplay, flagWindow, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetWindowState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -966,7 +964,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowRecentApps() *cobra.Command
 		Use:   "show-recent-apps",
 		Short: "Call ShowRecentApps(triggeredFromAltTab bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -994,11 +992,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowRecentApps() *cobra.Command
 
 			err = svcProxy.ShowRecentApps(ctx, flagTriggeredFromAltTab)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowRecentApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1016,7 +1014,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideRecentApps() *cobra.Command
 		Use:   "hide-recent-apps",
 		Short: "Call HideRecentApps(triggeredFromAltTab bool, triggeredFromHomeKey bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1049,11 +1047,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideRecentApps() *cobra.Command
 
 			err = svcProxy.HideRecentApps(ctx, flagTriggeredFromAltTab, flagTriggeredFromHomeKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.HideRecentApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1073,7 +1071,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleRecentApps() *cobra.Comma
 		Use:   "toggle-recent-apps",
 		Short: "Call ToggleRecentApps()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1096,11 +1094,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleRecentApps() *cobra.Comma
 
 			err = svcProxy.ToggleRecentApps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ToggleRecentApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1116,7 +1114,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleTaskbar() *cobra.Command 
 		Use:   "toggle-taskbar",
 		Short: "Call ToggleTaskbar()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1139,11 +1137,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleTaskbar() *cobra.Command 
 
 			err = svcProxy.ToggleTaskbar(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ToggleTaskbar: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1159,7 +1157,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleSplitScreen() *cobra.Comm
 		Use:   "toggle-split-screen",
 		Short: "Call ToggleSplitScreen()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1182,11 +1180,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleSplitScreen() *cobra.Comm
 
 			err = svcProxy.ToggleSplitScreen(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ToggleSplitScreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1202,7 +1200,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_PreloadRecentApps() *cobra.Comm
 		Use:   "preload-recent-apps",
 		Short: "Call PreloadRecentApps()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1225,11 +1223,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_PreloadRecentApps() *cobra.Comm
 
 			err = svcProxy.PreloadRecentApps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.PreloadRecentApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1245,7 +1243,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_CancelPreloadRecentApps() *cobr
 		Use:   "cancel-preload-recent-apps",
 		Short: "Call CancelPreloadRecentApps()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1268,11 +1266,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_CancelPreloadRecentApps() *cobr
 
 			err = svcProxy.CancelPreloadRecentApps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.CancelPreloadRecentApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1288,7 +1286,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowScreenPinningRequest() *cob
 		Use:   "show-screen-pinning-request",
 		Short: "Call ShowScreenPinningRequest(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1316,11 +1314,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowScreenPinningRequest() *cob
 
 			err = svcProxy.ShowScreenPinningRequest(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowScreenPinningRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1338,7 +1336,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ConfirmImmersivePrompt() *cobra
 		Use:   "confirm-immersive-prompt",
 		Short: "Call ConfirmImmersivePrompt()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1361,11 +1359,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ConfirmImmersivePrompt() *cobra
 
 			err = svcProxy.ConfirmImmersivePrompt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ConfirmImmersivePrompt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1381,7 +1379,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ImmersiveModeChanged() *cobra.C
 		Use:   "immersive-mode-changed",
 		Short: "Call ImmersiveModeChanged(rootDisplayAreaId int32, isImmersiveMode bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1414,11 +1412,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ImmersiveModeChanged() *cobra.C
 
 			err = svcProxy.ImmersiveModeChanged(ctx, flagRootDisplayAreaId, flagIsImmersiveMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ImmersiveModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1438,7 +1436,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DismissKeyboardShortcutsMenu() 
 		Use:   "dismiss-keyboard-shortcuts-menu",
 		Short: "Call DismissKeyboardShortcutsMenu()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1461,11 +1459,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DismissKeyboardShortcutsMenu() 
 
 			err = svcProxy.DismissKeyboardShortcutsMenu(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.DismissKeyboardShortcutsMenu: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1481,7 +1479,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleKeyboardShortcutsMenu() *
 		Use:   "toggle-keyboard-shortcuts-menu",
 		Short: "Call ToggleKeyboardShortcutsMenu(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1509,11 +1507,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ToggleKeyboardShortcutsMenu() *
 
 			err = svcProxy.ToggleKeyboardShortcutsMenu(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ToggleKeyboardShortcutsMenu: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1531,7 +1529,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionPending() *cobra.C
 		Use:   "app-transition-pending",
 		Short: "Call AppTransitionPending(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1559,11 +1557,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionPending() *cobra.C
 
 			err = svcProxy.AppTransitionPending(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AppTransitionPending: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1581,7 +1579,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionCancelled() *cobra
 		Use:   "app-transition-cancelled",
 		Short: "Call AppTransitionCancelled(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1609,11 +1607,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionCancelled() *cobra
 
 			err = svcProxy.AppTransitionCancelled(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AppTransitionCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1631,7 +1629,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionStarting() *cobra.
 		Use:   "app-transition-starting",
 		Short: "Call AppTransitionStarting(displayId int32, statusBarAnimationsStartTime int64, statusBarAnimationsDuration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1669,11 +1667,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionStarting() *cobra.
 
 			err = svcProxy.AppTransitionStarting(ctx, flagDisplayId, flagStatusBarAnimationsStartTime, flagStatusBarAnimationsDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AppTransitionStarting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1695,7 +1693,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionFinished() *cobra.
 		Use:   "app-transition-finished",
 		Short: "Call AppTransitionFinished(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1723,11 +1721,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AppTransitionFinished() *cobra.
 
 			err = svcProxy.AppTransitionFinished(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AppTransitionFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1745,7 +1743,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowAssistDisclosure() *cobra.C
 		Use:   "show-assist-disclosure",
 		Short: "Call ShowAssistDisclosure()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1768,11 +1766,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowAssistDisclosure() *cobra.C
 
 			err = svcProxy.ShowAssistDisclosure(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowAssistDisclosure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1788,7 +1786,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StartAssist() *cobra.Command {
 		Use:   "start-assist",
 		Short: "Call StartAssist(args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1813,11 +1811,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StartAssist() *cobra.Command {
 
 			err = svcProxy.StartAssist(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.StartAssist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1833,7 +1831,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnCameraLaunchGestureDetected()
 		Use:   "on-camera-launch-gesture-detected",
 		Short: "Call OnCameraLaunchGestureDetected(source int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1861,11 +1859,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnCameraLaunchGestureDetected()
 
 			err = svcProxy.OnCameraLaunchGestureDetected(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnCameraLaunchGestureDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1883,7 +1881,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnEmergencyActionLaunchGestureD
 		Use:   "on-emergency-action-launch-gesture-detected",
 		Short: "Call OnEmergencyActionLaunchGestureDetected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1906,11 +1904,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnEmergencyActionLaunchGestureD
 
 			err = svcProxy.OnEmergencyActionLaunchGestureDetected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnEmergencyActionLaunchGestureDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1926,7 +1924,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPictureInPictureMenu() *cob
 		Use:   "show-picture-in-picture-menu",
 		Short: "Call ShowPictureInPictureMenu()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1949,11 +1947,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPictureInPictureMenu() *cob
 
 			err = svcProxy.ShowPictureInPictureMenu(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowPictureInPictureMenu: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1969,7 +1967,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowGlobalActionsMenu() *cobra.
 		Use:   "show-global-actions-menu",
 		Short: "Call ShowGlobalActionsMenu()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1992,11 +1990,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowGlobalActionsMenu() *cobra.
 
 			err = svcProxy.ShowGlobalActionsMenu(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowGlobalActionsMenu: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2012,7 +2010,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnProposedRotationChanged() *co
 		Use:   "on-proposed-rotation-changed",
 		Short: "Call OnProposedRotationChanged(rotation int32, isValid bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2045,11 +2043,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnProposedRotationChanged() *co
 
 			err = svcProxy.OnProposedRotationChanged(ctx, flagRotation, flagIsValid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnProposedRotationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2069,7 +2067,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetTopAppHidesStatusBar() *cobr
 		Use:   "set-top-app-hides-status-bar",
 		Short: "Call SetTopAppHidesStatusBar(hidesStatusBar bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2097,11 +2095,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetTopAppHidesStatusBar() *cobr
 
 			err = svcProxy.SetTopAppHidesStatusBar(ctx, flagHidesStatusBar)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetTopAppHidesStatusBar: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2119,7 +2117,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AddQsTile() *cobra.Command {
 		Use:   "add-qs-tile",
 		Short: "Call AddQsTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2144,11 +2142,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AddQsTile() *cobra.Command {
 
 			err = svcProxy.AddQsTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AddQsTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2164,7 +2162,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AddQsTileToFrontOrEnd() *cobra.
 		Use:   "add-qs-tile-to-front-or-end",
 		Short: "Call AddQsTileToFrontOrEnd(tile ComponentName, end bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2194,11 +2192,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AddQsTileToFrontOrEnd() *cobra.
 
 			err = svcProxy.AddQsTileToFrontOrEnd(ctx, flagTile, flagEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AddQsTileToFrontOrEnd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2216,7 +2214,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RemQsTile() *cobra.Command {
 		Use:   "rem-qs-tile",
 		Short: "Call RemQsTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2241,11 +2239,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RemQsTile() *cobra.Command {
 
 			err = svcProxy.RemQsTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RemQsTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2261,7 +2259,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetQsTiles() *cobra.Command {
 		Use:   "set-qs-tiles",
 		Short: "Call SetQsTiles(tiles []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2293,11 +2291,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetQsTiles() *cobra.Command {
 
 			err = svcProxy.SetQsTiles(ctx, flagTiles)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetQsTiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2315,7 +2313,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ClickQsTile() *cobra.Command {
 		Use:   "click-qs-tile",
 		Short: "Call ClickQsTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2340,11 +2338,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ClickQsTile() *cobra.Command {
 
 			err = svcProxy.ClickQsTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ClickQsTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2360,7 +2358,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HandleSystemKey() *cobra.Comman
 		Use:   "handle-system-key",
 		Short: "Call HandleSystemKey(key KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2385,11 +2383,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HandleSystemKey() *cobra.Comman
 
 			err = svcProxy.HandleSystemKey(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.HandleSystemKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2405,7 +2403,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPinningEnterExitToast() *co
 		Use:   "show-pinning-enter-exit-toast",
 		Short: "Call ShowPinningEnterExitToast(entering bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2433,11 +2431,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPinningEnterExitToast() *co
 
 			err = svcProxy.ShowPinningEnterExitToast(ctx, flagEntering)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowPinningEnterExitToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2455,7 +2453,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPinningEscapeToast() *cobra
 		Use:   "show-pinning-escape-toast",
 		Short: "Call ShowPinningEscapeToast()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2478,11 +2476,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowPinningEscapeToast() *cobra
 
 			err = svcProxy.ShowPinningEscapeToast(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowPinningEscapeToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2498,7 +2496,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowShutdownUi() *cobra.Command
 		Use:   "show-shutdown-ui",
 		Short: "Call ShowShutdownUi(isReboot bool, reason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2531,11 +2529,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowShutdownUi() *cobra.Command
 
 			err = svcProxy.ShowShutdownUi(ctx, flagIsReboot, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowShutdownUi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2555,7 +2553,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowAuthenticationDialog() *cob
 		Use:   "show-authentication-dialog",
 		Short: "Call ShowAuthenticationDialog(promptInfo PromptInfo, sysuiReceiver IBiometricSysuiReceiver, sensorIds []int32, credentialAllowed bool, requireConfirmation bool, operationId int64, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2625,11 +2623,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowAuthenticationDialog() *cob
 
 			err = svcProxy.ShowAuthenticationDialog(ctx, flagPromptInfo, flagSysuiReceiver, flagSensorIds, flagCredentialAllowed, flagRequireConfirmation, flagOperationId, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowAuthenticationDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2657,7 +2655,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricAuthenticated() *cob
 		Use:   "on-biometric-authenticated",
 		Short: "Call OnBiometricAuthenticated(modality int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2685,11 +2683,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricAuthenticated() *cob
 
 			err = svcProxy.OnBiometricAuthenticated(ctx, flagModality)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnBiometricAuthenticated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2707,7 +2705,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricHelp() *cobra.Comman
 		Use:   "on-biometric-help",
 		Short: "Call OnBiometricHelp(modality int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2740,11 +2738,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricHelp() *cobra.Comman
 
 			err = svcProxy.OnBiometricHelp(ctx, flagModality, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnBiometricHelp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2764,7 +2762,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricError() *cobra.Comma
 		Use:   "on-biometric-error",
 		Short: "Call OnBiometricError(modality int32, error_ int32, vendorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2802,11 +2800,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnBiometricError() *cobra.Comma
 
 			err = svcProxy.OnBiometricError(ctx, flagModality, flagError_, flagVendorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnBiometricError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2828,7 +2826,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideAuthenticationDialog() *cob
 		Use:   "hide-authentication-dialog",
 		Short: "Call HideAuthenticationDialog(requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2856,11 +2854,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideAuthenticationDialog() *cob
 
 			err = svcProxy.HideAuthenticationDialog(ctx, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.HideAuthenticationDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2878,7 +2876,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetBiometicContextListener() *c
 		Use:   "set-biometic-context-listener",
 		Short: "Call SetBiometicContextListener(listener IBiometricContextListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2911,11 +2909,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetBiometicContextListener() *c
 
 			err = svcProxy.SetBiometicContextListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetBiometicContextListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2933,7 +2931,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetUdfpsRefreshRateCallback() *
 		Use:   "set-udfps-refresh-rate-callback",
 		Short: "Call SetUdfpsRefreshRateCallback(callback IUdfpsRefreshRateRequestCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2966,11 +2964,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetUdfpsRefreshRateCallback() *
 
 			err = svcProxy.SetUdfpsRefreshRateCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetUdfpsRefreshRateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2988,7 +2986,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnDisplayReady() *cobra.Command
 		Use:   "on-display-ready",
 		Short: "Call OnDisplayReady(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3016,11 +3014,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnDisplayReady() *cobra.Command
 
 			err = svcProxy.OnDisplayReady(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnDisplayReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3038,7 +3036,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnRecentsAnimationStateChanged(
 		Use:   "on-recents-animation-state-changed",
 		Short: "Call OnRecentsAnimationStateChanged(running bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3066,11 +3064,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnRecentsAnimationStateChanged(
 
 			err = svcProxy.OnRecentsAnimationStateChanged(ctx, flagRunning)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnRecentsAnimationStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3088,7 +3086,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnSystemBarAttributesChanged() 
 		Use:   "on-system-bar-attributes-changed",
 		Short: "Call OnSystemBarAttributesChanged(displayId int32, appearance int32, appearanceRegions []AppearanceRegion, navbarColorManagedByIme bool, behavior int32, requestedVisibleTypes int32, packageName string, letterboxDetails []LetterboxDetails)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3163,11 +3161,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnSystemBarAttributesChanged() 
 
 			err = svcProxy.OnSystemBarAttributesChanged(ctx, flagDisplayId, flagAppearance, flagAppearanceRegions, flagNavbarColorManagedByIme, flagBehavior, flagRequestedVisibleTypes, flagPackageName, flagLetterboxDetails)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.OnSystemBarAttributesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3199,7 +3197,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowTransient() *cobra.Command 
 		Use:   "show-transient",
 		Short: "Call ShowTransient(displayId int32, types int32, isGestureOnSystemBar bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3237,11 +3235,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowTransient() *cobra.Command 
 
 			err = svcProxy.ShowTransient(ctx, flagDisplayId, flagTypes, flagIsGestureOnSystemBar)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowTransient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3263,7 +3261,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AbortTransient() *cobra.Command
 		Use:   "abort-transient",
 		Short: "Call AbortTransient(displayId int32, types int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3296,11 +3294,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_AbortTransient() *cobra.Command
 
 			err = svcProxy.AbortTransient(ctx, flagDisplayId, flagTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.AbortTransient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3320,7 +3318,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowInattentiveSleepWarning() *
 		Use:   "show-inattentive-sleep-warning",
 		Short: "Call ShowInattentiveSleepWarning()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3343,11 +3341,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowInattentiveSleepWarning() *
 
 			err = svcProxy.ShowInattentiveSleepWarning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowInattentiveSleepWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3363,7 +3361,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DismissInattentiveSleepWarning(
 		Use:   "dismiss-inattentive-sleep-warning",
 		Short: "Call DismissInattentiveSleepWarning(animated bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3391,11 +3389,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DismissInattentiveSleepWarning(
 
 			err = svcProxy.DismissInattentiveSleepWarning(ctx, flagAnimated)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.DismissInattentiveSleepWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3413,7 +3411,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowToast() *cobra.Command {
 		Use:   "show-toast",
 		Short: "Call ShowToast(uid int32, packageName string, token binder.IBinder, text string, windowToken binder.IBinder, duration int32, callback ITransientNotificationCallback, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3489,11 +3487,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowToast() *cobra.Command {
 
 			err = svcProxy.ShowToast(ctx, flagUid, flagPackageName, flagToken, flagText, flagWindowToken, flagDuration, flagCallback, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3525,7 +3523,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideToast() *cobra.Command {
 		Use:   "hide-toast",
 		Short: "Call HideToast(packageName string, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3562,11 +3560,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HideToast() *cobra.Command {
 
 			err = svcProxy.HideToast(ctx, flagPackageName, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.HideToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3586,7 +3584,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StartTracing() *cobra.Command {
 		Use:   "start-tracing",
 		Short: "Call StartTracing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3609,11 +3607,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StartTracing() *cobra.Command {
 
 			err = svcProxy.StartTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.StartTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3629,7 +3627,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StopTracing() *cobra.Command {
 		Use:   "stop-tracing",
 		Short: "Call StopTracing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3652,11 +3650,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_StopTracing() *cobra.Command {
 
 			err = svcProxy.StopTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.StopTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3672,7 +3670,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SuppressAmbientDisplay() *cobra
 		Use:   "suppress-ambient-display",
 		Short: "Call SuppressAmbientDisplay(suppress bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3700,11 +3698,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SuppressAmbientDisplay() *cobra
 
 			err = svcProxy.SuppressAmbientDisplay(ctx, flagSuppress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SuppressAmbientDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3722,7 +3720,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestMagnificationConnection(
 		Use:   "request-magnification-connection",
 		Short: "Call RequestMagnificationConnection(connect bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3750,11 +3748,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestMagnificationConnection(
 
 			err = svcProxy.RequestMagnificationConnection(ctx, flagConnect)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RequestMagnificationConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3772,7 +3770,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_PassThroughShellCommand() *cobr
 		Use:   "pass-through-shell-command",
 		Short: "Call PassThroughShellCommand(args []string, pfd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3809,11 +3807,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_PassThroughShellCommand() *cobr
 
 			err = svcProxy.PassThroughShellCommand(ctx, flagArgs, flagPfd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.PassThroughShellCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3833,7 +3831,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetNavigationBarLumaSamplingEna
 		Use:   "set-navigation-bar-luma-sampling-enabled",
 		Short: "Call SetNavigationBarLumaSamplingEnabled(displayId int32, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3866,11 +3864,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_SetNavigationBarLumaSamplingEna
 
 			err = svcProxy.SetNavigationBarLumaSamplingEnabled(ctx, flagDisplayId, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.SetNavigationBarLumaSamplingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3890,7 +3888,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RunGcForTest() *cobra.Command {
 		Use:   "run-gc-for-test",
 		Short: "Call RunGcForTest()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3913,11 +3911,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RunGcForTest() *cobra.Command {
 
 			err = svcProxy.RunGcForTest(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RunGcForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3933,7 +3931,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestTileServiceListeningStat
 		Use:   "request-tile-service-listening-state",
 		Short: "Call RequestTileServiceListeningState(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3958,11 +3956,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestTileServiceListeningStat
 
 			err = svcProxy.RequestTileServiceListeningState(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RequestTileServiceListeningState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3978,7 +3976,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestAddTile() *cobra.Command
 		Use:   "request-add-tile",
 		Short: "Call RequestAddTile(componentName ComponentName, appName string, label string, icon Icon, callback IAddTileResultCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4025,11 +4023,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RequestAddTile() *cobra.Command
 
 			err = svcProxy.RequestAddTile(ctx, flagComponentName, flagAppName, flagLabel, flagIcon, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RequestAddTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4051,7 +4049,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_CancelRequestAddTile() *cobra.C
 		Use:   "cancel-request-add-tile",
 		Short: "Call CancelRequestAddTile(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4079,11 +4077,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_CancelRequestAddTile() *cobra.C
 
 			err = svcProxy.CancelRequestAddTile(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.CancelRequestAddTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4101,7 +4099,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UpdateMediaTapToTransferSenderD
 		Use:   "update-media-tap-to-transfer-sender-display",
 		Short: "Call UpdateMediaTapToTransferSenderDisplay(displayState int32, routeInfo MediaRoute2Info, undoCallback IUndoMediaTransferCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4141,11 +4139,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UpdateMediaTapToTransferSenderD
 
 			err = svcProxy.UpdateMediaTapToTransferSenderDisplay(ctx, flagDisplayState, flagRouteInfo, flagUndoCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.UpdateMediaTapToTransferSenderDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4165,7 +4163,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UpdateMediaTapToTransferReceive
 		Use:   "update-media-tap-to-transfer-receiver-display",
 		Short: "Call UpdateMediaTapToTransferReceiverDisplay(displayState int32, routeInfo MediaRoute2Info, appIcon Icon, appName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4202,11 +4200,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UpdateMediaTapToTransferReceive
 
 			err = svcProxy.UpdateMediaTapToTransferReceiverDisplay(ctx, flagDisplayState, flagRouteInfo, flagAppIcon, flagAppName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.UpdateMediaTapToTransferReceiverDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4226,7 +4224,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RegisterNearbyMediaDevicesProvi
 		Use:   "register-nearby-media-devices-provider",
 		Short: "Call RegisterNearbyMediaDevicesProvider(provider INearbyMediaDevicesProvider)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4259,11 +4257,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_RegisterNearbyMediaDevicesProvi
 
 			err = svcProxy.RegisterNearbyMediaDevicesProvider(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.RegisterNearbyMediaDevicesProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4281,7 +4279,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UnregisterNearbyMediaDevicesPro
 		Use:   "unregister-nearby-media-devices-provider",
 		Short: "Call UnregisterNearbyMediaDevicesProvider(provider INearbyMediaDevicesProvider)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4314,11 +4312,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_UnregisterNearbyMediaDevicesPro
 
 			err = svcProxy.UnregisterNearbyMediaDevicesProvider(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.UnregisterNearbyMediaDevicesProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4336,7 +4334,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DumpProto() *cobra.Command {
 		Use:   "dump-proto",
 		Short: "Call DumpProto(args []string, pfd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4373,11 +4371,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_DumpProto() *cobra.Command {
 
 			err = svcProxy.DumpProto(ctx, flagArgs, flagPfd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.DumpProto: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4397,7 +4395,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowRearDisplayDialog() *cobra.
 		Use:   "show-rear-display-dialog",
 		Short: "Call ShowRearDisplayDialog(currentBaseState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4425,11 +4423,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowRearDisplayDialog() *cobra.
 
 			err = svcProxy.ShowRearDisplayDialog(ctx, flagCurrentBaseState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowRearDisplayDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4447,7 +4445,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_MoveFocusedTaskToFullscreen() *
 		Use:   "move-focused-task-to-fullscreen",
 		Short: "Call MoveFocusedTaskToFullscreen(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4475,11 +4473,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_MoveFocusedTaskToFullscreen() *
 
 			err = svcProxy.MoveFocusedTaskToFullscreen(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.MoveFocusedTaskToFullscreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4497,7 +4495,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_EnterStageSplitFromRunningApp()
 		Use:   "enter-stage-split-from-running-app",
 		Short: "Call EnterStageSplitFromRunningApp(leftOrTop bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4525,11 +4523,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_EnterStageSplitFromRunningApp()
 
 			err = svcProxy.EnterStageSplitFromRunningApp(ctx, flagLeftOrTop)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.EnterStageSplitFromRunningApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4547,7 +4545,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowMediaOutputSwitcher() *cobr
 		Use:   "show-media-output-switcher",
 		Short: "Call ShowMediaOutputSwitcher(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4575,11 +4573,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_ShowMediaOutputSwitcher() *cobr
 
 			err = svcProxy.ShowMediaOutputSwitcher(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.ShowMediaOutputSwitcher: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4597,7 +4595,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_EnterDesktop() *cobra.Command {
 		Use:   "enter-desktop",
 		Short: "Call EnterDesktop(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4625,11 +4623,11 @@ func newCmdComAndroidInternalStatusbarIStatusBar_EnterDesktop() *cobra.Command {
 
 			err = svcProxy.EnterDesktop(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBar.EnterDesktop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4730,7 +4728,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ExpandNotificationsPanel
 		Use:   "expand-notifications-panel",
 		Short: "Call ExpandNotificationsPanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4753,11 +4751,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ExpandNotificationsPanel
 
 			err = svcProxy.ExpandNotificationsPanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ExpandNotificationsPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4773,7 +4771,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_CollapsePanels() *cobra.
 		Use:   "collapse-panels",
 		Short: "Call CollapsePanels()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4796,11 +4794,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_CollapsePanels() *cobra.
 
 			err = svcProxy.CollapsePanels(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.CollapsePanels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4816,7 +4814,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_TogglePanel() *cobra.Com
 		Use:   "toggle-panel",
 		Short: "Call TogglePanel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4839,11 +4837,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_TogglePanel() *cobra.Com
 
 			err = svcProxy.TogglePanel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.TogglePanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4859,7 +4857,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable() *cobra.Command
 		Use:   "disable",
 		Short: "Call Disable(what int32, token binder.IBinder, pkg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4901,11 +4899,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable() *cobra.Command
 
 			err = svcProxy.Disable(ctx, flagWhat, flagToken, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Disable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4927,7 +4925,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_DisableForUser() *cobra.
 		Use:   "disable-for-user",
 		Short: "Call DisableForUser(what int32, token binder.IBinder, pkg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4969,11 +4967,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_DisableForUser() *cobra.
 
 			err = svcProxy.DisableForUser(ctx, flagWhat, flagToken, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.DisableForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4995,7 +4993,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable2() *cobra.Comman
 		Use:   "disable2",
 		Short: "Call Disable2(what int32, token binder.IBinder, pkg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5037,11 +5035,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable2() *cobra.Comman
 
 			err = svcProxy.Disable2(ctx, flagWhat, flagToken, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Disable2: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5063,7 +5061,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable2ForUser() *cobra
 		Use:   "disable2-for-user",
 		Short: "Call Disable2ForUser(what int32, token binder.IBinder, pkg string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5105,11 +5103,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Disable2ForUser() *cobra
 
 			err = svcProxy.Disable2ForUser(ctx, flagWhat, flagToken, flagPkg)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Disable2ForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5131,7 +5129,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetDisableFlags() *cobra
 		Use:   "get-disable-flags",
 		Short: "Call GetDisableFlags(token binder.IBinder) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5163,11 +5161,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetDisableFlags() *cobra
 
 			result, err := svcProxy.GetDisableFlags(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.GetDisableFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5185,7 +5183,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetIcon() *cobra.Command
 		Use:   "set-icon",
 		Short: "Call SetIcon(slot string, iconPackage string, iconId int32, iconLevel int32, contentDescription string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5233,11 +5231,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetIcon() *cobra.Command
 
 			err = svcProxy.SetIcon(ctx, flagSlot, flagIconPackage, flagIconId, flagIconLevel, flagContentDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5263,7 +5261,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetIconVisibility() *cob
 		Use:   "set-icon-visibility",
 		Short: "Call SetIconVisibility(slot string, visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5296,11 +5294,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetIconVisibility() *cob
 
 			err = svcProxy.SetIconVisibility(ctx, flagSlot, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetIconVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5320,7 +5318,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RemoveIcon() *cobra.Comm
 		Use:   "remove-icon",
 		Short: "Call RemoveIcon(slot string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5348,11 +5346,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RemoveIcon() *cobra.Comm
 
 			err = svcProxy.RemoveIcon(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RemoveIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5370,7 +5368,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetImeWindowStatus() *co
 		Use:   "set-ime-window-status",
 		Short: "Call SetImeWindowStatus(displayId int32, token binder.IBinder, vis int32, backDisposition int32, showImeSwitcher bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5422,11 +5420,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetImeWindowStatus() *co
 
 			err = svcProxy.SetImeWindowStatus(ctx, flagDisplayId, flagToken, flagVis, flagBackDisposition, flagShowImeSwitcher)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetImeWindowStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5452,7 +5450,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ExpandSettingsPanel() *c
 		Use:   "expand-settings-panel",
 		Short: "Call ExpandSettingsPanel(subPanel string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5480,11 +5478,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ExpandSettingsPanel() *c
 
 			err = svcProxy.ExpandSettingsPanel(ctx, flagSubPanel)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ExpandSettingsPanel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5502,7 +5500,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterStatusBar() *cob
 		Use:   "register-status-bar",
 		Short: "Call RegisterStatusBar(callbacks IStatusBar) -> RegisterStatusBarResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5535,11 +5533,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterStatusBar() *cob
 
 			result, err := svcProxy.RegisterStatusBar(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RegisterStatusBar: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5557,7 +5555,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnPanelRevealed() *cobra
 		Use:   "on-panel-revealed",
 		Short: "Call OnPanelRevealed(clearNotificationEffects bool, numItems int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5590,11 +5588,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnPanelRevealed() *cobra
 
 			err = svcProxy.OnPanelRevealed(ctx, flagClearNotificationEffects, flagNumItems)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnPanelRevealed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5614,7 +5612,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnPanelHidden() *cobra.C
 		Use:   "on-panel-hidden",
 		Short: "Call OnPanelHidden()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5637,11 +5635,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnPanelHidden() *cobra.C
 
 			err = svcProxy.OnPanelHidden(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnPanelHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5657,7 +5655,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClearNotificationEffects
 		Use:   "clear-notification-effects",
 		Short: "Call ClearNotificationEffects()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5680,11 +5678,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClearNotificationEffects
 
 			err = svcProxy.ClearNotificationEffects(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ClearNotificationEffects: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5700,7 +5698,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationClick() *c
 		Use:   "on-notification-click",
 		Short: "Call OnNotificationClick(key string, nv NotificationVisibility)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5730,11 +5728,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationClick() *c
 
 			err = svcProxy.OnNotificationClick(ctx, flagKey, flagNv)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5752,7 +5750,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationActionClic
 		Use:   "on-notification-action-click",
 		Short: "Call OnNotificationActionClick(key string, actionIndex int32, action NotificationAction, nv NotificationVisibility, generatedByAssistant bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5794,11 +5792,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationActionClic
 
 			err = svcProxy.OnNotificationActionClick(ctx, flagKey, flagActionIndex, flagAction, flagNv, flagGeneratedByAssistant)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationActionClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5820,7 +5818,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationError() *c
 		Use:   "on-notification-error",
 		Short: "Call OnNotificationError(pkg string, tag string, id int32, uid int32, initialPid int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5873,11 +5871,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationError() *c
 
 			err = svcProxy.OnNotificationError(ctx, flagPkg, flagTag, flagId, flagUid, flagInitialPid, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5905,7 +5903,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnClearAllNotifications(
 		Use:   "on-clear-all-notifications",
 		Short: "Call OnClearAllNotifications()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5928,11 +5926,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnClearAllNotifications(
 
 			err = svcProxy.OnClearAllNotifications(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnClearAllNotifications: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5948,7 +5946,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationClear() *c
 		Use:   "on-notification-clear",
 		Short: "Call OnNotificationClear(pkg string, key string, dismissalSurface int32, dismissalSentiment int32, nv NotificationVisibility)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5993,11 +5991,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationClear() *c
 
 			err = svcProxy.OnNotificationClear(ctx, flagPkg, flagKey, flagDismissalSurface, flagDismissalSentiment, flagNv)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationClear: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6021,7 +6019,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationVisibility
 		Use:   "on-notification-visibility-changed",
 		Short: "Call OnNotificationVisibilityChanged(newlyVisibleKeys []NotificationVisibility, noLongerVisibleKeys []NotificationVisibility)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6066,11 +6064,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationVisibility
 
 			err = svcProxy.OnNotificationVisibilityChanged(ctx, flagNewlyVisibleKeys, flagNoLongerVisibleKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6090,7 +6088,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationExpansionC
 		Use:   "on-notification-expansion-changed",
 		Short: "Call OnNotificationExpansionChanged(key string, userAction bool, expanded bool, notificationLocation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6133,11 +6131,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationExpansionC
 
 			err = svcProxy.OnNotificationExpansionChanged(ctx, flagKey, flagUserAction, flagExpanded, flagNotificationLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationExpansionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6161,7 +6159,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationDirectRepl
 		Use:   "on-notification-direct-replied",
 		Short: "Call OnNotificationDirectReplied(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6189,11 +6187,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationDirectRepl
 
 			err = svcProxy.OnNotificationDirectReplied(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationDirectReplied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6211,7 +6209,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSmartSugge
 		Use:   "on-notification-smart-suggestions-added",
 		Short: "Call OnNotificationSmartSuggestionsAdded(key string, smartReplyCount int32, smartActionCount int32, generatedByAsssistant bool, editBeforeSending bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6259,11 +6257,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSmartSugge
 
 			err = svcProxy.OnNotificationSmartSuggestionsAdded(ctx, flagKey, flagSmartReplyCount, flagSmartActionCount, flagGeneratedByAsssistant, flagEditBeforeSending)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationSmartSuggestionsAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6289,7 +6287,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSmartReply
 		Use:   "on-notification-smart-reply-sent",
 		Short: "Call OnNotificationSmartReplySent(key string, replyIndex int32, reply string, notificationLocation int32, modifiedBeforeSending bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6337,11 +6335,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSmartReply
 
 			err = svcProxy.OnNotificationSmartReplySent(ctx, flagKey, flagReplyIndex, flagReply, flagNotificationLocation, flagModifiedBeforeSending)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationSmartReplySent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6367,7 +6365,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSettingsVi
 		Use:   "on-notification-settings-viewed",
 		Short: "Call OnNotificationSettingsViewed(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6395,11 +6393,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationSettingsVi
 
 			err = svcProxy.OnNotificationSettingsViewed(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationSettingsViewed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6417,7 +6415,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationBubbleChan
 		Use:   "on-notification-bubble-changed",
 		Short: "Call OnNotificationBubbleChanged(key string, isBubble bool, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6455,11 +6453,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationBubbleChan
 
 			err = svcProxy.OnNotificationBubbleChanged(ctx, flagKey, flagIsBubble, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationBubbleChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6481,7 +6479,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBubbleMetadataFlagChan
 		Use:   "on-bubble-metadata-flag-changed",
 		Short: "Call OnBubbleMetadataFlagChanged(key string, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6514,11 +6512,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBubbleMetadataFlagChan
 
 			err = svcProxy.OnBubbleMetadataFlagChanged(ctx, flagKey, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnBubbleMetadataFlagChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6538,7 +6536,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HideCurrentInputMethodFo
 		Use:   "hide-current-input-method-for-bubbles",
 		Short: "Call HideCurrentInputMethodForBubbles(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6566,11 +6564,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HideCurrentInputMethodFo
 
 			err = svcProxy.HideCurrentInputMethodForBubbles(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.HideCurrentInputMethodForBubbles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6588,7 +6586,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GrantInlineReplyUriPermi
 		Use:   "grant-inline-reply-uri-permission",
 		Short: "Call GrantInlineReplyUriPermission(key string, uri Uri, user UserHandle, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6625,11 +6623,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GrantInlineReplyUriPermi
 
 			err = svcProxy.GrantInlineReplyUriPermission(ctx, flagKey, flagUri, flagUser, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.GrantInlineReplyUriPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6649,7 +6647,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClearInlineReplyUriPermi
 		Use:   "clear-inline-reply-uri-permissions",
 		Short: "Call ClearInlineReplyUriPermissions(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6677,11 +6675,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClearInlineReplyUriPermi
 
 			err = svcProxy.ClearInlineReplyUriPermissions(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ClearInlineReplyUriPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6699,7 +6697,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationFeedbackRe
 		Use:   "on-notification-feedback-received",
 		Short: "Call OnNotificationFeedbackReceived(key string, feedback Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6729,11 +6727,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnNotificationFeedbackRe
 
 			err = svcProxy.OnNotificationFeedbackReceived(ctx, flagKey, flagFeedback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnNotificationFeedbackReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6751,7 +6749,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnGlobalActionsShown() *
 		Use:   "on-global-actions-shown",
 		Short: "Call OnGlobalActionsShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6774,11 +6772,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnGlobalActionsShown() *
 
 			err = svcProxy.OnGlobalActionsShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnGlobalActionsShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6794,7 +6792,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnGlobalActionsHidden() 
 		Use:   "on-global-actions-hidden",
 		Short: "Call OnGlobalActionsHidden()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6817,11 +6815,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnGlobalActionsHidden() 
 
 			err = svcProxy.OnGlobalActionsHidden(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnGlobalActionsHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6837,7 +6835,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Shutdown() *cobra.Comman
 		Use:   "shutdown",
 		Short: "Call Shutdown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6860,11 +6858,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Shutdown() *cobra.Comman
 
 			err = svcProxy.Shutdown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Shutdown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6880,7 +6878,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Reboot() *cobra.Command 
 		Use:   "reboot",
 		Short: "Call Reboot(safeMode bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6908,11 +6906,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Reboot() *cobra.Command 
 
 			err = svcProxy.Reboot(ctx, flagSafeMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Reboot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6930,7 +6928,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Restart() *cobra.Command
 		Use:   "restart",
 		Short: "Call Restart()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6953,11 +6951,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_Restart() *cobra.Command
 
 			err = svcProxy.Restart(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.Restart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6973,7 +6971,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_AddTile() *cobra.Command
 		Use:   "add-tile",
 		Short: "Call AddTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6998,11 +6996,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_AddTile() *cobra.Command
 
 			err = svcProxy.AddTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.AddTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7018,7 +7016,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RemTile() *cobra.Command
 		Use:   "rem-tile",
 		Short: "Call RemTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7043,11 +7041,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RemTile() *cobra.Command
 
 			err = svcProxy.RemTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RemTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7063,7 +7061,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClickTile() *cobra.Comma
 		Use:   "click-tile",
 		Short: "Call ClickTile(tile ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7088,11 +7086,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ClickTile() *cobra.Comma
 
 			err = svcProxy.ClickTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ClickTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7108,7 +7106,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HandleSystemKey() *cobra
 		Use:   "handle-system-key",
 		Short: "Call HandleSystemKey(key KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7133,11 +7131,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HandleSystemKey() *cobra
 
 			err = svcProxy.HandleSystemKey(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.HandleSystemKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7153,7 +7151,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetLastSystemKey() *cobr
 		Use:   "get-last-system-key",
 		Short: "Call GetLastSystemKey() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7176,11 +7174,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetLastSystemKey() *cobr
 
 			result, err := svcProxy.GetLastSystemKey(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.GetLastSystemKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7196,7 +7194,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowPinningEnterExitToas
 		Use:   "show-pinning-enter-exit-toast",
 		Short: "Call ShowPinningEnterExitToast(entering bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7224,11 +7222,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowPinningEnterExitToas
 
 			err = svcProxy.ShowPinningEnterExitToast(ctx, flagEntering)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ShowPinningEnterExitToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7246,7 +7244,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowPinningEscapeToast()
 		Use:   "show-pinning-escape-toast",
 		Short: "Call ShowPinningEscapeToast()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7269,11 +7267,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowPinningEscapeToast()
 
 			err = svcProxy.ShowPinningEscapeToast(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ShowPinningEscapeToast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7289,7 +7287,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowAuthenticationDialog
 		Use:   "show-authentication-dialog",
 		Short: "Call ShowAuthenticationDialog(promptInfo PromptInfo, sysuiReceiver IBiometricSysuiReceiver, sensorIds []int32, credentialAllowed bool, requireConfirmation bool, operationId int64, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7359,11 +7357,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowAuthenticationDialog
 
 			err = svcProxy.ShowAuthenticationDialog(ctx, flagPromptInfo, flagSysuiReceiver, flagSensorIds, flagCredentialAllowed, flagRequireConfirmation, flagOperationId, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ShowAuthenticationDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7391,7 +7389,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricAuthenticated
 		Use:   "on-biometric-authenticated",
 		Short: "Call OnBiometricAuthenticated(modality int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7419,11 +7417,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricAuthenticated
 
 			err = svcProxy.OnBiometricAuthenticated(ctx, flagModality)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnBiometricAuthenticated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7441,7 +7439,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricHelp() *cobra
 		Use:   "on-biometric-help",
 		Short: "Call OnBiometricHelp(modality int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7474,11 +7472,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricHelp() *cobra
 
 			err = svcProxy.OnBiometricHelp(ctx, flagModality, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnBiometricHelp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7498,7 +7496,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricError() *cobr
 		Use:   "on-biometric-error",
 		Short: "Call OnBiometricError(modality int32, error_ int32, vendorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7536,11 +7534,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnBiometricError() *cobr
 
 			err = svcProxy.OnBiometricError(ctx, flagModality, flagError_, flagVendorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnBiometricError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7562,7 +7560,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HideAuthenticationDialog
 		Use:   "hide-authentication-dialog",
 		Short: "Call HideAuthenticationDialog(requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7590,11 +7588,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HideAuthenticationDialog
 
 			err = svcProxy.HideAuthenticationDialog(ctx, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.HideAuthenticationDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7612,7 +7610,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetBiometicContextListen
 		Use:   "set-biometic-context-listener",
 		Short: "Call SetBiometicContextListener(listener IBiometricContextListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7645,11 +7643,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetBiometicContextListen
 
 			err = svcProxy.SetBiometicContextListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetBiometicContextListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7667,7 +7665,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetUdfpsRefreshRateCallb
 		Use:   "set-udfps-refresh-rate-callback",
 		Short: "Call SetUdfpsRefreshRateCallback(callback IUdfpsRefreshRateRequestCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7700,11 +7698,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetUdfpsRefreshRateCallb
 
 			err = svcProxy.SetUdfpsRefreshRateCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetUdfpsRefreshRateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7722,7 +7720,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowInattentiveSleepWarn
 		Use:   "show-inattentive-sleep-warning",
 		Short: "Call ShowInattentiveSleepWarning()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7745,11 +7743,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowInattentiveSleepWarn
 
 			err = svcProxy.ShowInattentiveSleepWarning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ShowInattentiveSleepWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7765,7 +7763,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_DismissInattentiveSleepW
 		Use:   "dismiss-inattentive-sleep-warning",
 		Short: "Call DismissInattentiveSleepWarning(animated bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7793,11 +7791,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_DismissInattentiveSleepW
 
 			err = svcProxy.DismissInattentiveSleepWarning(ctx, flagAnimated)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.DismissInattentiveSleepWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7815,7 +7813,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_StartTracing() *cobra.Co
 		Use:   "start-tracing",
 		Short: "Call StartTracing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7838,11 +7836,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_StartTracing() *cobra.Co
 
 			err = svcProxy.StartTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.StartTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7858,7 +7856,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_StopTracing() *cobra.Com
 		Use:   "stop-tracing",
 		Short: "Call StopTracing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7881,11 +7879,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_StopTracing() *cobra.Com
 
 			err = svcProxy.StopTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.StopTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7901,7 +7899,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_IsTracing() *cobra.Comma
 		Use:   "is-tracing",
 		Short: "Call IsTracing() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7924,11 +7922,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_IsTracing() *cobra.Comma
 
 			result, err := svcProxy.IsTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.IsTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7944,7 +7942,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SuppressAmbientDisplay()
 		Use:   "suppress-ambient-display",
 		Short: "Call SuppressAmbientDisplay(suppress bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7972,11 +7970,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SuppressAmbientDisplay()
 
 			err = svcProxy.SuppressAmbientDisplay(ctx, flagSuppress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SuppressAmbientDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7994,7 +7992,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RequestTileServiceListen
 		Use:   "request-tile-service-listening-state",
 		Short: "Call RequestTileServiceListeningState(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8019,11 +8017,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RequestTileServiceListen
 
 			err = svcProxy.RequestTileServiceListeningState(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RequestTileServiceListeningState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8039,7 +8037,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RequestAddTile() *cobra.
 		Use:   "request-add-tile",
 		Short: "Call RequestAddTile(componentName ComponentName, label string, icon Icon, callback IAddTileResultCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8081,11 +8079,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RequestAddTile() *cobra.
 
 			err = svcProxy.RequestAddTile(ctx, flagComponentName, flagLabel, flagIcon, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RequestAddTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8105,7 +8103,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_CancelRequestAddTile() *
 		Use:   "cancel-request-add-tile",
 		Short: "Call CancelRequestAddTile(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8133,11 +8131,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_CancelRequestAddTile() *
 
 			err = svcProxy.CancelRequestAddTile(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.CancelRequestAddTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8155,7 +8153,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetNavBarMode() *cobra.C
 		Use:   "set-nav-bar-mode",
 		Short: "Call SetNavBarMode(navBarMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8183,11 +8181,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_SetNavBarMode() *cobra.C
 
 			err = svcProxy.SetNavBarMode(ctx, flagNavBarMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.SetNavBarMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8205,7 +8203,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetNavBarMode() *cobra.C
 		Use:   "get-nav-bar-mode",
 		Short: "Call GetNavBarMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8228,11 +8226,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_GetNavBarMode() *cobra.C
 
 			result, err := svcProxy.GetNavBarMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.GetNavBarMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8248,7 +8246,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterSessionListener(
 		Use:   "register-session-listener",
 		Short: "Call RegisterSessionListener(sessionFlags int32, listener ISessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8286,11 +8284,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterSessionListener(
 
 			err = svcProxy.RegisterSessionListener(ctx, flagSessionFlags, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RegisterSessionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8310,7 +8308,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UnregisterSessionListene
 		Use:   "unregister-session-listener",
 		Short: "Call UnregisterSessionListener(sessionFlags int32, listener ISessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8348,11 +8346,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UnregisterSessionListene
 
 			err = svcProxy.UnregisterSessionListener(ctx, flagSessionFlags, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.UnregisterSessionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8372,7 +8370,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnSessionStarted() *cobr
 		Use:   "on-session-started",
 		Short: "Call OnSessionStarted(sessionType int32, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8402,11 +8400,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnSessionStarted() *cobr
 
 			err = svcProxy.OnSessionStarted(ctx, flagSessionType, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnSessionStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8424,7 +8422,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnSessionEnded() *cobra.
 		Use:   "on-session-ended",
 		Short: "Call OnSessionEnded(sessionType int32, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8454,11 +8452,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_OnSessionEnded() *cobra.
 
 			err = svcProxy.OnSessionEnded(ctx, flagSessionType, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.OnSessionEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8476,7 +8474,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UpdateMediaTapToTransfer
 		Use:   "update-media-tap-to-transfer-sender-display",
 		Short: "Call UpdateMediaTapToTransferSenderDisplay(displayState int32, routeInfo MediaRoute2Info, undoCallback IUndoMediaTransferCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8516,11 +8514,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UpdateMediaTapToTransfer
 
 			err = svcProxy.UpdateMediaTapToTransferSenderDisplay(ctx, flagDisplayState, flagRouteInfo, flagUndoCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.UpdateMediaTapToTransferSenderDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8540,7 +8538,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UpdateMediaTapToTransfer
 		Use:   "update-media-tap-to-transfer-receiver-display",
 		Short: "Call UpdateMediaTapToTransferReceiverDisplay(displayState int32, routeInfo MediaRoute2Info, appIcon Icon, appName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8577,11 +8575,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UpdateMediaTapToTransfer
 
 			err = svcProxy.UpdateMediaTapToTransferReceiverDisplay(ctx, flagDisplayState, flagRouteInfo, flagAppIcon, flagAppName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.UpdateMediaTapToTransferReceiverDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8601,7 +8599,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterNearbyMediaDevic
 		Use:   "register-nearby-media-devices-provider",
 		Short: "Call RegisterNearbyMediaDevicesProvider(provider INearbyMediaDevicesProvider)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8634,11 +8632,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_RegisterNearbyMediaDevic
 
 			err = svcProxy.RegisterNearbyMediaDevicesProvider(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.RegisterNearbyMediaDevicesProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8656,7 +8654,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UnregisterNearbyMediaDev
 		Use:   "unregister-nearby-media-devices-provider",
 		Short: "Call UnregisterNearbyMediaDevicesProvider(provider INearbyMediaDevicesProvider)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8689,11 +8687,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_UnregisterNearbyMediaDev
 
 			err = svcProxy.UnregisterNearbyMediaDevicesProvider(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.UnregisterNearbyMediaDevicesProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8711,7 +8709,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowRearDisplayDialog() 
 		Use:   "show-rear-display-dialog",
 		Short: "Call ShowRearDisplayDialog(currentBaseState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8739,11 +8737,11 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_ShowRearDisplayDialog() 
 
 			err = svcProxy.ShowRearDisplayDialog(ctx, flagCurrentBaseState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IStatusBarService.ShowRearDisplayDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8772,7 +8770,7 @@ func newCmdComAndroidInternalStatusbarIUndoMediaTransferCallback_OnUndoTriggered
 		Use:   "on-undo-triggered",
 		Short: "Call OnUndoTriggered()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8795,11 +8793,11 @@ func newCmdComAndroidInternalStatusbarIUndoMediaTransferCallback_OnUndoTriggered
 
 			err = svcProxy.OnUndoTriggered(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.statusbar.IUndoMediaTransferCallback.OnUndoTriggered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

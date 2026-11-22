@@ -5,11 +5,9 @@
 package com_android_internal_widget
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -51,7 +49,7 @@ func newCmdComAndroidInternalWidgetICheckCredentialProgressCallback_OnCredential
 		Use:   "on-credential-verified",
 		Short: "Call OnCredentialVerified()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdComAndroidInternalWidgetICheckCredentialProgressCallback_OnCredential
 
 			err = svcProxy.OnCredentialVerified(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ICheckCredentialProgressCallback.OnCredentialVerified: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -161,7 +159,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetBoolean() *cobra.Command {
 		Use:   "set-boolean",
 		Short: "Call SetBoolean(key string, value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -194,11 +192,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetBoolean() *cobra.Command {
 
 			err = svcProxy.SetBoolean(ctx, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetBoolean: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -218,7 +216,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetLong() *cobra.Command {
 		Use:   "set-long",
 		Short: "Call SetLong(key string, value int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetLong() *cobra.Command {
 
 			err = svcProxy.SetLong(ctx, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetLong: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -275,7 +273,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetString() *cobra.Command {
 		Use:   "set-string",
 		Short: "Call SetString(key string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -308,11 +306,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetString() *cobra.Command {
 
 			err = svcProxy.SetString(ctx, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetBoolean() *cobra.Command {
 		Use:   "get-boolean",
 		Short: "Call GetBoolean(key string, defaultValue bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetBoolean() *cobra.Command {
 
 			result, err := svcProxy.GetBoolean(ctx, flagKey, flagDefaultValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetBoolean: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetLong() *cobra.Command {
 		Use:   "get-long",
 		Short: "Call GetLong(key string, defaultValue int64) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -422,11 +420,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetLong() *cobra.Command {
 
 			result, err := svcProxy.GetLong(ctx, flagKey, flagDefaultValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetLong: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetString() *cobra.Command {
 		Use:   "get-string",
 		Short: "Call GetString(key string, defaultValue string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -479,11 +477,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetString() *cobra.Command {
 
 			result, err := svcProxy.GetString(ctx, flagKey, flagDefaultValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -503,7 +501,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetLockCredential() *cobra.Comm
 		Use:   "set-lock-credential",
 		Short: "Call SetLockCredential(credential LockscreenCredential, savedCredential LockscreenCredential) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -530,11 +528,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetLockCredential() *cobra.Comm
 
 			result, err := svcProxy.SetLockCredential(ctx, flagCredential, flagSavedCredential)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetLockCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -550,7 +548,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ResetKeyStore() *cobra.Command 
 		Use:   "reset-key-store",
 		Short: "Call ResetKeyStore()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -573,11 +571,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ResetKeyStore() *cobra.Command 
 
 			err = svcProxy.ResetKeyStore(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ResetKeyStore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -593,7 +591,7 @@ func newCmdComAndroidInternalWidgetILockSettings_CheckCredential() *cobra.Comman
 		Use:   "check-credential",
 		Short: "Call CheckCredential(credential LockscreenCredential, progressCallback ICheckCredentialProgressCallback) -> VerifyCredentialResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -628,11 +626,11 @@ func newCmdComAndroidInternalWidgetILockSettings_CheckCredential() *cobra.Comman
 
 			result, err := svcProxy.CheckCredential(ctx, flagCredential, flagProgressCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.CheckCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -650,7 +648,7 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyCredential() *cobra.Comma
 		Use:   "verify-credential",
 		Short: "Call VerifyCredential(credential LockscreenCredential, flags int32) -> VerifyCredentialResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -680,11 +678,11 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyCredential() *cobra.Comma
 
 			result, err := svcProxy.VerifyCredential(ctx, flagCredential, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.VerifyCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -702,7 +700,7 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyTiedProfileChallenge() *c
 		Use:   "verify-tied-profile-challenge",
 		Short: "Call VerifyTiedProfileChallenge(credential LockscreenCredential, flags int32) -> VerifyCredentialResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +730,11 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyTiedProfileChallenge() *c
 
 			result, err := svcProxy.VerifyTiedProfileChallenge(ctx, flagCredential, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.VerifyTiedProfileChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -754,7 +752,7 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyGatekeeperPasswordHandle(
 		Use:   "verify-gatekeeper-password-handle",
 		Short: "Call VerifyGatekeeperPasswordHandle(gatekeeperPasswordHandle int64, challenge int64) -> VerifyCredentialResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdComAndroidInternalWidgetILockSettings_VerifyGatekeeperPasswordHandle(
 
 			result, err := svcProxy.VerifyGatekeeperPasswordHandle(ctx, flagGatekeeperPasswordHandle, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.VerifyGatekeeperPasswordHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -811,7 +809,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveGatekeeperPasswordHandle(
 		Use:   "remove-gatekeeper-password-handle",
 		Short: "Call RemoveGatekeeperPasswordHandle(gatekeeperPasswordHandle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -839,11 +837,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveGatekeeperPasswordHandle(
 
 			err = svcProxy.RemoveGatekeeperPasswordHandle(ctx, flagGatekeeperPasswordHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RemoveGatekeeperPasswordHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -861,7 +859,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetCredentialType() *cobra.Comm
 		Use:   "get-credential-type",
 		Short: "Call GetCredentialType() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -884,11 +882,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetCredentialType() *cobra.Comm
 
 			result, err := svcProxy.GetCredentialType(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetCredentialType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -904,7 +902,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetPinLength() *cobra.Command {
 		Use:   "get-pin-length",
 		Short: "Call GetPinLength() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -927,11 +925,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetPinLength() *cobra.Command {
 
 			result, err := svcProxy.GetPinLength(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetPinLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -947,7 +945,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RefreshStoredPinLength() *cobra
 		Use:   "refresh-stored-pin-length",
 		Short: "Call RefreshStoredPinLength() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -970,11 +968,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RefreshStoredPinLength() *cobra
 
 			result, err := svcProxy.RefreshStoredPinLength(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RefreshStoredPinLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -990,7 +988,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetHashFactor() *cobra.Command 
 		Use:   "get-hash-factor",
 		Short: "Call GetHashFactor(currentCredential LockscreenCredential) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1015,11 +1013,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetHashFactor() *cobra.Command 
 
 			result, err := svcProxy.GetHashFactor(ctx, flagCurrentCredential)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetHashFactor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1035,7 +1033,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetSeparateProfileChallengeEnab
 		Use:   "set-separate-profile-challenge-enabled",
 		Short: "Call SetSeparateProfileChallengeEnabled(enabled bool, managedUserPassword LockscreenCredential)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1065,11 +1063,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetSeparateProfileChallengeEnab
 
 			err = svcProxy.SetSeparateProfileChallengeEnabled(ctx, flagEnabled, flagManagedUserPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetSeparateProfileChallengeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1087,7 +1085,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetSeparateProfileChallengeEnab
 		Use:   "get-separate-profile-challenge-enabled",
 		Short: "Call GetSeparateProfileChallengeEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1110,11 +1108,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetSeparateProfileChallengeEnab
 
 			result, err := svcProxy.GetSeparateProfileChallengeEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetSeparateProfileChallengeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1130,7 +1128,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RegisterStrongAuthTracker() *co
 		Use:   "register-strong-auth-tracker",
 		Short: "Call RegisterStrongAuthTracker(tracker IStrongAuthTracker)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1163,11 +1161,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RegisterStrongAuthTracker() *co
 
 			err = svcProxy.RegisterStrongAuthTracker(ctx, flagTracker)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RegisterStrongAuthTracker: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1185,7 +1183,7 @@ func newCmdComAndroidInternalWidgetILockSettings_UnregisterStrongAuthTracker() *
 		Use:   "unregister-strong-auth-tracker",
 		Short: "Call UnregisterStrongAuthTracker(tracker IStrongAuthTracker)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1218,11 +1216,11 @@ func newCmdComAndroidInternalWidgetILockSettings_UnregisterStrongAuthTracker() *
 
 			err = svcProxy.UnregisterStrongAuthTracker(ctx, flagTracker)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.UnregisterStrongAuthTracker: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1240,7 +1238,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RequireStrongAuth() *cobra.Comm
 		Use:   "require-strong-auth",
 		Short: "Call RequireStrongAuth(strongAuthReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1268,11 +1266,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RequireStrongAuth() *cobra.Comm
 
 			err = svcProxy.RequireStrongAuth(ctx, flagStrongAuthReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RequireStrongAuth: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1290,7 +1288,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ReportSuccessfulBiometricUnlock
 		Use:   "report-successful-biometric-unlock",
 		Short: "Call ReportSuccessfulBiometricUnlock(isStrongBiometric bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1318,11 +1316,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ReportSuccessfulBiometricUnlock
 
 			err = svcProxy.ReportSuccessfulBiometricUnlock(ctx, flagIsStrongBiometric)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ReportSuccessfulBiometricUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1340,7 +1338,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ScheduleNonStrongBiometricIdleT
 		Use:   "schedule-non-strong-biometric-idle-timeout",
 		Short: "Call ScheduleNonStrongBiometricIdleTimeout()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1363,11 +1361,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ScheduleNonStrongBiometricIdleT
 
 			err = svcProxy.ScheduleNonStrongBiometricIdleTimeout(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ScheduleNonStrongBiometricIdleTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1383,7 +1381,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SystemReady() *cobra.Command {
 		Use:   "system-ready",
 		Short: "Call SystemReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1406,11 +1404,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SystemReady() *cobra.Command {
 
 			err = svcProxy.SystemReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SystemReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1426,7 +1424,7 @@ func newCmdComAndroidInternalWidgetILockSettings_UserPresent() *cobra.Command {
 		Use:   "user-present",
 		Short: "Call UserPresent()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1449,11 +1447,11 @@ func newCmdComAndroidInternalWidgetILockSettings_UserPresent() *cobra.Command {
 
 			err = svcProxy.UserPresent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.UserPresent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1469,7 +1467,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetStrongAuthForUser() *cobra.C
 		Use:   "get-strong-auth-for-user",
 		Short: "Call GetStrongAuthForUser() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1492,11 +1490,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetStrongAuthForUser() *cobra.C
 
 			result, err := svcProxy.GetStrongAuthForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetStrongAuthForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1512,7 +1510,7 @@ func newCmdComAndroidInternalWidgetILockSettings_HasPendingEscrowToken() *cobra.
 		Use:   "has-pending-escrow-token",
 		Short: "Call HasPendingEscrowToken() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1535,11 +1533,11 @@ func newCmdComAndroidInternalWidgetILockSettings_HasPendingEscrowToken() *cobra.
 
 			result, err := svcProxy.HasPendingEscrowToken(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.HasPendingEscrowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1555,7 +1553,7 @@ func newCmdComAndroidInternalWidgetILockSettings_InitRecoveryServiceWithSigFile(
 		Use:   "init-recovery-service-with-sig-file",
 		Short: "Call InitRecoveryServiceWithSigFile(rootCertificateAlias string, recoveryServiceCertFile []byte, recoveryServiceSigFile []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1601,11 +1599,11 @@ func newCmdComAndroidInternalWidgetILockSettings_InitRecoveryServiceWithSigFile(
 
 			err = svcProxy.InitRecoveryServiceWithSigFile(ctx, flagRootCertificateAlias, flagRecoveryServiceCertFile, flagRecoveryServiceSigFile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.InitRecoveryServiceWithSigFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1627,7 +1625,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetKeyChainSnapshot() *cobra.Co
 		Use:   "get-key-chain-snapshot",
 		Short: "Call GetKeyChainSnapshot() -> KeyChainSnapshot",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1650,11 +1648,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetKeyChainSnapshot() *cobra.Co
 
 			result, err := svcProxy.GetKeyChainSnapshot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetKeyChainSnapshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1670,7 +1668,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GenerateKey() *cobra.Command {
 		Use:   "generate-key",
 		Short: "Call GenerateKey(alias string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1698,11 +1696,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GenerateKey() *cobra.Command {
 
 			result, err := svcProxy.GenerateKey(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GenerateKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1720,7 +1718,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GenerateKeyWithMetadata() *cobr
 		Use:   "generate-key-with-metadata",
 		Short: "Call GenerateKeyWithMetadata(alias string, metadata []byte) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1757,11 +1755,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GenerateKeyWithMetadata() *cobr
 
 			result, err := svcProxy.GenerateKeyWithMetadata(ctx, flagAlias, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GenerateKeyWithMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1781,7 +1779,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ImportKey() *cobra.Command {
 		Use:   "import-key",
 		Short: "Call ImportKey(alias string, keyBytes []byte) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1818,11 +1816,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ImportKey() *cobra.Command {
 
 			result, err := svcProxy.ImportKey(ctx, flagAlias, flagKeyBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ImportKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1842,7 +1840,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ImportKeyWithMetadata() *cobra.
 		Use:   "import-key-with-metadata",
 		Short: "Call ImportKeyWithMetadata(alias string, keyBytes []byte, metadata []byte) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1888,11 +1886,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ImportKeyWithMetadata() *cobra.
 
 			result, err := svcProxy.ImportKeyWithMetadata(ctx, flagAlias, flagKeyBytes, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ImportKeyWithMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1914,7 +1912,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetKey() *cobra.Command {
 		Use:   "get-key",
 		Short: "Call GetKey(alias string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1942,11 +1940,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetKey() *cobra.Command {
 
 			result, err := svcProxy.GetKey(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1964,7 +1962,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveKey() *cobra.Command {
 		Use:   "remove-key",
 		Short: "Call RemoveKey(alias string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1992,11 +1990,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveKey() *cobra.Command {
 
 			err = svcProxy.RemoveKey(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RemoveKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2014,7 +2012,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetSnapshotCreatedPendingIntent
 		Use:   "set-snapshot-created-pending-intent",
 		Short: "Call SetSnapshotCreatedPendingIntent(intent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2039,11 +2037,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetSnapshotCreatedPendingIntent
 
 			err = svcProxy.SetSnapshotCreatedPendingIntent(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetSnapshotCreatedPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2059,7 +2057,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetServerParams() *cobra.Comman
 		Use:   "set-server-params",
 		Short: "Call SetServerParams(serverParams []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2091,11 +2089,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetServerParams() *cobra.Comman
 
 			err = svcProxy.SetServerParams(ctx, flagServerParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetServerParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2113,7 +2111,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetRecoveryStatus() *cobra.Comm
 		Use:   "set-recovery-status",
 		Short: "Call SetRecoveryStatus(alias string, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2146,11 +2144,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetRecoveryStatus() *cobra.Comm
 
 			err = svcProxy.SetRecoveryStatus(ctx, flagAlias, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetRecoveryStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2170,7 +2168,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetRecoveryStatus() *cobra.Comm
 		Use:   "get-recovery-status",
 		Short: "Call GetRecoveryStatus() -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2193,11 +2191,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetRecoveryStatus() *cobra.Comm
 
 			result, err := svcProxy.GetRecoveryStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetRecoveryStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2213,7 +2211,7 @@ func newCmdComAndroidInternalWidgetILockSettings_SetRecoverySecretTypes() *cobra
 		Use:   "set-recovery-secret-types",
 		Short: "Call SetRecoverySecretTypes(secretTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2251,11 +2249,11 @@ func newCmdComAndroidInternalWidgetILockSettings_SetRecoverySecretTypes() *cobra
 
 			err = svcProxy.SetRecoverySecretTypes(ctx, flagSecretTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.SetRecoverySecretTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2273,7 +2271,7 @@ func newCmdComAndroidInternalWidgetILockSettings_GetRecoverySecretTypes() *cobra
 		Use:   "get-recovery-secret-types",
 		Short: "Call GetRecoverySecretTypes() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2296,11 +2294,11 @@ func newCmdComAndroidInternalWidgetILockSettings_GetRecoverySecretTypes() *cobra
 
 			result, err := svcProxy.GetRecoverySecretTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.GetRecoverySecretTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2316,7 +2314,7 @@ func newCmdComAndroidInternalWidgetILockSettings_StartRecoverySessionWithCertPat
 		Use:   "start-recovery-session-with-cert-path",
 		Short: "Call StartRecoverySessionWithCertPath(sessionId string, rootCertificateAlias string, verifierCertPath RecoveryCertPath, vaultParams []byte, vaultChallenge []byte, secrets []KeyChainProtectionParams) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2380,11 +2378,11 @@ func newCmdComAndroidInternalWidgetILockSettings_StartRecoverySessionWithCertPat
 
 			result, err := svcProxy.StartRecoverySessionWithCertPath(ctx, flagSessionId, flagRootCertificateAlias, flagVerifierCertPath, flagVaultParams, flagVaultChallenge, flagSecrets)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.StartRecoverySessionWithCertPath: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2410,7 +2408,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RecoverKeyChainSnapshot() *cobr
 		Use:   "recover-key-chain-snapshot",
 		Short: "Call RecoverKeyChainSnapshot(sessionId string, recoveryKeyBlob []byte, applicationKeys []WrappedApplicationKey) -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2458,11 +2456,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RecoverKeyChainSnapshot() *cobr
 
 			result, err := svcProxy.RecoverKeyChainSnapshot(ctx, flagSessionId, flagRecoveryKeyBlob, flagApplicationKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RecoverKeyChainSnapshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2484,7 +2482,7 @@ func newCmdComAndroidInternalWidgetILockSettings_CloseSession() *cobra.Command {
 		Use:   "close-session",
 		Short: "Call CloseSession(sessionId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2512,11 +2510,11 @@ func newCmdComAndroidInternalWidgetILockSettings_CloseSession() *cobra.Command {
 
 			err = svcProxy.CloseSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.CloseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2534,7 +2532,7 @@ func newCmdComAndroidInternalWidgetILockSettings_StartRemoteLockscreenValidation
 		Use:   "start-remote-lockscreen-validation",
 		Short: "Call StartRemoteLockscreenValidation() -> RemoteLockscreenValidationSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2557,11 +2555,11 @@ func newCmdComAndroidInternalWidgetILockSettings_StartRemoteLockscreenValidation
 
 			result, err := svcProxy.StartRemoteLockscreenValidation(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.StartRemoteLockscreenValidation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2577,7 +2575,7 @@ func newCmdComAndroidInternalWidgetILockSettings_ValidateRemoteLockscreen() *cob
 		Use:   "validate-remote-lockscreen",
 		Short: "Call ValidateRemoteLockscreen(encryptedCredential []byte) -> RemoteLockscreenValidationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2609,11 +2607,11 @@ func newCmdComAndroidInternalWidgetILockSettings_ValidateRemoteLockscreen() *cob
 
 			result, err := svcProxy.ValidateRemoteLockscreen(ctx, flagEncryptedCredential)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.ValidateRemoteLockscreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2631,7 +2629,7 @@ func newCmdComAndroidInternalWidgetILockSettings_HasSecureLockScreen() *cobra.Co
 		Use:   "has-secure-lock-screen",
 		Short: "Call HasSecureLockScreen() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2654,11 +2652,11 @@ func newCmdComAndroidInternalWidgetILockSettings_HasSecureLockScreen() *cobra.Co
 
 			result, err := svcProxy.HasSecureLockScreen(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.HasSecureLockScreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2674,7 +2672,7 @@ func newCmdComAndroidInternalWidgetILockSettings_TryUnlockWithCachedUnifiedChall
 		Use:   "try-unlock-with-cached-unified-challenge",
 		Short: "Call TryUnlockWithCachedUnifiedChallenge() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2697,11 +2695,11 @@ func newCmdComAndroidInternalWidgetILockSettings_TryUnlockWithCachedUnifiedChall
 
 			result, err := svcProxy.TryUnlockWithCachedUnifiedChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.TryUnlockWithCachedUnifiedChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2717,7 +2715,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveCachedUnifiedChallenge() 
 		Use:   "remove-cached-unified-challenge",
 		Short: "Call RemoveCachedUnifiedChallenge()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2740,11 +2738,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveCachedUnifiedChallenge() 
 
 			err = svcProxy.RemoveCachedUnifiedChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RemoveCachedUnifiedChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2760,7 +2758,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RegisterWeakEscrowTokenRemovedL
 		Use:   "register-weak-escrow-token-removed-listener",
 		Short: "Call RegisterWeakEscrowTokenRemovedListener(listener IWeakEscrowTokenRemovedListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2793,11 +2791,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RegisterWeakEscrowTokenRemovedL
 
 			result, err := svcProxy.RegisterWeakEscrowTokenRemovedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RegisterWeakEscrowTokenRemovedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2815,7 +2813,7 @@ func newCmdComAndroidInternalWidgetILockSettings_UnregisterWeakEscrowTokenRemove
 		Use:   "unregister-weak-escrow-token-removed-listener",
 		Short: "Call UnregisterWeakEscrowTokenRemovedListener(listener IWeakEscrowTokenRemovedListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2848,11 +2846,11 @@ func newCmdComAndroidInternalWidgetILockSettings_UnregisterWeakEscrowTokenRemove
 
 			result, err := svcProxy.UnregisterWeakEscrowTokenRemovedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.UnregisterWeakEscrowTokenRemovedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2870,7 +2868,7 @@ func newCmdComAndroidInternalWidgetILockSettings_AddWeakEscrowToken() *cobra.Com
 		Use:   "add-weak-escrow-token",
 		Short: "Call AddWeakEscrowToken(token []byte, callback IWeakEscrowTokenActivatedListener) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2912,11 +2910,11 @@ func newCmdComAndroidInternalWidgetILockSettings_AddWeakEscrowToken() *cobra.Com
 
 			result, err := svcProxy.AddWeakEscrowToken(ctx, flagToken, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.AddWeakEscrowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2936,7 +2934,7 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveWeakEscrowToken() *cobra.
 		Use:   "remove-weak-escrow-token",
 		Short: "Call RemoveWeakEscrowToken(handle int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2964,11 +2962,11 @@ func newCmdComAndroidInternalWidgetILockSettings_RemoveWeakEscrowToken() *cobra.
 
 			result, err := svcProxy.RemoveWeakEscrowToken(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.RemoveWeakEscrowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2986,7 +2984,7 @@ func newCmdComAndroidInternalWidgetILockSettings_IsWeakEscrowTokenActive() *cobr
 		Use:   "is-weak-escrow-token-active",
 		Short: "Call IsWeakEscrowTokenActive(handle int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3014,11 +3012,11 @@ func newCmdComAndroidInternalWidgetILockSettings_IsWeakEscrowTokenActive() *cobr
 
 			result, err := svcProxy.IsWeakEscrowTokenActive(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.IsWeakEscrowTokenActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3036,7 +3034,7 @@ func newCmdComAndroidInternalWidgetILockSettings_IsWeakEscrowTokenValid() *cobra
 		Use:   "is-weak-escrow-token-valid",
 		Short: "Call IsWeakEscrowTokenValid(handle int64, token []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3073,11 +3071,11 @@ func newCmdComAndroidInternalWidgetILockSettings_IsWeakEscrowTokenValid() *cobra
 
 			result, err := svcProxy.IsWeakEscrowTokenValid(ctx, flagHandle, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.IsWeakEscrowTokenValid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3097,7 +3095,7 @@ func newCmdComAndroidInternalWidgetILockSettings_UnlockUserKeyIfUnsecured() *cob
 		Use:   "unlock-user-key-if-unsecured",
 		Short: "Call UnlockUserKeyIfUnsecured()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3120,11 +3118,11 @@ func newCmdComAndroidInternalWidgetILockSettings_UnlockUserKeyIfUnsecured() *cob
 
 			err = svcProxy.UnlockUserKeyIfUnsecured(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.ILockSettings.UnlockUserKeyIfUnsecured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3161,7 +3159,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDataSetChanged() *cobra
 		Use:   "on-data-set-changed",
 		Short: "Call OnDataSetChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3184,11 +3182,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDataSetChanged() *cobra
 
 			err = svcProxy.OnDataSetChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.OnDataSetChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3204,7 +3202,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDataSetChangedAsync() *
 		Use:   "on-data-set-changed-async",
 		Short: "Call OnDataSetChangedAsync()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3227,11 +3225,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDataSetChangedAsync() *
 
 			err = svcProxy.OnDataSetChangedAsync(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.OnDataSetChangedAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3247,7 +3245,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDestroy() *cobra.Comman
 		Use:   "on-destroy",
 		Short: "Call OnDestroy(intent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3272,11 +3270,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_OnDestroy() *cobra.Comman
 
 			err = svcProxy.OnDestroy(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.OnDestroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3292,7 +3290,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetCount() *cobra.Command
 		Use:   "get-count",
 		Short: "Call GetCount() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3315,11 +3313,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetCount() *cobra.Command
 
 			result, err := svcProxy.GetCount(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3335,7 +3333,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetViewAt() *cobra.Comman
 		Use:   "get-view-at",
 		Short: "Call GetViewAt(position int32) -> RemoteViews",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3363,11 +3361,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetViewAt() *cobra.Comman
 
 			result, err := svcProxy.GetViewAt(ctx, flagPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetViewAt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3385,7 +3383,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetLoadingView() *cobra.C
 		Use:   "get-loading-view",
 		Short: "Call GetLoadingView() -> RemoteViews",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3408,11 +3406,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetLoadingView() *cobra.C
 
 			result, err := svcProxy.GetLoadingView(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetLoadingView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3428,7 +3426,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetViewTypeCount() *cobra
 		Use:   "get-view-type-count",
 		Short: "Call GetViewTypeCount() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3451,11 +3449,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetViewTypeCount() *cobra
 
 			result, err := svcProxy.GetViewTypeCount(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetViewTypeCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3471,7 +3469,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetItemId() *cobra.Comman
 		Use:   "get-item-id",
 		Short: "Call GetItemId(position int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3499,11 +3497,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetItemId() *cobra.Comman
 
 			result, err := svcProxy.GetItemId(ctx, flagPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetItemId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3521,7 +3519,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_HasStableIds() *cobra.Com
 		Use:   "has-stable-ids",
 		Short: "Call HasStableIds() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3544,11 +3542,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_HasStableIds() *cobra.Com
 
 			result, err := svcProxy.HasStableIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.HasStableIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3564,7 +3562,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_IsCreated() *cobra.Comman
 		Use:   "is-created",
 		Short: "Call IsCreated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3587,11 +3585,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_IsCreated() *cobra.Comman
 
 			result, err := svcProxy.IsCreated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.IsCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3607,7 +3605,7 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetRemoteCollectionItems(
 		Use:   "get-remote-collection-items",
 		Short: "Call GetRemoteCollectionItems() -> RemoteViewsRemoteCollectionItems",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3630,11 +3628,11 @@ func newCmdComAndroidInternalWidgetIRemoteViewsFactory_GetRemoteCollectionItems(
 
 			result, err := svcProxy.GetRemoteCollectionItems(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IRemoteViewsFactory.GetRemoteCollectionItems: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3661,7 +3659,7 @@ func newCmdComAndroidInternalWidgetIWeakEscrowTokenActivatedListener_OnWeakEscro
 		Use:   "on-weak-escrow-token-activated",
 		Short: "Call OnWeakEscrowTokenActivated(handle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3689,11 +3687,11 @@ func newCmdComAndroidInternalWidgetIWeakEscrowTokenActivatedListener_OnWeakEscro
 
 			err = svcProxy.OnWeakEscrowTokenActivated(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IWeakEscrowTokenActivatedListener.OnWeakEscrowTokenActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3722,7 +3720,7 @@ func newCmdComAndroidInternalWidgetIWeakEscrowTokenRemovedListener_OnWeakEscrowT
 		Use:   "on-weak-escrow-token-removed",
 		Short: "Call OnWeakEscrowTokenRemoved(handle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3750,11 +3748,11 @@ func newCmdComAndroidInternalWidgetIWeakEscrowTokenRemovedListener_OnWeakEscrowT
 
 			err = svcProxy.OnWeakEscrowTokenRemoved(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.widget.IWeakEscrowTokenRemovedListener.OnWeakEscrowTokenRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

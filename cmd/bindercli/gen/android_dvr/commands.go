@@ -5,9 +5,7 @@
 package android_dvr
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidDvrIVirtualTouchpadService_Attach() *cobra.Command {
 		Use:   "attach",
 		Short: "Call Attach()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -66,11 +64,11 @@ func newCmdAndroidDvrIVirtualTouchpadService_Attach() *cobra.Command {
 
 			err = svcProxy.Attach(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.dvr.IVirtualTouchpadService.Attach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -86,7 +84,7 @@ func newCmdAndroidDvrIVirtualTouchpadService_Detach() *cobra.Command {
 		Use:   "detach",
 		Short: "Call Detach()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -109,11 +107,11 @@ func newCmdAndroidDvrIVirtualTouchpadService_Detach() *cobra.Command {
 
 			err = svcProxy.Detach(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.dvr.IVirtualTouchpadService.Detach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -129,7 +127,7 @@ func newCmdAndroidDvrIVirtualTouchpadService_Touch() *cobra.Command {
 		Use:   "touch",
 		Short: "Call Touch(touchpad int32, x float32, y float32, pressure float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -172,11 +170,11 @@ func newCmdAndroidDvrIVirtualTouchpadService_Touch() *cobra.Command {
 
 			err = svcProxy.Touch(ctx, flagTouchpad, flagX, flagY, flagPressure)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.dvr.IVirtualTouchpadService.Touch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -200,7 +198,7 @@ func newCmdAndroidDvrIVirtualTouchpadService_ButtonState() *cobra.Command {
 		Use:   "button-state",
 		Short: "Call ButtonState(touchpad int32, buttons int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -233,11 +231,11 @@ func newCmdAndroidDvrIVirtualTouchpadService_ButtonState() *cobra.Command {
 
 			err = svcProxy.ButtonState(ctx, flagTouchpad, flagButtons)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.dvr.IVirtualTouchpadService.ButtonState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidDvrIVirtualTouchpadService_Scroll() *cobra.Command {
 		Use:   "scroll",
 		Short: "Call Scroll(touchpad int32, x float32, y float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -295,11 +293,11 @@ func newCmdAndroidDvrIVirtualTouchpadService_Scroll() *cobra.Command {
 
 			err = svcProxy.Scroll(ctx, flagTouchpad, flagX, flagY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.dvr.IVirtualTouchpadService.Scroll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

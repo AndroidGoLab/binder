@@ -5,9 +5,7 @@
 package com_android_systemui_shared_system_smartspace
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "prepare-for-unlock",
 		Short: "Call PrepareForUnlock(animateSmartspace bool, lockscreenSmartspaceBounds Rect, selectedPage int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.PrepareForUnlock(ctx, flagAnimateSmartspace, flagLockscreenSmartspaceBounds, flagSelectedPage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.PrepareForUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "set-unlock-amount",
 		Short: "Call SetUnlockAmount(amount float32, forceIfAnimating bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -138,11 +136,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.SetUnlockAmount(ctx, flagAmount, flagForceIfAnimating)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.SetUnlockAmount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "play-unlock-animation",
 		Short: "Call PlayUnlockAnimation(unlocked bool, duration int64, startDelay int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -200,11 +198,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.PlayUnlockAnimation(ctx, flagUnlocked, flagDuration, flagStartDelay)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.PlayUnlockAnimation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "set-smartspace-selected-page",
 		Short: "Call SetSmartspaceSelectedPage(selectedPage int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.SetSmartspaceSelectedPage(ctx, flagSelectedPage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.SetSmartspaceSelectedPage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "set-smartspace-visibility",
 		Short: "Call SetSmartspaceVisibility(visibility int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -304,11 +302,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.SetSmartspaceVisibility(ctx, flagVisibility)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.SetSmartspaceVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -326,7 +324,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 		Use:   "dispatch-smartspace-state-to-sysui",
 		Short: "Call DispatchSmartspaceStateToSysui()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -349,11 +347,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceILauncherUnlockAnimationContr
 
 			err = svcProxy.DispatchSmartspaceStateToSysui(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController.DispatchSmartspaceStateToSysui: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -381,7 +379,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceISysuiUnlockAnimationControll
 		Use:   "set-launcher-unlock-controller",
 		Short: "Call SetLauncherUnlockController(activityClass string, callback ILauncherUnlockAnimationController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -419,11 +417,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceISysuiUnlockAnimationControll
 
 			err = svcProxy.SetLauncherUnlockController(ctx, flagActivityClass, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ISysuiUnlockAnimationController.SetLauncherUnlockController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -443,7 +441,7 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceISysuiUnlockAnimationControll
 		Use:   "on-launcher-smartspace-state-updated",
 		Short: "Call OnLauncherSmartspaceStateUpdated(state SmartspaceState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -468,11 +466,11 @@ func newCmdComAndroidSystemuiSharedSystemSmartspaceISysuiUnlockAnimationControll
 
 			err = svcProxy.OnLauncherSmartspaceStateUpdated(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.shared.system.smartspace.ISysuiUnlockAnimationController.OnLauncherSmartspaceStateUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

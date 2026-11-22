@@ -5,9 +5,7 @@
 package android_hardware_soundtrigger
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnKeyphraseDete
 		Use:   "on-keyphrase-detected",
 		Short: "Call OnKeyphraseDetected(recognitionEvent SoundTriggerKeyphraseRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnKeyphraseDete
 
 			err = svcProxy.OnKeyphraseDetected(ctx, flagRecognitionEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnKeyphraseDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnGenericSoundT
 		Use:   "on-generic-sound-trigger-detected",
 		Short: "Call OnGenericSoundTriggerDetected(recognitionEvent SoundTriggerGenericRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -116,11 +114,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnGenericSoundT
 
 			err = svcProxy.OnGenericSoundTriggerDetected(ctx, flagRecognitionEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnGenericSoundTriggerDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -136,7 +134,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnRecognitionPa
 		Use:   "on-recognition-paused",
 		Short: "Call OnRecognitionPaused()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -159,11 +157,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnRecognitionPa
 
 			err = svcProxy.OnRecognitionPaused(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnRecognitionPaused: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnRecognitionRe
 		Use:   "on-recognition-resumed",
 		Short: "Call OnRecognitionResumed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -202,11 +200,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnRecognitionRe
 
 			err = svcProxy.OnRecognitionResumed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnRecognitionResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -222,7 +220,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnPreempted() *
 		Use:   "on-preempted",
 		Short: "Call OnPreempted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -245,11 +243,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnPreempted() *
 
 			err = svcProxy.OnPreempted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnPreempted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -265,7 +263,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnModuleDied() 
 		Use:   "on-module-died",
 		Short: "Call OnModuleDied()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -288,11 +286,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnModuleDied() 
 
 			err = svcProxy.OnModuleDied(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnModuleDied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -308,7 +306,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnResumeFailed(
 		Use:   "on-resume-failed",
 		Short: "Call OnResumeFailed(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -336,11 +334,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnResumeFailed(
 
 			err = svcProxy.OnResumeFailed(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnResumeFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -358,7 +356,7 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnPauseFailed()
 		Use:   "on-pause-failed",
 		Short: "Call OnPauseFailed(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -386,11 +384,11 @@ func newCmdAndroidHardwareSoundtriggerIRecognitionStatusCallback_OnPauseFailed()
 
 			err = svcProxy.OnPauseFailed(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger.IRecognitionStatusCallback.OnPauseFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

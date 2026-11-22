@@ -5,9 +5,7 @@
 package android_companion_virtual_sensor
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnConfigurationCh
 		Use:   "on-configuration-changed",
 		Short: "Call OnConfigurationChanged(sensor VirtualSensor, enabled bool, samplingPeriodMicros int32, batchReportLatencyMicros int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnConfigurationCh
 
 			err = svcProxy.OnConfigurationChanged(ctx, flagSensor, flagEnabled, flagSamplingPeriodMicros, flagBatchReportLatencyMicros)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.sensor.IVirtualSensorCallback.OnConfigurationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -109,7 +107,7 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelCr
 		Use:   "on-direct-channel-created",
 		Short: "Call OnDirectChannelCreated(channelHandle int32, sharedMemory SharedMemory)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelCr
 
 			err = svcProxy.OnDirectChannelCreated(ctx, flagChannelHandle, flagSharedMemory)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.sensor.IVirtualSensorCallback.OnDirectChannelCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -161,7 +159,7 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelDe
 		Use:   "on-direct-channel-destroyed",
 		Short: "Call OnDirectChannelDestroyed(channelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelDe
 
 			err = svcProxy.OnDirectChannelDestroyed(ctx, flagChannelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.sensor.IVirtualSensorCallback.OnDirectChannelDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -211,7 +209,7 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelCo
 		Use:   "on-direct-channel-configured",
 		Short: "Call OnDirectChannelConfigured(channelHandle int32, sensor VirtualSensor, rateLevel int32, reportToken int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdAndroidCompanionVirtualSensorIVirtualSensorCallback_OnDirectChannelCo
 
 			err = svcProxy.OnDirectChannelConfigured(ctx, flagChannelHandle, flagSensor, flagRateLevel, flagReportToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.sensor.IVirtualSensorCallback.OnDirectChannelConfigured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

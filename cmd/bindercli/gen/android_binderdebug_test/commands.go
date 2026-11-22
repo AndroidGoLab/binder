@@ -5,8 +5,7 @@
 package android_binderdebug_test
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdAndroidBinderdebugTestIControl_Continue() *cobra.Command {
 		Use:   "continue",
 		Short: "Call Continue()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdAndroidBinderdebugTestIControl_Continue() *cobra.Command {
 
 			err = svcProxy.Continue(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.binderdebug.test.IControl.Continue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

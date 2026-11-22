@@ -8,6 +8,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"flag"
 	"fmt"
@@ -24,6 +25,7 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/parcelspec"
 	"github.com/AndroidGoLab/binder/tools/pkg/servicemap"
 	"github.com/AndroidGoLab/binder/tools/pkg/spec"
+	"github.com/xaionaro-go/observability"
 )
 
 func main() {
@@ -304,7 +306,7 @@ func mergeJavaWireFormats(
 		// Extract layouts with one parser per worker because ANTLR mutates its caches.
 		//
 		// Example: two Java files can be parsed concurrently without sharing lexer state.
-		go func() {
+		observability.Go(context.Background(), func(context.Context) {
 			defer wg.Done()
 			extractor := parcelspec.NewJavaExtractor()
 
@@ -337,7 +339,7 @@ func mergeJavaWireFormats(
 					recordJavaWireSource(&mu, winners, key, candidate)
 				}
 			}
-		}()
+		})
 	}
 
 	err := filepath.Walk(frameworksBase, func(

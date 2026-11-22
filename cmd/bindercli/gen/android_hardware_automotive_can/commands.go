@@ -5,9 +5,7 @@
 package android_hardware_automotive_can
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareAutomotiveCanICanController_GetSupportedInterfaceTypes
 		Use:   "get-supported-interface-types",
 		Short: "Call GetSupportedInterfaceTypes() -> []InterfaceType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -66,11 +64,11 @@ func newCmdAndroidHardwareAutomotiveCanICanController_GetSupportedInterfaceTypes
 
 			result, err := svcProxy.GetSupportedInterfaceTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.can.ICanController.GetSupportedInterfaceTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -86,7 +84,7 @@ func newCmdAndroidHardwareAutomotiveCanICanController_GetInterfaceName() *cobra.
 		Use:   "get-interface-name",
 		Short: "Call GetInterfaceName(busName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareAutomotiveCanICanController_GetInterfaceName() *cobra.
 
 			result, err := svcProxy.GetInterfaceName(ctx, flagBusName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.can.ICanController.GetInterfaceName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -136,7 +134,7 @@ func newCmdAndroidHardwareAutomotiveCanICanController_UpBus() *cobra.Command {
 		Use:   "up-bus",
 		Short: "Call UpBus(config BusConfig) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidHardwareAutomotiveCanICanController_UpBus() *cobra.Command {
 
 			result, err := svcProxy.UpBus(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.can.ICanController.UpBus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -210,7 +208,7 @@ func newCmdAndroidHardwareAutomotiveCanICanController_DownBus() *cobra.Command {
 		Use:   "down-bus",
 		Short: "Call DownBus(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -238,11 +236,11 @@ func newCmdAndroidHardwareAutomotiveCanICanController_DownBus() *cobra.Command {
 
 			err = svcProxy.DownBus(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.can.ICanController.DownBus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

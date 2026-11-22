@@ -5,11 +5,9 @@
 package android_hardware_biometrics_face
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -49,7 +47,7 @@ func newCmdAndroidHardwareBiometricsFaceIFace_GetSensorProps() *cobra.Command {
 		Use:   "get-sensor-props",
 		Short: "Call GetSensorProps() -> []SensorProps",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidHardwareBiometricsFaceIFace_GetSensorProps() *cobra.Command {
 
 			result, err := svcProxy.GetSensorProps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.IFace.GetSensorProps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidHardwareBiometricsFaceIFace_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(sensorId int32, cb ISessionCallback) -> ISession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidHardwareBiometricsFaceIFace_CreateSession() *cobra.Command {
 
 			result, err := svcProxy.CreateSession(ctx, flagSensorId, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.IFace.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_GenerateChallenge() *cobra.Comm
 		Use:   "generate-challenge",
 		Short: "Call GenerateChallenge()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_GenerateChallenge() *cobra.Comm
 
 			err = svcProxy.GenerateChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.GenerateChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_RevokeChallenge() *cobra.Comman
 		Use:   "revoke-challenge",
 		Short: "Call RevokeChallenge(challenge int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_RevokeChallenge() *cobra.Comman
 
 			err = svcProxy.RevokeChallenge(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.RevokeChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetEnrollmentConfig() *cobra.Co
 		Use:   "get-enrollment-config",
 		Short: "Call GetEnrollmentConfig(enrollmentType EnrollmentType) -> []EnrollmentStageConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -305,11 +303,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetEnrollmentConfig() *cobra.Co
 
 			result, err := svcProxy.GetEnrollmentConfig(ctx, flagEnrollmentType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.GetEnrollmentConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_Enroll() *cobra.Command {
 		Use:   "enroll",
 		Short: "Call Enroll(hat HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *NativeHandle) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -403,11 +401,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_Enroll() *cobra.Command {
 
 			result, err := svcProxy.Enroll(ctx, flagHat, flagType_, flagFeatures, flagPreviewSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.Enroll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -435,7 +433,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_Authenticate() *cobra.Command {
 		Use:   "authenticate",
 		Short: "Call Authenticate(operationId int64) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -463,11 +461,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_Authenticate() *cobra.Command {
 
 			result, err := svcProxy.Authenticate(ctx, flagOperationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.Authenticate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -485,7 +483,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_DetectInteraction() *cobra.Comm
 		Use:   "detect-interaction",
 		Short: "Call DetectInteraction() -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -508,11 +506,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_DetectInteraction() *cobra.Comm
 
 			result, err := svcProxy.DetectInteraction(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.DetectInteraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -528,7 +526,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnumerateEnrollments() *cobra.C
 		Use:   "enumerate-enrollments",
 		Short: "Call EnumerateEnrollments()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -551,11 +549,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnumerateEnrollments() *cobra.C
 
 			err = svcProxy.EnumerateEnrollments(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.EnumerateEnrollments: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -571,7 +569,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_RemoveEnrollments() *cobra.Comm
 		Use:   "remove-enrollments",
 		Short: "Call RemoveEnrollments(enrollmentIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -609,11 +607,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_RemoveEnrollments() *cobra.Comm
 
 			err = svcProxy.RemoveEnrollments(ctx, flagEnrollmentIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.RemoveEnrollments: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -631,7 +629,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetFeatures() *cobra.Command {
 		Use:   "get-features",
 		Short: "Call GetFeatures()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -654,11 +652,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetFeatures() *cobra.Command {
 
 			err = svcProxy.GetFeatures(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.GetFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -674,7 +672,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_SetFeature() *cobra.Command {
 		Use:   "set-feature",
 		Short: "Call SetFeature(hat HardwareAuthToken, feature Feature, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -723,11 +721,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_SetFeature() *cobra.Command {
 
 			err = svcProxy.SetFeature(ctx, flagHat, flagFeature, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.SetFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -753,7 +751,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetAuthenticatorId() *cobra.Com
 		Use:   "get-authenticator-id",
 		Short: "Call GetAuthenticatorId()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -776,11 +774,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_GetAuthenticatorId() *cobra.Com
 
 			err = svcProxy.GetAuthenticatorId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.GetAuthenticatorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -796,7 +794,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_InvalidateAuthenticatorId() *co
 		Use:   "invalidate-authenticator-id",
 		Short: "Call InvalidateAuthenticatorId()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -819,11 +817,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_InvalidateAuthenticatorId() *co
 
 			err = svcProxy.InvalidateAuthenticatorId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.InvalidateAuthenticatorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -839,7 +837,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_ResetLockout() *cobra.Command {
 		Use:   "reset-lockout",
 		Short: "Call ResetLockout(hat HardwareAuthToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -877,11 +875,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_ResetLockout() *cobra.Command {
 
 			err = svcProxy.ResetLockout(ctx, flagHat)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.ResetLockout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -903,7 +901,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -926,11 +924,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -946,7 +944,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_AuthenticateWithContext() *cobr
 		Use:   "authenticate-with-context",
 		Short: "Call AuthenticateWithContext(operationId int64, context_ OperationContext) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1011,11 +1009,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_AuthenticateWithContext() *cobr
 
 			result, err := svcProxy.AuthenticateWithContext(ctx, flagOperationId, flagContext_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.AuthenticateWithContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1048,7 +1046,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithContext() *cobra.Comm
 		Use:   "enroll-with-context",
 		Short: "Call EnrollWithContext(hat HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *NativeHandle, context_ OperationContext) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1161,11 +1159,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithContext() *cobra.Comm
 
 			result, err := svcProxy.EnrollWithContext(ctx, flagHat, flagType_, flagFeatures, flagPreviewSurface, flagContext_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.EnrollWithContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1208,7 +1206,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_DetectInteractionWithContext() 
 		Use:   "detect-interaction-with-context",
 		Short: "Call DetectInteractionWithContext(context_ OperationContext) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1268,11 +1266,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_DetectInteractionWithContext() 
 
 			result, err := svcProxy.DetectInteractionWithContext(ctx, flagContext_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.DetectInteractionWithContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1303,7 +1301,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_OnContextChanged() *cobra.Comma
 		Use:   "on-context-changed",
 		Short: "Call OnContextChanged(context_ OperationContext)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1363,11 +1361,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_OnContextChanged() *cobra.Comma
 
 			err = svcProxy.OnContextChanged(ctx, flagContext_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.OnContextChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1398,7 +1396,7 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Comm
 		Use:   "enroll-with-options",
 		Short: "Call EnrollWithOptions(options FaceEnrollOptions) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1496,11 +1494,11 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Comm
 
 			result, err := svcProxy.EnrollWithOptions(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISession.EnrollWithOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1570,7 +1568,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnChallengeGenerated() 
 		Use:   "on-challenge-generated",
 		Short: "Call OnChallengeGenerated(challenge int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1598,11 +1596,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnChallengeGenerated() 
 
 			err = svcProxy.OnChallengeGenerated(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnChallengeGenerated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1620,7 +1618,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnChallengeRevoked() *c
 		Use:   "on-challenge-revoked",
 		Short: "Call OnChallengeRevoked(challenge int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1648,11 +1646,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnChallengeRevoked() *c
 
 			err = svcProxy.OnChallengeRevoked(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnChallengeRevoked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1670,7 +1668,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationFrame()
 		Use:   "on-authentication-frame",
 		Short: "Call OnAuthenticationFrame(frame AuthenticationFrame)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1702,11 +1700,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationFrame()
 
 			err = svcProxy.OnAuthenticationFrame(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnAuthenticationFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1728,7 +1726,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentFrame() *co
 		Use:   "on-enrollment-frame",
 		Short: "Call OnEnrollmentFrame(frame EnrollmentFrame)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1765,11 +1763,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentFrame() *co
 
 			err = svcProxy.OnEnrollmentFrame(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnEnrollmentFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1795,7 +1793,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnError() *cobra.Comman
 		Use:   "on-error",
 		Short: "Call OnError(error_ Error, vendorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1829,11 +1827,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnError() *cobra.Comman
 
 			err = svcProxy.OnError(ctx, flagError_, flagVendorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1853,7 +1851,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentProgress() 
 		Use:   "on-enrollment-progress",
 		Short: "Call OnEnrollmentProgress(enrollmentId int32, remaining int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1886,11 +1884,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentProgress() 
 
 			err = svcProxy.OnEnrollmentProgress(ctx, flagEnrollmentId, flagRemaining)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnEnrollmentProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1910,7 +1908,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationSucceed
 		Use:   "on-authentication-succeeded",
 		Short: "Call OnAuthenticationSucceeded(enrollmentId int32, hat HardwareAuthToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1953,11 +1951,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationSucceed
 
 			err = svcProxy.OnAuthenticationSucceeded(ctx, flagEnrollmentId, flagHat)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnAuthenticationSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1981,7 +1979,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationFailed(
 		Use:   "on-authentication-failed",
 		Short: "Call OnAuthenticationFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2004,11 +2002,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticationFailed(
 
 			err = svcProxy.OnAuthenticationFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnAuthenticationFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2024,7 +2022,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutTimed() *cobra
 		Use:   "on-lockout-timed",
 		Short: "Call OnLockoutTimed(durationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2052,11 +2050,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutTimed() *cobra
 
 			err = svcProxy.OnLockoutTimed(ctx, flagDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnLockoutTimed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2074,7 +2072,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutPermanent() *c
 		Use:   "on-lockout-permanent",
 		Short: "Call OnLockoutPermanent()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2097,11 +2095,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutPermanent() *c
 
 			err = svcProxy.OnLockoutPermanent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnLockoutPermanent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2117,7 +2115,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutCleared() *cob
 		Use:   "on-lockout-cleared",
 		Short: "Call OnLockoutCleared()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2140,11 +2138,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnLockoutCleared() *cob
 
 			err = svcProxy.OnLockoutCleared(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnLockoutCleared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2160,7 +2158,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnInteractionDetected()
 		Use:   "on-interaction-detected",
 		Short: "Call OnInteractionDetected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2183,11 +2181,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnInteractionDetected()
 
 			err = svcProxy.OnInteractionDetected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnInteractionDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2203,7 +2201,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentsEnumerated
 		Use:   "on-enrollments-enumerated",
 		Short: "Call OnEnrollmentsEnumerated(enrollmentIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2241,11 +2239,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentsEnumerated
 
 			err = svcProxy.OnEnrollmentsEnumerated(ctx, flagEnrollmentIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnEnrollmentsEnumerated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2263,7 +2261,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnFeaturesRetrieved() *
 		Use:   "on-features-retrieved",
 		Short: "Call OnFeaturesRetrieved(features []Feature)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2297,11 +2295,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnFeaturesRetrieved() *
 
 			err = svcProxy.OnFeaturesRetrieved(ctx, flagFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnFeaturesRetrieved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2319,7 +2317,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnFeatureSet() *cobra.C
 		Use:   "on-feature-set",
 		Short: "Call OnFeatureSet(feature Feature)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2348,11 +2346,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnFeatureSet() *cobra.C
 
 			err = svcProxy.OnFeatureSet(ctx, flagFeature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnFeatureSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2370,7 +2368,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentsRemoved() 
 		Use:   "on-enrollments-removed",
 		Short: "Call OnEnrollmentsRemoved(enrollmentIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2408,11 +2406,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnEnrollmentsRemoved() 
 
 			err = svcProxy.OnEnrollmentsRemoved(ctx, flagEnrollmentIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnEnrollmentsRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2430,7 +2428,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticatorIdRetrie
 		Use:   "on-authenticator-id-retrieved",
 		Short: "Call OnAuthenticatorIdRetrieved(authenticatorId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2458,11 +2456,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticatorIdRetrie
 
 			err = svcProxy.OnAuthenticatorIdRetrieved(ctx, flagAuthenticatorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnAuthenticatorIdRetrieved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2480,7 +2478,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticatorIdInvali
 		Use:   "on-authenticator-id-invalidated",
 		Short: "Call OnAuthenticatorIdInvalidated(newAuthenticatorId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2508,11 +2506,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnAuthenticatorIdInvali
 
 			err = svcProxy.OnAuthenticatorIdInvalidated(ctx, flagNewAuthenticatorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnAuthenticatorIdInvalidated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2530,7 +2528,7 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnSessionClosed() *cobr
 		Use:   "on-session-closed",
 		Short: "Call OnSessionClosed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2553,11 +2551,11 @@ func newCmdAndroidHardwareBiometricsFaceISessionCallback_OnSessionClosed() *cobr
 
 			err = svcProxy.OnSessionClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.biometrics.face.ISessionCallback.OnSessionClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

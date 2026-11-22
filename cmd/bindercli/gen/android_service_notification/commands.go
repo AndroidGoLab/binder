@@ -5,10 +5,8 @@
 package android_service_notification
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -47,7 +45,7 @@ func newCmdAndroidServiceNotificationIConditionListener_OnConditionsReceived() *
 		Use:   "on-conditions-received",
 		Short: "Call OnConditionsReceived(conditions []Condition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidServiceNotificationIConditionListener_OnConditionsReceived() *
 
 			err = svcProxy.OnConditionsReceived(ctx, flagConditions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.IConditionListener.OnConditionsReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -116,7 +114,7 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnConnected() *cobra.Com
 		Use:   "on-connected",
 		Short: "Call OnConnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnConnected() *cobra.Com
 
 			err = svcProxy.OnConnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.IConditionProvider.OnConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -159,7 +157,7 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnSubscribe() *cobra.Com
 		Use:   "on-subscribe",
 		Short: "Call OnSubscribe(conditionId Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnSubscribe() *cobra.Com
 
 			err = svcProxy.OnSubscribe(ctx, flagConditionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.IConditionProvider.OnSubscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnUnsubscribe() *cobra.C
 		Use:   "on-unsubscribe",
 		Short: "Call OnUnsubscribe(conditionId Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -229,11 +227,11 @@ func newCmdAndroidServiceNotificationIConditionProvider_OnUnsubscribe() *cobra.C
 
 			err = svcProxy.OnUnsubscribe(ctx, flagConditionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.IConditionProvider.OnUnsubscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -281,7 +279,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnListenerConnected()
 		Use:   "on-listener-connected",
 		Short: "Call OnListenerConnected(update NotificationRankingUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnListenerConnected()
 
 			err = svcProxy.OnListenerConnected(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnListenerConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -326,7 +324,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationPosted(
 		Use:   "on-notification-posted",
 		Short: "Call OnNotificationPosted(notificationHolder IStatusBarNotificationHolder, update NotificationRankingUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -361,11 +359,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationPosted(
 
 			err = svcProxy.OnNotificationPosted(ctx, flagNotificationHolder, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationPosted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -383,7 +381,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnStatusBarIconsBehav
 		Use:   "on-status-bar-icons-behavior-changed",
 		Short: "Call OnStatusBarIconsBehaviorChanged(hideSilentStatusIcons bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -411,11 +409,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnStatusBarIconsBehav
 
 			err = svcProxy.OnStatusBarIconsBehaviorChanged(ctx, flagHideSilentStatusIcons)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnStatusBarIconsBehaviorChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -433,7 +431,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationRemoved
 		Use:   "on-notification-removed",
 		Short: "Call OnNotificationRemoved(notificationHolder IStatusBarNotificationHolder, update NotificationRankingUpdate, stats NotificationStats, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -475,11 +473,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationRemoved
 
 			err = svcProxy.OnNotificationRemoved(ctx, flagNotificationHolder, flagUpdate, flagStats, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -499,7 +497,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationRanking
 		Use:   "on-notification-ranking-update",
 		Short: "Call OnNotificationRankingUpdate(update NotificationRankingUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -524,11 +522,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationRanking
 
 			err = svcProxy.OnNotificationRankingUpdate(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationRankingUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -544,7 +542,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnListenerHintsChange
 		Use:   "on-listener-hints-changed",
 		Short: "Call OnListenerHintsChanged(hints int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -572,11 +570,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnListenerHintsChange
 
 			err = svcProxy.OnListenerHintsChanged(ctx, flagHints)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnListenerHintsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -594,7 +592,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnInterruptionFilterC
 		Use:   "on-interruption-filter-changed",
 		Short: "Call OnInterruptionFilterChanged(interruptionFilter int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -622,11 +620,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnInterruptionFilterC
 
 			err = svcProxy.OnInterruptionFilterChanged(ctx, flagInterruptionFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnInterruptionFilterChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -644,7 +642,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannel
 		Use:   "on-notification-channel-modification",
 		Short: "Call OnNotificationChannelModification(pkgName string, user UserHandle, channel NotificationChannel, modificationType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -681,11 +679,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannel
 
 			err = svcProxy.OnNotificationChannelModification(ctx, flagPkgName, flagUser, flagChannel, flagModificationType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationChannelModification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -705,7 +703,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannel
 		Use:   "on-notification-channel-group-modification",
 		Short: "Call OnNotificationChannelGroupModification(pkgName string, user UserHandle, group NotificationChannelGroup, modificationType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -742,11 +740,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannel
 
 			err = svcProxy.OnNotificationChannelGroupModification(ctx, flagPkgName, flagUser, flagGroup, flagModificationType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationChannelGroupModification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -766,7 +764,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationEnqueue
 		Use:   "on-notification-enqueued-with-channel",
 		Short: "Call OnNotificationEnqueuedWithChannel(notificationHolder IStatusBarNotificationHolder, channel NotificationChannel, update NotificationRankingUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -803,11 +801,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationEnqueue
 
 			err = svcProxy.OnNotificationEnqueuedWithChannel(ctx, flagNotificationHolder, flagChannel, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationEnqueuedWithChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -825,7 +823,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationSnoozed
 		Use:   "on-notification-snoozed-until-context",
 		Short: "Call OnNotificationSnoozedUntilContext(notificationHolder IStatusBarNotificationHolder, snoozeCriterionId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -863,11 +861,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationSnoozed
 
 			err = svcProxy.OnNotificationSnoozedUntilContext(ctx, flagNotificationHolder, flagSnoozeCriterionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationSnoozedUntilContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -887,7 +885,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationsSeen()
 		Use:   "on-notifications-seen",
 		Short: "Call OnNotificationsSeen(keys []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -919,11 +917,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationsSeen()
 
 			err = svcProxy.OnNotificationsSeen(ctx, flagKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationsSeen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -941,7 +939,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnPanelRevealed() *co
 		Use:   "on-panel-revealed",
 		Short: "Call OnPanelRevealed(items int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -969,11 +967,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnPanelRevealed() *co
 
 			err = svcProxy.OnPanelRevealed(ctx, flagItems)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnPanelRevealed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -991,7 +989,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnPanelHidden() *cobr
 		Use:   "on-panel-hidden",
 		Short: "Call OnPanelHidden()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1014,11 +1012,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnPanelHidden() *cobr
 
 			err = svcProxy.OnPanelHidden(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnPanelHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1034,7 +1032,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationVisibil
 		Use:   "on-notification-visibility-changed",
 		Short: "Call OnNotificationVisibilityChanged(key string, isVisible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1067,11 +1065,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationVisibil
 
 			err = svcProxy.OnNotificationVisibilityChanged(ctx, flagKey, flagIsVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1091,7 +1089,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationExpansi
 		Use:   "on-notification-expansion-changed",
 		Short: "Call OnNotificationExpansionChanged(key string, userAction bool, expanded bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1129,11 +1127,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationExpansi
 
 			err = svcProxy.OnNotificationExpansionChanged(ctx, flagKey, flagUserAction, flagExpanded)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationExpansionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1155,7 +1153,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationDirectR
 		Use:   "on-notification-direct-reply",
 		Short: "Call OnNotificationDirectReply(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1183,11 +1181,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationDirectR
 
 			err = svcProxy.OnNotificationDirectReply(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationDirectReply: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1205,7 +1203,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnSuggestedReplySent(
 		Use:   "on-suggested-reply-sent",
 		Short: "Call OnSuggestedReplySent(key string, reply string, source int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1243,11 +1241,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnSuggestedReplySent(
 
 			err = svcProxy.OnSuggestedReplySent(ctx, flagKey, flagReply, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnSuggestedReplySent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1269,7 +1267,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnActionClicked() *co
 		Use:   "on-action-clicked",
 		Short: "Call OnActionClicked(key string, action NotificationAction, source int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1304,11 +1302,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnActionClicked() *co
 
 			err = svcProxy.OnActionClicked(ctx, flagKey, flagAction, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnActionClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1328,7 +1326,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationClicked
 		Use:   "on-notification-clicked",
 		Short: "Call OnNotificationClicked(key string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1356,11 +1354,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationClicked
 
 			err = svcProxy.OnNotificationClicked(ctx, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1378,7 +1376,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnAllowedAdjustmentsC
 		Use:   "on-allowed-adjustments-changed",
 		Short: "Call OnAllowedAdjustmentsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1401,11 +1399,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnAllowedAdjustmentsC
 
 			err = svcProxy.OnAllowedAdjustmentsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnAllowedAdjustmentsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1421,7 +1419,7 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationFeedbac
 		Use:   "on-notification-feedback-received",
 		Short: "Call OnNotificationFeedbackReceived(key string, update NotificationRankingUpdate, feedback Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1453,11 +1451,11 @@ func newCmdAndroidServiceNotificationINotificationListener_OnNotificationFeedbac
 
 			err = svcProxy.OnNotificationFeedbackReceived(ctx, flagKey, flagUpdate, flagFeedback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.INotificationListener.OnNotificationFeedbackReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1486,7 +1484,7 @@ func newCmdAndroidServiceNotificationIStatusBarNotificationHolder_Get() *cobra.C
 		Use:   "get",
 		Short: "Call Get() -> StatusBarNotification",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1509,11 +1507,11 @@ func newCmdAndroidServiceNotificationIStatusBarNotificationHolder_Get() *cobra.C
 
 			result, err := svcProxy.Get(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.notification.IStatusBarNotificationHolder.Get: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

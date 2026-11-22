@@ -5,11 +5,9 @@
 package android_media_soundtrigger_middleware
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -51,7 +49,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIAcknowledgeEvent_EventReceived() 
 		Use:   "event-received",
 		Short: "Call EventReceived()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIAcknowledgeEvent_EventReceived() 
 
 			err = svcProxy.EventReceived(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IAcknowledgeEvent.EventReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -107,7 +105,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_TriggerRestart(
 		Use:   "trigger-restart",
 		Short: "Call TriggerRestart()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_TriggerRestart(
 
 			err = svcProxy.TriggerRestart(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectGlobalEvent.TriggerRestart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_SetResourceCont
 		Use:   "set-resource-contention",
 		Short: "Call SetResourceContention(isContended bool, callback IAcknowledgeEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -188,11 +186,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_SetResourceCont
 
 			err = svcProxy.SetResourceContention(ctx, flagIsContended, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectGlobalEvent.SetResourceContention: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -212,7 +210,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_TriggerOnResour
 		Use:   "trigger-on-resources-available",
 		Short: "Call TriggerOnResourcesAvailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectGlobalEvent_TriggerOnResour
 
 			err = svcProxy.TriggerOnResourcesAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectGlobalEvent.TriggerOnResourcesAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -266,7 +264,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectModelEvent_TriggerUnloadMod
 		Use:   "trigger-unload-model",
 		Short: "Call TriggerUnloadModel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -289,11 +287,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectModelEvent_TriggerUnloadMod
 
 			err = svcProxy.TriggerUnloadModel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectModelEvent.TriggerUnloadModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -321,7 +319,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectRecognitionEvent_TriggerRec
 		Use:   "trigger-recognition-event",
 		Short: "Call TriggerRecognitionEvent(data []byte, phraseExtras []PhraseRecognitionExtra)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -364,11 +362,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectRecognitionEvent_TriggerRec
 
 			err = svcProxy.TriggerRecognitionEvent(ctx, flagData, flagPhraseExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectRecognitionEvent.TriggerRecognitionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -388,7 +386,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectRecognitionEvent_TriggerAbo
 		Use:   "trigger-abort-recognition",
 		Short: "Call TriggerAbortRecognition()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -411,11 +409,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareIInjectRecognitionEvent_TriggerAbo
 
 			err = svcProxy.TriggerAbortRecognition(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.IInjectRecognitionEvent.TriggerAbortRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnRecognitio
 		Use:   "on-recognition",
 		Short: "Call OnRecognition(modelHandle int32, event RecognitionEventSys, captureSession int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -534,11 +532,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnRecognitio
 
 			err = svcProxy.OnRecognition(ctx, flagModelHandle, flagEvent, flagCaptureSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerCallback.OnRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -584,7 +582,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnPhraseReco
 		Use:   "on-phrase-recognition",
 		Short: "Call OnPhraseRecognition(modelHandle int32, event PhraseRecognitionEventSys, captureSession int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -657,11 +655,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnPhraseReco
 
 			err = svcProxy.OnPhraseRecognition(ctx, flagModelHandle, flagEvent, flagCaptureSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerCallback.OnPhraseRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -695,7 +693,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnResourcesA
 		Use:   "on-resources-available",
 		Short: "Call OnResourcesAvailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -718,11 +716,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnResourcesA
 
 			err = svcProxy.OnResourcesAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerCallback.OnResourcesAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -738,7 +736,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnModelUnloa
 		Use:   "on-model-unloaded",
 		Short: "Call OnModelUnloaded(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnModelUnloa
 
 			err = svcProxy.OnModelUnloaded(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerCallback.OnModelUnloaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -788,7 +786,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnModuleDied
 		Use:   "on-module-died",
 		Short: "Call OnModuleDied()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -811,11 +809,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerCallback_OnModuleDied
 
 			err = svcProxy.OnModuleDied(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerCallback.OnModuleDied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -852,7 +850,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_RegisterGlo
 		Use:   "register-global-event-injection",
 		Short: "Call RegisterGlobalEventInjection(globalInjection IInjectGlobalEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -885,11 +883,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_RegisterGlo
 
 			err = svcProxy.RegisterGlobalEventInjection(ctx, flagGlobalInjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.RegisterGlobalEventInjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -907,7 +905,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRestarted
 		Use:   "on-restarted",
 		Short: "Call OnRestarted(globalSession IInjectGlobalEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -940,11 +938,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRestarted
 
 			err = svcProxy.OnRestarted(ctx, flagGlobalSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnRestarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -962,7 +960,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnFramework
 		Use:   "on-framework-detached",
 		Short: "Call OnFrameworkDetached(globalSession IInjectGlobalEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -995,11 +993,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnFramework
 
 			err = svcProxy.OnFrameworkDetached(ctx, flagGlobalSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnFrameworkDetached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1017,7 +1015,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnClientAtt
 		Use:   "on-client-attached",
 		Short: "Call OnClientAttached(token binder.IBinder, globalSession IInjectGlobalEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1059,11 +1057,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnClientAtt
 
 			err = svcProxy.OnClientAttached(ctx, flagToken, flagGlobalSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnClientAttached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1083,7 +1081,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnClientDet
 		Use:   "on-client-detached",
 		Short: "Call OnClientDetached(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1115,11 +1113,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnClientDet
 
 			err = svcProxy.OnClientDetached(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnClientDetached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1137,7 +1135,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnSoundMode
 		Use:   "on-sound-model-loaded",
 		Short: "Call OnSoundModelLoaded(model SoundModel, phrases []Phrase, modelInjection IInjectModelEvent, globalSession IInjectGlobalEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1199,11 +1197,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnSoundMode
 
 			err = svcProxy.OnSoundModelLoaded(ctx, flagModel, flagPhrases, flagModelInjection, flagGlobalSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnSoundModelLoaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1230,7 +1228,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnParamSet(
 		Use:   "on-param-set",
 		Short: "Call OnParamSet(modelParam int32, value int32, modelSession IInjectModelEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1273,11 +1271,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnParamSet(
 
 			err = svcProxy.OnParamSet(ctx, flagModelParam, flagValue, flagModelSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnParamSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1299,7 +1297,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRecogniti
 		Use:   "on-recognition-started",
 		Short: "Call OnRecognitionStarted(audioSessionToken int32, config RecognitionConfig, recognitionInjection IInjectRecognitionEvent, modelSession IInjectModelEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1363,11 +1361,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRecogniti
 
 			err = svcProxy.OnRecognitionStarted(ctx, flagAudioSessionToken, flagConfig, flagRecognitionInjection, flagModelSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnRecognitionStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1393,7 +1391,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRecogniti
 		Use:   "on-recognition-stopped",
 		Short: "Call OnRecognitionStopped(recognitionSession IInjectRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1426,11 +1424,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnRecogniti
 
 			err = svcProxy.OnRecognitionStopped(ctx, flagRecognitionSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnRecognitionStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1448,7 +1446,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnSoundMode
 		Use:   "on-sound-model-unloaded",
 		Short: "Call OnSoundModelUnloaded(modelSession IInjectModelEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1481,11 +1479,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnSoundMode
 
 			err = svcProxy.OnSoundModelUnloaded(ctx, flagModelSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnSoundModelUnloaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1503,7 +1501,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnPreempted
 		Use:   "on-preempted",
 		Short: "Call OnPreempted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1526,11 +1524,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerInjection_OnPreempted
 
 			err = svcProxy.OnPreempted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerInjection.OnPreempted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1561,7 +1559,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Lis
 		Use:   "list-modules-as-originator",
 		Short: "Call ListModulesAsOriginator(identity Identity) -> []SoundTriggerModuleDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1590,11 +1588,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Lis
 
 			result, err := svcProxy.ListModulesAsOriginator(ctx, flagIdentity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService.ListModulesAsOriginator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1614,7 +1612,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Lis
 		Use:   "list-modules-as-middleman",
 		Short: "Call ListModulesAsMiddleman(middlemanIdentity Identity, originatorIdentity Identity) -> []SoundTriggerModuleDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1649,11 +1647,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Lis
 
 			result, err := svcProxy.ListModulesAsMiddleman(ctx, flagMiddlemanIdentity, flagOriginatorIdentity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService.ListModulesAsMiddleman: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1677,7 +1675,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 		Use:   "attach-as-originator",
 		Short: "Call AttachAsOriginator(handle int32, identity Identity, callback ISoundTriggerCallback) -> ISoundTriggerModule",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1721,11 +1719,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 
 			result, err := svcProxy.AttachAsOriginator(ctx, flagHandle, flagIdentity, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService.AttachAsOriginator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1749,7 +1747,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 		Use:   "attach-as-middleman",
 		Short: "Call AttachAsMiddleman(handle int32, middlemanIdentity Identity, originatorIdentity Identity, callback ISoundTriggerCallback, isTrusted bool) -> ISoundTriggerModule",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1804,11 +1802,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 
 			result, err := svcProxy.AttachAsMiddleman(ctx, flagHandle, flagMiddlemanIdentity, flagOriginatorIdentity, flagCallback, flagIsTrusted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService.AttachAsMiddleman: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1838,7 +1836,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 		Use:   "attach-fake-hal-injection",
 		Short: "Call AttachFakeHalInjection(injection ISoundTriggerInjection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1871,11 +1869,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerMiddlewareService_Att
 
 			err = svcProxy.AttachFakeHalInjection(ctx, flagInjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService.AttachFakeHalInjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1913,7 +1911,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_LoadModel() *c
 		Use:   "load-model",
 		Short: "Call LoadModel(model SoundModel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1944,11 +1942,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_LoadModel() *c
 
 			result, err := svcProxy.LoadModel(ctx, flagModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.LoadModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1969,7 +1967,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_LoadPhraseMode
 		Use:   "load-phrase-model",
 		Short: "Call LoadPhraseModel(model PhraseSoundModel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2005,11 +2003,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_LoadPhraseMode
 
 			result, err := svcProxy.LoadPhraseModel(ctx, flagModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.LoadPhraseModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2031,7 +2029,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_UnloadModel() 
 		Use:   "unload-model",
 		Short: "Call UnloadModel(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2059,11 +2057,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_UnloadModel() 
 
 			err = svcProxy.UnloadModel(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.UnloadModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2081,7 +2079,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_StartRecogniti
 		Use:   "start-recognition",
 		Short: "Call StartRecognition(modelHandle int32, config RecognitionConfig) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2125,11 +2123,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_StartRecogniti
 
 			result, err := svcProxy.StartRecognition(ctx, flagModelHandle, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.StartRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2151,7 +2149,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_StopRecognitio
 		Use:   "stop-recognition",
 		Short: "Call StopRecognition(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2179,11 +2177,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_StopRecognitio
 
 			err = svcProxy.StopRecognition(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.StopRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2201,7 +2199,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_ForceRecogniti
 		Use:   "force-recognition-event",
 		Short: "Call ForceRecognitionEvent(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2229,11 +2227,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_ForceRecogniti
 
 			err = svcProxy.ForceRecognitionEvent(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.ForceRecognitionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2251,7 +2249,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_SetModelParame
 		Use:   "set-model-parameter",
 		Short: "Call SetModelParameter(modelHandle int32, modelParam ModelParameter, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2290,11 +2288,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_SetModelParame
 
 			err = svcProxy.SetModelParameter(ctx, flagModelHandle, flagModelParam, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.SetModelParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2316,7 +2314,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_GetModelParame
 		Use:   "get-model-parameter",
 		Short: "Call GetModelParameter(modelHandle int32, modelParam ModelParameter) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2350,11 +2348,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_GetModelParame
 
 			result, err := svcProxy.GetModelParameter(ctx, flagModelHandle, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.GetModelParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2374,7 +2372,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_QueryModelPara
 		Use:   "query-model-parameter-support",
 		Short: "Call QueryModelParameterSupport(modelHandle int32, modelParam ModelParameter) -> ModelParameterRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2408,11 +2406,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_QueryModelPara
 
 			result, err := svcProxy.QueryModelParameterSupport(ctx, flagModelHandle, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.QueryModelParameterSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2432,7 +2430,7 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_Detach() *cobr
 		Use:   "detach",
 		Short: "Call Detach()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2455,11 +2453,11 @@ func newCmdAndroidMediaSoundtrigger_middlewareISoundTriggerModule_Detach() *cobr
 
 			err = svcProxy.Detach(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger_middleware.ISoundTriggerModule.Detach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

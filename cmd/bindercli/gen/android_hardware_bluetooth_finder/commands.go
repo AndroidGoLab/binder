@@ -5,10 +5,8 @@
 package android_hardware_bluetooth_finder
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_SendEids() *cobra.Comm
 		Use:   "send-eids",
 		Short: "Call SendEids(eids []Eid)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_SendEids() *cobra.Comm
 
 			err = svcProxy.SendEids(ctx, flagEids)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.finder.IBluetoothFinder.SendEids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_SetPoweredOffFinderMod
 		Use:   "set-powered-off-finder-mode",
 		Short: "Call SetPoweredOffFinderMode(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_SetPoweredOffFinderMod
 
 			err = svcProxy.SetPoweredOffFinderMode(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.finder.IBluetoothFinder.SetPoweredOffFinderMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -148,7 +146,7 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_GetPoweredOffFinderMod
 		Use:   "get-powered-off-finder-mode",
 		Short: "Call GetPoweredOffFinderMode() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdAndroidHardwareBluetoothFinderIBluetoothFinder_GetPoweredOffFinderMod
 
 			result, err := svcProxy.GetPoweredOffFinderMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.finder.IBluetoothFinder.GetPoweredOffFinderMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,9 +5,7 @@
 package com_android_internal_app_procstats
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.
 		Use:   "get-current-stats",
 		Short: "Call GetCurrentStats(historic []int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.
 			var flagHistoric []int32
 			result, err := svcProxy.GetCurrentStats(ctx, flagHistoric)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCurrentStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -88,7 +86,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetStatsOverTime() *cobra
 		Use:   "get-stats-over-time",
 		Short: "Call GetStatsOverTime(minTime int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -116,11 +114,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetStatsOverTime() *cobra
 
 			result, err := svcProxy.GetStatsOverTime(ctx, flagMinTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetStatsOverTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -138,7 +136,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentMemoryState() *
 		Use:   "get-current-memory-state",
 		Short: "Call GetCurrentMemoryState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentMemoryState() *
 
 			result, err := svcProxy.GetCurrentMemoryState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCurrentMemoryState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobr
 		Use:   "get-committed-stats",
 		Short: "Call GetCommittedStats(highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobr
 			var flagCommittedStats []int32
 			result, err := svcProxy.GetCommittedStats(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, flagCommittedStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -246,7 +244,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged()
 		Use:   "get-committed-stats-merged",
 		Short: "Call GetCommittedStatsMerged(highWaterMarkMs int64, section int32, doAggregate bool, committedStats []int32, mergedStats ProcessStats) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -286,11 +284,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged()
 			var flagMergedStats procstats.ProcessStats
 			result, err := svcProxy.GetCommittedStatsMerged(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, flagCommittedStats, flagMergedStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStatsMerged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -312,7 +310,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetMinAssociationDumpDura
 		Use:   "get-min-association-dump-duration",
 		Short: "Call GetMinAssociationDumpDuration() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -335,11 +333,11 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetMinAssociationDumpDura
 
 			result, err := svcProxy.GetMinAssociationDumpDuration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetMinAssociationDumpDuration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_hardware_vibrator
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -67,7 +65,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCapabilities() *cobra.Command {
 		Use:   "get-capabilities",
 		Short: "Call GetCapabilities() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -90,11 +88,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCapabilities() *cobra.Command {
 
 			result, err := svcProxy.GetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidHardwareVibratorIVibrator_Off() *cobra.Command {
 		Use:   "off",
 		Short: "Call Off()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidHardwareVibratorIVibrator_Off() *cobra.Command {
 
 			err = svcProxy.Off(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.Off: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidHardwareVibratorIVibrator_On() *cobra.Command {
 		Use:   "on",
 		Short: "Call On(timeoutMs int32, callback IVibratorCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -191,11 +189,11 @@ func newCmdAndroidHardwareVibratorIVibrator_On() *cobra.Command {
 
 			err = svcProxy.On(ctx, flagTimeoutMs, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.On: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdAndroidHardwareVibratorIVibrator_Perform() *cobra.Command {
 		Use:   "perform",
 		Short: "Call Perform(effect Effect, strength EffectStrength, callback IVibratorCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidHardwareVibratorIVibrator_Perform() *cobra.Command {
 
 			result, err := svcProxy.Perform(ctx, flagEffect, flagStrength, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.Perform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -286,7 +284,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedEffects() *cobra.Command
 		Use:   "get-supported-effects",
 		Short: "Call GetSupportedEffects() -> []Effect",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -309,11 +307,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedEffects() *cobra.Command
 
 			result, err := svcProxy.GetSupportedEffects(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetSupportedEffects: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -329,7 +327,7 @@ func newCmdAndroidHardwareVibratorIVibrator_SetAmplitude() *cobra.Command {
 		Use:   "set-amplitude",
 		Short: "Call SetAmplitude(amplitude float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -357,11 +355,11 @@ func newCmdAndroidHardwareVibratorIVibrator_SetAmplitude() *cobra.Command {
 
 			err = svcProxy.SetAmplitude(ctx, flagAmplitude)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.SetAmplitude: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -379,7 +377,7 @@ func newCmdAndroidHardwareVibratorIVibrator_SetExternalControl() *cobra.Command 
 		Use:   "set-external-control",
 		Short: "Call SetExternalControl(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -407,11 +405,11 @@ func newCmdAndroidHardwareVibratorIVibrator_SetExternalControl() *cobra.Command 
 
 			err = svcProxy.SetExternalControl(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.SetExternalControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCompositionDelayMax() *cobra.Comm
 		Use:   "get-composition-delay-max",
 		Short: "Call GetCompositionDelayMax() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -452,11 +450,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCompositionDelayMax() *cobra.Comm
 
 			result, err := svcProxy.GetCompositionDelayMax(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetCompositionDelayMax: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -472,7 +470,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCompositionSizeMax() *cobra.Comma
 		Use:   "get-composition-size-max",
 		Short: "Call GetCompositionSizeMax() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -495,11 +493,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetCompositionSizeMax() *cobra.Comma
 
 			result, err := svcProxy.GetCompositionSizeMax(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetCompositionSizeMax: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -515,7 +513,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedPrimitives() *cobra.Comm
 		Use:   "get-supported-primitives",
 		Short: "Call GetSupportedPrimitives() -> []CompositePrimitive",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -538,11 +536,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedPrimitives() *cobra.Comm
 
 			result, err := svcProxy.GetSupportedPrimitives(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetSupportedPrimitives: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -558,7 +556,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPrimitiveDuration() *cobra.Comman
 		Use:   "get-primitive-duration",
 		Short: "Call GetPrimitiveDuration(primitive CompositePrimitive) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -587,11 +585,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPrimitiveDuration() *cobra.Comman
 
 			result, err := svcProxy.GetPrimitiveDuration(ctx, flagPrimitive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetPrimitiveDuration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -609,7 +607,7 @@ func newCmdAndroidHardwareVibratorIVibrator_Compose() *cobra.Command {
 		Use:   "compose",
 		Short: "Call Compose(composite []CompositeEffect, callback IVibratorCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -653,11 +651,11 @@ func newCmdAndroidHardwareVibratorIVibrator_Compose() *cobra.Command {
 
 			err = svcProxy.Compose(ctx, flagComposite, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.Compose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -677,7 +675,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedAlwaysOnEffects() *cobra
 		Use:   "get-supported-always-on-effects",
 		Short: "Call GetSupportedAlwaysOnEffects() -> []Effect",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -700,11 +698,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedAlwaysOnEffects() *cobra
 
 			result, err := svcProxy.GetSupportedAlwaysOnEffects(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetSupportedAlwaysOnEffects: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -720,7 +718,7 @@ func newCmdAndroidHardwareVibratorIVibrator_AlwaysOnEnable() *cobra.Command {
 		Use:   "always-on-enable",
 		Short: "Call AlwaysOnEnable(id int32, effect Effect, strength EffectStrength)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -760,11 +758,11 @@ func newCmdAndroidHardwareVibratorIVibrator_AlwaysOnEnable() *cobra.Command {
 
 			err = svcProxy.AlwaysOnEnable(ctx, flagId, flagEffect, flagStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.AlwaysOnEnable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -786,7 +784,7 @@ func newCmdAndroidHardwareVibratorIVibrator_AlwaysOnDisable() *cobra.Command {
 		Use:   "always-on-disable",
 		Short: "Call AlwaysOnDisable(id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -814,11 +812,11 @@ func newCmdAndroidHardwareVibratorIVibrator_AlwaysOnDisable() *cobra.Command {
 
 			err = svcProxy.AlwaysOnDisable(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.AlwaysOnDisable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -836,7 +834,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetResonantFrequency() *cobra.Comman
 		Use:   "get-resonant-frequency",
 		Short: "Call GetResonantFrequency() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -859,11 +857,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetResonantFrequency() *cobra.Comman
 
 			result, err := svcProxy.GetResonantFrequency(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetResonantFrequency: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -879,7 +877,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetQFactor() *cobra.Command {
 		Use:   "get-q-factor",
 		Short: "Call GetQFactor() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -902,11 +900,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetQFactor() *cobra.Command {
 
 			result, err := svcProxy.GetQFactor(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetQFactor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -922,7 +920,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetFrequencyResolution() *cobra.Comm
 		Use:   "get-frequency-resolution",
 		Short: "Call GetFrequencyResolution() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -945,11 +943,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetFrequencyResolution() *cobra.Comm
 
 			result, err := svcProxy.GetFrequencyResolution(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetFrequencyResolution: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -965,7 +963,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetFrequencyMinimum() *cobra.Command
 		Use:   "get-frequency-minimum",
 		Short: "Call GetFrequencyMinimum() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -988,11 +986,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetFrequencyMinimum() *cobra.Command
 
 			result, err := svcProxy.GetFrequencyMinimum(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetFrequencyMinimum: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1008,7 +1006,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetBandwidthAmplitudeMap() *cobra.Co
 		Use:   "get-bandwidth-amplitude-map",
 		Short: "Call GetBandwidthAmplitudeMap() -> []float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1031,11 +1029,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetBandwidthAmplitudeMap() *cobra.Co
 
 			result, err := svcProxy.GetBandwidthAmplitudeMap(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetBandwidthAmplitudeMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1051,7 +1049,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPwlePrimitiveDurationMax() *cobra
 		Use:   "get-pwle-primitive-duration-max",
 		Short: "Call GetPwlePrimitiveDurationMax() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1074,11 +1072,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPwlePrimitiveDurationMax() *cobra
 
 			result, err := svcProxy.GetPwlePrimitiveDurationMax(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetPwlePrimitiveDurationMax: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1094,7 +1092,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPwleCompositionSizeMax() *cobra.C
 		Use:   "get-pwle-composition-size-max",
 		Short: "Call GetPwleCompositionSizeMax() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetPwleCompositionSizeMax() *cobra.C
 
 			result, err := svcProxy.GetPwleCompositionSizeMax(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetPwleCompositionSizeMax: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1137,7 +1135,7 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedBraking() *cobra.Command
 		Use:   "get-supported-braking",
 		Short: "Call GetSupportedBraking() -> []Braking",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1160,11 +1158,11 @@ func newCmdAndroidHardwareVibratorIVibrator_GetSupportedBraking() *cobra.Command
 
 			result, err := svcProxy.GetSupportedBraking(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.GetSupportedBraking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1180,7 +1178,7 @@ func newCmdAndroidHardwareVibratorIVibrator_ComposePwle() *cobra.Command {
 		Use:   "compose-pwle",
 		Short: "Call ComposePwle(composite []PrimitivePwle, callback IVibratorCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1224,11 +1222,11 @@ func newCmdAndroidHardwareVibratorIVibrator_ComposePwle() *cobra.Command {
 
 			err = svcProxy.ComposePwle(ctx, flagComposite, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibrator.ComposePwle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1259,7 +1257,7 @@ func newCmdAndroidHardwareVibratorIVibratorCallback_OnComplete() *cobra.Command 
 		Use:   "on-complete",
 		Short: "Call OnComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1282,11 +1280,11 @@ func newCmdAndroidHardwareVibratorIVibratorCallback_OnComplete() *cobra.Command 
 
 			err = svcProxy.OnComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1318,7 +1316,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetCapabilities() *cobra.Comm
 		Use:   "get-capabilities",
 		Short: "Call GetCapabilities() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1341,11 +1339,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetCapabilities() *cobra.Comm
 
 			result, err := svcProxy.GetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.GetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1361,7 +1359,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetVibratorIds() *cobra.Comma
 		Use:   "get-vibrator-ids",
 		Short: "Call GetVibratorIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1384,11 +1382,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetVibratorIds() *cobra.Comma
 
 			result, err := svcProxy.GetVibratorIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.GetVibratorIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1404,7 +1402,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetVibrator() *cobra.Command 
 		Use:   "get-vibrator",
 		Short: "Call GetVibrator(vibratorId int32) -> IVibrator",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1432,11 +1430,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_GetVibrator() *cobra.Command 
 
 			result, err := svcProxy.GetVibrator(ctx, flagVibratorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.GetVibrator: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1454,7 +1452,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_PrepareSynced() *cobra.Comman
 		Use:   "prepare-synced",
 		Short: "Call PrepareSynced(vibratorIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1492,11 +1490,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_PrepareSynced() *cobra.Comman
 
 			err = svcProxy.PrepareSynced(ctx, flagVibratorIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.PrepareSynced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1514,7 +1512,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_TriggerSynced() *cobra.Comman
 		Use:   "trigger-synced",
 		Short: "Call TriggerSynced(callback IVibratorCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1547,11 +1545,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_TriggerSynced() *cobra.Comman
 
 			err = svcProxy.TriggerSynced(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.TriggerSynced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1569,7 +1567,7 @@ func newCmdAndroidHardwareVibratorIVibratorManager_CancelSynced() *cobra.Command
 		Use:   "cancel-synced",
 		Short: "Call CancelSynced()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1592,11 +1590,11 @@ func newCmdAndroidHardwareVibratorIVibratorManager_CancelSynced() *cobra.Command
 
 			err = svcProxy.CancelSynced(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.vibrator.IVibratorManager.CancelSynced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

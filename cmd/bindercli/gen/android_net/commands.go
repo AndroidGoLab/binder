@@ -5,11 +5,9 @@
 package android_net
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -19,7 +17,6 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"errors"
 	types2 "github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/net"
 	"github.com/AndroidGoLab/binder/android/net/netstats"
@@ -28,7 +25,6 @@ import (
 	"github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/android/telephony/data"
 	net2 "github.com/AndroidGoLab/binder/com/android/internal_/net"
-	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -82,7 +78,7 @@ func newCmdAndroidNetICaptivePortal_AppRequest() *cobra.Command {
 		Use:   "app-request",
 		Short: "Call AppRequest(request int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -110,11 +106,11 @@ func newCmdAndroidNetICaptivePortal_AppRequest() *cobra.Command {
 
 			err = svcProxy.AppRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ICaptivePortal.AppRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -132,7 +128,7 @@ func newCmdAndroidNetICaptivePortal_AppResponse() *cobra.Command {
 		Use:   "app-response",
 		Short: "Call AppResponse(response int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -160,11 +156,11 @@ func newCmdAndroidNetICaptivePortal_AppResponse() *cobra.Command {
 
 			err = svcProxy.AppResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ICaptivePortal.AppResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -195,7 +191,7 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnConnectivityReportAvaila
 		Use:   "on-connectivity-report-available",
 		Short: "Call OnConnectivityReportAvailable(report ConnectivityDiagnosticsManagerConnectivityReport)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +216,11 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnConnectivityReportAvaila
 
 			err = svcProxy.OnConnectivityReportAvailable(ctx, flagReport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityDiagnosticsCallback.OnConnectivityReportAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +236,7 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnDataStallSuspected() *co
 		Use:   "on-data-stall-suspected",
 		Short: "Call OnDataStallSuspected(report ConnectivityDiagnosticsManagerDataStallReport)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -265,11 +261,11 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnDataStallSuspected() *co
 
 			err = svcProxy.OnDataStallSuspected(ctx, flagReport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityDiagnosticsCallback.OnDataStallSuspected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -285,7 +281,7 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnNetworkConnectivityRepor
 		Use:   "on-network-connectivity-reported",
 		Short: "Call OnNetworkConnectivityReported(n Network, hasConnectivity bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -315,11 +311,11 @@ func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnNetworkConnectivityRepor
 
 			err = svcProxy.OnNetworkConnectivityReported(ctx, flagN, flagHasConnectivity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityDiagnosticsCallback.OnNetworkConnectivityReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -440,7 +436,7 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetwork() *cobra.Command {
 		Use:   "get-active-network",
 		Short: "Call GetActiveNetwork() -> Network",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -463,11 +459,11 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetwork() *cobra.Command {
 
 			result, err := svcProxy.GetActiveNetwork(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetActiveNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -483,7 +479,7 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkForUid() *cobra.Comman
 		Use:   "get-active-network-for-uid",
 		Short: "Call GetActiveNetworkForUid(uid int32, ignoreBlocked bool) -> Network",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -516,11 +512,11 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkForUid() *cobra.Comman
 
 			result, err := svcProxy.GetActiveNetworkForUid(ctx, flagUid, flagIgnoreBlocked)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetActiveNetworkForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -540,7 +536,7 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfo() *cobra.Command 
 		Use:   "get-active-network-info",
 		Short: "Call GetActiveNetworkInfo() -> *NetworkInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -561,15 +557,14 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfo() *cobra.Command 
 
 			svcProxy := net.NewConnectivityManagerProxy(svc)
 
-			_, err = svcProxy.GetActiveNetworkInfo(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetActiveNetworkInfo(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetActiveNetworkInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -584,7 +579,7 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfoForUid() *cobra.Co
 		Use:   "get-active-network-info-for-uid",
 		Short: "Call GetActiveNetworkInfoForUid(uid int32, ignoreBlocked bool) -> *NetworkInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -615,15 +610,14 @@ func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfoForUid() *cobra.Co
 				return fmt.Errorf("reading flag ignoreBlocked: %w", err)
 			}
 
-			_, err = svcProxy.GetActiveNetworkInfoForUid(ctx, flagUid, flagIgnoreBlocked)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetActiveNetworkInfoForUid(ctx, flagUid, flagIgnoreBlocked)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetActiveNetworkInfoForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -642,7 +636,7 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkInfo() *cobra.Command {
 		Use:   "get-network-info",
 		Short: "Call GetNetworkInfo(networkType int32) -> *NetworkInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -668,15 +662,14 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkInfo() *cobra.Command {
 				return fmt.Errorf("reading flag networkType: %w", err)
 			}
 
-			_, err = svcProxy.GetNetworkInfo(ctx, flagNetworkType)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetNetworkInfo(ctx, flagNetworkType)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetNetworkInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -693,7 +686,7 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkInfoForUid() *cobra.Command 
 		Use:   "get-network-info-for-uid",
 		Short: "Call GetNetworkInfoForUid(network Network, uid int32, ignoreBlocked bool) -> *NetworkInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -726,15 +719,14 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkInfoForUid() *cobra.Command 
 				return fmt.Errorf("reading flag ignoreBlocked: %w", err)
 			}
 
-			_, err = svcProxy.GetNetworkInfoForUid(ctx, flagNetwork, flagUid, flagIgnoreBlocked)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetNetworkInfoForUid(ctx, flagNetwork, flagUid, flagIgnoreBlocked)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetNetworkInfoForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -753,7 +745,7 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkInfo() *cobra.Command {
 		Use:   "get-all-network-info",
 		Short: "Call GetAllNetworkInfo() -> []NetworkInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -776,11 +768,11 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkInfo() *cobra.Command {
 
 			result, err := svcProxy.GetAllNetworkInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetAllNetworkInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -796,7 +788,7 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkForType() *cobra.Command {
 		Use:   "get-network-for-type",
 		Short: "Call GetNetworkForType(networkType int32) -> Network",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -824,11 +816,11 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkForType() *cobra.Command {
 
 			result, err := svcProxy.GetNetworkForType(ctx, flagNetworkType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetNetworkForType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -846,7 +838,7 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworks() *cobra.Command {
 		Use:   "get-all-networks",
 		Short: "Call GetAllNetworks() -> []Network",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -869,11 +861,11 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworks() *cobra.Command {
 
 			result, err := svcProxy.GetAllNetworks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetAllNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -889,7 +881,7 @@ func newCmdAndroidNetIConnectivityManager_GetDefaultNetworkCapabilitiesForUser()
 		Use:   "get-default-network-capabilities-for-user",
 		Short: "Call GetDefaultNetworkCapabilitiesForUser(callingPackageName string, callingAttributionTag string) -> []NetworkCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -922,11 +914,11 @@ func newCmdAndroidNetIConnectivityManager_GetDefaultNetworkCapabilitiesForUser()
 
 			result, err := svcProxy.GetDefaultNetworkCapabilitiesForUser(ctx, flagCallingPackageName, flagCallingAttributionTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetDefaultNetworkCapabilitiesForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -946,7 +938,7 @@ func newCmdAndroidNetIConnectivityManager_IsNetworkSupported() *cobra.Command {
 		Use:   "is-network-supported",
 		Short: "Call IsNetworkSupported(networkType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -974,11 +966,11 @@ func newCmdAndroidNetIConnectivityManager_IsNetworkSupported() *cobra.Command {
 
 			result, err := svcProxy.IsNetworkSupported(ctx, flagNetworkType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.IsNetworkSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -996,7 +988,7 @@ func newCmdAndroidNetIConnectivityManager_GetActiveLinkProperties() *cobra.Comma
 		Use:   "get-active-link-properties",
 		Short: "Call GetActiveLinkProperties() -> *LinkProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1017,15 +1009,14 @@ func newCmdAndroidNetIConnectivityManager_GetActiveLinkProperties() *cobra.Comma
 
 			svcProxy := net.NewConnectivityManagerProxy(svc)
 
-			_, err = svcProxy.GetActiveLinkProperties(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetActiveLinkProperties(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetActiveLinkProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1040,7 +1031,7 @@ func newCmdAndroidNetIConnectivityManager_GetLinkPropertiesForType() *cobra.Comm
 		Use:   "get-link-properties-for-type",
 		Short: "Call GetLinkPropertiesForType(networkType int32) -> *LinkProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1066,15 +1057,14 @@ func newCmdAndroidNetIConnectivityManager_GetLinkPropertiesForType() *cobra.Comm
 				return fmt.Errorf("reading flag networkType: %w", err)
 			}
 
-			_, err = svcProxy.GetLinkPropertiesForType(ctx, flagNetworkType)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetLinkPropertiesForType(ctx, flagNetworkType)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetLinkPropertiesForType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1091,7 +1081,7 @@ func newCmdAndroidNetIConnectivityManager_GetLinkProperties() *cobra.Command {
 		Use:   "get-link-properties",
 		Short: "Call GetLinkProperties(network Network) -> *LinkProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1114,15 +1104,14 @@ func newCmdAndroidNetIConnectivityManager_GetLinkProperties() *cobra.Command {
 
 			var flagNetwork net.Network
 
-			_, err = svcProxy.GetLinkProperties(ctx, flagNetwork)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetLinkProperties(ctx, flagNetwork)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetLinkProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1137,7 +1126,7 @@ func newCmdAndroidNetIConnectivityManager_GetRedactedLinkPropertiesForPackage() 
 		Use:   "get-redacted-link-properties-for-package",
 		Short: "Call GetRedactedLinkPropertiesForPackage(lp *LinkProperties, uid int32, packageName string, callingAttributionTag string) -> *LinkProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1174,15 +1163,14 @@ func newCmdAndroidNetIConnectivityManager_GetRedactedLinkPropertiesForPackage() 
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.GetRedactedLinkPropertiesForPackage(ctx, flagLp, flagUid, flagPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetRedactedLinkPropertiesForPackage(ctx, flagLp, flagUid, flagPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetRedactedLinkPropertiesForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1203,7 +1191,7 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkCapabilities() *cobra.Comman
 		Use:   "get-network-capabilities",
 		Short: "Call GetNetworkCapabilities(network Network, callingPackageName string, callingAttributionTag string) -> *NetworkCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1236,15 +1224,14 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkCapabilities() *cobra.Comman
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.GetNetworkCapabilities(ctx, flagNetwork, flagCallingPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetNetworkCapabilities(ctx, flagNetwork, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetNetworkCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1263,7 +1250,7 @@ func newCmdAndroidNetIConnectivityManager_GetRedactedNetworkCapabilitiesForPacka
 		Use:   "get-redacted-network-capabilities-for-package",
 		Short: "Call GetRedactedNetworkCapabilitiesForPackage(nc *NetworkCapabilities, uid int32, callingPackageName string, callingAttributionTag string) -> *NetworkCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1300,15 +1287,14 @@ func newCmdAndroidNetIConnectivityManager_GetRedactedNetworkCapabilitiesForPacka
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.GetRedactedNetworkCapabilitiesForPackage(ctx, flagNc, flagUid, flagCallingPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetRedactedNetworkCapabilitiesForPackage(ctx, flagNc, flagUid, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetRedactedNetworkCapabilitiesForPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1329,7 +1315,7 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkState() *cobra.Command {
 		Use:   "get-all-network-state",
 		Short: "Call GetAllNetworkState() -> []NetworkState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1352,11 +1338,11 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkState() *cobra.Command {
 
 			result, err := svcProxy.GetAllNetworkState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetAllNetworkState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1372,7 +1358,7 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkStateSnapshots() *cobra.C
 		Use:   "get-all-network-state-snapshots",
 		Short: "Call GetAllNetworkStateSnapshots() -> []*NetworkStateSnapshot",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1395,11 +1381,11 @@ func newCmdAndroidNetIConnectivityManager_GetAllNetworkStateSnapshots() *cobra.C
 
 			result, err := svcProxy.GetAllNetworkStateSnapshots(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetAllNetworkStateSnapshots: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1415,7 +1401,7 @@ func newCmdAndroidNetIConnectivityManager_IsActiveNetworkMetered() *cobra.Comman
 		Use:   "is-active-network-metered",
 		Short: "Call IsActiveNetworkMetered() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1438,11 +1424,11 @@ func newCmdAndroidNetIConnectivityManager_IsActiveNetworkMetered() *cobra.Comman
 
 			result, err := svcProxy.IsActiveNetworkMetered(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.IsActiveNetworkMetered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1458,7 +1444,7 @@ func newCmdAndroidNetIConnectivityManager_RequestRouteToHostAddress() *cobra.Com
 		Use:   "request-route-to-host-address",
 		Short: "Call RequestRouteToHostAddress(networkType int32, hostAddress []byte, callingPackageName string, callingAttributionTag string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1505,11 +1491,11 @@ func newCmdAndroidNetIConnectivityManager_RequestRouteToHostAddress() *cobra.Com
 
 			result, err := svcProxy.RequestRouteToHostAddress(ctx, flagNetworkType, flagHostAddress, flagCallingPackageName, flagCallingAttributionTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RequestRouteToHostAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1533,7 +1519,7 @@ func newCmdAndroidNetIConnectivityManager_GetLastTetherError() *cobra.Command {
 		Use:   "get-last-tether-error",
 		Short: "Call GetLastTetherError(iface string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1561,11 +1547,11 @@ func newCmdAndroidNetIConnectivityManager_GetLastTetherError() *cobra.Command {
 
 			result, err := svcProxy.GetLastTetherError(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetLastTetherError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1583,7 +1569,7 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableIfaces() *cobra.Command {
 		Use:   "get-tetherable-ifaces",
 		Short: "Call GetTetherableIfaces() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1606,11 +1592,11 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableIfaces() *cobra.Command {
 
 			result, err := svcProxy.GetTetherableIfaces(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetTetherableIfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1626,7 +1612,7 @@ func newCmdAndroidNetIConnectivityManager_GetTetheredIfaces() *cobra.Command {
 		Use:   "get-tethered-ifaces",
 		Short: "Call GetTetheredIfaces() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1649,11 +1635,11 @@ func newCmdAndroidNetIConnectivityManager_GetTetheredIfaces() *cobra.Command {
 
 			result, err := svcProxy.GetTetheredIfaces(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetTetheredIfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1669,7 +1655,7 @@ func newCmdAndroidNetIConnectivityManager_GetTetheringErroredIfaces() *cobra.Com
 		Use:   "get-tethering-errored-ifaces",
 		Short: "Call GetTetheringErroredIfaces() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1692,11 +1678,11 @@ func newCmdAndroidNetIConnectivityManager_GetTetheringErroredIfaces() *cobra.Com
 
 			result, err := svcProxy.GetTetheringErroredIfaces(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetTetheringErroredIfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1712,7 +1698,7 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableUsbRegexs() *cobra.Comman
 		Use:   "get-tetherable-usb-regexs",
 		Short: "Call GetTetherableUsbRegexs() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1735,11 +1721,11 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableUsbRegexs() *cobra.Comman
 
 			result, err := svcProxy.GetTetherableUsbRegexs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetTetherableUsbRegexs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1755,7 +1741,7 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableWifiRegexs() *cobra.Comma
 		Use:   "get-tetherable-wifi-regexs",
 		Short: "Call GetTetherableWifiRegexs() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1778,11 +1764,11 @@ func newCmdAndroidNetIConnectivityManager_GetTetherableWifiRegexs() *cobra.Comma
 
 			result, err := svcProxy.GetTetherableWifiRegexs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetTetherableWifiRegexs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1798,7 +1784,7 @@ func newCmdAndroidNetIConnectivityManager_ReportInetCondition() *cobra.Command {
 		Use:   "report-inet-condition",
 		Short: "Call ReportInetCondition(networkType int32, percentage int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1831,11 +1817,11 @@ func newCmdAndroidNetIConnectivityManager_ReportInetCondition() *cobra.Command {
 
 			err = svcProxy.ReportInetCondition(ctx, flagNetworkType, flagPercentage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ReportInetCondition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1855,7 +1841,7 @@ func newCmdAndroidNetIConnectivityManager_ReportNetworkConnectivity() *cobra.Com
 		Use:   "report-network-connectivity",
 		Short: "Call ReportNetworkConnectivity(network Network, hasConnectivity bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1885,11 +1871,11 @@ func newCmdAndroidNetIConnectivityManager_ReportNetworkConnectivity() *cobra.Com
 
 			err = svcProxy.ReportNetworkConnectivity(ctx, flagNetwork, flagHasConnectivity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ReportNetworkConnectivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1907,7 +1893,7 @@ func newCmdAndroidNetIConnectivityManager_GetGlobalProxy() *cobra.Command {
 		Use:   "get-global-proxy",
 		Short: "Call GetGlobalProxy() -> *ProxyInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1928,15 +1914,14 @@ func newCmdAndroidNetIConnectivityManager_GetGlobalProxy() *cobra.Command {
 
 			svcProxy := net.NewConnectivityManagerProxy(svc)
 
-			_, err = svcProxy.GetGlobalProxy(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetGlobalProxy(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetGlobalProxy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -1951,7 +1936,7 @@ func newCmdAndroidNetIConnectivityManager_SetGlobalProxy() *cobra.Command {
 		Use:   "set-global-proxy",
 		Short: "Call SetGlobalProxy(p_ *ProxyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1975,11 +1960,11 @@ func newCmdAndroidNetIConnectivityManager_SetGlobalProxy() *cobra.Command {
 			var flagP_ *net.ProxyInfo
 			err = svcProxy.SetGlobalProxy(ctx, flagP_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetGlobalProxy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1995,7 +1980,7 @@ func newCmdAndroidNetIConnectivityManager_GetProxyForNetwork() *cobra.Command {
 		Use:   "get-proxy-for-network",
 		Short: "Call GetProxyForNetwork(nework Network) -> *ProxyInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2018,15 +2003,14 @@ func newCmdAndroidNetIConnectivityManager_GetProxyForNetwork() *cobra.Command {
 
 			var flagNework net.Network
 
-			_, err = svcProxy.GetProxyForNetwork(ctx, flagNework)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetProxyForNetwork(ctx, flagNework)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetProxyForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -2041,7 +2025,7 @@ func newCmdAndroidNetIConnectivityManager_SetRequireVpnForUids() *cobra.Command 
 		Use:   "set-require-vpn-for-uids",
 		Short: "Call SetRequireVpnForUids(requireVpn bool, ranges []UidRange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2080,11 +2064,11 @@ func newCmdAndroidNetIConnectivityManager_SetRequireVpnForUids() *cobra.Command 
 
 			err = svcProxy.SetRequireVpnForUids(ctx, flagRequireVpn, flagRanges)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetRequireVpnForUids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2104,7 +2088,7 @@ func newCmdAndroidNetIConnectivityManager_SetLegacyLockdownVpnEnabled() *cobra.C
 		Use:   "set-legacy-lockdown-vpn-enabled",
 		Short: "Call SetLegacyLockdownVpnEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2132,11 +2116,11 @@ func newCmdAndroidNetIConnectivityManager_SetLegacyLockdownVpnEnabled() *cobra.C
 
 			err = svcProxy.SetLegacyLockdownVpnEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetLegacyLockdownVpnEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2154,7 +2138,7 @@ func newCmdAndroidNetIConnectivityManager_SetProvisioningNotificationVisible() *
 		Use:   "set-provisioning-notification-visible",
 		Short: "Call SetProvisioningNotificationVisible(visible bool, networkType int32, action string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2192,11 +2176,11 @@ func newCmdAndroidNetIConnectivityManager_SetProvisioningNotificationVisible() *
 
 			err = svcProxy.SetProvisioningNotificationVisible(ctx, flagVisible, flagNetworkType, flagAction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetProvisioningNotificationVisible: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2218,7 +2202,7 @@ func newCmdAndroidNetIConnectivityManager_SetAirplaneMode() *cobra.Command {
 		Use:   "set-airplane-mode",
 		Short: "Call SetAirplaneMode(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2246,11 +2230,11 @@ func newCmdAndroidNetIConnectivityManager_SetAirplaneMode() *cobra.Command {
 
 			err = svcProxy.SetAirplaneMode(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetAirplaneMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2268,7 +2252,7 @@ func newCmdAndroidNetIConnectivityManager_RequestBandwidthUpdate() *cobra.Comman
 		Use:   "request-bandwidth-update",
 		Short: "Call RequestBandwidthUpdate(network Network) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2293,11 +2277,11 @@ func newCmdAndroidNetIConnectivityManager_RequestBandwidthUpdate() *cobra.Comman
 
 			result, err := svcProxy.RequestBandwidthUpdate(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RequestBandwidthUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2313,7 +2297,7 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkProvider() *cobra.Comma
 		Use:   "register-network-provider",
 		Short: "Call RegisterNetworkProvider(messenger Messenger, name string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2343,11 +2327,11 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkProvider() *cobra.Comma
 
 			result, err := svcProxy.RegisterNetworkProvider(ctx, flagMessenger, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RegisterNetworkProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2365,7 +2349,7 @@ func newCmdAndroidNetIConnectivityManager_UnregisterNetworkProvider() *cobra.Com
 		Use:   "unregister-network-provider",
 		Short: "Call UnregisterNetworkProvider(messenger Messenger)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2390,11 +2374,11 @@ func newCmdAndroidNetIConnectivityManager_UnregisterNetworkProvider() *cobra.Com
 
 			err = svcProxy.UnregisterNetworkProvider(ctx, flagMessenger)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UnregisterNetworkProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2410,7 +2394,7 @@ func newCmdAndroidNetIConnectivityManager_DeclareNetworkRequestUnfulfillable() *
 		Use:   "declare-network-request-unfulfillable",
 		Short: "Call DeclareNetworkRequestUnfulfillable(request *NetworkRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2434,11 +2418,11 @@ func newCmdAndroidNetIConnectivityManager_DeclareNetworkRequestUnfulfillable() *
 			var flagRequest *net.NetworkRequest
 			err = svcProxy.DeclareNetworkRequestUnfulfillable(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.DeclareNetworkRequestUnfulfillable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2454,7 +2438,7 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkAgent() *cobra.Command 
 		Use:   "register-network-agent",
 		Short: "Call RegisterNetworkAgent(na INetworkAgent, ni *NetworkInfo, lp *LinkProperties, nc *NetworkCapabilities, score NetworkScore, localNetworkConfig *LocalNetworkConfig, config *NetworkAgentConfig, factorySerialNumber int32) -> Network",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2499,11 +2483,11 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkAgent() *cobra.Command 
 
 			result, err := svcProxy.RegisterNetworkAgent(ctx, flagNa, flagNi, flagLp, flagNc, flagScore, flagLocalNetworkConfig, flagConfig, flagFactorySerialNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RegisterNetworkAgent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2523,7 +2507,7 @@ func newCmdAndroidNetIConnectivityManager_RequestNetwork() *cobra.Command {
 		Use:   "request-network",
 		Short: "Call RequestNetwork(uid int32, networkCapabilities *NetworkCapabilities, reqType int32, messenger Messenger, timeoutSec int32, binder_ binder.IBinder, legacy int32, callbackFlags int32, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2591,15 +2575,14 @@ func newCmdAndroidNetIConnectivityManager_RequestNetwork() *cobra.Command {
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.RequestNetwork(ctx, flagUid, flagNetworkCapabilities, flagReqType, flagMessenger, flagTimeoutSec, flagBinder_, flagLegacy, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.RequestNetwork(ctx, flagUid, flagNetworkCapabilities, flagReqType, flagMessenger, flagTimeoutSec, flagBinder_, flagLegacy, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.RequestNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -2630,7 +2613,7 @@ func newCmdAndroidNetIConnectivityManager_PendingRequestForNetwork() *cobra.Comm
 		Use:   "pending-request-for-network",
 		Short: "Call PendingRequestForNetwork(networkCapabilities *NetworkCapabilities, operation PendingIntent, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2664,15 +2647,14 @@ func newCmdAndroidNetIConnectivityManager_PendingRequestForNetwork() *cobra.Comm
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.PendingRequestForNetwork(ctx, flagNetworkCapabilities, flagOperation, flagCallingPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.PendingRequestForNetwork(ctx, flagNetworkCapabilities, flagOperation, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.PendingRequestForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -2691,7 +2673,7 @@ func newCmdAndroidNetIConnectivityManager_ReleasePendingNetworkRequest() *cobra.
 		Use:   "release-pending-network-request",
 		Short: "Call ReleasePendingNetworkRequest(operation PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2716,11 +2698,11 @@ func newCmdAndroidNetIConnectivityManager_ReleasePendingNetworkRequest() *cobra.
 
 			err = svcProxy.ReleasePendingNetworkRequest(ctx, flagOperation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ReleasePendingNetworkRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2736,7 +2718,7 @@ func newCmdAndroidNetIConnectivityManager_ListenForNetwork() *cobra.Command {
 		Use:   "listen-for-network",
 		Short: "Call ListenForNetwork(networkCapabilities *NetworkCapabilities, messenger Messenger, binder_ binder.IBinder, callbackFlags int32, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2784,15 +2766,14 @@ func newCmdAndroidNetIConnectivityManager_ListenForNetwork() *cobra.Command {
 				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
 			}
 
-			_, err = svcProxy.ListenForNetwork(ctx, flagNetworkCapabilities, flagMessenger, flagBinder_, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.ListenForNetwork(ctx, flagNetworkCapabilities, flagMessenger, flagBinder_, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.ListenForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -2815,7 +2796,7 @@ func newCmdAndroidNetIConnectivityManager_PendingListenForNetwork() *cobra.Comma
 		Use:   "pending-listen-for-network",
 		Short: "Call PendingListenForNetwork(networkCapabilities *NetworkCapabilities, operation PendingIntent, callingPackageName string, callingAttributionTag string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2851,11 +2832,11 @@ func newCmdAndroidNetIConnectivityManager_PendingListenForNetwork() *cobra.Comma
 
 			err = svcProxy.PendingListenForNetwork(ctx, flagNetworkCapabilities, flagOperation, flagCallingPackageName, flagCallingAttributionTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.PendingListenForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2875,7 +2856,7 @@ func newCmdAndroidNetIConnectivityManager_ReleaseNetworkRequest() *cobra.Command
 		Use:   "release-network-request",
 		Short: "Call ReleaseNetworkRequest(networkRequest *NetworkRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2899,11 +2880,11 @@ func newCmdAndroidNetIConnectivityManager_ReleaseNetworkRequest() *cobra.Command
 			var flagNetworkRequest *net.NetworkRequest
 			err = svcProxy.ReleaseNetworkRequest(ctx, flagNetworkRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ReleaseNetworkRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2919,7 +2900,7 @@ func newCmdAndroidNetIConnectivityManager_SetAcceptUnvalidated() *cobra.Command 
 		Use:   "set-accept-unvalidated",
 		Short: "Call SetAcceptUnvalidated(network Network, accept bool, always bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2954,11 +2935,11 @@ func newCmdAndroidNetIConnectivityManager_SetAcceptUnvalidated() *cobra.Command 
 
 			err = svcProxy.SetAcceptUnvalidated(ctx, flagNetwork, flagAccept, flagAlways)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetAcceptUnvalidated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2978,7 +2959,7 @@ func newCmdAndroidNetIConnectivityManager_SetAcceptPartialConnectivity() *cobra.
 		Use:   "set-accept-partial-connectivity",
 		Short: "Call SetAcceptPartialConnectivity(network Network, accept bool, always bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3013,11 +2994,11 @@ func newCmdAndroidNetIConnectivityManager_SetAcceptPartialConnectivity() *cobra.
 
 			err = svcProxy.SetAcceptPartialConnectivity(ctx, flagNetwork, flagAccept, flagAlways)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetAcceptPartialConnectivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3037,7 +3018,7 @@ func newCmdAndroidNetIConnectivityManager_SetAvoidUnvalidated() *cobra.Command {
 		Use:   "set-avoid-unvalidated",
 		Short: "Call SetAvoidUnvalidated(network Network)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3062,11 +3043,11 @@ func newCmdAndroidNetIConnectivityManager_SetAvoidUnvalidated() *cobra.Command {
 
 			err = svcProxy.SetAvoidUnvalidated(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetAvoidUnvalidated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3082,7 +3063,7 @@ func newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp() *cobra.Command
 		Use:   "start-captive-portal-app",
 		Short: "Call StartCaptivePortalApp(network Network)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3107,11 +3088,11 @@ func newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp() *cobra.Command
 
 			err = svcProxy.StartCaptivePortalApp(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartCaptivePortalApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3127,7 +3108,7 @@ func newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal() *cobra
 		Use:   "start-captive-portal-app-internal",
 		Short: "Call StartCaptivePortalAppInternal(network Network, appExtras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3154,11 +3135,11 @@ func newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal() *cobra
 
 			err = svcProxy.StartCaptivePortalAppInternal(ctx, flagNetwork, flagAppExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartCaptivePortalAppInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3174,7 +3155,7 @@ func newCmdAndroidNetIConnectivityManager_ShouldAvoidBadWifi() *cobra.Command {
 		Use:   "should-avoid-bad-wifi",
 		Short: "Call ShouldAvoidBadWifi() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3197,11 +3178,11 @@ func newCmdAndroidNetIConnectivityManager_ShouldAvoidBadWifi() *cobra.Command {
 
 			result, err := svcProxy.ShouldAvoidBadWifi(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ShouldAvoidBadWifi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3217,7 +3198,7 @@ func newCmdAndroidNetIConnectivityManager_GetMultipathPreference() *cobra.Comman
 		Use:   "get-multipath-preference",
 		Short: "Call GetMultipathPreference(Network Network) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3242,11 +3223,11 @@ func newCmdAndroidNetIConnectivityManager_GetMultipathPreference() *cobra.Comman
 
 			result, err := svcProxy.GetMultipathPreference(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetMultipathPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3262,7 +3243,7 @@ func newCmdAndroidNetIConnectivityManager_GetDefaultRequest() *cobra.Command {
 		Use:   "get-default-request",
 		Short: "Call GetDefaultRequest() -> *NetworkRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3283,15 +3264,14 @@ func newCmdAndroidNetIConnectivityManager_GetDefaultRequest() *cobra.Command {
 
 			svcProxy := net.NewConnectivityManagerProxy(svc)
 
-			_, err = svcProxy.GetDefaultRequest(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetDefaultRequest(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.IConnectivityManager.GetDefaultRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -3306,7 +3286,7 @@ func newCmdAndroidNetIConnectivityManager_GetRestoreDefaultNetworkDelay() *cobra
 		Use:   "get-restore-default-network-delay",
 		Short: "Call GetRestoreDefaultNetworkDelay(networkType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3334,11 +3314,11 @@ func newCmdAndroidNetIConnectivityManager_GetRestoreDefaultNetworkDelay() *cobra
 
 			result, err := svcProxy.GetRestoreDefaultNetworkDelay(ctx, flagNetworkType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetRestoreDefaultNetworkDelay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3356,7 +3336,7 @@ func newCmdAndroidNetIConnectivityManager_FactoryReset() *cobra.Command {
 		Use:   "factory-reset",
 		Short: "Call FactoryReset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3379,11 +3359,11 @@ func newCmdAndroidNetIConnectivityManager_FactoryReset() *cobra.Command {
 
 			err = svcProxy.FactoryReset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.FactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3399,7 +3379,7 @@ func newCmdAndroidNetIConnectivityManager_StartNattKeepalive() *cobra.Command {
 		Use:   "start-natt-keepalive",
 		Short: "Call StartNattKeepalive(network Network, intervalSeconds int32, cb ISocketKeepaliveCallback, srcAddr string, srcPort int32, dstAddr string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3454,11 +3434,11 @@ func newCmdAndroidNetIConnectivityManager_StartNattKeepalive() *cobra.Command {
 
 			err = svcProxy.StartNattKeepalive(ctx, flagNetwork, flagIntervalSeconds, flagCb, flagSrcAddr, flagSrcPort, flagDstAddr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartNattKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3484,7 +3464,7 @@ func newCmdAndroidNetIConnectivityManager_StartNattKeepaliveWithFd() *cobra.Comm
 		Use:   "start-natt-keepalive-with-fd",
 		Short: "Call StartNattKeepaliveWithFd(network Network, pfd int32, resourceId int32, intervalSeconds int32, cb ISocketKeepaliveCallback, srcAddr string, dstAddr string, automaticOnOffKeepalives bool, underpinnedNetwork Network)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3551,11 +3531,11 @@ func newCmdAndroidNetIConnectivityManager_StartNattKeepaliveWithFd() *cobra.Comm
 
 			err = svcProxy.StartNattKeepaliveWithFd(ctx, flagNetwork, flagPfd, flagResourceId, flagIntervalSeconds, flagCb, flagSrcAddr, flagDstAddr, flagAutomaticOnOffKeepalives, flagUnderpinnedNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartNattKeepaliveWithFd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3585,7 +3565,7 @@ func newCmdAndroidNetIConnectivityManager_StartTcpKeepalive() *cobra.Command {
 		Use:   "start-tcp-keepalive",
 		Short: "Call StartTcpKeepalive(network Network, pfd int32, intervalSeconds int32, cb ISocketKeepaliveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3630,11 +3610,11 @@ func newCmdAndroidNetIConnectivityManager_StartTcpKeepalive() *cobra.Command {
 
 			err = svcProxy.StartTcpKeepalive(ctx, flagNetwork, flagPfd, flagIntervalSeconds, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartTcpKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3656,7 +3636,7 @@ func newCmdAndroidNetIConnectivityManager_StopKeepalive() *cobra.Command {
 		Use:   "stop-keepalive",
 		Short: "Call StopKeepalive(cb ISocketKeepaliveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3689,11 +3669,11 @@ func newCmdAndroidNetIConnectivityManager_StopKeepalive() *cobra.Command {
 
 			err = svcProxy.StopKeepalive(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StopKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3711,7 +3691,7 @@ func newCmdAndroidNetIConnectivityManager_GetSupportedKeepalives() *cobra.Comman
 		Use:   "get-supported-keepalives",
 		Short: "Call GetSupportedKeepalives() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3734,11 +3714,11 @@ func newCmdAndroidNetIConnectivityManager_GetSupportedKeepalives() *cobra.Comman
 
 			result, err := svcProxy.GetSupportedKeepalives(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetSupportedKeepalives: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3754,7 +3734,7 @@ func newCmdAndroidNetIConnectivityManager_GetCaptivePortalServerUrl() *cobra.Com
 		Use:   "get-captive-portal-server-url",
 		Short: "Call GetCaptivePortalServerUrl() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3777,11 +3757,11 @@ func newCmdAndroidNetIConnectivityManager_GetCaptivePortalServerUrl() *cobra.Com
 
 			result, err := svcProxy.GetCaptivePortalServerUrl(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetCaptivePortalServerUrl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3797,7 +3777,7 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkWatchlistConfigHash() *cobra
 		Use:   "get-network-watchlist-config-hash",
 		Short: "Call GetNetworkWatchlistConfigHash() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3820,11 +3800,11 @@ func newCmdAndroidNetIConnectivityManager_GetNetworkWatchlistConfigHash() *cobra
 
 			result, err := svcProxy.GetNetworkWatchlistConfigHash(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetNetworkWatchlistConfigHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3840,7 +3820,7 @@ func newCmdAndroidNetIConnectivityManager_GetConnectionOwnerUid() *cobra.Command
 		Use:   "get-connection-owner-uid",
 		Short: "Call GetConnectionOwnerUid(connectionInfo *ConnectionInfo) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3864,11 +3844,11 @@ func newCmdAndroidNetIConnectivityManager_GetConnectionOwnerUid() *cobra.Command
 			var flagConnectionInfo *net.ConnectionInfo
 			result, err := svcProxy.GetConnectionOwnerUid(ctx, flagConnectionInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetConnectionOwnerUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3884,7 +3864,7 @@ func newCmdAndroidNetIConnectivityManager_RegisterConnectivityDiagnosticsCallbac
 		Use:   "register-connectivity-diagnostics-callback",
 		Short: "Call RegisterConnectivityDiagnosticsCallback(callback IConnectivityDiagnosticsCallback, request *NetworkRequest, callingPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3923,11 +3903,11 @@ func newCmdAndroidNetIConnectivityManager_RegisterConnectivityDiagnosticsCallbac
 
 			err = svcProxy.RegisterConnectivityDiagnosticsCallback(ctx, flagCallback, flagRequest, flagCallingPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RegisterConnectivityDiagnosticsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3947,7 +3927,7 @@ func newCmdAndroidNetIConnectivityManager_UnregisterConnectivityDiagnosticsCallb
 		Use:   "unregister-connectivity-diagnostics-callback",
 		Short: "Call UnregisterConnectivityDiagnosticsCallback(callback IConnectivityDiagnosticsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3980,11 +3960,11 @@ func newCmdAndroidNetIConnectivityManager_UnregisterConnectivityDiagnosticsCallb
 
 			err = svcProxy.UnregisterConnectivityDiagnosticsCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UnregisterConnectivityDiagnosticsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4002,7 +3982,7 @@ func newCmdAndroidNetIConnectivityManager_StartOrGetTestNetworkService() *cobra.
 		Use:   "start-or-get-test-network-service",
 		Short: "Call StartOrGetTestNetworkService() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4025,11 +4005,11 @@ func newCmdAndroidNetIConnectivityManager_StartOrGetTestNetworkService() *cobra.
 
 			result, err := svcProxy.StartOrGetTestNetworkService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.StartOrGetTestNetworkService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4045,7 +4025,7 @@ func newCmdAndroidNetIConnectivityManager_SimulateDataStall() *cobra.Command {
 		Use:   "simulate-data-stall",
 		Short: "Call SimulateDataStall(detectionMethod int32, timestampMillis int64, network Network, extras PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4082,11 +4062,11 @@ func newCmdAndroidNetIConnectivityManager_SimulateDataStall() *cobra.Command {
 
 			err = svcProxy.SimulateDataStall(ctx, flagDetectionMethod, flagTimestampMillis, flagNetwork, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SimulateDataStall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4106,7 +4086,7 @@ func newCmdAndroidNetIConnectivityManager_SystemReady() *cobra.Command {
 		Use:   "system-ready",
 		Short: "Call SystemReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4129,11 +4109,11 @@ func newCmdAndroidNetIConnectivityManager_SystemReady() *cobra.Command {
 
 			err = svcProxy.SystemReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SystemReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4149,7 +4129,7 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkActivityListener() *cob
 		Use:   "register-network-activity-listener",
 		Short: "Call RegisterNetworkActivityListener(l INetworkActivityListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4182,11 +4162,11 @@ func newCmdAndroidNetIConnectivityManager_RegisterNetworkActivityListener() *cob
 
 			err = svcProxy.RegisterNetworkActivityListener(ctx, flagL)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RegisterNetworkActivityListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4204,7 +4184,7 @@ func newCmdAndroidNetIConnectivityManager_UnregisterNetworkActivityListener() *c
 		Use:   "unregister-network-activity-listener",
 		Short: "Call UnregisterNetworkActivityListener(l INetworkActivityListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4237,11 +4217,11 @@ func newCmdAndroidNetIConnectivityManager_UnregisterNetworkActivityListener() *c
 
 			err = svcProxy.UnregisterNetworkActivityListener(ctx, flagL)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UnregisterNetworkActivityListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4259,7 +4239,7 @@ func newCmdAndroidNetIConnectivityManager_IsDefaultNetworkActive() *cobra.Comman
 		Use:   "is-default-network-active",
 		Short: "Call IsDefaultNetworkActive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4282,11 +4262,11 @@ func newCmdAndroidNetIConnectivityManager_IsDefaultNetworkActive() *cobra.Comman
 
 			result, err := svcProxy.IsDefaultNetworkActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.IsDefaultNetworkActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4302,7 +4282,7 @@ func newCmdAndroidNetIConnectivityManager_RegisterQosSocketCallback() *cobra.Com
 		Use:   "register-qos-socket-callback",
 		Short: "Call RegisterQosSocketCallback(socketInfo QosSocketInfo, callback IQosCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4337,11 +4317,11 @@ func newCmdAndroidNetIConnectivityManager_RegisterQosSocketCallback() *cobra.Com
 
 			err = svcProxy.RegisterQosSocketCallback(ctx, flagSocketInfo, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.RegisterQosSocketCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4359,7 +4339,7 @@ func newCmdAndroidNetIConnectivityManager_UnregisterQosCallback() *cobra.Command
 		Use:   "unregister-qos-callback",
 		Short: "Call UnregisterQosCallback(callback IQosCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4392,11 +4372,11 @@ func newCmdAndroidNetIConnectivityManager_UnregisterQosCallback() *cobra.Command
 
 			err = svcProxy.UnregisterQosCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UnregisterQosCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4414,7 +4394,7 @@ func newCmdAndroidNetIConnectivityManager_SetOemNetworkPreference() *cobra.Comma
 		Use:   "set-oem-network-preference",
 		Short: "Call SetOemNetworkPreference(preference *OemNetworkPreferences, listener IOnCompleteListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4448,11 +4428,11 @@ func newCmdAndroidNetIConnectivityManager_SetOemNetworkPreference() *cobra.Comma
 
 			err = svcProxy.SetOemNetworkPreference(ctx, flagPreference, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetOemNetworkPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4470,7 +4450,7 @@ func newCmdAndroidNetIConnectivityManager_SetProfileNetworkPreferences() *cobra.
 		Use:   "set-profile-network-preferences",
 		Short: "Call SetProfileNetworkPreferences(profile UserHandle, preferences []ProfileNetworkPreference, listener IOnCompleteListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4516,11 +4496,11 @@ func newCmdAndroidNetIConnectivityManager_SetProfileNetworkPreferences() *cobra.
 
 			err = svcProxy.SetProfileNetworkPreferences(ctx, flagProfile, flagPreferences, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetProfileNetworkPreferences: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4540,7 +4520,7 @@ func newCmdAndroidNetIConnectivityManager_GetRestrictBackgroundStatusByCaller() 
 		Use:   "get-restrict-background-status-by-caller",
 		Short: "Call GetRestrictBackgroundStatusByCaller() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4563,11 +4543,11 @@ func newCmdAndroidNetIConnectivityManager_GetRestrictBackgroundStatusByCaller() 
 
 			result, err := svcProxy.GetRestrictBackgroundStatusByCaller(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetRestrictBackgroundStatusByCaller: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4583,7 +4563,7 @@ func newCmdAndroidNetIConnectivityManager_OfferNetwork() *cobra.Command {
 		Use:   "offer-network",
 		Short: "Call OfferNetwork(providerId int32, score NetworkScore, caps *NetworkCapabilities, callback INetworkOfferCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4624,11 +4604,11 @@ func newCmdAndroidNetIConnectivityManager_OfferNetwork() *cobra.Command {
 
 			err = svcProxy.OfferNetwork(ctx, flagProviderId, flagScore, flagCaps, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.OfferNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4648,7 +4628,7 @@ func newCmdAndroidNetIConnectivityManager_UnofferNetwork() *cobra.Command {
 		Use:   "unoffer-network",
 		Short: "Call UnofferNetwork(callback INetworkOfferCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4681,11 +4661,11 @@ func newCmdAndroidNetIConnectivityManager_UnofferNetwork() *cobra.Command {
 
 			err = svcProxy.UnofferNetwork(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UnofferNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4703,7 +4683,7 @@ func newCmdAndroidNetIConnectivityManager_SetTestAllowBadWifiUntil() *cobra.Comm
 		Use:   "set-test-allow-bad-wifi-until",
 		Short: "Call SetTestAllowBadWifiUntil(timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4731,11 +4711,11 @@ func newCmdAndroidNetIConnectivityManager_SetTestAllowBadWifiUntil() *cobra.Comm
 
 			err = svcProxy.SetTestAllowBadWifiUntil(ctx, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetTestAllowBadWifiUntil: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4753,7 +4733,7 @@ func newCmdAndroidNetIConnectivityManager_SetDataSaverEnabled() *cobra.Command {
 		Use:   "set-data-saver-enabled",
 		Short: "Call SetDataSaverEnabled(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4781,11 +4761,11 @@ func newCmdAndroidNetIConnectivityManager_SetDataSaverEnabled() *cobra.Command {
 
 			err = svcProxy.SetDataSaverEnabled(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetDataSaverEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4803,7 +4783,7 @@ func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkAllowList() *cobra
 		Use:   "update-metered-network-allow-list",
 		Short: "Call UpdateMeteredNetworkAllowList(uid int32, add bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4836,11 +4816,11 @@ func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkAllowList() *cobra
 
 			err = svcProxy.UpdateMeteredNetworkAllowList(ctx, flagUid, flagAdd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UpdateMeteredNetworkAllowList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4860,7 +4840,7 @@ func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkDenyList() *cobra.
 		Use:   "update-metered-network-deny-list",
 		Short: "Call UpdateMeteredNetworkDenyList(uid int32, add bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4893,11 +4873,11 @@ func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkDenyList() *cobra.
 
 			err = svcProxy.UpdateMeteredNetworkDenyList(ctx, flagUid, flagAdd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.UpdateMeteredNetworkDenyList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4917,7 +4897,7 @@ func newCmdAndroidNetIConnectivityManager_SetUidFirewallRule() *cobra.Command {
 		Use:   "set-uid-firewall-rule",
 		Short: "Call SetUidFirewallRule(chain int32, uid int32, rule int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4955,11 +4935,11 @@ func newCmdAndroidNetIConnectivityManager_SetUidFirewallRule() *cobra.Command {
 
 			err = svcProxy.SetUidFirewallRule(ctx, flagChain, flagUid, flagRule)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetUidFirewallRule: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4981,7 +4961,7 @@ func newCmdAndroidNetIConnectivityManager_GetUidFirewallRule() *cobra.Command {
 		Use:   "get-uid-firewall-rule",
 		Short: "Call GetUidFirewallRule(chain int32, uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5014,11 +4994,11 @@ func newCmdAndroidNetIConnectivityManager_GetUidFirewallRule() *cobra.Command {
 
 			result, err := svcProxy.GetUidFirewallRule(ctx, flagChain, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetUidFirewallRule: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5038,7 +5018,7 @@ func newCmdAndroidNetIConnectivityManager_SetFirewallChainEnabled() *cobra.Comma
 		Use:   "set-firewall-chain-enabled",
 		Short: "Call SetFirewallChainEnabled(chain int32, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5071,11 +5051,11 @@ func newCmdAndroidNetIConnectivityManager_SetFirewallChainEnabled() *cobra.Comma
 
 			err = svcProxy.SetFirewallChainEnabled(ctx, flagChain, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetFirewallChainEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5095,7 +5075,7 @@ func newCmdAndroidNetIConnectivityManager_GetFirewallChainEnabled() *cobra.Comma
 		Use:   "get-firewall-chain-enabled",
 		Short: "Call GetFirewallChainEnabled(chain int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5123,11 +5103,11 @@ func newCmdAndroidNetIConnectivityManager_GetFirewallChainEnabled() *cobra.Comma
 
 			result, err := svcProxy.GetFirewallChainEnabled(ctx, flagChain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetFirewallChainEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5145,7 +5125,7 @@ func newCmdAndroidNetIConnectivityManager_ReplaceFirewallChain() *cobra.Command 
 		Use:   "replace-firewall-chain",
 		Short: "Call ReplaceFirewallChain(chain int32, uids []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5188,11 +5168,11 @@ func newCmdAndroidNetIConnectivityManager_ReplaceFirewallChain() *cobra.Command 
 
 			err = svcProxy.ReplaceFirewallChain(ctx, flagChain, flagUids)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.ReplaceFirewallChain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5212,7 +5192,7 @@ func newCmdAndroidNetIConnectivityManager_GetCompanionDeviceManagerProxyService(
 		Use:   "get-companion-device-manager-proxy-service",
 		Short: "Call GetCompanionDeviceManagerProxyService() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5235,11 +5215,11 @@ func newCmdAndroidNetIConnectivityManager_GetCompanionDeviceManagerProxyService(
 
 			result, err := svcProxy.GetCompanionDeviceManagerProxyService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetCompanionDeviceManagerProxyService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5255,7 +5235,7 @@ func newCmdAndroidNetIConnectivityManager_SetVpnNetworkPreference() *cobra.Comma
 		Use:   "set-vpn-network-preference",
 		Short: "Call SetVpnNetworkPreference(session string, ranges []UidRange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5294,11 +5274,11 @@ func newCmdAndroidNetIConnectivityManager_SetVpnNetworkPreference() *cobra.Comma
 
 			err = svcProxy.SetVpnNetworkPreference(ctx, flagSession, flagRanges)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetVpnNetworkPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5318,7 +5298,7 @@ func newCmdAndroidNetIConnectivityManager_SetTestLowTcpPollingTimerForKeepalive(
 		Use:   "set-test-low-tcp-polling-timer-for-keepalive",
 		Short: "Call SetTestLowTcpPollingTimerForKeepalive(timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5346,11 +5326,11 @@ func newCmdAndroidNetIConnectivityManager_SetTestLowTcpPollingTimerForKeepalive(
 
 			err = svcProxy.SetTestLowTcpPollingTimerForKeepalive(ctx, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.SetTestLowTcpPollingTimerForKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5368,7 +5348,7 @@ func newCmdAndroidNetIConnectivityManager_GetRoutingCoordinatorService() *cobra.
 		Use:   "get-routing-coordinator-service",
 		Short: "Call GetRoutingCoordinatorService() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5391,11 +5371,11 @@ func newCmdAndroidNetIConnectivityManager_GetRoutingCoordinatorService() *cobra.
 
 			result, err := svcProxy.GetRoutingCoordinatorService(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IConnectivityManager.GetRoutingCoordinatorService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5435,7 +5415,7 @@ func newCmdAndroidNetIEthernetManager_GetAvailableInterfaces() *cobra.Command {
 		Use:   "get-available-interfaces",
 		Short: "Call GetAvailableInterfaces() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5458,11 +5438,11 @@ func newCmdAndroidNetIEthernetManager_GetAvailableInterfaces() *cobra.Command {
 
 			result, err := svcProxy.GetAvailableInterfaces(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.GetAvailableInterfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5478,7 +5458,7 @@ func newCmdAndroidNetIEthernetManager_GetConfiguration() *cobra.Command {
 		Use:   "get-configuration",
 		Short: "Call GetConfiguration(iface string) -> *IpConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5504,15 +5484,14 @@ func newCmdAndroidNetIEthernetManager_GetConfiguration() *cobra.Command {
 				return fmt.Errorf("reading flag iface: %w", err)
 			}
 
-			_, err = svcProxy.GetConfiguration(ctx, flagIface)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetConfiguration(ctx, flagIface)
+			if err != nil {
+				return fmt.Errorf("android.net.IEthernetManager.GetConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -5529,7 +5508,7 @@ func newCmdAndroidNetIEthernetManager_SetConfiguration() *cobra.Command {
 		Use:   "set-configuration",
 		Short: "Call SetConfiguration(iface string, config *IpConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5558,11 +5537,11 @@ func newCmdAndroidNetIEthernetManager_SetConfiguration() *cobra.Command {
 			var flagConfig *net.IpConfiguration
 			err = svcProxy.SetConfiguration(ctx, flagIface, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.SetConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5580,7 +5559,7 @@ func newCmdAndroidNetIEthernetManager_IsAvailable() *cobra.Command {
 		Use:   "is-available",
 		Short: "Call IsAvailable(iface string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5608,11 +5587,11 @@ func newCmdAndroidNetIEthernetManager_IsAvailable() *cobra.Command {
 
 			result, err := svcProxy.IsAvailable(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.IsAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5630,7 +5609,7 @@ func newCmdAndroidNetIEthernetManager_AddListener() *cobra.Command {
 		Use:   "add-listener",
 		Short: "Call AddListener(listener IEthernetServiceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5663,11 +5642,11 @@ func newCmdAndroidNetIEthernetManager_AddListener() *cobra.Command {
 
 			err = svcProxy.AddListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5685,7 +5664,7 @@ func newCmdAndroidNetIEthernetManager_RemoveListener() *cobra.Command {
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(listener IEthernetServiceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5718,11 +5697,11 @@ func newCmdAndroidNetIEthernetManager_RemoveListener() *cobra.Command {
 
 			err = svcProxy.RemoveListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5740,7 +5719,7 @@ func newCmdAndroidNetIEthernetManager_SetIncludeTestInterfaces() *cobra.Command 
 		Use:   "set-include-test-interfaces",
 		Short: "Call SetIncludeTestInterfaces(include bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5768,11 +5747,11 @@ func newCmdAndroidNetIEthernetManager_SetIncludeTestInterfaces() *cobra.Command 
 
 			err = svcProxy.SetIncludeTestInterfaces(ctx, flagInclude)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.SetIncludeTestInterfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5790,7 +5769,7 @@ func newCmdAndroidNetIEthernetManager_RequestTetheredInterface() *cobra.Command 
 		Use:   "request-tethered-interface",
 		Short: "Call RequestTetheredInterface(callback ITetheredInterfaceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5823,11 +5802,11 @@ func newCmdAndroidNetIEthernetManager_RequestTetheredInterface() *cobra.Command 
 
 			err = svcProxy.RequestTetheredInterface(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.RequestTetheredInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5845,7 +5824,7 @@ func newCmdAndroidNetIEthernetManager_ReleaseTetheredInterface() *cobra.Command 
 		Use:   "release-tethered-interface",
 		Short: "Call ReleaseTetheredInterface(callback ITetheredInterfaceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5878,11 +5857,11 @@ func newCmdAndroidNetIEthernetManager_ReleaseTetheredInterface() *cobra.Command 
 
 			err = svcProxy.ReleaseTetheredInterface(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.ReleaseTetheredInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5900,7 +5879,7 @@ func newCmdAndroidNetIEthernetManager_UpdateConfiguration() *cobra.Command {
 		Use:   "update-configuration",
 		Short: "Call UpdateConfiguration(iface string, request *EthernetNetworkUpdateRequest, listener INetworkInterfaceOutcomeReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5939,11 +5918,11 @@ func newCmdAndroidNetIEthernetManager_UpdateConfiguration() *cobra.Command {
 
 			err = svcProxy.UpdateConfiguration(ctx, flagIface, flagRequest, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.UpdateConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5963,7 +5942,7 @@ func newCmdAndroidNetIEthernetManager_EnableInterface() *cobra.Command {
 		Use:   "enable-interface",
 		Short: "Call EnableInterface(iface string, listener INetworkInterfaceOutcomeReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6001,11 +5980,11 @@ func newCmdAndroidNetIEthernetManager_EnableInterface() *cobra.Command {
 
 			err = svcProxy.EnableInterface(ctx, flagIface, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.EnableInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6025,7 +6004,7 @@ func newCmdAndroidNetIEthernetManager_DisableInterface() *cobra.Command {
 		Use:   "disable-interface",
 		Short: "Call DisableInterface(iface string, listener INetworkInterfaceOutcomeReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6063,11 +6042,11 @@ func newCmdAndroidNetIEthernetManager_DisableInterface() *cobra.Command {
 
 			err = svcProxy.DisableInterface(ctx, flagIface, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.DisableInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6087,7 +6066,7 @@ func newCmdAndroidNetIEthernetManager_SetEthernetEnabled() *cobra.Command {
 		Use:   "set-ethernet-enabled",
 		Short: "Call SetEthernetEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6115,11 +6094,11 @@ func newCmdAndroidNetIEthernetManager_SetEthernetEnabled() *cobra.Command {
 
 			err = svcProxy.SetEthernetEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.SetEthernetEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6137,7 +6116,7 @@ func newCmdAndroidNetIEthernetManager_GetInterfaceList() *cobra.Command {
 		Use:   "get-interface-list",
 		Short: "Call GetInterfaceList() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6160,11 +6139,11 @@ func newCmdAndroidNetIEthernetManager_GetInterfaceList() *cobra.Command {
 
 			result, err := svcProxy.GetInterfaceList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetManager.GetInterfaceList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6192,7 +6171,7 @@ func newCmdAndroidNetIEthernetServiceListener_OnEthernetStateChanged() *cobra.Co
 		Use:   "on-ethernet-state-changed",
 		Short: "Call OnEthernetStateChanged(state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6220,11 +6199,11 @@ func newCmdAndroidNetIEthernetServiceListener_OnEthernetStateChanged() *cobra.Co
 
 			err = svcProxy.OnEthernetStateChanged(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetServiceListener.OnEthernetStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6242,7 +6221,7 @@ func newCmdAndroidNetIEthernetServiceListener_OnInterfaceStateChanged() *cobra.C
 		Use:   "on-interface-state-changed",
 		Short: "Call OnInterfaceStateChanged(iface string, state int32, role int32, configuration *IpConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6281,11 +6260,11 @@ func newCmdAndroidNetIEthernetServiceListener_OnInterfaceStateChanged() *cobra.C
 			var flagConfiguration *net.IpConfiguration
 			err = svcProxy.OnInterfaceStateChanged(ctx, flagIface, flagState, flagRole, flagConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IEthernetServiceListener.OnInterfaceStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6322,7 +6301,7 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogEvent() *cobra.Command {
 		Use:   "log-event",
 		Short: "Call LogEvent(event ConnectivityMetricsEvent) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6347,11 +6326,11 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogEvent() *cobra.Command {
 
 			result, err := svcProxy.LogEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpConnectivityMetrics.LogEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6367,7 +6346,7 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkValidity() *cobra.C
 		Use:   "log-default-network-validity",
 		Short: "Call LogDefaultNetworkValidity(valid bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6395,11 +6374,11 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkValidity() *cobra.C
 
 			err = svcProxy.LogDefaultNetworkValidity(ctx, flagValid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpConnectivityMetrics.LogDefaultNetworkValidity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6417,7 +6396,7 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkEvent() *cobra.Comm
 		Use:   "log-default-network-event",
 		Short: "Call LogDefaultNetworkEvent(defaultNetwork Network, score int32, validated bool, lp *LinkProperties, nc *NetworkCapabilities, previousDefaultNetwork Network, previousScore int32, previousLp *LinkProperties, previousNc *NetworkCapabilities)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6463,11 +6442,11 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkEvent() *cobra.Comm
 			var flagPreviousNc *net.NetworkCapabilities
 			err = svcProxy.LogDefaultNetworkEvent(ctx, flagDefaultNetwork, flagScore, flagValidated, flagLp, flagNc, flagPreviousDefaultNetwork, flagPreviousScore, flagPreviousLp, flagPreviousNc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpConnectivityMetrics.LogDefaultNetworkEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6489,7 +6468,7 @@ func newCmdAndroidNetIIpConnectivityMetrics_AddNetdEventCallback() *cobra.Comman
 		Use:   "add-netd-event-callback",
 		Short: "Call AddNetdEventCallback(callerType int32, callback INetdEventCallback) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6527,11 +6506,11 @@ func newCmdAndroidNetIIpConnectivityMetrics_AddNetdEventCallback() *cobra.Comman
 
 			result, err := svcProxy.AddNetdEventCallback(ctx, flagCallerType, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpConnectivityMetrics.AddNetdEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6551,7 +6530,7 @@ func newCmdAndroidNetIIpConnectivityMetrics_RemoveNetdEventCallback() *cobra.Com
 		Use:   "remove-netd-event-callback",
 		Short: "Call RemoveNetdEventCallback(callerType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6579,11 +6558,11 @@ func newCmdAndroidNetIIpConnectivityMetrics_RemoveNetdEventCallback() *cobra.Com
 
 			result, err := svcProxy.RemoveNetdEventCallback(ctx, flagCallerType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpConnectivityMetrics.RemoveNetdEventCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6627,7 +6606,7 @@ func newCmdAndroidNetIIpSecService_AllocateSecurityParameterIndex() *cobra.Comma
 		Use:   "allocate-security-parameter-index",
 		Short: "Call AllocateSecurityParameterIndex(destinationAddress string, requestedSpi int32, binder_ binder.IBinder) -> IpSecSpiResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6669,11 +6648,11 @@ func newCmdAndroidNetIIpSecService_AllocateSecurityParameterIndex() *cobra.Comma
 
 			result, err := svcProxy.AllocateSecurityParameterIndex(ctx, flagDestinationAddress, flagRequestedSpi, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.AllocateSecurityParameterIndex: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6695,7 +6674,7 @@ func newCmdAndroidNetIIpSecService_ReleaseSecurityParameterIndex() *cobra.Comman
 		Use:   "release-security-parameter-index",
 		Short: "Call ReleaseSecurityParameterIndex(resourceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6723,11 +6702,11 @@ func newCmdAndroidNetIIpSecService_ReleaseSecurityParameterIndex() *cobra.Comman
 
 			err = svcProxy.ReleaseSecurityParameterIndex(ctx, flagResourceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.ReleaseSecurityParameterIndex: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6745,7 +6724,7 @@ func newCmdAndroidNetIIpSecService_OpenUdpEncapsulationSocket() *cobra.Command {
 		Use:   "open-udp-encapsulation-socket",
 		Short: "Call OpenUdpEncapsulationSocket(port int32, binder_ binder.IBinder) -> *IpSecUdpEncapResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6780,15 +6759,14 @@ func newCmdAndroidNetIIpSecService_OpenUdpEncapsulationSocket() *cobra.Command {
 				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
 			}
 
-			_, err = svcProxy.OpenUdpEncapsulationSocket(ctx, flagPort, flagBinder_)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.OpenUdpEncapsulationSocket(ctx, flagPort, flagBinder_)
+			if err != nil {
+				return fmt.Errorf("android.net.IIpSecService.OpenUdpEncapsulationSocket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -6807,7 +6785,7 @@ func newCmdAndroidNetIIpSecService_CloseUdpEncapsulationSocket() *cobra.Command 
 		Use:   "close-udp-encapsulation-socket",
 		Short: "Call CloseUdpEncapsulationSocket(resourceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6835,11 +6813,11 @@ func newCmdAndroidNetIIpSecService_CloseUdpEncapsulationSocket() *cobra.Command 
 
 			err = svcProxy.CloseUdpEncapsulationSocket(ctx, flagResourceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.CloseUdpEncapsulationSocket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6857,7 +6835,7 @@ func newCmdAndroidNetIIpSecService_CreateTunnelInterface() *cobra.Command {
 		Use:   "create-tunnel-interface",
 		Short: "Call CreateTunnelInterface(localAddr string, remoteAddr string, underlyingNetwork Network, binder_ binder.IBinder) -> IpSecTunnelInterfaceResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6901,11 +6879,11 @@ func newCmdAndroidNetIIpSecService_CreateTunnelInterface() *cobra.Command {
 
 			result, err := svcProxy.CreateTunnelInterface(ctx, flagLocalAddr, flagRemoteAddr, flagUnderlyingNetwork, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.CreateTunnelInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6927,7 +6905,7 @@ func newCmdAndroidNetIIpSecService_AddAddressToTunnelInterface() *cobra.Command 
 		Use:   "add-address-to-tunnel-interface",
 		Short: "Call AddAddressToTunnelInterface(tunnelResourceId int32, localAddr *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6956,11 +6934,11 @@ func newCmdAndroidNetIIpSecService_AddAddressToTunnelInterface() *cobra.Command 
 			var flagLocalAddr *net.LinkAddress
 			err = svcProxy.AddAddressToTunnelInterface(ctx, flagTunnelResourceId, flagLocalAddr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.AddAddressToTunnelInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6978,7 +6956,7 @@ func newCmdAndroidNetIIpSecService_RemoveAddressFromTunnelInterface() *cobra.Com
 		Use:   "remove-address-from-tunnel-interface",
 		Short: "Call RemoveAddressFromTunnelInterface(tunnelResourceId int32, localAddr *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7007,11 +6985,11 @@ func newCmdAndroidNetIIpSecService_RemoveAddressFromTunnelInterface() *cobra.Com
 			var flagLocalAddr *net.LinkAddress
 			err = svcProxy.RemoveAddressFromTunnelInterface(ctx, flagTunnelResourceId, flagLocalAddr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.RemoveAddressFromTunnelInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7029,7 +7007,7 @@ func newCmdAndroidNetIIpSecService_SetNetworkForTunnelInterface() *cobra.Command
 		Use:   "set-network-for-tunnel-interface",
 		Short: "Call SetNetworkForTunnelInterface(tunnelResourceId int32, underlyingNetwork Network)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7059,11 +7037,11 @@ func newCmdAndroidNetIIpSecService_SetNetworkForTunnelInterface() *cobra.Command
 
 			err = svcProxy.SetNetworkForTunnelInterface(ctx, flagTunnelResourceId, flagUnderlyingNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.SetNetworkForTunnelInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7081,7 +7059,7 @@ func newCmdAndroidNetIIpSecService_DeleteTunnelInterface() *cobra.Command {
 		Use:   "delete-tunnel-interface",
 		Short: "Call DeleteTunnelInterface(resourceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7109,11 +7087,11 @@ func newCmdAndroidNetIIpSecService_DeleteTunnelInterface() *cobra.Command {
 
 			err = svcProxy.DeleteTunnelInterface(ctx, flagResourceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.DeleteTunnelInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7131,7 +7109,7 @@ func newCmdAndroidNetIIpSecService_CreateTransform() *cobra.Command {
 		Use:   "create-transform",
 		Short: "Call CreateTransform(c *IpSecConfig, binder_ binder.IBinder) -> IpSecTransformResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7164,11 +7142,11 @@ func newCmdAndroidNetIIpSecService_CreateTransform() *cobra.Command {
 
 			result, err := svcProxy.CreateTransform(ctx, flagC, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.CreateTransform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7186,7 +7164,7 @@ func newCmdAndroidNetIIpSecService_MigrateTransform() *cobra.Command {
 		Use:   "migrate-transform",
 		Short: "Call MigrateTransform(transformId int32, newSourceAddress string, newDestinationAddress string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7224,11 +7202,11 @@ func newCmdAndroidNetIIpSecService_MigrateTransform() *cobra.Command {
 
 			err = svcProxy.MigrateTransform(ctx, flagTransformId, flagNewSourceAddress, flagNewDestinationAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.MigrateTransform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7250,7 +7228,7 @@ func newCmdAndroidNetIIpSecService_DeleteTransform() *cobra.Command {
 		Use:   "delete-transform",
 		Short: "Call DeleteTransform(transformId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7278,11 +7256,11 @@ func newCmdAndroidNetIIpSecService_DeleteTransform() *cobra.Command {
 
 			err = svcProxy.DeleteTransform(ctx, flagTransformId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.DeleteTransform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7300,7 +7278,7 @@ func newCmdAndroidNetIIpSecService_GetTransformState() *cobra.Command {
 		Use:   "get-transform-state",
 		Short: "Call GetTransformState(transformId int32) -> *IpSecTransformState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7326,15 +7304,14 @@ func newCmdAndroidNetIIpSecService_GetTransformState() *cobra.Command {
 				return fmt.Errorf("reading flag transformId: %w", err)
 			}
 
-			_, err = svcProxy.GetTransformState(ctx, flagTransformId)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetTransformState(ctx, flagTransformId)
+			if err != nil {
+				return fmt.Errorf("android.net.IIpSecService.GetTransformState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -7351,7 +7328,7 @@ func newCmdAndroidNetIIpSecService_ApplyTransportModeTransform() *cobra.Command 
 		Use:   "apply-transport-mode-transform",
 		Short: "Call ApplyTransportModeTransform(socket int32, direction int32, transformId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7389,11 +7366,11 @@ func newCmdAndroidNetIIpSecService_ApplyTransportModeTransform() *cobra.Command 
 
 			err = svcProxy.ApplyTransportModeTransform(ctx, flagSocket, flagDirection, flagTransformId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.ApplyTransportModeTransform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7415,7 +7392,7 @@ func newCmdAndroidNetIIpSecService_ApplyTunnelModeTransform() *cobra.Command {
 		Use:   "apply-tunnel-mode-transform",
 		Short: "Call ApplyTunnelModeTransform(tunnelResourceId int32, direction int32, transformResourceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7453,11 +7430,11 @@ func newCmdAndroidNetIIpSecService_ApplyTunnelModeTransform() *cobra.Command {
 
 			err = svcProxy.ApplyTunnelModeTransform(ctx, flagTunnelResourceId, flagDirection, flagTransformResourceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.ApplyTunnelModeTransform: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7479,7 +7456,7 @@ func newCmdAndroidNetIIpSecService_RemoveTransportModeTransforms() *cobra.Comman
 		Use:   "remove-transport-mode-transforms",
 		Short: "Call RemoveTransportModeTransforms(socket int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7507,11 +7484,11 @@ func newCmdAndroidNetIIpSecService_RemoveTransportModeTransforms() *cobra.Comman
 
 			err = svcProxy.RemoveTransportModeTransforms(ctx, flagSocket)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IIpSecService.RemoveTransportModeTransforms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7543,7 +7520,7 @@ func newCmdAndroidNetINetdEventCallback_OnDnsEvent() *cobra.Command {
 		Use:   "on-dns-event",
 		Short: "Call OnDnsEvent(netId int32, eventType int32, returnCode int32, hostname string, ipAddresses []string, ipAddressesCount int32, timestamp int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7610,11 +7587,11 @@ func newCmdAndroidNetINetdEventCallback_OnDnsEvent() *cobra.Command {
 
 			err = svcProxy.OnDnsEvent(ctx, flagNetId, flagEventType, flagReturnCode, flagHostname, flagIpAddresses, flagIpAddressesCount, flagTimestamp, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetdEventCallback.OnDnsEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7646,7 +7623,7 @@ func newCmdAndroidNetINetdEventCallback_OnNat64PrefixEvent() *cobra.Command {
 		Use:   "on-nat64-prefix-event",
 		Short: "Call OnNat64PrefixEvent(netId int32, added bool, prefixString string, prefixLength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7689,11 +7666,11 @@ func newCmdAndroidNetINetdEventCallback_OnNat64PrefixEvent() *cobra.Command {
 
 			err = svcProxy.OnNat64PrefixEvent(ctx, flagNetId, flagAdded, flagPrefixString, flagPrefixLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetdEventCallback.OnNat64PrefixEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7717,7 +7694,7 @@ func newCmdAndroidNetINetdEventCallback_OnPrivateDnsValidationEvent() *cobra.Com
 		Use:   "on-private-dns-validation-event",
 		Short: "Call OnPrivateDnsValidationEvent(netId int32, ipAddress string, hostname string, validated bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7760,11 +7737,11 @@ func newCmdAndroidNetINetdEventCallback_OnPrivateDnsValidationEvent() *cobra.Com
 
 			err = svcProxy.OnPrivateDnsValidationEvent(ctx, flagNetId, flagIpAddress, flagHostname, flagValidated)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetdEventCallback.OnPrivateDnsValidationEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7788,7 +7765,7 @@ func newCmdAndroidNetINetdEventCallback_OnConnectEvent() *cobra.Command {
 		Use:   "on-connect-event",
 		Short: "Call OnConnectEvent(ipAddr string, port int32, timestamp int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7831,11 +7808,11 @@ func newCmdAndroidNetINetdEventCallback_OnConnectEvent() *cobra.Command {
 
 			err = svcProxy.OnConnectEvent(ctx, flagIpAddr, flagPort, flagTimestamp, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetdEventCallback.OnConnectEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7870,7 +7847,7 @@ func newCmdAndroidNetINetworkActivityListener_OnNetworkActive() *cobra.Command {
 		Use:   "on-network-active",
 		Short: "Call OnNetworkActive()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7893,11 +7870,11 @@ func newCmdAndroidNetINetworkActivityListener_OnNetworkActive() *cobra.Command {
 
 			err = svcProxy.OnNetworkActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkActivityListener.OnNetworkActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7941,7 +7918,7 @@ func newCmdAndroidNetINetworkAgent_OnRegistered() *cobra.Command {
 		Use:   "on-registered",
 		Short: "Call OnRegistered(registry INetworkAgentRegistry)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7974,11 +7951,11 @@ func newCmdAndroidNetINetworkAgent_OnRegistered() *cobra.Command {
 
 			err = svcProxy.OnRegistered(ctx, flagRegistry)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7996,7 +7973,7 @@ func newCmdAndroidNetINetworkAgent_OnDisconnected() *cobra.Command {
 		Use:   "on-disconnected",
 		Short: "Call OnDisconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8019,11 +7996,11 @@ func newCmdAndroidNetINetworkAgent_OnDisconnected() *cobra.Command {
 
 			err = svcProxy.OnDisconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8039,7 +8016,7 @@ func newCmdAndroidNetINetworkAgent_OnBandwidthUpdateRequested() *cobra.Command {
 		Use:   "on-bandwidth-update-requested",
 		Short: "Call OnBandwidthUpdateRequested()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8062,11 +8039,11 @@ func newCmdAndroidNetINetworkAgent_OnBandwidthUpdateRequested() *cobra.Command {
 
 			err = svcProxy.OnBandwidthUpdateRequested(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnBandwidthUpdateRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8082,7 +8059,7 @@ func newCmdAndroidNetINetworkAgent_OnValidationStatusChanged() *cobra.Command {
 		Use:   "on-validation-status-changed",
 		Short: "Call OnValidationStatusChanged(validationStatus int32, captivePortalUrl string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8115,11 +8092,11 @@ func newCmdAndroidNetINetworkAgent_OnValidationStatusChanged() *cobra.Command {
 
 			err = svcProxy.OnValidationStatusChanged(ctx, flagValidationStatus, flagCaptivePortalUrl)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnValidationStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8139,7 +8116,7 @@ func newCmdAndroidNetINetworkAgent_OnSaveAcceptUnvalidated() *cobra.Command {
 		Use:   "on-save-accept-unvalidated",
 		Short: "Call OnSaveAcceptUnvalidated(acceptUnvalidated bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8167,11 +8144,11 @@ func newCmdAndroidNetINetworkAgent_OnSaveAcceptUnvalidated() *cobra.Command {
 
 			err = svcProxy.OnSaveAcceptUnvalidated(ctx, flagAcceptUnvalidated)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnSaveAcceptUnvalidated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8189,7 +8166,7 @@ func newCmdAndroidNetINetworkAgent_OnStartNattSocketKeepalive() *cobra.Command {
 		Use:   "on-start-natt-socket-keepalive",
 		Short: "Call OnStartNattSocketKeepalive(slot int32, intervalDurationMs int32, packetData *NattKeepalivePacketData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8223,11 +8200,11 @@ func newCmdAndroidNetINetworkAgent_OnStartNattSocketKeepalive() *cobra.Command {
 			var flagPacketData *net.NattKeepalivePacketData
 			err = svcProxy.OnStartNattSocketKeepalive(ctx, flagSlot, flagIntervalDurationMs, flagPacketData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnStartNattSocketKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8247,7 +8224,7 @@ func newCmdAndroidNetINetworkAgent_OnStartTcpSocketKeepalive() *cobra.Command {
 		Use:   "on-start-tcp-socket-keepalive",
 		Short: "Call OnStartTcpSocketKeepalive(slot int32, intervalDurationMs int32, packetData *TcpKeepalivePacketData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8281,11 +8258,11 @@ func newCmdAndroidNetINetworkAgent_OnStartTcpSocketKeepalive() *cobra.Command {
 			var flagPacketData *net.TcpKeepalivePacketData
 			err = svcProxy.OnStartTcpSocketKeepalive(ctx, flagSlot, flagIntervalDurationMs, flagPacketData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnStartTcpSocketKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8305,7 +8282,7 @@ func newCmdAndroidNetINetworkAgent_OnStopSocketKeepalive() *cobra.Command {
 		Use:   "on-stop-socket-keepalive",
 		Short: "Call OnStopSocketKeepalive(slot int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8333,11 +8310,11 @@ func newCmdAndroidNetINetworkAgent_OnStopSocketKeepalive() *cobra.Command {
 
 			err = svcProxy.OnStopSocketKeepalive(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnStopSocketKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8355,7 +8332,7 @@ func newCmdAndroidNetINetworkAgent_OnSignalStrengthThresholdsUpdated() *cobra.Co
 		Use:   "on-signal-strength-thresholds-updated",
 		Short: "Call OnSignalStrengthThresholdsUpdated(thresholds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8393,11 +8370,11 @@ func newCmdAndroidNetINetworkAgent_OnSignalStrengthThresholdsUpdated() *cobra.Co
 
 			err = svcProxy.OnSignalStrengthThresholdsUpdated(ctx, flagThresholds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnSignalStrengthThresholdsUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8415,7 +8392,7 @@ func newCmdAndroidNetINetworkAgent_OnPreventAutomaticReconnect() *cobra.Command 
 		Use:   "on-prevent-automatic-reconnect",
 		Short: "Call OnPreventAutomaticReconnect()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8438,11 +8415,11 @@ func newCmdAndroidNetINetworkAgent_OnPreventAutomaticReconnect() *cobra.Command 
 
 			err = svcProxy.OnPreventAutomaticReconnect(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnPreventAutomaticReconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8458,7 +8435,7 @@ func newCmdAndroidNetINetworkAgent_OnAddNattKeepalivePacketFilter() *cobra.Comma
 		Use:   "on-add-natt-keepalive-packet-filter",
 		Short: "Call OnAddNattKeepalivePacketFilter(slot int32, packetData *NattKeepalivePacketData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8487,11 +8464,11 @@ func newCmdAndroidNetINetworkAgent_OnAddNattKeepalivePacketFilter() *cobra.Comma
 			var flagPacketData *net.NattKeepalivePacketData
 			err = svcProxy.OnAddNattKeepalivePacketFilter(ctx, flagSlot, flagPacketData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnAddNattKeepalivePacketFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8509,7 +8486,7 @@ func newCmdAndroidNetINetworkAgent_OnAddTcpKeepalivePacketFilter() *cobra.Comman
 		Use:   "on-add-tcp-keepalive-packet-filter",
 		Short: "Call OnAddTcpKeepalivePacketFilter(slot int32, packetData *TcpKeepalivePacketData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8538,11 +8515,11 @@ func newCmdAndroidNetINetworkAgent_OnAddTcpKeepalivePacketFilter() *cobra.Comman
 			var flagPacketData *net.TcpKeepalivePacketData
 			err = svcProxy.OnAddTcpKeepalivePacketFilter(ctx, flagSlot, flagPacketData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnAddTcpKeepalivePacketFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8560,7 +8537,7 @@ func newCmdAndroidNetINetworkAgent_OnRemoveKeepalivePacketFilter() *cobra.Comman
 		Use:   "on-remove-keepalive-packet-filter",
 		Short: "Call OnRemoveKeepalivePacketFilter(slot int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8588,11 +8565,11 @@ func newCmdAndroidNetINetworkAgent_OnRemoveKeepalivePacketFilter() *cobra.Comman
 
 			err = svcProxy.OnRemoveKeepalivePacketFilter(ctx, flagSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnRemoveKeepalivePacketFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8610,7 +8587,7 @@ func newCmdAndroidNetINetworkAgent_OnQosFilterCallbackRegistered() *cobra.Comman
 		Use:   "on-qos-filter-callback-registered",
 		Short: "Call OnQosFilterCallbackRegistered(qosCallbackId int32, filterParcel *QosFilterParcelable)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8639,11 +8616,11 @@ func newCmdAndroidNetINetworkAgent_OnQosFilterCallbackRegistered() *cobra.Comman
 			var flagFilterParcel *net.QosFilterParcelable
 			err = svcProxy.OnQosFilterCallbackRegistered(ctx, flagQosCallbackId, flagFilterParcel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnQosFilterCallbackRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8661,7 +8638,7 @@ func newCmdAndroidNetINetworkAgent_OnQosCallbackUnregistered() *cobra.Command {
 		Use:   "on-qos-callback-unregistered",
 		Short: "Call OnQosCallbackUnregistered(qosCallbackId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8689,11 +8666,11 @@ func newCmdAndroidNetINetworkAgent_OnQosCallbackUnregistered() *cobra.Command {
 
 			err = svcProxy.OnQosCallbackUnregistered(ctx, flagQosCallbackId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnQosCallbackUnregistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8711,7 +8688,7 @@ func newCmdAndroidNetINetworkAgent_OnNetworkCreated() *cobra.Command {
 		Use:   "on-network-created",
 		Short: "Call OnNetworkCreated()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8734,11 +8711,11 @@ func newCmdAndroidNetINetworkAgent_OnNetworkCreated() *cobra.Command {
 
 			err = svcProxy.OnNetworkCreated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnNetworkCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8754,7 +8731,7 @@ func newCmdAndroidNetINetworkAgent_OnNetworkDestroyed() *cobra.Command {
 		Use:   "on-network-destroyed",
 		Short: "Call OnNetworkDestroyed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8777,11 +8754,11 @@ func newCmdAndroidNetINetworkAgent_OnNetworkDestroyed() *cobra.Command {
 
 			err = svcProxy.OnNetworkDestroyed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnNetworkDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8797,7 +8774,7 @@ func newCmdAndroidNetINetworkAgent_OnDscpPolicyStatusUpdated() *cobra.Command {
 		Use:   "on-dscp-policy-status-updated",
 		Short: "Call OnDscpPolicyStatusUpdated(policyId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8830,11 +8807,11 @@ func newCmdAndroidNetINetworkAgent_OnDscpPolicyStatusUpdated() *cobra.Command {
 
 			err = svcProxy.OnDscpPolicyStatusUpdated(ctx, flagPolicyId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgent.OnDscpPolicyStatusUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8882,7 +8859,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNetworkCapabilities() *cobra.Comm
 		Use:   "send-network-capabilities",
 		Short: "Call SendNetworkCapabilities(nc *NetworkCapabilities)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8906,11 +8883,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNetworkCapabilities() *cobra.Comm
 			var flagNc *net.NetworkCapabilities
 			err = svcProxy.SendNetworkCapabilities(ctx, flagNc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendNetworkCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8926,7 +8903,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLinkProperties() *cobra.Command {
 		Use:   "send-link-properties",
 		Short: "Call SendLinkProperties(lp *LinkProperties)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8950,11 +8927,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLinkProperties() *cobra.Command {
 			var flagLp *net.LinkProperties
 			err = svcProxy.SendLinkProperties(ctx, flagLp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendLinkProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8970,7 +8947,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNetworkInfo() *cobra.Command {
 		Use:   "send-network-info",
 		Short: "Call SendNetworkInfo(info *NetworkInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8994,11 +8971,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNetworkInfo() *cobra.Command {
 			var flagInfo *net.NetworkInfo
 			err = svcProxy.SendNetworkInfo(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendNetworkInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9014,7 +8991,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLocalNetworkConfig() *cobra.Comma
 		Use:   "send-local-network-config",
 		Short: "Call SendLocalNetworkConfig(config *LocalNetworkConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9038,11 +9015,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLocalNetworkConfig() *cobra.Comma
 			var flagConfig *net.LocalNetworkConfig
 			err = svcProxy.SendLocalNetworkConfig(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendLocalNetworkConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9058,7 +9035,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendScore() *cobra.Command {
 		Use:   "send-score",
 		Short: "Call SendScore(score NetworkScore)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9083,11 +9060,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendScore() *cobra.Command {
 
 			err = svcProxy.SendScore(ctx, flagScore)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendScore: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9103,7 +9080,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendExplicitlySelected() *cobra.Comma
 		Use:   "send-explicitly-selected",
 		Short: "Call SendExplicitlySelected(explicitlySelected bool, acceptPartial bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9136,11 +9113,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendExplicitlySelected() *cobra.Comma
 
 			err = svcProxy.SendExplicitlySelected(ctx, flagExplicitlySelected, flagAcceptPartial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendExplicitlySelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9160,7 +9137,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendSocketKeepaliveEvent() *cobra.Com
 		Use:   "send-socket-keepalive-event",
 		Short: "Call SendSocketKeepaliveEvent(slot int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9193,11 +9170,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendSocketKeepaliveEvent() *cobra.Com
 
 			err = svcProxy.SendSocketKeepaliveEvent(ctx, flagSlot, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendSocketKeepaliveEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9217,7 +9194,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendUnderlyingNetworks() *cobra.Comma
 		Use:   "send-underlying-networks",
 		Short: "Call SendUnderlyingNetworks(networks []Network)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9251,11 +9228,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendUnderlyingNetworks() *cobra.Comma
 
 			err = svcProxy.SendUnderlyingNetworks(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendUnderlyingNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9273,7 +9250,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendEpsQosSessionAvailable() *cobra.C
 		Use:   "send-eps-qos-session-available",
 		Short: "Call SendEpsQosSessionAvailable(callbackId int32, session QosSession, attributes EpsBearerQosSessionAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9305,11 +9282,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendEpsQosSessionAvailable() *cobra.C
 
 			err = svcProxy.SendEpsQosSessionAvailable(ctx, flagCallbackId, flagSession, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendEpsQosSessionAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9327,7 +9304,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNrQosSessionAvailable() *cobra.Co
 		Use:   "send-nr-qos-session-available",
 		Short: "Call SendNrQosSessionAvailable(callbackId int32, session QosSession, attributes NrQosSessionAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9359,11 +9336,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendNrQosSessionAvailable() *cobra.Co
 
 			err = svcProxy.SendNrQosSessionAvailable(ctx, flagCallbackId, flagSession, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendNrQosSessionAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9381,7 +9358,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendQosSessionLost() *cobra.Command {
 		Use:   "send-qos-session-lost",
 		Short: "Call SendQosSessionLost(qosCallbackId int32, session QosSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9411,11 +9388,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendQosSessionLost() *cobra.Command {
 
 			err = svcProxy.SendQosSessionLost(ctx, flagQosCallbackId, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendQosSessionLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9433,7 +9410,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendQosCallbackError() *cobra.Command
 		Use:   "send-qos-callback-error",
 		Short: "Call SendQosCallbackError(qosCallbackId int32, exceptionType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9466,11 +9443,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendQosCallbackError() *cobra.Command
 
 			err = svcProxy.SendQosCallbackError(ctx, flagQosCallbackId, flagExceptionType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendQosCallbackError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9490,7 +9467,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendTeardownDelayMs() *cobra.Command 
 		Use:   "send-teardown-delay-ms",
 		Short: "Call SendTeardownDelayMs(teardownDelayMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9518,11 +9495,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendTeardownDelayMs() *cobra.Command 
 
 			err = svcProxy.SendTeardownDelayMs(ctx, flagTeardownDelayMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendTeardownDelayMs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9540,7 +9517,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLingerDuration() *cobra.Command {
 		Use:   "send-linger-duration",
 		Short: "Call SendLingerDuration(durationMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9568,11 +9545,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendLingerDuration() *cobra.Command {
 
 			err = svcProxy.SendLingerDuration(ctx, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendLingerDuration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9590,7 +9567,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendAddDscpPolicy() *cobra.Command {
 		Use:   "send-add-dscp-policy",
 		Short: "Call SendAddDscpPolicy(policy *DscpPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9614,11 +9591,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendAddDscpPolicy() *cobra.Command {
 			var flagPolicy *net.DscpPolicy
 			err = svcProxy.SendAddDscpPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendAddDscpPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9634,7 +9611,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendRemoveDscpPolicy() *cobra.Command
 		Use:   "send-remove-dscp-policy",
 		Short: "Call SendRemoveDscpPolicy(policyId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9662,11 +9639,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendRemoveDscpPolicy() *cobra.Command
 
 			err = svcProxy.SendRemoveDscpPolicy(ctx, flagPolicyId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendRemoveDscpPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9684,7 +9661,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendRemoveAllDscpPolicies() *cobra.Co
 		Use:   "send-remove-all-dscp-policies",
 		Short: "Call SendRemoveAllDscpPolicies()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9707,11 +9684,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendRemoveAllDscpPolicies() *cobra.Co
 
 			err = svcProxy.SendRemoveAllDscpPolicies(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendRemoveAllDscpPolicies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9727,7 +9704,7 @@ func newCmdAndroidNetINetworkAgentRegistry_SendUnregisterAfterReplacement() *cob
 		Use:   "send-unregister-after-replacement",
 		Short: "Call SendUnregisterAfterReplacement(timeoutMillis int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9755,11 +9732,11 @@ func newCmdAndroidNetINetworkAgentRegistry_SendUnregisterAfterReplacement() *cob
 
 			err = svcProxy.SendUnregisterAfterReplacement(ctx, flagTimeoutMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkAgentRegistry.SendUnregisterAfterReplacement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9789,7 +9766,7 @@ func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnResult() *cobra.Command 
 		Use:   "on-result",
 		Short: "Call OnResult(iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9817,11 +9794,11 @@ func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnResult() *cobra.Command 
 
 			err = svcProxy.OnResult(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkInterfaceOutcomeReceiver.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9839,7 +9816,7 @@ func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(e *EthernetNetworkManagementException)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9863,11 +9840,11 @@ func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnError() *cobra.Command {
 			var flagE *net.EthernetNetworkManagementException
 			err = svcProxy.OnError(ctx, flagE)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkInterfaceOutcomeReceiver.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9904,7 +9881,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceStatusChanged() *c
 		Use:   "interface-status-changed",
 		Short: "Call InterfaceStatusChanged(iface string, up bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9937,11 +9914,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceStatusChanged() *c
 
 			err = svcProxy.InterfaceStatusChanged(ctx, flagIface, flagUp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9961,7 +9938,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceLinkStateChanged()
 		Use:   "interface-link-state-changed",
 		Short: "Call InterfaceLinkStateChanged(iface string, up bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9994,11 +9971,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceLinkStateChanged()
 
 			err = svcProxy.InterfaceLinkStateChanged(ctx, flagIface, flagUp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceLinkStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10018,7 +9995,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceAdded() *cobra.Com
 		Use:   "interface-added",
 		Short: "Call InterfaceAdded(iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10046,11 +10023,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceAdded() *cobra.Com
 
 			err = svcProxy.InterfaceAdded(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10068,7 +10045,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceRemoved() *cobra.C
 		Use:   "interface-removed",
 		Short: "Call InterfaceRemoved(iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10096,11 +10073,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceRemoved() *cobra.C
 
 			err = svcProxy.InterfaceRemoved(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10118,7 +10095,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Com
 		Use:   "address-updated",
 		Short: "Call AddressUpdated(iface string, address *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10147,11 +10124,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Com
 			var flagAddress *net.LinkAddress
 			err = svcProxy.AddressUpdated(ctx, flagIface, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.AddressUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10169,7 +10146,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressRemoved() *cobra.Com
 		Use:   "address-removed",
 		Short: "Call AddressRemoved(iface string, address *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10198,11 +10175,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressRemoved() *cobra.Com
 			var flagAddress *net.LinkAddress
 			err = svcProxy.AddressRemoved(ctx, flagIface, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.AddressRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10220,7 +10197,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_LimitReached() *cobra.Comma
 		Use:   "limit-reached",
 		Short: "Call LimitReached(limitName string, iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10253,11 +10230,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_LimitReached() *cobra.Comma
 
 			err = svcProxy.LimitReached(ctx, flagLimitName, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.LimitReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10277,7 +10254,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceClassDataActivityC
 		Use:   "interface-class-data-activity-changed",
 		Short: "Call InterfaceClassDataActivityChanged(label int32, active bool, tsNanos int64, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10320,11 +10297,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceClassDataActivityC
 
 			err = svcProxy.InterfaceClassDataActivityChanged(ctx, flagLabel, flagActive, flagTsNanos, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceClassDataActivityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10348,7 +10325,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceDnsServerInfo() *c
 		Use:   "interface-dns-server-info",
 		Short: "Call InterfaceDnsServerInfo(iface string, lifetime int64, servers []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10390,11 +10367,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceDnsServerInfo() *c
 
 			err = svcProxy.InterfaceDnsServerInfo(ctx, flagIface, flagLifetime, flagServers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.InterfaceDnsServerInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10416,7 +10393,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_RouteUpdated() *cobra.Comma
 		Use:   "route-updated",
 		Short: "Call RouteUpdated(route *RouteInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10440,11 +10417,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_RouteUpdated() *cobra.Comma
 			var flagRoute *net.RouteInfo
 			err = svcProxy.RouteUpdated(ctx, flagRoute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.RouteUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10460,7 +10437,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_RouteRemoved() *cobra.Comma
 		Use:   "route-removed",
 		Short: "Call RouteRemoved(route *RouteInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10484,11 +10461,11 @@ func newCmdAndroidNetINetworkManagementEventObserver_RouteRemoved() *cobra.Comma
 			var flagRoute *net.RouteInfo
 			err = svcProxy.RouteRemoved(ctx, flagRoute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkManagementEventObserver.RouteRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10516,7 +10493,7 @@ func newCmdAndroidNetINetworkOfferCallback_OnNetworkNeeded() *cobra.Command {
 		Use:   "on-network-needed",
 		Short: "Call OnNetworkNeeded(networkRequest *NetworkRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10540,11 +10517,11 @@ func newCmdAndroidNetINetworkOfferCallback_OnNetworkNeeded() *cobra.Command {
 			var flagNetworkRequest *net.NetworkRequest
 			err = svcProxy.OnNetworkNeeded(ctx, flagNetworkRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkOfferCallback.OnNetworkNeeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10560,7 +10537,7 @@ func newCmdAndroidNetINetworkOfferCallback_OnNetworkUnneeded() *cobra.Command {
 		Use:   "on-network-unneeded",
 		Short: "Call OnNetworkUnneeded(networkRequest *NetworkRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10584,11 +10561,11 @@ func newCmdAndroidNetINetworkOfferCallback_OnNetworkUnneeded() *cobra.Command {
 			var flagNetworkRequest *net.NetworkRequest
 			err = svcProxy.OnNetworkUnneeded(ctx, flagNetworkRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkOfferCallback.OnNetworkUnneeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10621,7 +10598,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnUidRulesChanged() *cobra.Command {
 		Use:   "on-uid-rules-changed",
 		Short: "Call OnUidRulesChanged(uid int32, uidRules int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10654,11 +10631,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnUidRulesChanged() *cobra.Command {
 
 			err = svcProxy.OnUidRulesChanged(ctx, flagUid, flagUidRules)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnUidRulesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10678,7 +10655,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnMeteredIfacesChanged() *cobra.Comm
 		Use:   "on-metered-ifaces-changed",
 		Short: "Call OnMeteredIfacesChanged(meteredIfaces []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10710,11 +10687,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnMeteredIfacesChanged() *cobra.Comm
 
 			err = svcProxy.OnMeteredIfacesChanged(ctx, flagMeteredIfaces)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnMeteredIfacesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10732,7 +10709,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnRestrictBackgroundChanged() *cobra
 		Use:   "on-restrict-background-changed",
 		Short: "Call OnRestrictBackgroundChanged(restrictBackground bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10760,11 +10737,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnRestrictBackgroundChanged() *cobra
 
 			err = svcProxy.OnRestrictBackgroundChanged(ctx, flagRestrictBackground)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnRestrictBackgroundChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10782,7 +10759,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnUidPoliciesChanged() *cobra.Comman
 		Use:   "on-uid-policies-changed",
 		Short: "Call OnUidPoliciesChanged(uid int32, uidPolicies int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10815,11 +10792,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnUidPoliciesChanged() *cobra.Comman
 
 			err = svcProxy.OnUidPoliciesChanged(ctx, flagUid, flagUidPolicies)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnUidPoliciesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10839,7 +10816,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnSubscriptionOverride() *cobra.Comm
 		Use:   "on-subscription-override",
 		Short: "Call OnSubscriptionOverride(subId int32, overrideMask int32, overrideValue int32, networkTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10892,11 +10869,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnSubscriptionOverride() *cobra.Comm
 
 			err = svcProxy.OnSubscriptionOverride(ctx, flagSubId, flagOverrideMask, flagOverrideValue, flagNetworkTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnSubscriptionOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10920,7 +10897,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnSubscriptionPlansChanged() *cobra.
 		Use:   "on-subscription-plans-changed",
 		Short: "Call OnSubscriptionPlansChanged(subId int32, plans []SubscriptionPlan)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10959,11 +10936,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnSubscriptionPlansChanged() *cobra.
 
 			err = svcProxy.OnSubscriptionPlansChanged(ctx, flagSubId, flagPlans)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnSubscriptionPlansChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10983,7 +10960,7 @@ func newCmdAndroidNetINetworkPolicyListener_OnBlockedReasonChanged() *cobra.Comm
 		Use:   "on-blocked-reason-changed",
 		Short: "Call OnBlockedReasonChanged(uid int32, oldBlockedReason int32, newBlockedReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11021,11 +10998,11 @@ func newCmdAndroidNetINetworkPolicyListener_OnBlockedReasonChanged() *cobra.Comm
 
 			err = svcProxy.OnBlockedReasonChanged(ctx, flagUid, flagOldBlockedReason, flagNewBlockedReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyListener.OnBlockedReasonChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11083,7 +11060,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetUidPolicy() *cobra.Command {
 		Use:   "set-uid-policy",
 		Short: "Call SetUidPolicy(uid int32, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11116,11 +11093,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetUidPolicy() *cobra.Command {
 
 			err = svcProxy.SetUidPolicy(ctx, flagUid, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetUidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11140,7 +11117,7 @@ func newCmdAndroidNetINetworkPolicyManager_AddUidPolicy() *cobra.Command {
 		Use:   "add-uid-policy",
 		Short: "Call AddUidPolicy(uid int32, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11173,11 +11150,11 @@ func newCmdAndroidNetINetworkPolicyManager_AddUidPolicy() *cobra.Command {
 
 			err = svcProxy.AddUidPolicy(ctx, flagUid, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.AddUidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11197,7 +11174,7 @@ func newCmdAndroidNetINetworkPolicyManager_RemoveUidPolicy() *cobra.Command {
 		Use:   "remove-uid-policy",
 		Short: "Call RemoveUidPolicy(uid int32, policy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11230,11 +11207,11 @@ func newCmdAndroidNetINetworkPolicyManager_RemoveUidPolicy() *cobra.Command {
 
 			err = svcProxy.RemoveUidPolicy(ctx, flagUid, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.RemoveUidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11254,7 +11231,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetUidPolicy() *cobra.Command {
 		Use:   "get-uid-policy",
 		Short: "Call GetUidPolicy(uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11282,11 +11259,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetUidPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetUidPolicy(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetUidPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11304,7 +11281,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetUidsWithPolicy() *cobra.Command {
 		Use:   "get-uids-with-policy",
 		Short: "Call GetUidsWithPolicy(policy int32) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11332,11 +11309,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetUidsWithPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetUidsWithPolicy(ctx, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetUidsWithPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11354,7 +11331,7 @@ func newCmdAndroidNetINetworkPolicyManager_RegisterListener() *cobra.Command {
 		Use:   "register-listener",
 		Short: "Call RegisterListener(listener INetworkPolicyListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11387,11 +11364,11 @@ func newCmdAndroidNetINetworkPolicyManager_RegisterListener() *cobra.Command {
 
 			err = svcProxy.RegisterListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.RegisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11409,7 +11386,7 @@ func newCmdAndroidNetINetworkPolicyManager_UnregisterListener() *cobra.Command {
 		Use:   "unregister-listener",
 		Short: "Call UnregisterListener(listener INetworkPolicyListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11442,11 +11419,11 @@ func newCmdAndroidNetINetworkPolicyManager_UnregisterListener() *cobra.Command {
 
 			err = svcProxy.UnregisterListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.UnregisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11464,7 +11441,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetNetworkPolicies() *cobra.Command {
 		Use:   "set-network-policies",
 		Short: "Call SetNetworkPolicies(policies []NetworkPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11498,11 +11475,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetNetworkPolicies() *cobra.Command {
 
 			err = svcProxy.SetNetworkPolicies(ctx, flagPolicies)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetNetworkPolicies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11520,7 +11497,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetNetworkPolicies() *cobra.Command {
 		Use:   "get-network-policies",
 		Short: "Call GetNetworkPolicies() -> []NetworkPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11543,11 +11520,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetNetworkPolicies() *cobra.Command {
 
 			result, err := svcProxy.GetNetworkPolicies(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetNetworkPolicies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11563,7 +11540,7 @@ func newCmdAndroidNetINetworkPolicyManager_SnoozeLimit() *cobra.Command {
 		Use:   "snooze-limit",
 		Short: "Call SnoozeLimit(template *NetworkTemplate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11587,11 +11564,11 @@ func newCmdAndroidNetINetworkPolicyManager_SnoozeLimit() *cobra.Command {
 			var flagTemplate *net.NetworkTemplate
 			err = svcProxy.SnoozeLimit(ctx, flagTemplate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SnoozeLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11607,7 +11584,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetRestrictBackground() *cobra.Comman
 		Use:   "set-restrict-background",
 		Short: "Call SetRestrictBackground(restrictBackground bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11635,11 +11612,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetRestrictBackground() *cobra.Comman
 
 			err = svcProxy.SetRestrictBackground(ctx, flagRestrictBackground)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetRestrictBackground: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11657,7 +11634,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackground() *cobra.Comman
 		Use:   "get-restrict-background",
 		Short: "Call GetRestrictBackground() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11680,11 +11657,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackground() *cobra.Comman
 
 			result, err := svcProxy.GetRestrictBackground(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetRestrictBackground: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11700,7 +11677,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundByCaller() *cobr
 		Use:   "get-restrict-background-by-caller",
 		Short: "Call GetRestrictBackgroundByCaller() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11723,11 +11700,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundByCaller() *cobr
 
 			result, err := svcProxy.GetRestrictBackgroundByCaller(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetRestrictBackgroundByCaller: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11743,7 +11720,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundStatus() *cobra.
 		Use:   "get-restrict-background-status",
 		Short: "Call GetRestrictBackgroundStatus(uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11771,11 +11748,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundStatus() *cobra.
 
 			result, err := svcProxy.GetRestrictBackgroundStatus(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetRestrictBackgroundStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11793,7 +11770,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetDeviceIdleMode() *cobra.Command {
 		Use:   "set-device-idle-mode",
 		Short: "Call SetDeviceIdleMode(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11821,11 +11798,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetDeviceIdleMode() *cobra.Command {
 
 			err = svcProxy.SetDeviceIdleMode(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetDeviceIdleMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11843,7 +11820,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetWifiMeteredOverride() *cobra.Comma
 		Use:   "set-wifi-metered-override",
 		Short: "Call SetWifiMeteredOverride(networkId string, meteredOverride int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11876,11 +11853,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetWifiMeteredOverride() *cobra.Comma
 
 			err = svcProxy.SetWifiMeteredOverride(ctx, flagNetworkId, flagMeteredOverride)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetWifiMeteredOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11900,7 +11877,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetMultipathPreference() *cobra.Comma
 		Use:   "get-multipath-preference",
 		Short: "Call GetMultipathPreference(network Network) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11925,11 +11902,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetMultipathPreference() *cobra.Comma
 
 			result, err := svcProxy.GetMultipathPreference(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetMultipathPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11945,7 +11922,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlan() *cobra.Command 
 		Use:   "get-subscription-plan",
 		Short: "Call GetSubscriptionPlan(template *NetworkTemplate) -> SubscriptionPlan",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11969,11 +11946,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlan() *cobra.Command 
 			var flagTemplate *net.NetworkTemplate
 			result, err := svcProxy.GetSubscriptionPlan(ctx, flagTemplate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetSubscriptionPlan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11989,7 +11966,7 @@ func newCmdAndroidNetINetworkPolicyManager_NotifyStatsProviderWarningOrLimitReac
 		Use:   "notify-stats-provider-warning-or-limit-reached",
 		Short: "Call NotifyStatsProviderWarningOrLimitReached()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12012,11 +11989,11 @@ func newCmdAndroidNetINetworkPolicyManager_NotifyStatsProviderWarningOrLimitReac
 
 			err = svcProxy.NotifyStatsProviderWarningOrLimitReached(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.NotifyStatsProviderWarningOrLimitReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12032,7 +12009,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlans() *cobra.Command
 		Use:   "get-subscription-plans",
 		Short: "Call GetSubscriptionPlans(subId int32) -> []SubscriptionPlan",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12060,11 +12037,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlans() *cobra.Command
 
 			result, err := svcProxy.GetSubscriptionPlans(ctx, flagSubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetSubscriptionPlans: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12082,7 +12059,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetSubscriptionPlans() *cobra.Command
 		Use:   "set-subscription-plans",
 		Short: "Call SetSubscriptionPlans(subId int32, plans []SubscriptionPlan, expirationDurationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12126,11 +12103,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetSubscriptionPlans() *cobra.Command
 
 			err = svcProxy.SetSubscriptionPlans(ctx, flagSubId, flagPlans, flagExpirationDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetSubscriptionPlans: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12152,7 +12129,7 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlansOwner() *cobra.Co
 		Use:   "get-subscription-plans-owner",
 		Short: "Call GetSubscriptionPlansOwner(subId int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12180,11 +12157,11 @@ func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlansOwner() *cobra.Co
 
 			result, err := svcProxy.GetSubscriptionPlansOwner(ctx, flagSubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.GetSubscriptionPlansOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12202,7 +12179,7 @@ func newCmdAndroidNetINetworkPolicyManager_SetSubscriptionOverride() *cobra.Comm
 		Use:   "set-subscription-override",
 		Short: "Call SetSubscriptionOverride(subId int32, overrideMask int32, overrideValue int32, networkTypes []int32, expirationDurationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12260,11 +12237,11 @@ func newCmdAndroidNetINetworkPolicyManager_SetSubscriptionOverride() *cobra.Comm
 
 			err = svcProxy.SetSubscriptionOverride(ctx, flagSubId, flagOverrideMask, flagOverrideValue, flagNetworkTypes, flagExpirationDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.SetSubscriptionOverride: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12290,7 +12267,7 @@ func newCmdAndroidNetINetworkPolicyManager_FactoryReset() *cobra.Command {
 		Use:   "factory-reset",
 		Short: "Call FactoryReset(subscriber string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12318,11 +12295,11 @@ func newCmdAndroidNetINetworkPolicyManager_FactoryReset() *cobra.Command {
 
 			err = svcProxy.FactoryReset(ctx, flagSubscriber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.FactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12340,7 +12317,7 @@ func newCmdAndroidNetINetworkPolicyManager_IsUidNetworkingBlocked() *cobra.Comma
 		Use:   "is-uid-networking-blocked",
 		Short: "Call IsUidNetworkingBlocked(uid int32, meteredNetwork bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12373,11 +12350,11 @@ func newCmdAndroidNetINetworkPolicyManager_IsUidNetworkingBlocked() *cobra.Comma
 
 			result, err := svcProxy.IsUidNetworkingBlocked(ctx, flagUid, flagMeteredNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.IsUidNetworkingBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12397,7 +12374,7 @@ func newCmdAndroidNetINetworkPolicyManager_IsUidRestrictedOnMeteredNetworks() *c
 		Use:   "is-uid-restricted-on-metered-networks",
 		Short: "Call IsUidRestrictedOnMeteredNetworks(uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12425,11 +12402,11 @@ func newCmdAndroidNetINetworkPolicyManager_IsUidRestrictedOnMeteredNetworks() *c
 
 			result, err := svcProxy.IsUidRestrictedOnMeteredNetworks(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkPolicyManager.IsUidRestrictedOnMeteredNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12458,7 +12435,7 @@ func newCmdAndroidNetINetworkRecommendationProvider_RequestScores() *cobra.Comma
 		Use:   "request-scores",
 		Short: "Call RequestScores(networks []NetworkKey)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12492,11 +12469,11 @@ func newCmdAndroidNetINetworkRecommendationProvider_RequestScores() *cobra.Comma
 
 			err = svcProxy.RequestScores(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkRecommendationProvider.RequestScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12526,7 +12503,7 @@ func newCmdAndroidNetINetworkScoreCache_UpdateScores() *cobra.Command {
 		Use:   "update-scores",
 		Short: "Call UpdateScores(networks []ScoredNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12560,11 +12537,11 @@ func newCmdAndroidNetINetworkScoreCache_UpdateScores() *cobra.Command {
 
 			err = svcProxy.UpdateScores(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreCache.UpdateScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12582,7 +12559,7 @@ func newCmdAndroidNetINetworkScoreCache_ClearScores() *cobra.Command {
 		Use:   "clear-scores",
 		Short: "Call ClearScores()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12605,11 +12582,11 @@ func newCmdAndroidNetINetworkScoreCache_ClearScores() *cobra.Command {
 
 			err = svcProxy.ClearScores(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreCache.ClearScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12646,7 +12623,7 @@ func newCmdAndroidNetINetworkScoreService_UpdateScores() *cobra.Command {
 		Use:   "update-scores",
 		Short: "Call UpdateScores(networks []ScoredNetwork) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12680,11 +12657,11 @@ func newCmdAndroidNetINetworkScoreService_UpdateScores() *cobra.Command {
 
 			result, err := svcProxy.UpdateScores(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.UpdateScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12702,7 +12679,7 @@ func newCmdAndroidNetINetworkScoreService_ClearScores() *cobra.Command {
 		Use:   "clear-scores",
 		Short: "Call ClearScores() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12725,11 +12702,11 @@ func newCmdAndroidNetINetworkScoreService_ClearScores() *cobra.Command {
 
 			result, err := svcProxy.ClearScores(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.ClearScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12745,7 +12722,7 @@ func newCmdAndroidNetINetworkScoreService_SetActiveScorer() *cobra.Command {
 		Use:   "set-active-scorer",
 		Short: "Call SetActiveScorer(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12773,11 +12750,11 @@ func newCmdAndroidNetINetworkScoreService_SetActiveScorer() *cobra.Command {
 
 			result, err := svcProxy.SetActiveScorer(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.SetActiveScorer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12795,7 +12772,7 @@ func newCmdAndroidNetINetworkScoreService_DisableScoring() *cobra.Command {
 		Use:   "disable-scoring",
 		Short: "Call DisableScoring()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12818,11 +12795,11 @@ func newCmdAndroidNetINetworkScoreService_DisableScoring() *cobra.Command {
 
 			err = svcProxy.DisableScoring(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.DisableScoring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12838,7 +12815,7 @@ func newCmdAndroidNetINetworkScoreService_RegisterNetworkScoreCache() *cobra.Com
 		Use:   "register-network-score-cache",
 		Short: "Call RegisterNetworkScoreCache(networkType int32, scoreCache INetworkScoreCache, filterType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12881,11 +12858,11 @@ func newCmdAndroidNetINetworkScoreService_RegisterNetworkScoreCache() *cobra.Com
 
 			err = svcProxy.RegisterNetworkScoreCache(ctx, flagNetworkType, flagScoreCache, flagFilterType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.RegisterNetworkScoreCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12907,7 +12884,7 @@ func newCmdAndroidNetINetworkScoreService_UnregisterNetworkScoreCache() *cobra.C
 		Use:   "unregister-network-score-cache",
 		Short: "Call UnregisterNetworkScoreCache(networkType int32, scoreCache INetworkScoreCache)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12945,11 +12922,11 @@ func newCmdAndroidNetINetworkScoreService_UnregisterNetworkScoreCache() *cobra.C
 
 			err = svcProxy.UnregisterNetworkScoreCache(ctx, flagNetworkType, flagScoreCache)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.UnregisterNetworkScoreCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12969,7 +12946,7 @@ func newCmdAndroidNetINetworkScoreService_RequestScores() *cobra.Command {
 		Use:   "request-scores",
 		Short: "Call RequestScores(networks []NetworkKey) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13003,11 +12980,11 @@ func newCmdAndroidNetINetworkScoreService_RequestScores() *cobra.Command {
 
 			result, err := svcProxy.RequestScores(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.RequestScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13025,7 +13002,7 @@ func newCmdAndroidNetINetworkScoreService_IsCallerActiveScorer() *cobra.Command 
 		Use:   "is-caller-active-scorer",
 		Short: "Call IsCallerActiveScorer() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13048,11 +13025,11 @@ func newCmdAndroidNetINetworkScoreService_IsCallerActiveScorer() *cobra.Command 
 
 			result, err := svcProxy.IsCallerActiveScorer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.IsCallerActiveScorer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13068,7 +13045,7 @@ func newCmdAndroidNetINetworkScoreService_GetActiveScorerPackage() *cobra.Comman
 		Use:   "get-active-scorer-package",
 		Short: "Call GetActiveScorerPackage() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13091,11 +13068,11 @@ func newCmdAndroidNetINetworkScoreService_GetActiveScorerPackage() *cobra.Comman
 
 			result, err := svcProxy.GetActiveScorerPackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.GetActiveScorerPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13111,7 +13088,7 @@ func newCmdAndroidNetINetworkScoreService_GetActiveScorer() *cobra.Command {
 		Use:   "get-active-scorer",
 		Short: "Call GetActiveScorer() -> NetworkScorerAppData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13134,11 +13111,11 @@ func newCmdAndroidNetINetworkScoreService_GetActiveScorer() *cobra.Command {
 
 			result, err := svcProxy.GetActiveScorer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.GetActiveScorer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13154,7 +13131,7 @@ func newCmdAndroidNetINetworkScoreService_GetAllValidScorers() *cobra.Command {
 		Use:   "get-all-valid-scorers",
 		Short: "Call GetAllValidScorers() -> []NetworkScorerAppData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13177,11 +13154,11 @@ func newCmdAndroidNetINetworkScoreService_GetAllValidScorers() *cobra.Command {
 
 			result, err := svcProxy.GetAllValidScorers(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkScoreService.GetAllValidScorers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13224,7 +13201,7 @@ func newCmdAndroidNetINetworkStatsService_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession() -> INetworkStatsSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13247,11 +13224,11 @@ func newCmdAndroidNetINetworkStatsService_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13267,7 +13244,7 @@ func newCmdAndroidNetINetworkStatsService_OpenSessionForUsageStats() *cobra.Comm
 		Use:   "open-session-for-usage-stats",
 		Short: "Call OpenSessionForUsageStats(flags int32) -> INetworkStatsSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13295,11 +13272,11 @@ func newCmdAndroidNetINetworkStatsService_OpenSessionForUsageStats() *cobra.Comm
 
 			result, err := svcProxy.OpenSessionForUsageStats(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.OpenSessionForUsageStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13317,7 +13294,7 @@ func newCmdAndroidNetINetworkStatsService_GetDataLayerSnapshotForUid() *cobra.Co
 		Use:   "get-data-layer-snapshot-for-uid",
 		Short: "Call GetDataLayerSnapshotForUid(uid int32) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13343,15 +13320,14 @@ func newCmdAndroidNetINetworkStatsService_GetDataLayerSnapshotForUid() *cobra.Co
 				return fmt.Errorf("reading flag uid: %w", err)
 			}
 
-			_, err = svcProxy.GetDataLayerSnapshotForUid(ctx, flagUid)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetDataLayerSnapshotForUid(ctx, flagUid)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsService.GetDataLayerSnapshotForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -13368,7 +13344,7 @@ func newCmdAndroidNetINetworkStatsService_GetUidStatsForTransport() *cobra.Comma
 		Use:   "get-uid-stats-for-transport",
 		Short: "Call GetUidStatsForTransport(transport int32) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13394,15 +13370,14 @@ func newCmdAndroidNetINetworkStatsService_GetUidStatsForTransport() *cobra.Comma
 				return fmt.Errorf("reading flag transport: %w", err)
 			}
 
-			_, err = svcProxy.GetUidStatsForTransport(ctx, flagTransport)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetUidStatsForTransport(ctx, flagTransport)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsService.GetUidStatsForTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -13419,7 +13394,7 @@ func newCmdAndroidNetINetworkStatsService_GetMobileIfaces() *cobra.Command {
 		Use:   "get-mobile-ifaces",
 		Short: "Call GetMobileIfaces() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13442,11 +13417,11 @@ func newCmdAndroidNetINetworkStatsService_GetMobileIfaces() *cobra.Command {
 
 			result, err := svcProxy.GetMobileIfaces(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.GetMobileIfaces: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13462,7 +13437,7 @@ func newCmdAndroidNetINetworkStatsService_IncrementOperationCount() *cobra.Comma
 		Use:   "increment-operation-count",
 		Short: "Call IncrementOperationCount(uid int32, tag int32, operationCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13500,11 +13475,11 @@ func newCmdAndroidNetINetworkStatsService_IncrementOperationCount() *cobra.Comma
 
 			err = svcProxy.IncrementOperationCount(ctx, flagUid, flagTag, flagOperationCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.IncrementOperationCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13526,7 +13501,7 @@ func newCmdAndroidNetINetworkStatsService_NotifyNetworkStatus() *cobra.Command {
 		Use:   "notify-network-status",
 		Short: "Call NotifyNetworkStatus(defaultNetworks []Network, snapshots []NetworkStateSnapshot, activeIface string, underlyingNetworkInfos []UnderlyingNetworkInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13587,11 +13562,11 @@ func newCmdAndroidNetINetworkStatsService_NotifyNetworkStatus() *cobra.Command {
 
 			err = svcProxy.NotifyNetworkStatus(ctx, flagDefaultNetworks, flagSnapshots, flagActiveIface, flagUnderlyingNetworkInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.NotifyNetworkStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13615,7 +13590,7 @@ func newCmdAndroidNetINetworkStatsService_ForceUpdate() *cobra.Command {
 		Use:   "force-update",
 		Short: "Call ForceUpdate()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13638,11 +13613,11 @@ func newCmdAndroidNetINetworkStatsService_ForceUpdate() *cobra.Command {
 
 			err = svcProxy.ForceUpdate(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.ForceUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13658,7 +13633,7 @@ func newCmdAndroidNetINetworkStatsService_RegisterUsageCallback() *cobra.Command
 		Use:   "register-usage-callback",
 		Short: "Call RegisterUsageCallback(request *DataUsageRequest, callback IUsageCallback) -> *DataUsageRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13690,15 +13665,14 @@ func newCmdAndroidNetINetworkStatsService_RegisterUsageCallback() *cobra.Command
 			}
 			var flagCallback netstats.IUsageCallback = netstats.NewUsageCallbackProxy(flagCallbackBinder)
 
-			_, err = svcProxy.RegisterUsageCallback(ctx, flagRequest, flagCallback)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.RegisterUsageCallback(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsService.RegisterUsageCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -13715,7 +13689,7 @@ func newCmdAndroidNetINetworkStatsService_UnregisterUsageRequest() *cobra.Comman
 		Use:   "unregister-usage-request",
 		Short: "Call UnregisterUsageRequest(request *DataUsageRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13739,11 +13713,11 @@ func newCmdAndroidNetINetworkStatsService_UnregisterUsageRequest() *cobra.Comman
 			var flagRequest *net.DataUsageRequest
 			err = svcProxy.UnregisterUsageRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.UnregisterUsageRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13759,7 +13733,7 @@ func newCmdAndroidNetINetworkStatsService_GetUidStats() *cobra.Command {
 		Use:   "get-uid-stats",
 		Short: "Call GetUidStats(uid int32, type_ int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13792,11 +13766,11 @@ func newCmdAndroidNetINetworkStatsService_GetUidStats() *cobra.Command {
 
 			result, err := svcProxy.GetUidStats(ctx, flagUid, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.GetUidStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13816,7 +13790,7 @@ func newCmdAndroidNetINetworkStatsService_GetIfaceStats() *cobra.Command {
 		Use:   "get-iface-stats",
 		Short: "Call GetIfaceStats(iface string, type_ int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13849,11 +13823,11 @@ func newCmdAndroidNetINetworkStatsService_GetIfaceStats() *cobra.Command {
 
 			result, err := svcProxy.GetIfaceStats(ctx, flagIface, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.GetIfaceStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13873,7 +13847,7 @@ func newCmdAndroidNetINetworkStatsService_GetTotalStats() *cobra.Command {
 		Use:   "get-total-stats",
 		Short: "Call GetTotalStats(type_ int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13901,11 +13875,11 @@ func newCmdAndroidNetINetworkStatsService_GetTotalStats() *cobra.Command {
 
 			result, err := svcProxy.GetTotalStats(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.GetTotalStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13923,7 +13897,7 @@ func newCmdAndroidNetINetworkStatsService_RegisterNetworkStatsProvider() *cobra.
 		Use:   "register-network-stats-provider",
 		Short: "Call RegisterNetworkStatsProvider(tag string, provider INetworkStatsProvider) -> INetworkStatsProviderCallback",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13961,11 +13935,11 @@ func newCmdAndroidNetINetworkStatsService_RegisterNetworkStatsProvider() *cobra.
 
 			result, err := svcProxy.RegisterNetworkStatsProvider(ctx, flagTag, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.RegisterNetworkStatsProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13985,7 +13959,7 @@ func newCmdAndroidNetINetworkStatsService_NoteUidForeground() *cobra.Command {
 		Use:   "note-uid-foreground",
 		Short: "Call NoteUidForeground(uid int32, uidForeground bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14018,11 +13992,11 @@ func newCmdAndroidNetINetworkStatsService_NoteUidForeground() *cobra.Command {
 
 			err = svcProxy.NoteUidForeground(ctx, flagUid, flagUidForeground)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.NoteUidForeground: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14042,7 +14016,7 @@ func newCmdAndroidNetINetworkStatsService_AdvisePersistThreshold() *cobra.Comman
 		Use:   "advise-persist-threshold",
 		Short: "Call AdvisePersistThreshold(thresholdBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14070,11 +14044,11 @@ func newCmdAndroidNetINetworkStatsService_AdvisePersistThreshold() *cobra.Comman
 
 			err = svcProxy.AdvisePersistThreshold(ctx, flagThresholdBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.AdvisePersistThreshold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14092,7 +14066,7 @@ func newCmdAndroidNetINetworkStatsService_SetStatsProviderWarningAndLimitAsync()
 		Use:   "set-stats-provider-warning-and-limit-async",
 		Short: "Call SetStatsProviderWarningAndLimitAsync(iface string, warning int64, limit int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14130,11 +14104,11 @@ func newCmdAndroidNetINetworkStatsService_SetStatsProviderWarningAndLimitAsync()
 
 			err = svcProxy.SetStatsProviderWarningAndLimitAsync(ctx, flagIface, flagWarning, flagLimit)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsService.SetStatsProviderWarningAndLimitAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14176,7 +14150,7 @@ func newCmdAndroidNetINetworkStatsSession_GetDeviceSummaryForNetwork() *cobra.Co
 		Use:   "get-device-summary-for-network",
 		Short: "Call GetDeviceSummaryForNetwork(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14208,15 +14182,14 @@ func newCmdAndroidNetINetworkStatsSession_GetDeviceSummaryForNetwork() *cobra.Co
 				return fmt.Errorf("reading flag end: %w", err)
 			}
 
-			_, err = svcProxy.GetDeviceSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetDeviceSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetDeviceSummaryForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14235,7 +14208,7 @@ func newCmdAndroidNetINetworkStatsSession_GetSummaryForNetwork() *cobra.Command 
 		Use:   "get-summary-for-network",
 		Short: "Call GetSummaryForNetwork(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14267,15 +14240,14 @@ func newCmdAndroidNetINetworkStatsSession_GetSummaryForNetwork() *cobra.Command 
 				return fmt.Errorf("reading flag end: %w", err)
 			}
 
-			_, err = svcProxy.GetSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetSummaryForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14294,7 +14266,7 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryForNetwork() *cobra.Command 
 		Use:   "get-history-for-network",
 		Short: "Call GetHistoryForNetwork(template *NetworkTemplate, fields int32) -> *NetworkStatsHistory",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14321,15 +14293,14 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryForNetwork() *cobra.Command 
 				return fmt.Errorf("reading flag fields: %w", err)
 			}
 
-			_, err = svcProxy.GetHistoryForNetwork(ctx, flagTemplate, flagFields)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetHistoryForNetwork(ctx, flagTemplate, flagFields)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetHistoryForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14346,7 +14317,7 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForNetwork() *cobra.
 		Use:   "get-history-interval-for-network",
 		Short: "Call GetHistoryIntervalForNetwork(template *NetworkTemplate, fields int32, start int64, end int64) -> *NetworkStatsHistory",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14383,15 +14354,14 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForNetwork() *cobra.
 				return fmt.Errorf("reading flag end: %w", err)
 			}
 
-			_, err = svcProxy.GetHistoryIntervalForNetwork(ctx, flagTemplate, flagFields, flagStart, flagEnd)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetHistoryIntervalForNetwork(ctx, flagTemplate, flagFields, flagStart, flagEnd)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetHistoryIntervalForNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14412,7 +14382,7 @@ func newCmdAndroidNetINetworkStatsSession_GetSummaryForAllUid() *cobra.Command {
 		Use:   "get-summary-for-all-uid",
 		Short: "Call GetSummaryForAllUid(template *NetworkTemplate, start int64, end int64, includeTags bool) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14449,15 +14419,14 @@ func newCmdAndroidNetINetworkStatsSession_GetSummaryForAllUid() *cobra.Command {
 				return fmt.Errorf("reading flag includeTags: %w", err)
 			}
 
-			_, err = svcProxy.GetSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd, flagIncludeTags)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd, flagIncludeTags)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetSummaryForAllUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14478,7 +14447,7 @@ func newCmdAndroidNetINetworkStatsSession_GetTaggedSummaryForAllUid() *cobra.Com
 		Use:   "get-tagged-summary-for-all-uid",
 		Short: "Call GetTaggedSummaryForAllUid(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14510,15 +14479,14 @@ func newCmdAndroidNetINetworkStatsSession_GetTaggedSummaryForAllUid() *cobra.Com
 				return fmt.Errorf("reading flag end: %w", err)
 			}
 
-			_, err = svcProxy.GetTaggedSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetTaggedSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetTaggedSummaryForAllUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14537,7 +14505,7 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryForUid() *cobra.Command {
 		Use:   "get-history-for-uid",
 		Short: "Call GetHistoryForUid(template *NetworkTemplate, uid int32, set int32, tag int32, fields int32) -> *NetworkStatsHistory",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14579,15 +14547,14 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryForUid() *cobra.Command {
 				return fmt.Errorf("reading flag fields: %w", err)
 			}
 
-			_, err = svcProxy.GetHistoryForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetHistoryForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetHistoryForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14610,7 +14577,7 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForUid() *cobra.Comm
 		Use:   "get-history-interval-for-uid",
 		Short: "Call GetHistoryIntervalForUid(template *NetworkTemplate, uid int32, set int32, tag int32, fields int32, start int64, end int64) -> *NetworkStatsHistory",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14662,15 +14629,14 @@ func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForUid() *cobra.Comm
 				return fmt.Errorf("reading flag end: %w", err)
 			}
 
-			_, err = svcProxy.GetHistoryIntervalForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields, flagStart, flagEnd)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetHistoryIntervalForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields, flagStart, flagEnd)
+			if err != nil {
+				return fmt.Errorf("android.net.INetworkStatsSession.GetHistoryIntervalForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -14697,7 +14663,7 @@ func newCmdAndroidNetINetworkStatsSession_GetRelevantUids() *cobra.Command {
 		Use:   "get-relevant-uids",
 		Short: "Call GetRelevantUids() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14720,11 +14686,11 @@ func newCmdAndroidNetINetworkStatsSession_GetRelevantUids() *cobra.Command {
 
 			result, err := svcProxy.GetRelevantUids(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsSession.GetRelevantUids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14740,7 +14706,7 @@ func newCmdAndroidNetINetworkStatsSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14763,11 +14729,11 @@ func newCmdAndroidNetINetworkStatsSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.INetworkStatsSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14794,7 +14760,7 @@ func newCmdAndroidNetIOnCompleteListener_OnComplete() *cobra.Command {
 		Use:   "on-complete",
 		Short: "Call OnComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14817,11 +14783,11 @@ func newCmdAndroidNetIOnCompleteListener_OnComplete() *cobra.Command {
 
 			err = svcProxy.OnComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IOnCompleteListener.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14848,7 +14814,7 @@ func newCmdAndroidNetIPacProxyInstalledListener_OnPacProxyInstalled() *cobra.Com
 		Use:   "on-pac-proxy-installed",
 		Short: "Call OnPacProxyInstalled(network Network, proxy *ProxyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14874,11 +14840,11 @@ func newCmdAndroidNetIPacProxyInstalledListener_OnPacProxyInstalled() *cobra.Com
 			var flagProxy *net.ProxyInfo
 			err = svcProxy.OnPacProxyInstalled(ctx, flagNetwork, flagProxy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IPacProxyInstalledListener.OnPacProxyInstalled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14907,7 +14873,7 @@ func newCmdAndroidNetIPacProxyManager_AddListener() *cobra.Command {
 		Use:   "add-listener",
 		Short: "Call AddListener(listener IPacProxyInstalledListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14940,11 +14906,11 @@ func newCmdAndroidNetIPacProxyManager_AddListener() *cobra.Command {
 
 			err = svcProxy.AddListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IPacProxyManager.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14962,7 +14928,7 @@ func newCmdAndroidNetIPacProxyManager_RemoveListener() *cobra.Command {
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(listener IPacProxyInstalledListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14995,11 +14961,11 @@ func newCmdAndroidNetIPacProxyManager_RemoveListener() *cobra.Command {
 
 			err = svcProxy.RemoveListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IPacProxyManager.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15017,7 +14983,7 @@ func newCmdAndroidNetIPacProxyManager_SetCurrentProxyScriptUrl() *cobra.Command 
 		Use:   "set-current-proxy-script-url",
 		Short: "Call SetCurrentProxyScriptUrl(proxyInfo *ProxyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15041,11 +15007,11 @@ func newCmdAndroidNetIPacProxyManager_SetCurrentProxyScriptUrl() *cobra.Command 
 			var flagProxyInfo *net.ProxyInfo
 			err = svcProxy.SetCurrentProxyScriptUrl(ctx, flagProxyInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IPacProxyManager.SetCurrentProxyScriptUrl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15075,7 +15041,7 @@ func newCmdAndroidNetIQosCallback_OnQosEpsBearerSessionAvailable() *cobra.Comman
 		Use:   "on-qos-eps-bearer-session-available",
 		Short: "Call OnQosEpsBearerSessionAvailable(session QosSession, attributes EpsBearerQosSessionAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15102,11 +15068,11 @@ func newCmdAndroidNetIQosCallback_OnQosEpsBearerSessionAvailable() *cobra.Comman
 
 			err = svcProxy.OnQosEpsBearerSessionAvailable(ctx, flagSession, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IQosCallback.OnQosEpsBearerSessionAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15122,7 +15088,7 @@ func newCmdAndroidNetIQosCallback_OnNrQosSessionAvailable() *cobra.Command {
 		Use:   "on-nr-qos-session-available",
 		Short: "Call OnNrQosSessionAvailable(session QosSession, attributes NrQosSessionAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15149,11 +15115,11 @@ func newCmdAndroidNetIQosCallback_OnNrQosSessionAvailable() *cobra.Command {
 
 			err = svcProxy.OnNrQosSessionAvailable(ctx, flagSession, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IQosCallback.OnNrQosSessionAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15169,7 +15135,7 @@ func newCmdAndroidNetIQosCallback_OnQosSessionLost() *cobra.Command {
 		Use:   "on-qos-session-lost",
 		Short: "Call OnQosSessionLost(session QosSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15194,11 +15160,11 @@ func newCmdAndroidNetIQosCallback_OnQosSessionLost() *cobra.Command {
 
 			err = svcProxy.OnQosSessionLost(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IQosCallback.OnQosSessionLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15214,7 +15180,7 @@ func newCmdAndroidNetIQosCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15242,11 +15208,11 @@ func newCmdAndroidNetIQosCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IQosCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15281,7 +15247,7 @@ func newCmdAndroidNetIRoutingCoordinator_AddRoute() *cobra.Command {
 		Use:   "add-route",
 		Short: "Call AddRoute(netId int32, route *RouteInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15310,11 +15276,11 @@ func newCmdAndroidNetIRoutingCoordinator_AddRoute() *cobra.Command {
 			var flagRoute *net.RouteInfo
 			err = svcProxy.AddRoute(ctx, flagNetId, flagRoute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.AddRoute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15332,7 +15298,7 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveRoute() *cobra.Command {
 		Use:   "remove-route",
 		Short: "Call RemoveRoute(netId int32, route *RouteInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15361,11 +15327,11 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveRoute() *cobra.Command {
 			var flagRoute *net.RouteInfo
 			err = svcProxy.RemoveRoute(ctx, flagNetId, flagRoute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.RemoveRoute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15383,7 +15349,7 @@ func newCmdAndroidNetIRoutingCoordinator_UpdateRoute() *cobra.Command {
 		Use:   "update-route",
 		Short: "Call UpdateRoute(netId int32, route *RouteInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15412,11 +15378,11 @@ func newCmdAndroidNetIRoutingCoordinator_UpdateRoute() *cobra.Command {
 			var flagRoute *net.RouteInfo
 			err = svcProxy.UpdateRoute(ctx, flagNetId, flagRoute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.UpdateRoute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15434,7 +15400,7 @@ func newCmdAndroidNetIRoutingCoordinator_AddInterfaceToNetwork() *cobra.Command 
 		Use:   "add-interface-to-network",
 		Short: "Call AddInterfaceToNetwork(netId int32, iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15467,11 +15433,11 @@ func newCmdAndroidNetIRoutingCoordinator_AddInterfaceToNetwork() *cobra.Command 
 
 			err = svcProxy.AddInterfaceToNetwork(ctx, flagNetId, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.AddInterfaceToNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15491,7 +15457,7 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceFromNetwork() *cobra.Com
 		Use:   "remove-interface-from-network",
 		Short: "Call RemoveInterfaceFromNetwork(netId int32, iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15524,11 +15490,11 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceFromNetwork() *cobra.Com
 
 			err = svcProxy.RemoveInterfaceFromNetwork(ctx, flagNetId, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.RemoveInterfaceFromNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15548,7 +15514,7 @@ func newCmdAndroidNetIRoutingCoordinator_AddInterfaceForward() *cobra.Command {
 		Use:   "add-interface-forward",
 		Short: "Call AddInterfaceForward(fromIface string, toIface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15581,11 +15547,11 @@ func newCmdAndroidNetIRoutingCoordinator_AddInterfaceForward() *cobra.Command {
 
 			err = svcProxy.AddInterfaceForward(ctx, flagFromIface, flagToIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.AddInterfaceForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15605,7 +15571,7 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceForward() *cobra.Command
 		Use:   "remove-interface-forward",
 		Short: "Call RemoveInterfaceForward(fromIface string, toIface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15638,11 +15604,11 @@ func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceForward() *cobra.Command
 
 			err = svcProxy.RemoveInterfaceForward(ctx, flagFromIface, flagToIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IRoutingCoordinator.RemoveInterfaceForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15678,7 +15644,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnStarted() *cobra.Command {
 		Use:   "on-started",
 		Short: "Call OnStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15701,11 +15667,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnStarted() *cobra.Command {
 
 			err = svcProxy.OnStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15721,7 +15687,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnStopped() *cobra.Command {
 		Use:   "on-stopped",
 		Short: "Call OnStopped()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15744,11 +15710,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnStopped() *cobra.Command {
 
 			err = svcProxy.OnStopped(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15764,7 +15730,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15792,11 +15758,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15814,7 +15780,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnDataReceived() *cobra.Command {
 		Use:   "on-data-received",
 		Short: "Call OnDataReceived()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15837,11 +15803,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnDataReceived() *cobra.Command {
 
 			err = svcProxy.OnDataReceived(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnDataReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15857,7 +15823,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnPaused() *cobra.Command {
 		Use:   "on-paused",
 		Short: "Call OnPaused()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15880,11 +15846,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnPaused() *cobra.Command {
 
 			err = svcProxy.OnPaused(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnPaused: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15900,7 +15866,7 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnResumed() *cobra.Command {
 		Use:   "on-resumed",
 		Short: "Call OnResumed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15923,11 +15889,11 @@ func newCmdAndroidNetISocketKeepaliveCallback_OnResumed() *cobra.Command {
 
 			err = svcProxy.OnResumed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ISocketKeepaliveCallback.OnResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15957,7 +15923,7 @@ func newCmdAndroidNetITestNetworkManager_CreateInterface() *cobra.Command {
 		Use:   "create-interface",
 		Short: "Call CreateInterface(isTun bool, hasCarrier bool, bringUp bool, disableIpv6ProvisioningDelay bool, addrs []LinkAddress, iface string) -> *TestNetworkInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16014,15 +15980,14 @@ func newCmdAndroidNetITestNetworkManager_CreateInterface() *cobra.Command {
 				return fmt.Errorf("reading flag iface: %w", err)
 			}
 
-			_, err = svcProxy.CreateInterface(ctx, flagIsTun, flagHasCarrier, flagBringUp, flagDisableIpv6ProvisioningDelay, flagAddrs, flagIface)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.CreateInterface(ctx, flagIsTun, flagHasCarrier, flagBringUp, flagDisableIpv6ProvisioningDelay, flagAddrs, flagIface)
+			if err != nil {
+				return fmt.Errorf("android.net.ITestNetworkManager.CreateInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -16049,7 +16014,7 @@ func newCmdAndroidNetITestNetworkManager_SetCarrierEnabled() *cobra.Command {
 		Use:   "set-carrier-enabled",
 		Short: "Call SetCarrierEnabled(iface *TestNetworkInterface, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16078,11 +16043,11 @@ func newCmdAndroidNetITestNetworkManager_SetCarrierEnabled() *cobra.Command {
 
 			err = svcProxy.SetCarrierEnabled(ctx, flagIface, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ITestNetworkManager.SetCarrierEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16100,7 +16065,7 @@ func newCmdAndroidNetITestNetworkManager_SetupTestNetwork() *cobra.Command {
 		Use:   "setup-test-network",
 		Short: "Call SetupTestNetwork(iface string, lp *LinkProperties, isMetered bool, administratorUids []int32, binder_ binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16158,11 +16123,11 @@ func newCmdAndroidNetITestNetworkManager_SetupTestNetwork() *cobra.Command {
 
 			err = svcProxy.SetupTestNetwork(ctx, flagIface, flagLp, flagIsMetered, flagAdministratorUids, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ITestNetworkManager.SetupTestNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16186,7 +16151,7 @@ func newCmdAndroidNetITestNetworkManager_TeardownTestNetwork() *cobra.Command {
 		Use:   "teardown-test-network",
 		Short: "Call TeardownTestNetwork(netId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16214,11 +16179,11 @@ func newCmdAndroidNetITestNetworkManager_TeardownTestNetwork() *cobra.Command {
 
 			err = svcProxy.TeardownTestNetwork(ctx, flagNetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ITestNetworkManager.TeardownTestNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16248,7 +16213,7 @@ func newCmdAndroidNetITetheredInterfaceCallback_OnAvailable() *cobra.Command {
 		Use:   "on-available",
 		Short: "Call OnAvailable(iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16276,11 +16241,11 @@ func newCmdAndroidNetITetheredInterfaceCallback_OnAvailable() *cobra.Command {
 
 			err = svcProxy.OnAvailable(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ITetheredInterfaceCallback.OnAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16298,7 +16263,7 @@ func newCmdAndroidNetITetheredInterfaceCallback_OnUnavailable() *cobra.Command {
 		Use:   "on-unavailable",
 		Short: "Call OnUnavailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16321,11 +16286,11 @@ func newCmdAndroidNetITetheredInterfaceCallback_OnUnavailable() *cobra.Command {
 
 			err = svcProxy.OnUnavailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.ITetheredInterfaceCallback.OnUnavailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16376,7 +16341,7 @@ func newCmdAndroidNetIVpnManager_PrepareVpn() *cobra.Command {
 		Use:   "prepare-vpn",
 		Short: "Call PrepareVpn(oldPackage string, newPackage string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16409,11 +16374,11 @@ func newCmdAndroidNetIVpnManager_PrepareVpn() *cobra.Command {
 
 			result, err := svcProxy.PrepareVpn(ctx, flagOldPackage, flagNewPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.PrepareVpn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16433,7 +16398,7 @@ func newCmdAndroidNetIVpnManager_SetVpnPackageAuthorization() *cobra.Command {
 		Use:   "set-vpn-package-authorization",
 		Short: "Call SetVpnPackageAuthorization(packageName string, vpnType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16466,11 +16431,11 @@ func newCmdAndroidNetIVpnManager_SetVpnPackageAuthorization() *cobra.Command {
 
 			err = svcProxy.SetVpnPackageAuthorization(ctx, flagPackageName, flagVpnType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.SetVpnPackageAuthorization: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16490,7 +16455,7 @@ func newCmdAndroidNetIVpnManager_EstablishVpn() *cobra.Command {
 		Use:   "establish-vpn",
 		Short: "Call EstablishVpn(config VpnConfig) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16515,11 +16480,11 @@ func newCmdAndroidNetIVpnManager_EstablishVpn() *cobra.Command {
 
 			result, err := svcProxy.EstablishVpn(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.EstablishVpn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16535,7 +16500,7 @@ func newCmdAndroidNetIVpnManager_AddVpnAddress() *cobra.Command {
 		Use:   "add-vpn-address",
 		Short: "Call AddVpnAddress(address string, prefixLength int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16568,11 +16533,11 @@ func newCmdAndroidNetIVpnManager_AddVpnAddress() *cobra.Command {
 
 			result, err := svcProxy.AddVpnAddress(ctx, flagAddress, flagPrefixLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.AddVpnAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16592,7 +16557,7 @@ func newCmdAndroidNetIVpnManager_RemoveVpnAddress() *cobra.Command {
 		Use:   "remove-vpn-address",
 		Short: "Call RemoveVpnAddress(address string, prefixLength int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16625,11 +16590,11 @@ func newCmdAndroidNetIVpnManager_RemoveVpnAddress() *cobra.Command {
 
 			result, err := svcProxy.RemoveVpnAddress(ctx, flagAddress, flagPrefixLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.RemoveVpnAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16649,7 +16614,7 @@ func newCmdAndroidNetIVpnManager_SetUnderlyingNetworksForVpn() *cobra.Command {
 		Use:   "set-underlying-networks-for-vpn",
 		Short: "Call SetUnderlyingNetworksForVpn(networks []Network) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16683,11 +16648,11 @@ func newCmdAndroidNetIVpnManager_SetUnderlyingNetworksForVpn() *cobra.Command {
 
 			result, err := svcProxy.SetUnderlyingNetworksForVpn(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.SetUnderlyingNetworksForVpn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16705,7 +16670,7 @@ func newCmdAndroidNetIVpnManager_ProvisionVpnProfile() *cobra.Command {
 		Use:   "provision-vpn-profile",
 		Short: "Call ProvisionVpnProfile(profile VpnProfile, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16735,11 +16700,11 @@ func newCmdAndroidNetIVpnManager_ProvisionVpnProfile() *cobra.Command {
 
 			result, err := svcProxy.ProvisionVpnProfile(ctx, flagProfile, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.ProvisionVpnProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16757,7 +16722,7 @@ func newCmdAndroidNetIVpnManager_DeleteVpnProfile() *cobra.Command {
 		Use:   "delete-vpn-profile",
 		Short: "Call DeleteVpnProfile(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16785,11 +16750,11 @@ func newCmdAndroidNetIVpnManager_DeleteVpnProfile() *cobra.Command {
 
 			err = svcProxy.DeleteVpnProfile(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.DeleteVpnProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16807,7 +16772,7 @@ func newCmdAndroidNetIVpnManager_StartVpnProfile() *cobra.Command {
 		Use:   "start-vpn-profile",
 		Short: "Call StartVpnProfile(packageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16835,11 +16800,11 @@ func newCmdAndroidNetIVpnManager_StartVpnProfile() *cobra.Command {
 
 			result, err := svcProxy.StartVpnProfile(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.StartVpnProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16857,7 +16822,7 @@ func newCmdAndroidNetIVpnManager_StopVpnProfile() *cobra.Command {
 		Use:   "stop-vpn-profile",
 		Short: "Call StopVpnProfile(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16885,11 +16850,11 @@ func newCmdAndroidNetIVpnManager_StopVpnProfile() *cobra.Command {
 
 			err = svcProxy.StopVpnProfile(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.StopVpnProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16907,7 +16872,7 @@ func newCmdAndroidNetIVpnManager_GetProvisionedVpnProfileState() *cobra.Command 
 		Use:   "get-provisioned-vpn-profile-state",
 		Short: "Call GetProvisionedVpnProfileState(packageName string) -> VpnProfileState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16935,11 +16900,11 @@ func newCmdAndroidNetIVpnManager_GetProvisionedVpnProfileState() *cobra.Command 
 
 			result, err := svcProxy.GetProvisionedVpnProfileState(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetProvisionedVpnProfileState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16957,7 +16922,7 @@ func newCmdAndroidNetIVpnManager_SetAppExclusionList() *cobra.Command {
 		Use:   "set-app-exclusion-list",
 		Short: "Call SetAppExclusionList(vpnPackage string, excludedApps []string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16994,11 +16959,11 @@ func newCmdAndroidNetIVpnManager_SetAppExclusionList() *cobra.Command {
 
 			result, err := svcProxy.SetAppExclusionList(ctx, flagVpnPackage, flagExcludedApps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.SetAppExclusionList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17018,7 +16983,7 @@ func newCmdAndroidNetIVpnManager_GetAppExclusionList() *cobra.Command {
 		Use:   "get-app-exclusion-list",
 		Short: "Call GetAppExclusionList(vpnPackage string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17046,11 +17011,11 @@ func newCmdAndroidNetIVpnManager_GetAppExclusionList() *cobra.Command {
 
 			result, err := svcProxy.GetAppExclusionList(ctx, flagVpnPackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetAppExclusionList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17068,7 +17033,7 @@ func newCmdAndroidNetIVpnManager_IsAlwaysOnVpnPackageSupported() *cobra.Command 
 		Use:   "is-always-on-vpn-package-supported",
 		Short: "Call IsAlwaysOnVpnPackageSupported(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17096,11 +17061,11 @@ func newCmdAndroidNetIVpnManager_IsAlwaysOnVpnPackageSupported() *cobra.Command 
 
 			result, err := svcProxy.IsAlwaysOnVpnPackageSupported(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.IsAlwaysOnVpnPackageSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17118,7 +17083,7 @@ func newCmdAndroidNetIVpnManager_SetAlwaysOnVpnPackage() *cobra.Command {
 		Use:   "set-always-on-vpn-package",
 		Short: "Call SetAlwaysOnVpnPackage(packageName string, lockdown bool, lockdownAllowlist []string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17160,11 +17125,11 @@ func newCmdAndroidNetIVpnManager_SetAlwaysOnVpnPackage() *cobra.Command {
 
 			result, err := svcProxy.SetAlwaysOnVpnPackage(ctx, flagPackageName, flagLockdown, flagLockdownAllowlist)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.SetAlwaysOnVpnPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17186,7 +17151,7 @@ func newCmdAndroidNetIVpnManager_GetAlwaysOnVpnPackage() *cobra.Command {
 		Use:   "get-always-on-vpn-package",
 		Short: "Call GetAlwaysOnVpnPackage() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17209,11 +17174,11 @@ func newCmdAndroidNetIVpnManager_GetAlwaysOnVpnPackage() *cobra.Command {
 
 			result, err := svcProxy.GetAlwaysOnVpnPackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetAlwaysOnVpnPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17229,7 +17194,7 @@ func newCmdAndroidNetIVpnManager_IsVpnLockdownEnabled() *cobra.Command {
 		Use:   "is-vpn-lockdown-enabled",
 		Short: "Call IsVpnLockdownEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17252,11 +17217,11 @@ func newCmdAndroidNetIVpnManager_IsVpnLockdownEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsVpnLockdownEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.IsVpnLockdownEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17272,7 +17237,7 @@ func newCmdAndroidNetIVpnManager_GetVpnLockdownAllowlist() *cobra.Command {
 		Use:   "get-vpn-lockdown-allowlist",
 		Short: "Call GetVpnLockdownAllowlist() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17295,11 +17260,11 @@ func newCmdAndroidNetIVpnManager_GetVpnLockdownAllowlist() *cobra.Command {
 
 			result, err := svcProxy.GetVpnLockdownAllowlist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetVpnLockdownAllowlist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17315,7 +17280,7 @@ func newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnApp() *cobra.Command 
 		Use:   "is-caller-current-always-on-vpn-app",
 		Short: "Call IsCallerCurrentAlwaysOnVpnApp() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17338,11 +17303,11 @@ func newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnApp() *cobra.Command 
 
 			result, err := svcProxy.IsCallerCurrentAlwaysOnVpnApp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.IsCallerCurrentAlwaysOnVpnApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17358,7 +17323,7 @@ func newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnLockdownApp() *cobra.
 		Use:   "is-caller-current-always-on-vpn-lockdown-app",
 		Short: "Call IsCallerCurrentAlwaysOnVpnLockdownApp() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17381,11 +17346,11 @@ func newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnLockdownApp() *cobra.
 
 			result, err := svcProxy.IsCallerCurrentAlwaysOnVpnLockdownApp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.IsCallerCurrentAlwaysOnVpnLockdownApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17401,7 +17366,7 @@ func newCmdAndroidNetIVpnManager_StartLegacyVpn() *cobra.Command {
 		Use:   "start-legacy-vpn",
 		Short: "Call StartLegacyVpn(profile VpnProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17426,11 +17391,11 @@ func newCmdAndroidNetIVpnManager_StartLegacyVpn() *cobra.Command {
 
 			err = svcProxy.StartLegacyVpn(ctx, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.StartLegacyVpn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17446,7 +17411,7 @@ func newCmdAndroidNetIVpnManager_GetLegacyVpnInfo() *cobra.Command {
 		Use:   "get-legacy-vpn-info",
 		Short: "Call GetLegacyVpnInfo() -> LegacyVpnInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17469,11 +17434,11 @@ func newCmdAndroidNetIVpnManager_GetLegacyVpnInfo() *cobra.Command {
 
 			result, err := svcProxy.GetLegacyVpnInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetLegacyVpnInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17489,7 +17454,7 @@ func newCmdAndroidNetIVpnManager_UpdateLockdownVpn() *cobra.Command {
 		Use:   "update-lockdown-vpn",
 		Short: "Call UpdateLockdownVpn() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17512,11 +17477,11 @@ func newCmdAndroidNetIVpnManager_UpdateLockdownVpn() *cobra.Command {
 
 			result, err := svcProxy.UpdateLockdownVpn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.UpdateLockdownVpn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17532,7 +17497,7 @@ func newCmdAndroidNetIVpnManager_GetVpnConfig() *cobra.Command {
 		Use:   "get-vpn-config",
 		Short: "Call GetVpnConfig() -> VpnConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17555,11 +17520,11 @@ func newCmdAndroidNetIVpnManager_GetVpnConfig() *cobra.Command {
 
 			result, err := svcProxy.GetVpnConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.GetVpnConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17575,7 +17540,7 @@ func newCmdAndroidNetIVpnManager_FactoryReset() *cobra.Command {
 		Use:   "factory-reset",
 		Short: "Call FactoryReset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17598,11 +17563,11 @@ func newCmdAndroidNetIVpnManager_FactoryReset() *cobra.Command {
 
 			err = svcProxy.FactoryReset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.IVpnManager.FactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

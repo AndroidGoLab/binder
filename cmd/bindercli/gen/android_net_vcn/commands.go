@@ -5,9 +5,7 @@
 package android_net_vcn
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidNetVcnIVcnManagementService_SetVcnConfig() *cobra.Command {
 		Use:   "set-vcn-config",
 		Short: "Call SetVcnConfig(subscriptionGroup ParcelUuid, config VcnConfig, opPkgName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidNetVcnIVcnManagementService_SetVcnConfig() *cobra.Command {
 
 			err = svcProxy.SetVcnConfig(ctx, flagSubscriptionGroup, flagConfig, flagOpPkgName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.SetVcnConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidNetVcnIVcnManagementService_ClearVcnConfig() *cobra.Command {
 		Use:   "clear-vcn-config",
 		Short: "Call ClearVcnConfig(subscriptionGroup ParcelUuid, opPkgName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdAndroidNetVcnIVcnManagementService_ClearVcnConfig() *cobra.Command {
 
 			err = svcProxy.ClearVcnConfig(ctx, flagSubscriptionGroup, flagOpPkgName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.ClearVcnConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -156,7 +154,7 @@ func newCmdAndroidNetVcnIVcnManagementService_GetConfiguredSubscriptionGroups() 
 		Use:   "get-configured-subscription-groups",
 		Short: "Call GetConfiguredSubscriptionGroups(opPkgName string) -> []ParcelUuid",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidNetVcnIVcnManagementService_GetConfiguredSubscriptionGroups() 
 
 			result, err := svcProxy.GetConfiguredSubscriptionGroups(ctx, flagOpPkgName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.GetConfiguredSubscriptionGroups: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -206,7 +204,7 @@ func newCmdAndroidNetVcnIVcnManagementService_AddVcnUnderlyingNetworkPolicyListe
 		Use:   "add-vcn-underlying-network-policy-listener",
 		Short: "Call AddVcnUnderlyingNetworkPolicyListener(listener IVcnUnderlyingNetworkPolicyListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdAndroidNetVcnIVcnManagementService_AddVcnUnderlyingNetworkPolicyListe
 
 			err = svcProxy.AddVcnUnderlyingNetworkPolicyListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.AddVcnUnderlyingNetworkPolicyListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -261,7 +259,7 @@ func newCmdAndroidNetVcnIVcnManagementService_RemoveVcnUnderlyingNetworkPolicyLi
 		Use:   "remove-vcn-underlying-network-policy-listener",
 		Short: "Call RemoveVcnUnderlyingNetworkPolicyListener(listener IVcnUnderlyingNetworkPolicyListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -294,11 +292,11 @@ func newCmdAndroidNetVcnIVcnManagementService_RemoveVcnUnderlyingNetworkPolicyLi
 
 			err = svcProxy.RemoveVcnUnderlyingNetworkPolicyListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.RemoveVcnUnderlyingNetworkPolicyListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -316,7 +314,7 @@ func newCmdAndroidNetVcnIVcnManagementService_GetUnderlyingNetworkPolicy() *cobr
 		Use:   "get-underlying-network-policy",
 		Short: "Call GetUnderlyingNetworkPolicy(nc *NetworkCapabilities, lp *LinkProperties) -> VcnUnderlyingNetworkPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -341,11 +339,11 @@ func newCmdAndroidNetVcnIVcnManagementService_GetUnderlyingNetworkPolicy() *cobr
 			var flagLp *net.LinkProperties
 			result, err := svcProxy.GetUnderlyingNetworkPolicy(ctx, flagNc, flagLp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.GetUnderlyingNetworkPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -361,7 +359,7 @@ func newCmdAndroidNetVcnIVcnManagementService_RegisterVcnStatusCallback() *cobra
 		Use:   "register-vcn-status-callback",
 		Short: "Call RegisterVcnStatusCallback(subscriptionGroup ParcelUuid, callback IVcnStatusCallback, opPkgName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -401,11 +399,11 @@ func newCmdAndroidNetVcnIVcnManagementService_RegisterVcnStatusCallback() *cobra
 
 			err = svcProxy.RegisterVcnStatusCallback(ctx, flagSubscriptionGroup, flagCallback, flagOpPkgName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.RegisterVcnStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -425,7 +423,7 @@ func newCmdAndroidNetVcnIVcnManagementService_UnregisterVcnStatusCallback() *cob
 		Use:   "unregister-vcn-status-callback",
 		Short: "Call UnregisterVcnStatusCallback(callback IVcnStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -458,11 +456,11 @@ func newCmdAndroidNetVcnIVcnManagementService_UnregisterVcnStatusCallback() *cob
 
 			err = svcProxy.UnregisterVcnStatusCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnManagementService.UnregisterVcnStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -492,7 +490,7 @@ func newCmdAndroidNetVcnIVcnStatusCallback_OnVcnStatusChanged() *cobra.Command {
 		Use:   "on-vcn-status-changed",
 		Short: "Call OnVcnStatusChanged(statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -520,11 +518,11 @@ func newCmdAndroidNetVcnIVcnStatusCallback_OnVcnStatusChanged() *cobra.Command {
 
 			err = svcProxy.OnVcnStatusChanged(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnStatusCallback.OnVcnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -542,7 +540,7 @@ func newCmdAndroidNetVcnIVcnStatusCallback_OnGatewayConnectionError() *cobra.Com
 		Use:   "on-gateway-connection-error",
 		Short: "Call OnGatewayConnectionError(gatewayConnectionName string, errorCode int32, exceptionClass string, exceptionMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -585,11 +583,11 @@ func newCmdAndroidNetVcnIVcnStatusCallback_OnGatewayConnectionError() *cobra.Com
 
 			err = svcProxy.OnGatewayConnectionError(ctx, flagGatewayConnectionName, flagErrorCode, flagExceptionClass, flagExceptionMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnStatusCallback.OnGatewayConnectionError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -624,7 +622,7 @@ func newCmdAndroidNetVcnIVcnUnderlyingNetworkPolicyListener_OnPolicyChanged() *c
 		Use:   "on-policy-changed",
 		Short: "Call OnPolicyChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -647,11 +645,11 @@ func newCmdAndroidNetVcnIVcnUnderlyingNetworkPolicyListener_OnPolicyChanged() *c
 
 			err = svcProxy.OnPolicyChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.vcn.IVcnUnderlyingNetworkPolicyListener.OnPolicyChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

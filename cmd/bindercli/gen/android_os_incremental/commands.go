@@ -5,11 +5,9 @@
 package android_os_incremental
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -70,7 +68,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_OpenStorage() *cobra.Command 
 		Use:   "open-storage",
 		Short: "Call OpenStorage(path string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -98,11 +96,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_OpenStorage() *cobra.Command 
 
 			result, err := svcProxy.OpenStorage(ctx, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.OpenStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -120,7 +118,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_CreateStorage() *cobra.Comman
 		Use:   "create-storage",
 		Short: "Call CreateStorage(path string, params DataLoaderParamsParcel, createMode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -155,11 +153,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_CreateStorage() *cobra.Comman
 
 			result, err := svcProxy.CreateStorage(ctx, flagPath, flagParams, flagCreateMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.CreateStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_CreateLinkedStorage() *cobra.
 		Use:   "create-linked-storage",
 		Short: "Call CreateLinkedStorage(path string, otherStorageId int32, createMode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_CreateLinkedStorage() *cobra.
 
 			result, err := svcProxy.CreateLinkedStorage(ctx, flagPath, flagOtherStorageId, flagCreateMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.CreateLinkedStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_StartLoading() *cobra.Command
 		Use:   "start-loading",
 		Short: "Call StartLoading(storageId int32, params DataLoaderParamsParcel, statusListener IDataLoaderStatusListener, healthCheckParams StorageHealthCheckParams, healthListener IStorageHealthListener, perUidReadTimeouts []PerUidReadTimeouts) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -309,11 +307,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_StartLoading() *cobra.Command
 
 			result, err := svcProxy.StartLoading(ctx, flagStorageId, flagParams, flagStatusListener, flagHealthCheckParams, flagHealthListener, flagPerUidReadTimeouts)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.StartLoading: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -340,7 +338,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_OnInstallationComplete() *cob
 		Use:   "on-installation-complete",
 		Short: "Call OnInstallationComplete(storageId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -368,11 +366,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_OnInstallationComplete() *cob
 
 			err = svcProxy.OnInstallationComplete(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.OnInstallationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -390,7 +388,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeBindMount() *cobra.Comman
 		Use:   "make-bind-mount",
 		Short: "Call MakeBindMount(storageId int32, sourcePath string, targetFullPath string, bindType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -433,11 +431,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeBindMount() *cobra.Comman
 
 			result, err := svcProxy.MakeBindMount(ctx, flagStorageId, flagSourcePath, flagTargetFullPath, flagBindType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeBindMount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -461,7 +459,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_DeleteBindMount() *cobra.Comm
 		Use:   "delete-bind-mount",
 		Short: "Call DeleteBindMount(storageId int32, targetFullPath string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -494,11 +492,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_DeleteBindMount() *cobra.Comm
 
 			result, err := svcProxy.DeleteBindMount(ctx, flagStorageId, flagTargetFullPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.DeleteBindMount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -518,7 +516,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeDirectory() *cobra.Comman
 		Use:   "make-directory",
 		Short: "Call MakeDirectory(storageId int32, path string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -551,11 +549,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeDirectory() *cobra.Comman
 
 			result, err := svcProxy.MakeDirectory(ctx, flagStorageId, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeDirectory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -575,7 +573,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeDirectories() *cobra.Comm
 		Use:   "make-directories",
 		Short: "Call MakeDirectories(storageId int32, path string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -608,11 +606,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeDirectories() *cobra.Comm
 
 			result, err := svcProxy.MakeDirectories(ctx, flagStorageId, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeDirectories: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -632,7 +630,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeFile() *cobra.Command {
 		Use:   "make-file",
 		Short: "Call MakeFile(storageId int32, path string, mode int32, params IncrementalNewFileParams, content []byte) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -703,11 +701,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeFile() *cobra.Command {
 
 			result, err := svcProxy.MakeFile(ctx, flagStorageId, flagPath, flagMode, flagParams, flagContent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -735,7 +733,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeFileFromRange() *cobra.Co
 		Use:   "make-file-from-range",
 		Short: "Call MakeFileFromRange(storageId int32, targetPath string, sourcePath string, start int64, end int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -783,11 +781,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeFileFromRange() *cobra.Co
 
 			result, err := svcProxy.MakeFileFromRange(ctx, flagStorageId, flagTargetPath, flagSourcePath, flagStart, flagEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeFileFromRange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -813,7 +811,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeLink() *cobra.Command {
 		Use:   "make-link",
 		Short: "Call MakeLink(sourceStorageId int32, sourcePath string, destStorageId int32, destPath string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -856,11 +854,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_MakeLink() *cobra.Command {
 
 			result, err := svcProxy.MakeLink(ctx, flagSourceStorageId, flagSourcePath, flagDestStorageId, flagDestPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.MakeLink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -884,7 +882,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_Unlink() *cobra.Command {
 		Use:   "unlink",
 		Short: "Call Unlink(storageId int32, path string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -917,11 +915,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_Unlink() *cobra.Command {
 
 			result, err := svcProxy.Unlink(ctx, flagStorageId, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.Unlink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -941,7 +939,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_IsFileFullyLoaded() *cobra.Co
 		Use:   "is-file-fully-loaded",
 		Short: "Call IsFileFullyLoaded(storageId int32, path string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -974,11 +972,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_IsFileFullyLoaded() *cobra.Co
 
 			result, err := svcProxy.IsFileFullyLoaded(ctx, flagStorageId, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.IsFileFullyLoaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -998,7 +996,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_IsFullyLoaded() *cobra.Comman
 		Use:   "is-fully-loaded",
 		Short: "Call IsFullyLoaded(storageId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1026,11 +1024,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_IsFullyLoaded() *cobra.Comman
 
 			result, err := svcProxy.IsFullyLoaded(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.IsFullyLoaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1048,7 +1046,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetLoadingProgress() *cobra.C
 		Use:   "get-loading-progress",
 		Short: "Call GetLoadingProgress(storageId int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1076,11 +1074,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetLoadingProgress() *cobra.C
 
 			result, err := svcProxy.GetLoadingProgress(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.GetLoadingProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1098,7 +1096,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetadataByPath() *cobra.Co
 		Use:   "get-metadata-by-path",
 		Short: "Call GetMetadataByPath(storageId int32, path string) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1131,11 +1129,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetadataByPath() *cobra.Co
 
 			result, err := svcProxy.GetMetadataByPath(ctx, flagStorageId, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.GetMetadataByPath: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1155,7 +1153,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetadataById() *cobra.Comm
 		Use:   "get-metadata-by-id",
 		Short: "Call GetMetadataById(storageId int32, fileId []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1192,11 +1190,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetadataById() *cobra.Comm
 
 			result, err := svcProxy.GetMetadataById(ctx, flagStorageId, flagFileId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.GetMetadataById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1216,7 +1214,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_DeleteStorage() *cobra.Comman
 		Use:   "delete-storage",
 		Short: "Call DeleteStorage(storageId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1244,11 +1242,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_DeleteStorage() *cobra.Comman
 
 			err = svcProxy.DeleteStorage(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.DeleteStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1266,7 +1264,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_DisallowReadLogs() *cobra.Com
 		Use:   "disallow-read-logs",
 		Short: "Call DisallowReadLogs(storageId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1294,11 +1292,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_DisallowReadLogs() *cobra.Com
 
 			err = svcProxy.DisallowReadLogs(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.DisallowReadLogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1316,7 +1314,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_ConfigureNativeBinaries() *co
 		Use:   "configure-native-binaries",
 		Short: "Call ConfigureNativeBinaries(storageId int32, apkFullPath string, libDirRelativePath string, abi string, extractNativeLibs bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1364,11 +1362,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_ConfigureNativeBinaries() *co
 
 			result, err := svcProxy.ConfigureNativeBinaries(ctx, flagStorageId, flagApkFullPath, flagLibDirRelativePath, flagAbi, flagExtractNativeLibs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.ConfigureNativeBinaries: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1394,7 +1392,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_WaitForNativeBinariesExtracti
 		Use:   "wait-for-native-binaries-extraction",
 		Short: "Call WaitForNativeBinariesExtraction(storageId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1422,11 +1420,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_WaitForNativeBinariesExtracti
 
 			result, err := svcProxy.WaitForNativeBinariesExtraction(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.WaitForNativeBinariesExtraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1444,7 +1442,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_RegisterLoadingProgressListen
 		Use:   "register-loading-progress-listener",
 		Short: "Call RegisterLoadingProgressListener(storageId int32, listener IStorageLoadingProgressListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1482,11 +1480,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_RegisterLoadingProgressListen
 
 			result, err := svcProxy.RegisterLoadingProgressListener(ctx, flagStorageId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.RegisterLoadingProgressListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1506,7 +1504,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_UnregisterLoadingProgressList
 		Use:   "unregister-loading-progress-listener",
 		Short: "Call UnregisterLoadingProgressListener(storageId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1534,11 +1532,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_UnregisterLoadingProgressList
 
 			result, err := svcProxy.UnregisterLoadingProgressListener(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.UnregisterLoadingProgressListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1556,7 +1554,7 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetrics() *cobra.Command {
 		Use:   "get-metrics",
 		Short: "Call GetMetrics(storageId int32) -> PersistableBundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1584,11 +1582,11 @@ func newCmdAndroidOsIncrementalIIncrementalService_GetMetrics() *cobra.Command {
 
 			result, err := svcProxy.GetMetrics(ctx, flagStorageId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalService.GetMetrics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1617,7 +1615,7 @@ func newCmdAndroidOsIncrementalIIncrementalServiceConnector_SetStorageParams() *
 		Use:   "set-storage-params",
 		Short: "Call SetStorageParams(enableReadLogs bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1645,11 +1643,11 @@ func newCmdAndroidOsIncrementalIIncrementalServiceConnector_SetStorageParams() *
 
 			result, err := svcProxy.SetStorageParams(ctx, flagEnableReadLogs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IIncrementalServiceConnector.SetStorageParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1678,7 +1676,7 @@ func newCmdAndroidOsIncrementalIStorageHealthListener_OnHealthStatus() *cobra.Co
 		Use:   "on-health-status",
 		Short: "Call OnHealthStatus(storageId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1711,11 +1709,11 @@ func newCmdAndroidOsIncrementalIStorageHealthListener_OnHealthStatus() *cobra.Co
 
 			err = svcProxy.OnHealthStatus(ctx, flagStorageId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IStorageHealthListener.OnHealthStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1746,7 +1744,7 @@ func newCmdAndroidOsIncrementalIStorageLoadingProgressListener_OnStorageLoadingP
 		Use:   "on-storage-loading-progress-changed",
 		Short: "Call OnStorageLoadingProgressChanged(storageId int32, progress float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1779,11 +1777,11 @@ func newCmdAndroidOsIncrementalIStorageLoadingProgressListener_OnStorageLoadingP
 
 			err = svcProxy.OnStorageLoadingProgressChanged(ctx, flagStorageId, flagProgress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.incremental.IStorageLoadingProgressListener.OnStorageLoadingProgressChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

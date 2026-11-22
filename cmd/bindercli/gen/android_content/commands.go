@@ -5,10 +5,8 @@
 package android_content
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -66,7 +64,7 @@ func newCmdAndroidContentIClipboard_SetPrimaryClip() *cobra.Command {
 		Use:   "set-primary-clip",
 		Short: "Call SetPrimaryClip(clip ClipData, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -96,11 +94,11 @@ func newCmdAndroidContentIClipboard_SetPrimaryClip() *cobra.Command {
 
 			err = svcProxy.SetPrimaryClip(ctx, flagClip, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.SetPrimaryClip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidContentIClipboard_SetPrimaryClipAsPackage() *cobra.Command {
 		Use:   "set-primary-clip-as-package",
 		Short: "Call SetPrimaryClipAsPackage(clip ClipData, deviceId int32, sourcePackage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -153,11 +151,11 @@ func newCmdAndroidContentIClipboard_SetPrimaryClipAsPackage() *cobra.Command {
 
 			err = svcProxy.SetPrimaryClipAsPackage(ctx, flagClip, flagDeviceId, flagSourcePackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.SetPrimaryClipAsPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -177,7 +175,7 @@ func newCmdAndroidContentIClipboard_ClearPrimaryClip() *cobra.Command {
 		Use:   "clear-primary-clip",
 		Short: "Call ClearPrimaryClip(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -205,11 +203,11 @@ func newCmdAndroidContentIClipboard_ClearPrimaryClip() *cobra.Command {
 
 			err = svcProxy.ClearPrimaryClip(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.ClearPrimaryClip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -227,7 +225,7 @@ func newCmdAndroidContentIClipboard_GetPrimaryClip() *cobra.Command {
 		Use:   "get-primary-clip",
 		Short: "Call GetPrimaryClip(pkg string, deviceId int32) -> ClipData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidContentIClipboard_GetPrimaryClip() *cobra.Command {
 
 			result, err := svcProxy.GetPrimaryClip(ctx, flagPkg, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.GetPrimaryClip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -284,7 +282,7 @@ func newCmdAndroidContentIClipboard_GetPrimaryClipDescription() *cobra.Command {
 		Use:   "get-primary-clip-description",
 		Short: "Call GetPrimaryClipDescription(deviceId int32) -> ClipDescription",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -312,11 +310,11 @@ func newCmdAndroidContentIClipboard_GetPrimaryClipDescription() *cobra.Command {
 
 			result, err := svcProxy.GetPrimaryClipDescription(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.GetPrimaryClipDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdAndroidContentIClipboard_HasPrimaryClip() *cobra.Command {
 		Use:   "has-primary-clip",
 		Short: "Call HasPrimaryClip(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -362,11 +360,11 @@ func newCmdAndroidContentIClipboard_HasPrimaryClip() *cobra.Command {
 
 			result, err := svcProxy.HasPrimaryClip(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.HasPrimaryClip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidContentIClipboard_AddPrimaryClipChangedListener() *cobra.Comma
 		Use:   "add-primary-clip-changed-listener",
 		Short: "Call AddPrimaryClipChangedListener(listener IOnPrimaryClipChangedListener, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -422,11 +420,11 @@ func newCmdAndroidContentIClipboard_AddPrimaryClipChangedListener() *cobra.Comma
 
 			err = svcProxy.AddPrimaryClipChangedListener(ctx, flagListener, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.AddPrimaryClipChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidContentIClipboard_RemovePrimaryClipChangedListener() *cobra.Co
 		Use:   "remove-primary-clip-changed-listener",
 		Short: "Call RemovePrimaryClipChangedListener(listener IOnPrimaryClipChangedListener, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -484,11 +482,11 @@ func newCmdAndroidContentIClipboard_RemovePrimaryClipChangedListener() *cobra.Co
 
 			err = svcProxy.RemovePrimaryClipChangedListener(ctx, flagListener, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.RemovePrimaryClipChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdAndroidContentIClipboard_HasClipboardText() *cobra.Command {
 		Use:   "has-clipboard-text",
 		Short: "Call HasClipboardText(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -536,11 +534,11 @@ func newCmdAndroidContentIClipboard_HasClipboardText() *cobra.Command {
 
 			result, err := svcProxy.HasClipboardText(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.HasClipboardText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -558,7 +556,7 @@ func newCmdAndroidContentIClipboard_GetPrimaryClipSource() *cobra.Command {
 		Use:   "get-primary-clip-source",
 		Short: "Call GetPrimaryClipSource(deviceId int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -586,11 +584,11 @@ func newCmdAndroidContentIClipboard_GetPrimaryClipSource() *cobra.Command {
 
 			result, err := svcProxy.GetPrimaryClipSource(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.GetPrimaryClipSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -608,7 +606,7 @@ func newCmdAndroidContentIClipboard_AreClipboardAccessNotificationsEnabledForUse
 		Use:   "are-clipboard-access-notifications-enabled-for-user",
 		Short: "Call AreClipboardAccessNotificationsEnabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -631,11 +629,11 @@ func newCmdAndroidContentIClipboard_AreClipboardAccessNotificationsEnabledForUse
 
 			result, err := svcProxy.AreClipboardAccessNotificationsEnabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.AreClipboardAccessNotificationsEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -651,7 +649,7 @@ func newCmdAndroidContentIClipboard_SetClipboardAccessNotificationsEnabledForUse
 		Use:   "set-clipboard-access-notifications-enabled-for-user",
 		Short: "Call SetClipboardAccessNotificationsEnabledForUser(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -679,11 +677,11 @@ func newCmdAndroidContentIClipboard_SetClipboardAccessNotificationsEnabledForUse
 
 			err = svcProxy.SetClipboardAccessNotificationsEnabledForUser(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IClipboard.SetClipboardAccessNotificationsEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -752,7 +750,7 @@ func newCmdAndroidContentIContentService_UnregisterContentObserver() *cobra.Comm
 		Use:   "unregister-content-observer",
 		Short: "Call UnregisterContentObserver(observer IContentObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -785,11 +783,11 @@ func newCmdAndroidContentIContentService_UnregisterContentObserver() *cobra.Comm
 
 			err = svcProxy.UnregisterContentObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.UnregisterContentObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -807,7 +805,7 @@ func newCmdAndroidContentIContentService_RegisterContentObserver() *cobra.Comman
 		Use:   "register-content-observer",
 		Short: "Call RegisterContentObserver(uri Uri, notifyForDescendants bool, observer IContentObserver, targetSdkVersion int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -852,11 +850,11 @@ func newCmdAndroidContentIContentService_RegisterContentObserver() *cobra.Comman
 
 			err = svcProxy.RegisterContentObserver(ctx, flagUri, flagNotifyForDescendants, flagObserver, flagTargetSdkVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.RegisterContentObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -878,7 +876,7 @@ func newCmdAndroidContentIContentService_NotifyChange() *cobra.Command {
 		Use:   "notify-change",
 		Short: "Call NotifyChange(uris []Uri, observer IContentObserver, observerWantsSelfNotifications bool, flags int32, targetSdkVersion int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -937,11 +935,11 @@ func newCmdAndroidContentIContentService_NotifyChange() *cobra.Command {
 
 			err = svcProxy.NotifyChange(ctx, flagUris, flagObserver, flagObserverWantsSelfNotifications, flagFlags, flagTargetSdkVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.NotifyChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -967,7 +965,7 @@ func newCmdAndroidContentIContentService_RequestSync() *cobra.Command {
 		Use:   "request-sync",
 		Short: "Call RequestSync(account Account, authority string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -999,11 +997,11 @@ func newCmdAndroidContentIContentService_RequestSync() *cobra.Command {
 
 			err = svcProxy.RequestSync(ctx, flagAccount, flagAuthority, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.RequestSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1021,7 +1019,7 @@ func newCmdAndroidContentIContentService_Sync() *cobra.Command {
 		Use:   "sync",
 		Short: "Call Sync(request SyncRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1046,11 +1044,11 @@ func newCmdAndroidContentIContentService_Sync() *cobra.Command {
 
 			err = svcProxy.Sync(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.Sync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1066,7 +1064,7 @@ func newCmdAndroidContentIContentService_SyncAsUser() *cobra.Command {
 		Use:   "sync-as-user",
 		Short: "Call SyncAsUser(request SyncRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1091,11 +1089,11 @@ func newCmdAndroidContentIContentService_SyncAsUser() *cobra.Command {
 
 			err = svcProxy.SyncAsUser(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SyncAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1111,7 +1109,7 @@ func newCmdAndroidContentIContentService_CancelSync() *cobra.Command {
 		Use:   "cancel-sync",
 		Short: "Call CancelSync(account Account, authority string, cname ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1143,11 +1141,11 @@ func newCmdAndroidContentIContentService_CancelSync() *cobra.Command {
 
 			err = svcProxy.CancelSync(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.CancelSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1165,7 +1163,7 @@ func newCmdAndroidContentIContentService_CancelSyncAsUser() *cobra.Command {
 		Use:   "cancel-sync-as-user",
 		Short: "Call CancelSyncAsUser(account Account, authority string, cname ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1197,11 +1195,11 @@ func newCmdAndroidContentIContentService_CancelSyncAsUser() *cobra.Command {
 
 			err = svcProxy.CancelSyncAsUser(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.CancelSyncAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1219,7 +1217,7 @@ func newCmdAndroidContentIContentService_CancelRequest() *cobra.Command {
 		Use:   "cancel-request",
 		Short: "Call CancelRequest(request SyncRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1244,11 +1242,11 @@ func newCmdAndroidContentIContentService_CancelRequest() *cobra.Command {
 
 			err = svcProxy.CancelRequest(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.CancelRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1264,7 +1262,7 @@ func newCmdAndroidContentIContentService_GetSyncAutomatically() *cobra.Command {
 		Use:   "get-sync-automatically",
 		Short: "Call GetSyncAutomatically(account Account, providerName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1294,11 +1292,11 @@ func newCmdAndroidContentIContentService_GetSyncAutomatically() *cobra.Command {
 
 			result, err := svcProxy.GetSyncAutomatically(ctx, flagAccount, flagProviderName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAutomatically: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1316,7 +1314,7 @@ func newCmdAndroidContentIContentService_GetSyncAutomaticallyAsUser() *cobra.Com
 		Use:   "get-sync-automatically-as-user",
 		Short: "Call GetSyncAutomaticallyAsUser(account Account, providerName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1346,11 +1344,11 @@ func newCmdAndroidContentIContentService_GetSyncAutomaticallyAsUser() *cobra.Com
 
 			result, err := svcProxy.GetSyncAutomaticallyAsUser(ctx, flagAccount, flagProviderName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAutomaticallyAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1368,7 +1366,7 @@ func newCmdAndroidContentIContentService_SetSyncAutomatically() *cobra.Command {
 		Use:   "set-sync-automatically",
 		Short: "Call SetSyncAutomatically(account Account, providerName string, sync bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1403,11 +1401,11 @@ func newCmdAndroidContentIContentService_SetSyncAutomatically() *cobra.Command {
 
 			err = svcProxy.SetSyncAutomatically(ctx, flagAccount, flagProviderName, flagSync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetSyncAutomatically: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1427,7 +1425,7 @@ func newCmdAndroidContentIContentService_SetSyncAutomaticallyAsUser() *cobra.Com
 		Use:   "set-sync-automatically-as-user",
 		Short: "Call SetSyncAutomaticallyAsUser(account Account, providerName string, sync bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1462,11 +1460,11 @@ func newCmdAndroidContentIContentService_SetSyncAutomaticallyAsUser() *cobra.Com
 
 			err = svcProxy.SetSyncAutomaticallyAsUser(ctx, flagAccount, flagProviderName, flagSync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetSyncAutomaticallyAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1486,7 +1484,7 @@ func newCmdAndroidContentIContentService_GetPeriodicSyncs() *cobra.Command {
 		Use:   "get-periodic-syncs",
 		Short: "Call GetPeriodicSyncs(account Account, providerName string, cname ComponentName) -> []PeriodicSync",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1518,11 +1516,11 @@ func newCmdAndroidContentIContentService_GetPeriodicSyncs() *cobra.Command {
 
 			result, err := svcProxy.GetPeriodicSyncs(ctx, flagAccount, flagProviderName, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetPeriodicSyncs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1540,7 +1538,7 @@ func newCmdAndroidContentIContentService_AddPeriodicSync() *cobra.Command {
 		Use:   "add-periodic-sync",
 		Short: "Call AddPeriodicSync(account Account, providerName string, extras Bundle, pollFrequency int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1577,11 +1575,11 @@ func newCmdAndroidContentIContentService_AddPeriodicSync() *cobra.Command {
 
 			err = svcProxy.AddPeriodicSync(ctx, flagAccount, flagProviderName, flagExtras, flagPollFrequency)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.AddPeriodicSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1601,7 +1599,7 @@ func newCmdAndroidContentIContentService_RemovePeriodicSync() *cobra.Command {
 		Use:   "remove-periodic-sync",
 		Short: "Call RemovePeriodicSync(account Account, providerName string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1633,11 +1631,11 @@ func newCmdAndroidContentIContentService_RemovePeriodicSync() *cobra.Command {
 
 			err = svcProxy.RemovePeriodicSync(ctx, flagAccount, flagProviderName, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.RemovePeriodicSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1655,7 +1653,7 @@ func newCmdAndroidContentIContentService_GetIsSyncable() *cobra.Command {
 		Use:   "get-is-syncable",
 		Short: "Call GetIsSyncable(account Account, providerName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1685,11 +1683,11 @@ func newCmdAndroidContentIContentService_GetIsSyncable() *cobra.Command {
 
 			result, err := svcProxy.GetIsSyncable(ctx, flagAccount, flagProviderName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetIsSyncable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1707,7 +1705,7 @@ func newCmdAndroidContentIContentService_GetIsSyncableAsUser() *cobra.Command {
 		Use:   "get-is-syncable-as-user",
 		Short: "Call GetIsSyncableAsUser(account Account, providerName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1737,11 +1735,11 @@ func newCmdAndroidContentIContentService_GetIsSyncableAsUser() *cobra.Command {
 
 			result, err := svcProxy.GetIsSyncableAsUser(ctx, flagAccount, flagProviderName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetIsSyncableAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1759,7 +1757,7 @@ func newCmdAndroidContentIContentService_SetIsSyncable() *cobra.Command {
 		Use:   "set-is-syncable",
 		Short: "Call SetIsSyncable(account Account, providerName string, syncable int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1794,11 +1792,11 @@ func newCmdAndroidContentIContentService_SetIsSyncable() *cobra.Command {
 
 			err = svcProxy.SetIsSyncable(ctx, flagAccount, flagProviderName, flagSyncable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetIsSyncable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1818,7 +1816,7 @@ func newCmdAndroidContentIContentService_SetIsSyncableAsUser() *cobra.Command {
 		Use:   "set-is-syncable-as-user",
 		Short: "Call SetIsSyncableAsUser(account Account, providerName string, syncable int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1853,11 +1851,11 @@ func newCmdAndroidContentIContentService_SetIsSyncableAsUser() *cobra.Command {
 
 			err = svcProxy.SetIsSyncableAsUser(ctx, flagAccount, flagProviderName, flagSyncable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetIsSyncableAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1877,7 +1875,7 @@ func newCmdAndroidContentIContentService_SetMasterSyncAutomatically() *cobra.Com
 		Use:   "set-master-sync-automatically",
 		Short: "Call SetMasterSyncAutomatically(flag bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1905,11 +1903,11 @@ func newCmdAndroidContentIContentService_SetMasterSyncAutomatically() *cobra.Com
 
 			err = svcProxy.SetMasterSyncAutomatically(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetMasterSyncAutomatically: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1927,7 +1925,7 @@ func newCmdAndroidContentIContentService_SetMasterSyncAutomaticallyAsUser() *cob
 		Use:   "set-master-sync-automatically-as-user",
 		Short: "Call SetMasterSyncAutomaticallyAsUser(flag bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1955,11 +1953,11 @@ func newCmdAndroidContentIContentService_SetMasterSyncAutomaticallyAsUser() *cob
 
 			err = svcProxy.SetMasterSyncAutomaticallyAsUser(ctx, flagFlag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.SetMasterSyncAutomaticallyAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1977,7 +1975,7 @@ func newCmdAndroidContentIContentService_GetMasterSyncAutomatically() *cobra.Com
 		Use:   "get-master-sync-automatically",
 		Short: "Call GetMasterSyncAutomatically() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2000,11 +1998,11 @@ func newCmdAndroidContentIContentService_GetMasterSyncAutomatically() *cobra.Com
 
 			result, err := svcProxy.GetMasterSyncAutomatically(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetMasterSyncAutomatically: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2020,7 +2018,7 @@ func newCmdAndroidContentIContentService_GetMasterSyncAutomaticallyAsUser() *cob
 		Use:   "get-master-sync-automatically-as-user",
 		Short: "Call GetMasterSyncAutomaticallyAsUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2043,11 +2041,11 @@ func newCmdAndroidContentIContentService_GetMasterSyncAutomaticallyAsUser() *cob
 
 			result, err := svcProxy.GetMasterSyncAutomaticallyAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetMasterSyncAutomaticallyAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2063,7 +2061,7 @@ func newCmdAndroidContentIContentService_GetCurrentSyncs() *cobra.Command {
 		Use:   "get-current-syncs",
 		Short: "Call GetCurrentSyncs() -> []SyncInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2086,11 +2084,11 @@ func newCmdAndroidContentIContentService_GetCurrentSyncs() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentSyncs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetCurrentSyncs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2106,7 +2104,7 @@ func newCmdAndroidContentIContentService_GetCurrentSyncsAsUser() *cobra.Command 
 		Use:   "get-current-syncs-as-user",
 		Short: "Call GetCurrentSyncsAsUser() -> []SyncInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2129,11 +2127,11 @@ func newCmdAndroidContentIContentService_GetCurrentSyncsAsUser() *cobra.Command 
 
 			result, err := svcProxy.GetCurrentSyncsAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetCurrentSyncsAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2149,7 +2147,7 @@ func newCmdAndroidContentIContentService_GetSyncAdapterTypes() *cobra.Command {
 		Use:   "get-sync-adapter-types",
 		Short: "Call GetSyncAdapterTypes() -> []SyncAdapterType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2172,11 +2170,11 @@ func newCmdAndroidContentIContentService_GetSyncAdapterTypes() *cobra.Command {
 
 			result, err := svcProxy.GetSyncAdapterTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAdapterTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2192,7 +2190,7 @@ func newCmdAndroidContentIContentService_GetSyncAdapterTypesAsUser() *cobra.Comm
 		Use:   "get-sync-adapter-types-as-user",
 		Short: "Call GetSyncAdapterTypesAsUser() -> []SyncAdapterType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2215,11 +2213,11 @@ func newCmdAndroidContentIContentService_GetSyncAdapterTypesAsUser() *cobra.Comm
 
 			result, err := svcProxy.GetSyncAdapterTypesAsUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAdapterTypesAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2235,7 +2233,7 @@ func newCmdAndroidContentIContentService_GetSyncAdapterPackagesForAuthorityAsUse
 		Use:   "get-sync-adapter-packages-for-authority-as-user",
 		Short: "Call GetSyncAdapterPackagesForAuthorityAsUser(authority string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2263,11 +2261,11 @@ func newCmdAndroidContentIContentService_GetSyncAdapterPackagesForAuthorityAsUse
 
 			result, err := svcProxy.GetSyncAdapterPackagesForAuthorityAsUser(ctx, flagAuthority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAdapterPackagesForAuthorityAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2285,7 +2283,7 @@ func newCmdAndroidContentIContentService_GetSyncAdapterPackageAsUser() *cobra.Co
 		Use:   "get-sync-adapter-package-as-user",
 		Short: "Call GetSyncAdapterPackageAsUser(accountType string, authority string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2318,11 +2316,11 @@ func newCmdAndroidContentIContentService_GetSyncAdapterPackageAsUser() *cobra.Co
 
 			result, err := svcProxy.GetSyncAdapterPackageAsUser(ctx, flagAccountType, flagAuthority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncAdapterPackageAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2342,7 +2340,7 @@ func newCmdAndroidContentIContentService_IsSyncActive() *cobra.Command {
 		Use:   "is-sync-active",
 		Short: "Call IsSyncActive(account Account, authority string, cname ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2374,11 +2372,11 @@ func newCmdAndroidContentIContentService_IsSyncActive() *cobra.Command {
 
 			result, err := svcProxy.IsSyncActive(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.IsSyncActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2396,7 +2394,7 @@ func newCmdAndroidContentIContentService_GetSyncStatus() *cobra.Command {
 		Use:   "get-sync-status",
 		Short: "Call GetSyncStatus(account Account, authority string, cname ComponentName) -> SyncStatusInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2428,11 +2426,11 @@ func newCmdAndroidContentIContentService_GetSyncStatus() *cobra.Command {
 
 			result, err := svcProxy.GetSyncStatus(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2450,7 +2448,7 @@ func newCmdAndroidContentIContentService_GetSyncStatusAsUser() *cobra.Command {
 		Use:   "get-sync-status-as-user",
 		Short: "Call GetSyncStatusAsUser(account Account, authority string, cname ComponentName) -> SyncStatusInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2482,11 +2480,11 @@ func newCmdAndroidContentIContentService_GetSyncStatusAsUser() *cobra.Command {
 
 			result, err := svcProxy.GetSyncStatusAsUser(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetSyncStatusAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2504,7 +2502,7 @@ func newCmdAndroidContentIContentService_IsSyncPending() *cobra.Command {
 		Use:   "is-sync-pending",
 		Short: "Call IsSyncPending(account Account, authority string, cname ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2536,11 +2534,11 @@ func newCmdAndroidContentIContentService_IsSyncPending() *cobra.Command {
 
 			result, err := svcProxy.IsSyncPending(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.IsSyncPending: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2558,7 +2556,7 @@ func newCmdAndroidContentIContentService_IsSyncPendingAsUser() *cobra.Command {
 		Use:   "is-sync-pending-as-user",
 		Short: "Call IsSyncPendingAsUser(account Account, authority string, cname ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2590,11 +2588,11 @@ func newCmdAndroidContentIContentService_IsSyncPendingAsUser() *cobra.Command {
 
 			result, err := svcProxy.IsSyncPendingAsUser(ctx, flagAccount, flagAuthority, flagCname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.IsSyncPendingAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2612,7 +2610,7 @@ func newCmdAndroidContentIContentService_AddStatusChangeListener() *cobra.Comman
 		Use:   "add-status-change-listener",
 		Short: "Call AddStatusChangeListener(mask int32, callback ISyncStatusObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2650,11 +2648,11 @@ func newCmdAndroidContentIContentService_AddStatusChangeListener() *cobra.Comman
 
 			err = svcProxy.AddStatusChangeListener(ctx, flagMask, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.AddStatusChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2674,7 +2672,7 @@ func newCmdAndroidContentIContentService_RemoveStatusChangeListener() *cobra.Com
 		Use:   "remove-status-change-listener",
 		Short: "Call RemoveStatusChangeListener(callback ISyncStatusObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2707,11 +2705,11 @@ func newCmdAndroidContentIContentService_RemoveStatusChangeListener() *cobra.Com
 
 			err = svcProxy.RemoveStatusChangeListener(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.RemoveStatusChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2729,7 +2727,7 @@ func newCmdAndroidContentIContentService_PutCache() *cobra.Command {
 		Use:   "put-cache",
 		Short: "Call PutCache(packageName string, key Uri, value Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2761,11 +2759,11 @@ func newCmdAndroidContentIContentService_PutCache() *cobra.Command {
 
 			err = svcProxy.PutCache(ctx, flagPackageName, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.PutCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2783,7 +2781,7 @@ func newCmdAndroidContentIContentService_GetCache() *cobra.Command {
 		Use:   "get-cache",
 		Short: "Call GetCache(packageName string, key Uri) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2813,11 +2811,11 @@ func newCmdAndroidContentIContentService_GetCache() *cobra.Command {
 
 			result, err := svcProxy.GetCache(ctx, flagPackageName, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.GetCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2835,7 +2833,7 @@ func newCmdAndroidContentIContentService_ResetTodayStats() *cobra.Command {
 		Use:   "reset-today-stats",
 		Short: "Call ResetTodayStats()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2858,11 +2856,11 @@ func newCmdAndroidContentIContentService_ResetTodayStats() *cobra.Command {
 
 			err = svcProxy.ResetTodayStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.ResetTodayStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2878,7 +2876,7 @@ func newCmdAndroidContentIContentService_OnDbCorruption() *cobra.Command {
 		Use:   "on-db-corruption",
 		Short: "Call OnDbCorruption(tag string, message string, stacktrace string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2916,11 +2914,11 @@ func newCmdAndroidContentIContentService_OnDbCorruption() *cobra.Command {
 
 			err = svcProxy.OnDbCorruption(ctx, flagTag, flagMessage, flagStacktrace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IContentService.OnDbCorruption: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2954,7 +2952,7 @@ func newCmdAndroidContentICrossUserContentService_UpdateContent() *cobra.Command
 		Use:   "update-content",
 		Short: "Call UpdateContent(uri Uri, key string, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2989,11 +2987,11 @@ func newCmdAndroidContentICrossUserContentService_UpdateContent() *cobra.Command
 
 			err = svcProxy.UpdateContent(ctx, flagUri, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ICrossUserContentService.UpdateContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3013,7 +3011,7 @@ func newCmdAndroidContentICrossUserContentService_NotifyForUriAsUser() *cobra.Co
 		Use:   "notify-for-uri-as-user",
 		Short: "Call NotifyForUriAsUser(uri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3038,11 +3036,11 @@ func newCmdAndroidContentICrossUserContentService_NotifyForUriAsUser() *cobra.Co
 
 			err = svcProxy.NotifyForUriAsUser(ctx, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ICrossUserContentService.NotifyForUriAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3069,7 +3067,7 @@ func newCmdAndroidContentIIntentReceiver_PerformReceive() *cobra.Command {
 		Use:   "perform-receive",
 		Short: "Call PerformReceive(intent Intent, resultCode int32, data string, extras Bundle, ordered bool, sticky bool, sendingUser int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3121,11 +3119,11 @@ func newCmdAndroidContentIIntentReceiver_PerformReceive() *cobra.Command {
 
 			err = svcProxy.PerformReceive(ctx, flagIntent, flagResultCode, flagData, flagExtras, flagOrdered, flagSticky, flagSendingUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IIntentReceiver.PerformReceive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3162,7 +3160,7 @@ func newCmdAndroidContentIIntentSender_Send() *cobra.Command {
 		Use:   "send",
 		Short: "Call Send(code int32, intent Intent, resolvedType string, whitelistToken binder.IBinder, finishedReceiver IIntentReceiver, requiredPermission string, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3223,11 +3221,11 @@ func newCmdAndroidContentIIntentSender_Send() *cobra.Command {
 
 			err = svcProxy.Send(ctx, flagCode, flagIntent, flagResolvedType, flagWhitelistToken, flagFinishedReceiver, flagRequiredPermission, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IIntentSender.Send: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3264,7 +3262,7 @@ func newCmdAndroidContentIOnPrimaryClipChangedListener_DispatchPrimaryClipChange
 		Use:   "dispatch-primary-clip-changed",
 		Short: "Call DispatchPrimaryClipChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3287,11 +3285,11 @@ func newCmdAndroidContentIOnPrimaryClipChangedListener_DispatchPrimaryClipChange
 
 			err = svcProxy.DispatchPrimaryClipChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IOnPrimaryClipChangedListener.DispatchPrimaryClipChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3323,7 +3321,7 @@ func newCmdAndroidContentIRestrictionsManager_GetApplicationRestrictions() *cobr
 		Use:   "get-application-restrictions",
 		Short: "Call GetApplicationRestrictions(packageName string) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3351,11 +3349,11 @@ func newCmdAndroidContentIRestrictionsManager_GetApplicationRestrictions() *cobr
 
 			result, err := svcProxy.GetApplicationRestrictions(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.GetApplicationRestrictions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3373,7 +3371,7 @@ func newCmdAndroidContentIRestrictionsManager_GetApplicationRestrictionsPerAdmin
 		Use:   "get-application-restrictions-per-admin-for-user",
 		Short: "Call GetApplicationRestrictionsPerAdminForUser(packageName string) -> []Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3401,11 +3399,11 @@ func newCmdAndroidContentIRestrictionsManager_GetApplicationRestrictionsPerAdmin
 
 			result, err := svcProxy.GetApplicationRestrictionsPerAdminForUser(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.GetApplicationRestrictionsPerAdminForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3423,7 +3421,7 @@ func newCmdAndroidContentIRestrictionsManager_HasRestrictionsProvider() *cobra.C
 		Use:   "has-restrictions-provider",
 		Short: "Call HasRestrictionsProvider() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3446,11 +3444,11 @@ func newCmdAndroidContentIRestrictionsManager_HasRestrictionsProvider() *cobra.C
 
 			result, err := svcProxy.HasRestrictionsProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.HasRestrictionsProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3466,7 +3464,7 @@ func newCmdAndroidContentIRestrictionsManager_RequestPermission() *cobra.Command
 		Use:   "request-permission",
 		Short: "Call RequestPermission(packageName string, requestType string, requestId string, requestData PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3506,11 +3504,11 @@ func newCmdAndroidContentIRestrictionsManager_RequestPermission() *cobra.Command
 
 			err = svcProxy.RequestPermission(ctx, flagPackageName, flagRequestType, flagRequestId, flagRequestData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.RequestPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3532,7 +3530,7 @@ func newCmdAndroidContentIRestrictionsManager_NotifyPermissionResponse() *cobra.
 		Use:   "notify-permission-response",
 		Short: "Call NotifyPermissionResponse(packageName string, response PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3562,11 +3560,11 @@ func newCmdAndroidContentIRestrictionsManager_NotifyPermissionResponse() *cobra.
 
 			err = svcProxy.NotifyPermissionResponse(ctx, flagPackageName, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.NotifyPermissionResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3584,7 +3582,7 @@ func newCmdAndroidContentIRestrictionsManager_CreateLocalApprovalIntent() *cobra
 		Use:   "create-local-approval-intent",
 		Short: "Call CreateLocalApprovalIntent() -> Intent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3607,11 +3605,11 @@ func newCmdAndroidContentIRestrictionsManager_CreateLocalApprovalIntent() *cobra
 
 			result, err := svcProxy.CreateLocalApprovalIntent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.IRestrictionsManager.CreateLocalApprovalIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3640,7 +3638,7 @@ func newCmdAndroidContentISyncAdapter_OnUnsyncableAccount() *cobra.Command {
 		Use:   "on-unsyncable-account",
 		Short: "Call OnUnsyncableAccount(cb ISyncAdapterUnsyncableAccountCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3673,11 +3671,11 @@ func newCmdAndroidContentISyncAdapter_OnUnsyncableAccount() *cobra.Command {
 
 			err = svcProxy.OnUnsyncableAccount(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncAdapter.OnUnsyncableAccount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3695,7 +3693,7 @@ func newCmdAndroidContentISyncAdapter_StartSync() *cobra.Command {
 		Use:   "start-sync",
 		Short: "Call StartSync(syncContext ISyncContext, authority string, account Account, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3737,11 +3735,11 @@ func newCmdAndroidContentISyncAdapter_StartSync() *cobra.Command {
 
 			err = svcProxy.StartSync(ctx, flagSyncContext, flagAuthority, flagAccount, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncAdapter.StartSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3761,7 +3759,7 @@ func newCmdAndroidContentISyncAdapter_CancelSync() *cobra.Command {
 		Use:   "cancel-sync",
 		Short: "Call CancelSync(syncContext ISyncContext)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3794,11 +3792,11 @@ func newCmdAndroidContentISyncAdapter_CancelSync() *cobra.Command {
 
 			err = svcProxy.CancelSync(ctx, flagSyncContext)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncAdapter.CancelSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3827,7 +3825,7 @@ func newCmdAndroidContentISyncAdapterUnsyncableAccountCallback_OnUnsyncableAccou
 		Use:   "on-unsyncable-account-done",
 		Short: "Call OnUnsyncableAccountDone(isReady bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3855,11 +3853,11 @@ func newCmdAndroidContentISyncAdapterUnsyncableAccountCallback_OnUnsyncableAccou
 
 			err = svcProxy.OnUnsyncableAccountDone(ctx, flagIsReady)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncAdapterUnsyncableAccountCallback.OnUnsyncableAccountDone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3889,7 +3887,7 @@ func newCmdAndroidContentISyncContext_SendHeartbeat() *cobra.Command {
 		Use:   "send-heartbeat",
 		Short: "Call SendHeartbeat()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3912,11 +3910,11 @@ func newCmdAndroidContentISyncContext_SendHeartbeat() *cobra.Command {
 
 			err = svcProxy.SendHeartbeat(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncContext.SendHeartbeat: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3932,7 +3930,7 @@ func newCmdAndroidContentISyncContext_OnFinished() *cobra.Command {
 		Use:   "on-finished",
 		Short: "Call OnFinished(result SyncResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3957,11 +3955,11 @@ func newCmdAndroidContentISyncContext_OnFinished() *cobra.Command {
 
 			err = svcProxy.OnFinished(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncContext.OnFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3989,7 +3987,7 @@ func newCmdAndroidContentISyncServiceAdapter_StartSync() *cobra.Command {
 		Use:   "start-sync",
 		Short: "Call StartSync(syncContext ISyncContext, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4024,11 +4022,11 @@ func newCmdAndroidContentISyncServiceAdapter_StartSync() *cobra.Command {
 
 			err = svcProxy.StartSync(ctx, flagSyncContext, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncServiceAdapter.StartSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4046,7 +4044,7 @@ func newCmdAndroidContentISyncServiceAdapter_CancelSync() *cobra.Command {
 		Use:   "cancel-sync",
 		Short: "Call CancelSync(syncContext ISyncContext)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4079,11 +4077,11 @@ func newCmdAndroidContentISyncServiceAdapter_CancelSync() *cobra.Command {
 
 			err = svcProxy.CancelSync(ctx, flagSyncContext)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncServiceAdapter.CancelSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4112,7 +4110,7 @@ func newCmdAndroidContentISyncStatusObserver_OnStatusChanged() *cobra.Command {
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(which int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4140,11 +4138,11 @@ func newCmdAndroidContentISyncStatusObserver_OnStatusChanged() *cobra.Command {
 
 			err = svcProxy.OnStatusChanged(ctx, flagWhich)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.ISyncStatusObserver.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

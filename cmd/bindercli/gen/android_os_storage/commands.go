@@ -5,10 +5,8 @@
 package android_os_storage
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidOsStorageIObbActionListener_OnObbResult() *cobra.Command {
 		Use:   "on-obb-result",
 		Short: "Call OnObbResult(filename string, nonce int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -86,11 +84,11 @@ func newCmdAndroidOsStorageIObbActionListener_OnObbResult() *cobra.Command {
 
 			err = svcProxy.OnObbResult(ctx, flagFilename, flagNonce, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IObbActionListener.OnObbResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -129,7 +127,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnUsbMassStorageConnectionChang
 		Use:   "on-usb-mass-storage-connection-changed",
 		Short: "Call OnUsbMassStorageConnectionChanged(connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnUsbMassStorageConnectionChang
 
 			err = svcProxy.OnUsbMassStorageConnectionChanged(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnUsbMassStorageConnectionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnStorageStateChanged() *cobra.
 		Use:   "on-storage-state-changed",
 		Short: "Call OnStorageStateChanged(path string, oldState string, newState string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnStorageStateChanged() *cobra.
 
 			err = svcProxy.OnStorageStateChanged(ctx, flagPath, flagOldState, flagNewState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnStorageStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeStateChanged() *cobra.C
 		Use:   "on-volume-state-changed",
 		Short: "Call OnVolumeStateChanged(vol VolumeInfo, oldState int32, newState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -278,11 +276,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeStateChanged() *cobra.C
 
 			err = svcProxy.OnVolumeStateChanged(ctx, flagVol, flagOldState, flagNewState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnVolumeStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -302,7 +300,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeRecordChanged() *cobra.
 		Use:   "on-volume-record-changed",
 		Short: "Call OnVolumeRecordChanged(rec VolumeRecord)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -327,11 +325,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeRecordChanged() *cobra.
 
 			err = svcProxy.OnVolumeRecordChanged(ctx, flagRec)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnVolumeRecordChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -347,7 +345,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeForgotten() *cobra.Comm
 		Use:   "on-volume-forgotten",
 		Short: "Call OnVolumeForgotten(fsUuid string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -375,11 +373,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnVolumeForgotten() *cobra.Comm
 
 			err = svcProxy.OnVolumeForgotten(ctx, flagFsUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnVolumeForgotten: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -397,7 +395,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnDiskScanned() *cobra.Command 
 		Use:   "on-disk-scanned",
 		Short: "Call OnDiskScanned(disk DiskInfo, volumeCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -427,11 +425,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnDiskScanned() *cobra.Command 
 
 			err = svcProxy.OnDiskScanned(ctx, flagDisk, flagVolumeCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnDiskScanned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -449,7 +447,7 @@ func newCmdAndroidOsStorageIStorageEventListener_OnDiskDestroyed() *cobra.Comman
 		Use:   "on-disk-destroyed",
 		Short: "Call OnDiskDestroyed(disk DiskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +472,11 @@ func newCmdAndroidOsStorageIStorageEventListener_OnDiskDestroyed() *cobra.Comman
 
 			err = svcProxy.OnDiskDestroyed(ctx, flagDisk)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageEventListener.OnDiskDestroyed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -565,7 +563,7 @@ func newCmdAndroidOsStorageIStorageManager_RegisterListener() *cobra.Command {
 		Use:   "register-listener",
 		Short: "Call RegisterListener(listener IStorageEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -598,11 +596,11 @@ func newCmdAndroidOsStorageIStorageManager_RegisterListener() *cobra.Command {
 
 			err = svcProxy.RegisterListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.RegisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -620,7 +618,7 @@ func newCmdAndroidOsStorageIStorageManager_UnregisterListener() *cobra.Command {
 		Use:   "unregister-listener",
 		Short: "Call UnregisterListener(listener IStorageEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -653,11 +651,11 @@ func newCmdAndroidOsStorageIStorageManager_UnregisterListener() *cobra.Command {
 
 			err = svcProxy.UnregisterListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.UnregisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -675,7 +673,7 @@ func newCmdAndroidOsStorageIStorageManager_Shutdown() *cobra.Command {
 		Use:   "shutdown",
 		Short: "Call Shutdown(observer IStorageShutdownObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -708,11 +706,11 @@ func newCmdAndroidOsStorageIStorageManager_Shutdown() *cobra.Command {
 
 			err = svcProxy.Shutdown(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Shutdown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -730,7 +728,7 @@ func newCmdAndroidOsStorageIStorageManager_MountObb() *cobra.Command {
 		Use:   "mount-obb",
 		Short: "Call MountObb(rawPath string, canonicalPath string, token IObbActionListener, nonce int32, obbInfo ObbInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -780,11 +778,11 @@ func newCmdAndroidOsStorageIStorageManager_MountObb() *cobra.Command {
 
 			err = svcProxy.MountObb(ctx, flagRawPath, flagCanonicalPath, flagToken, flagNonce, flagObbInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.MountObb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -808,7 +806,7 @@ func newCmdAndroidOsStorageIStorageManager_UnmountObb() *cobra.Command {
 		Use:   "unmount-obb",
 		Short: "Call UnmountObb(rawPath string, force bool, token IObbActionListener, nonce int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -856,11 +854,11 @@ func newCmdAndroidOsStorageIStorageManager_UnmountObb() *cobra.Command {
 
 			err = svcProxy.UnmountObb(ctx, flagRawPath, flagForce, flagToken, flagNonce)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.UnmountObb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -884,7 +882,7 @@ func newCmdAndroidOsStorageIStorageManager_IsObbMounted() *cobra.Command {
 		Use:   "is-obb-mounted",
 		Short: "Call IsObbMounted(rawPath string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -912,11 +910,11 @@ func newCmdAndroidOsStorageIStorageManager_IsObbMounted() *cobra.Command {
 
 			result, err := svcProxy.IsObbMounted(ctx, flagRawPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.IsObbMounted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -934,7 +932,7 @@ func newCmdAndroidOsStorageIStorageManager_GetMountedObbPath() *cobra.Command {
 		Use:   "get-mounted-obb-path",
 		Short: "Call GetMountedObbPath(rawPath string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -962,11 +960,11 @@ func newCmdAndroidOsStorageIStorageManager_GetMountedObbPath() *cobra.Command {
 
 			result, err := svcProxy.GetMountedObbPath(ctx, flagRawPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetMountedObbPath: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -984,7 +982,7 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumeList() *cobra.Command {
 		Use:   "get-volume-list",
 		Short: "Call GetVolumeList(flags int32) -> []StorageVolume",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1012,11 +1010,11 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumeList() *cobra.Command {
 
 			result, err := svcProxy.GetVolumeList(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetVolumeList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1034,7 +1032,7 @@ func newCmdAndroidOsStorageIStorageManager_Mkdirs() *cobra.Command {
 		Use:   "mkdirs",
 		Short: "Call Mkdirs(callingPkg string, path string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1067,11 +1065,11 @@ func newCmdAndroidOsStorageIStorageManager_Mkdirs() *cobra.Command {
 
 			err = svcProxy.Mkdirs(ctx, flagCallingPkg, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Mkdirs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1091,7 +1089,7 @@ func newCmdAndroidOsStorageIStorageManager_LastMaintenance() *cobra.Command {
 		Use:   "last-maintenance",
 		Short: "Call LastMaintenance() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1114,11 +1112,11 @@ func newCmdAndroidOsStorageIStorageManager_LastMaintenance() *cobra.Command {
 
 			result, err := svcProxy.LastMaintenance(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.LastMaintenance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1134,7 +1132,7 @@ func newCmdAndroidOsStorageIStorageManager_RunMaintenance() *cobra.Command {
 		Use:   "run-maintenance",
 		Short: "Call RunMaintenance()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1157,11 +1155,11 @@ func newCmdAndroidOsStorageIStorageManager_RunMaintenance() *cobra.Command {
 
 			err = svcProxy.RunMaintenance(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.RunMaintenance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1177,7 +1175,7 @@ func newCmdAndroidOsStorageIStorageManager_GetDisks() *cobra.Command {
 		Use:   "get-disks",
 		Short: "Call GetDisks() -> []DiskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1200,11 +1198,11 @@ func newCmdAndroidOsStorageIStorageManager_GetDisks() *cobra.Command {
 
 			result, err := svcProxy.GetDisks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetDisks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1220,7 +1218,7 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumes() *cobra.Command {
 		Use:   "get-volumes",
 		Short: "Call GetVolumes(flags int32) -> []VolumeInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1248,11 +1246,11 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumes() *cobra.Command {
 
 			result, err := svcProxy.GetVolumes(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetVolumes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1270,7 +1268,7 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumeRecords() *cobra.Command {
 		Use:   "get-volume-records",
 		Short: "Call GetVolumeRecords(flags int32) -> []VolumeRecord",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1298,11 +1296,11 @@ func newCmdAndroidOsStorageIStorageManager_GetVolumeRecords() *cobra.Command {
 
 			result, err := svcProxy.GetVolumeRecords(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetVolumeRecords: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1320,7 +1318,7 @@ func newCmdAndroidOsStorageIStorageManager_Mount() *cobra.Command {
 		Use:   "mount",
 		Short: "Call Mount(volId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1348,11 +1346,11 @@ func newCmdAndroidOsStorageIStorageManager_Mount() *cobra.Command {
 
 			err = svcProxy.Mount(ctx, flagVolId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Mount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1370,7 +1368,7 @@ func newCmdAndroidOsStorageIStorageManager_Unmount() *cobra.Command {
 		Use:   "unmount",
 		Short: "Call Unmount(volId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1398,11 +1396,11 @@ func newCmdAndroidOsStorageIStorageManager_Unmount() *cobra.Command {
 
 			err = svcProxy.Unmount(ctx, flagVolId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Unmount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1420,7 +1418,7 @@ func newCmdAndroidOsStorageIStorageManager_Format() *cobra.Command {
 		Use:   "format",
 		Short: "Call Format(volId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1448,11 +1446,11 @@ func newCmdAndroidOsStorageIStorageManager_Format() *cobra.Command {
 
 			err = svcProxy.Format(ctx, flagVolId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Format: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1470,7 +1468,7 @@ func newCmdAndroidOsStorageIStorageManager_PartitionPublic() *cobra.Command {
 		Use:   "partition-public",
 		Short: "Call PartitionPublic(diskId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1498,11 +1496,11 @@ func newCmdAndroidOsStorageIStorageManager_PartitionPublic() *cobra.Command {
 
 			err = svcProxy.PartitionPublic(ctx, flagDiskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.PartitionPublic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1520,7 +1518,7 @@ func newCmdAndroidOsStorageIStorageManager_PartitionPrivate() *cobra.Command {
 		Use:   "partition-private",
 		Short: "Call PartitionPrivate(diskId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1548,11 +1546,11 @@ func newCmdAndroidOsStorageIStorageManager_PartitionPrivate() *cobra.Command {
 
 			err = svcProxy.PartitionPrivate(ctx, flagDiskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.PartitionPrivate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1570,7 +1568,7 @@ func newCmdAndroidOsStorageIStorageManager_PartitionMixed() *cobra.Command {
 		Use:   "partition-mixed",
 		Short: "Call PartitionMixed(diskId string, ratio int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1603,11 +1601,11 @@ func newCmdAndroidOsStorageIStorageManager_PartitionMixed() *cobra.Command {
 
 			err = svcProxy.PartitionMixed(ctx, flagDiskId, flagRatio)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.PartitionMixed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1627,7 +1625,7 @@ func newCmdAndroidOsStorageIStorageManager_SetVolumeNickname() *cobra.Command {
 		Use:   "set-volume-nickname",
 		Short: "Call SetVolumeNickname(fsUuid string, nickname string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1660,11 +1658,11 @@ func newCmdAndroidOsStorageIStorageManager_SetVolumeNickname() *cobra.Command {
 
 			err = svcProxy.SetVolumeNickname(ctx, flagFsUuid, flagNickname)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetVolumeNickname: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1684,7 +1682,7 @@ func newCmdAndroidOsStorageIStorageManager_SetVolumeUserFlags() *cobra.Command {
 		Use:   "set-volume-user-flags",
 		Short: "Call SetVolumeUserFlags(fsUuid string, flags int32, mask int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1722,11 +1720,11 @@ func newCmdAndroidOsStorageIStorageManager_SetVolumeUserFlags() *cobra.Command {
 
 			err = svcProxy.SetVolumeUserFlags(ctx, flagFsUuid, flagFlags, flagMask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetVolumeUserFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1748,7 +1746,7 @@ func newCmdAndroidOsStorageIStorageManager_ForgetVolume() *cobra.Command {
 		Use:   "forget-volume",
 		Short: "Call ForgetVolume(fsUuid string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1776,11 +1774,11 @@ func newCmdAndroidOsStorageIStorageManager_ForgetVolume() *cobra.Command {
 
 			err = svcProxy.ForgetVolume(ctx, flagFsUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.ForgetVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1798,7 +1796,7 @@ func newCmdAndroidOsStorageIStorageManager_ForgetAllVolumes() *cobra.Command {
 		Use:   "forget-all-volumes",
 		Short: "Call ForgetAllVolumes()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1821,11 +1819,11 @@ func newCmdAndroidOsStorageIStorageManager_ForgetAllVolumes() *cobra.Command {
 
 			err = svcProxy.ForgetAllVolumes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.ForgetAllVolumes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1841,7 +1839,7 @@ func newCmdAndroidOsStorageIStorageManager_GetPrimaryStorageUuid() *cobra.Comman
 		Use:   "get-primary-storage-uuid",
 		Short: "Call GetPrimaryStorageUuid() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1864,11 +1862,11 @@ func newCmdAndroidOsStorageIStorageManager_GetPrimaryStorageUuid() *cobra.Comman
 
 			result, err := svcProxy.GetPrimaryStorageUuid(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetPrimaryStorageUuid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1884,7 +1882,7 @@ func newCmdAndroidOsStorageIStorageManager_SetPrimaryStorageUuid() *cobra.Comman
 		Use:   "set-primary-storage-uuid",
 		Short: "Call SetPrimaryStorageUuid(volumeUuid string, callback IPackageMoveObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1922,11 +1920,11 @@ func newCmdAndroidOsStorageIStorageManager_SetPrimaryStorageUuid() *cobra.Comman
 
 			err = svcProxy.SetPrimaryStorageUuid(ctx, flagVolumeUuid, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetPrimaryStorageUuid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1946,7 +1944,7 @@ func newCmdAndroidOsStorageIStorageManager_Benchmark() *cobra.Command {
 		Use:   "benchmark",
 		Short: "Call Benchmark(volId string, listener IVoldTaskListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1984,11 +1982,11 @@ func newCmdAndroidOsStorageIStorageManager_Benchmark() *cobra.Command {
 
 			err = svcProxy.Benchmark(ctx, flagVolId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Benchmark: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2008,7 +2006,7 @@ func newCmdAndroidOsStorageIStorageManager_SetDebugFlags() *cobra.Command {
 		Use:   "set-debug-flags",
 		Short: "Call SetDebugFlags(flags int32, mask int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2041,11 +2039,11 @@ func newCmdAndroidOsStorageIStorageManager_SetDebugFlags() *cobra.Command {
 
 			err = svcProxy.SetDebugFlags(ctx, flagFlags, flagMask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetDebugFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2065,7 +2063,7 @@ func newCmdAndroidOsStorageIStorageManager_CreateUserStorageKeys() *cobra.Comman
 		Use:   "create-user-storage-keys",
 		Short: "Call CreateUserStorageKeys(ephemeral bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2093,11 +2091,11 @@ func newCmdAndroidOsStorageIStorageManager_CreateUserStorageKeys() *cobra.Comman
 
 			err = svcProxy.CreateUserStorageKeys(ctx, flagEphemeral)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.CreateUserStorageKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2115,7 +2113,7 @@ func newCmdAndroidOsStorageIStorageManager_DestroyUserStorageKeys() *cobra.Comma
 		Use:   "destroy-user-storage-keys",
 		Short: "Call DestroyUserStorageKeys()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2138,11 +2136,11 @@ func newCmdAndroidOsStorageIStorageManager_DestroyUserStorageKeys() *cobra.Comma
 
 			err = svcProxy.DestroyUserStorageKeys(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.DestroyUserStorageKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2158,7 +2156,7 @@ func newCmdAndroidOsStorageIStorageManager_UnlockCeStorage() *cobra.Command {
 		Use:   "unlock-ce-storage",
 		Short: "Call UnlockCeStorage(secret []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2190,11 +2188,11 @@ func newCmdAndroidOsStorageIStorageManager_UnlockCeStorage() *cobra.Command {
 
 			err = svcProxy.UnlockCeStorage(ctx, flagSecret)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.UnlockCeStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2212,7 +2210,7 @@ func newCmdAndroidOsStorageIStorageManager_LockCeStorage() *cobra.Command {
 		Use:   "lock-ce-storage",
 		Short: "Call LockCeStorage()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2235,11 +2233,11 @@ func newCmdAndroidOsStorageIStorageManager_LockCeStorage() *cobra.Command {
 
 			err = svcProxy.LockCeStorage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.LockCeStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2255,7 +2253,7 @@ func newCmdAndroidOsStorageIStorageManager_IsCeStorageUnlocked() *cobra.Command 
 		Use:   "is-ce-storage-unlocked",
 		Short: "Call IsCeStorageUnlocked() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2278,11 +2276,11 @@ func newCmdAndroidOsStorageIStorageManager_IsCeStorageUnlocked() *cobra.Command 
 
 			result, err := svcProxy.IsCeStorageUnlocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.IsCeStorageUnlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2298,7 +2296,7 @@ func newCmdAndroidOsStorageIStorageManager_PrepareUserStorage() *cobra.Command {
 		Use:   "prepare-user-storage",
 		Short: "Call PrepareUserStorage(volumeUuid string, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2331,11 +2329,11 @@ func newCmdAndroidOsStorageIStorageManager_PrepareUserStorage() *cobra.Command {
 
 			err = svcProxy.PrepareUserStorage(ctx, flagVolumeUuid, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.PrepareUserStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2355,7 +2353,7 @@ func newCmdAndroidOsStorageIStorageManager_DestroyUserStorage() *cobra.Command {
 		Use:   "destroy-user-storage",
 		Short: "Call DestroyUserStorage(volumeUuid string, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2388,11 +2386,11 @@ func newCmdAndroidOsStorageIStorageManager_DestroyUserStorage() *cobra.Command {
 
 			err = svcProxy.DestroyUserStorage(ctx, flagVolumeUuid, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.DestroyUserStorage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2412,7 +2410,7 @@ func newCmdAndroidOsStorageIStorageManager_SetCeStorageProtection() *cobra.Comma
 		Use:   "set-ce-storage-protection",
 		Short: "Call SetCeStorageProtection(secret []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2444,11 +2442,11 @@ func newCmdAndroidOsStorageIStorageManager_SetCeStorageProtection() *cobra.Comma
 
 			err = svcProxy.SetCeStorageProtection(ctx, flagSecret)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetCeStorageProtection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2466,7 +2464,7 @@ func newCmdAndroidOsStorageIStorageManager_Fstrim() *cobra.Command {
 		Use:   "fstrim",
 		Short: "Call Fstrim(flags int32, listener IVoldTaskListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2504,11 +2502,11 @@ func newCmdAndroidOsStorageIStorageManager_Fstrim() *cobra.Command {
 
 			err = svcProxy.Fstrim(ctx, flagFlags, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.Fstrim: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2528,7 +2526,7 @@ func newCmdAndroidOsStorageIStorageManager_MountProxyFileDescriptorBridge() *cob
 		Use:   "mount-proxy-file-descriptor-bridge",
 		Short: "Call MountProxyFileDescriptorBridge() -> AppFuseMount",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2551,11 +2549,11 @@ func newCmdAndroidOsStorageIStorageManager_MountProxyFileDescriptorBridge() *cob
 
 			result, err := svcProxy.MountProxyFileDescriptorBridge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.MountProxyFileDescriptorBridge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2571,7 +2569,7 @@ func newCmdAndroidOsStorageIStorageManager_OpenProxyFileDescriptor() *cobra.Comm
 		Use:   "open-proxy-file-descriptor",
 		Short: "Call OpenProxyFileDescriptor(mountPointId int32, fileId int32, mode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2609,11 +2607,11 @@ func newCmdAndroidOsStorageIStorageManager_OpenProxyFileDescriptor() *cobra.Comm
 
 			result, err := svcProxy.OpenProxyFileDescriptor(ctx, flagMountPointId, flagFileId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.OpenProxyFileDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2635,7 +2633,7 @@ func newCmdAndroidOsStorageIStorageManager_GetCacheQuotaBytes() *cobra.Command {
 		Use:   "get-cache-quota-bytes",
 		Short: "Call GetCacheQuotaBytes(volumeUuid string, uid int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2668,11 +2666,11 @@ func newCmdAndroidOsStorageIStorageManager_GetCacheQuotaBytes() *cobra.Command {
 
 			result, err := svcProxy.GetCacheQuotaBytes(ctx, flagVolumeUuid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetCacheQuotaBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2692,7 +2690,7 @@ func newCmdAndroidOsStorageIStorageManager_GetCacheSizeBytes() *cobra.Command {
 		Use:   "get-cache-size-bytes",
 		Short: "Call GetCacheSizeBytes(volumeUuid string, uid int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2725,11 +2723,11 @@ func newCmdAndroidOsStorageIStorageManager_GetCacheSizeBytes() *cobra.Command {
 
 			result, err := svcProxy.GetCacheSizeBytes(ctx, flagVolumeUuid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetCacheSizeBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2749,7 +2747,7 @@ func newCmdAndroidOsStorageIStorageManager_GetAllocatableBytes() *cobra.Command 
 		Use:   "get-allocatable-bytes",
 		Short: "Call GetAllocatableBytes(volumeUuid string, flags int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2782,11 +2780,11 @@ func newCmdAndroidOsStorageIStorageManager_GetAllocatableBytes() *cobra.Command 
 
 			result, err := svcProxy.GetAllocatableBytes(ctx, flagVolumeUuid, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetAllocatableBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2806,7 +2804,7 @@ func newCmdAndroidOsStorageIStorageManager_AllocateBytes() *cobra.Command {
 		Use:   "allocate-bytes",
 		Short: "Call AllocateBytes(volumeUuid string, bytes int64, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2844,11 +2842,11 @@ func newCmdAndroidOsStorageIStorageManager_AllocateBytes() *cobra.Command {
 
 			err = svcProxy.AllocateBytes(ctx, flagVolumeUuid, flagBytes, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.AllocateBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2870,7 +2868,7 @@ func newCmdAndroidOsStorageIStorageManager_RunIdleMaintenance() *cobra.Command {
 		Use:   "run-idle-maintenance",
 		Short: "Call RunIdleMaintenance()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2893,11 +2891,11 @@ func newCmdAndroidOsStorageIStorageManager_RunIdleMaintenance() *cobra.Command {
 
 			err = svcProxy.RunIdleMaintenance(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.RunIdleMaintenance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2913,7 +2911,7 @@ func newCmdAndroidOsStorageIStorageManager_AbortIdleMaintenance() *cobra.Command
 		Use:   "abort-idle-maintenance",
 		Short: "Call AbortIdleMaintenance()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2936,11 +2934,11 @@ func newCmdAndroidOsStorageIStorageManager_AbortIdleMaintenance() *cobra.Command
 
 			err = svcProxy.AbortIdleMaintenance(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.AbortIdleMaintenance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2956,7 +2954,7 @@ func newCmdAndroidOsStorageIStorageManager_CommitChanges() *cobra.Command {
 		Use:   "commit-changes",
 		Short: "Call CommitChanges()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2979,11 +2977,11 @@ func newCmdAndroidOsStorageIStorageManager_CommitChanges() *cobra.Command {
 
 			err = svcProxy.CommitChanges(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.CommitChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2999,7 +2997,7 @@ func newCmdAndroidOsStorageIStorageManager_SupportsCheckpoint() *cobra.Command {
 		Use:   "supports-checkpoint",
 		Short: "Call SupportsCheckpoint() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3022,11 +3020,11 @@ func newCmdAndroidOsStorageIStorageManager_SupportsCheckpoint() *cobra.Command {
 
 			result, err := svcProxy.SupportsCheckpoint(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SupportsCheckpoint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3042,7 +3040,7 @@ func newCmdAndroidOsStorageIStorageManager_StartCheckpoint() *cobra.Command {
 		Use:   "start-checkpoint",
 		Short: "Call StartCheckpoint(numTries int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3070,11 +3068,11 @@ func newCmdAndroidOsStorageIStorageManager_StartCheckpoint() *cobra.Command {
 
 			err = svcProxy.StartCheckpoint(ctx, flagNumTries)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.StartCheckpoint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3092,7 +3090,7 @@ func newCmdAndroidOsStorageIStorageManager_NeedsCheckpoint() *cobra.Command {
 		Use:   "needs-checkpoint",
 		Short: "Call NeedsCheckpoint() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3115,11 +3113,11 @@ func newCmdAndroidOsStorageIStorageManager_NeedsCheckpoint() *cobra.Command {
 
 			result, err := svcProxy.NeedsCheckpoint(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.NeedsCheckpoint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3135,7 +3133,7 @@ func newCmdAndroidOsStorageIStorageManager_AbortChanges() *cobra.Command {
 		Use:   "abort-changes",
 		Short: "Call AbortChanges(message string, retry bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3168,11 +3166,11 @@ func newCmdAndroidOsStorageIStorageManager_AbortChanges() *cobra.Command {
 
 			err = svcProxy.AbortChanges(ctx, flagMessage, flagRetry)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.AbortChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3192,7 +3190,7 @@ func newCmdAndroidOsStorageIStorageManager_FixupAppDir() *cobra.Command {
 		Use:   "fixup-app-dir",
 		Short: "Call FixupAppDir(path string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3220,11 +3218,11 @@ func newCmdAndroidOsStorageIStorageManager_FixupAppDir() *cobra.Command {
 
 			err = svcProxy.FixupAppDir(ctx, flagPath)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.FixupAppDir: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3242,7 +3240,7 @@ func newCmdAndroidOsStorageIStorageManager_DisableAppDataIsolation() *cobra.Comm
 		Use:   "disable-app-data-isolation",
 		Short: "Call DisableAppDataIsolation(pkgName string, pid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3275,11 +3273,11 @@ func newCmdAndroidOsStorageIStorageManager_DisableAppDataIsolation() *cobra.Comm
 
 			err = svcProxy.DisableAppDataIsolation(ctx, flagPkgName, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.DisableAppDataIsolation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3299,7 +3297,7 @@ func newCmdAndroidOsStorageIStorageManager_GetManageSpaceActivityIntent() *cobra
 		Use:   "get-manage-space-activity-intent",
 		Short: "Call GetManageSpaceActivityIntent(packageName string, requestCode int32) -> PendingIntent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3332,11 +3330,11 @@ func newCmdAndroidOsStorageIStorageManager_GetManageSpaceActivityIntent() *cobra
 
 			result, err := svcProxy.GetManageSpaceActivityIntent(ctx, flagPackageName, flagRequestCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetManageSpaceActivityIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3356,7 +3354,7 @@ func newCmdAndroidOsStorageIStorageManager_NotifyAppIoBlocked() *cobra.Command {
 		Use:   "notify-app-io-blocked",
 		Short: "Call NotifyAppIoBlocked(volumeUuid string, uid int32, tid int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3399,11 +3397,11 @@ func newCmdAndroidOsStorageIStorageManager_NotifyAppIoBlocked() *cobra.Command {
 
 			err = svcProxy.NotifyAppIoBlocked(ctx, flagVolumeUuid, flagUid, flagTid, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.NotifyAppIoBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3427,7 +3425,7 @@ func newCmdAndroidOsStorageIStorageManager_NotifyAppIoResumed() *cobra.Command {
 		Use:   "notify-app-io-resumed",
 		Short: "Call NotifyAppIoResumed(volumeUuid string, uid int32, tid int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3470,11 +3468,11 @@ func newCmdAndroidOsStorageIStorageManager_NotifyAppIoResumed() *cobra.Command {
 
 			err = svcProxy.NotifyAppIoResumed(ctx, flagVolumeUuid, flagUid, flagTid, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.NotifyAppIoResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3498,7 +3496,7 @@ func newCmdAndroidOsStorageIStorageManager_GetExternalStorageMountMode() *cobra.
 		Use:   "get-external-storage-mount-mode",
 		Short: "Call GetExternalStorageMountMode(uid int32, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3531,11 +3529,11 @@ func newCmdAndroidOsStorageIStorageManager_GetExternalStorageMountMode() *cobra.
 
 			result, err := svcProxy.GetExternalStorageMountMode(ctx, flagUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetExternalStorageMountMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3555,7 +3553,7 @@ func newCmdAndroidOsStorageIStorageManager_IsAppIoBlocked() *cobra.Command {
 		Use:   "is-app-io-blocked",
 		Short: "Call IsAppIoBlocked(volumeUuid string, uid int32, tid int32, reason int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3598,11 +3596,11 @@ func newCmdAndroidOsStorageIStorageManager_IsAppIoBlocked() *cobra.Command {
 
 			result, err := svcProxy.IsAppIoBlocked(ctx, flagVolumeUuid, flagUid, flagTid, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.IsAppIoBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3626,7 +3624,7 @@ func newCmdAndroidOsStorageIStorageManager_SetCloudMediaProvider() *cobra.Comman
 		Use:   "set-cloud-media-provider",
 		Short: "Call SetCloudMediaProvider(authority string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3654,11 +3652,11 @@ func newCmdAndroidOsStorageIStorageManager_SetCloudMediaProvider() *cobra.Comman
 
 			err = svcProxy.SetCloudMediaProvider(ctx, flagAuthority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.SetCloudMediaProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3676,7 +3674,7 @@ func newCmdAndroidOsStorageIStorageManager_GetCloudMediaProvider() *cobra.Comman
 		Use:   "get-cloud-media-provider",
 		Short: "Call GetCloudMediaProvider() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3699,11 +3697,11 @@ func newCmdAndroidOsStorageIStorageManager_GetCloudMediaProvider() *cobra.Comman
 
 			result, err := svcProxy.GetCloudMediaProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetCloudMediaProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3719,7 +3717,7 @@ func newCmdAndroidOsStorageIStorageManager_GetInternalStorageBlockDeviceSize() *
 		Use:   "get-internal-storage-block-device-size",
 		Short: "Call GetInternalStorageBlockDeviceSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3742,11 +3740,11 @@ func newCmdAndroidOsStorageIStorageManager_GetInternalStorageBlockDeviceSize() *
 
 			result, err := svcProxy.GetInternalStorageBlockDeviceSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetInternalStorageBlockDeviceSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3762,7 +3760,7 @@ func newCmdAndroidOsStorageIStorageManager_GetInternalStorageRemainingLifetime()
 		Use:   "get-internal-storage-remaining-lifetime",
 		Short: "Call GetInternalStorageRemainingLifetime() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3785,11 +3783,11 @@ func newCmdAndroidOsStorageIStorageManager_GetInternalStorageRemainingLifetime()
 
 			result, err := svcProxy.GetInternalStorageRemainingLifetime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageManager.GetInternalStorageRemainingLifetime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3816,7 +3814,7 @@ func newCmdAndroidOsStorageIStorageShutdownObserver_OnShutDownComplete() *cobra.
 		Use:   "on-shut-down-complete",
 		Short: "Call OnShutDownComplete(statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3844,11 +3842,11 @@ func newCmdAndroidOsStorageIStorageShutdownObserver_OnShutDownComplete() *cobra.
 
 			err = svcProxy.OnShutDownComplete(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.storage.IStorageShutdownObserver.OnShutDownComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

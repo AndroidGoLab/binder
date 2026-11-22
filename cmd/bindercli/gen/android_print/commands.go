@@ -5,10 +5,8 @@
 package android_print
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -58,7 +56,7 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutStarted() *cobra.Command {
 		Use:   "on-layout-started",
 		Short: "Call OnLayoutStarted(cancellation ICancellationSignal, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -96,11 +94,11 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutStarted() *cobra.Command {
 
 			err = svcProxy.OnLayoutStarted(ctx, flagCancellation, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.ILayoutResultCallback.OnLayoutStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -120,7 +118,7 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutFinished() *cobra.Command {
 		Use:   "on-layout-finished",
 		Short: "Call OnLayoutFinished(info PrintDocumentInfo, changed bool, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -155,11 +153,11 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutFinished() *cobra.Command {
 
 			err = svcProxy.OnLayoutFinished(ctx, flagInfo, flagChanged, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.ILayoutResultCallback.OnLayoutFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutFailed() *cobra.Command {
 		Use:   "on-layout-failed",
 		Short: "Call OnLayoutFailed(error_ string, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -212,11 +210,11 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutFailed() *cobra.Command {
 
 			err = svcProxy.OnLayoutFailed(ctx, flagError_, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.ILayoutResultCallback.OnLayoutFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -236,7 +234,7 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutCanceled() *cobra.Command {
 		Use:   "on-layout-canceled",
 		Short: "Call OnLayoutCanceled(sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -264,11 +262,11 @@ func newCmdAndroidPrintILayoutResultCallback_OnLayoutCanceled() *cobra.Command {
 
 			err = svcProxy.OnLayoutCanceled(ctx, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.ILayoutResultCallback.OnLayoutCanceled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -302,7 +300,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_SetObserver() *cobra.Command {
 		Use:   "set-observer",
 		Short: "Call SetObserver(observer IPrintDocumentAdapterObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -335,11 +333,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_SetObserver() *cobra.Command {
 
 			err = svcProxy.SetObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.SetObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -357,7 +355,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -380,11 +378,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -400,7 +398,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Layout() *cobra.Command {
 		Use:   "layout",
 		Short: "Call Layout(oldAttributes PrintAttributes, newAttributes PrintAttributes, callback ILayoutResultCallback, metadata Bundle, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -444,11 +442,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Layout() *cobra.Command {
 
 			err = svcProxy.Layout(ctx, flagOldAttributes, flagNewAttributes, flagCallback, flagMetadata, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.Layout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -468,7 +466,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Write() *cobra.Command {
 		Use:   "write",
 		Short: "Call Write(pages []PageRange, fd int32, callback IWriteResultCallback, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -522,11 +520,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Write() *cobra.Command {
 
 			err = svcProxy.Write(ctx, flagPages, flagFd, flagCallback, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -550,7 +548,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Finish() *cobra.Command {
 		Use:   "finish",
 		Short: "Call Finish()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -573,11 +571,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Finish() *cobra.Command {
 
 			err = svcProxy.Finish(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -593,7 +591,7 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Kill() *cobra.Command {
 		Use:   "kill",
 		Short: "Call Kill(reason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -621,11 +619,11 @@ func newCmdAndroidPrintIPrintDocumentAdapter_Kill() *cobra.Command {
 
 			err = svcProxy.Kill(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapter.Kill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -654,7 +652,7 @@ func newCmdAndroidPrintIPrintDocumentAdapterObserver_OnDestroy() *cobra.Command 
 		Use:   "on-destroy",
 		Short: "Call OnDestroy()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -677,11 +675,11 @@ func newCmdAndroidPrintIPrintDocumentAdapterObserver_OnDestroy() *cobra.Command 
 
 			err = svcProxy.OnDestroy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintDocumentAdapterObserver.OnDestroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -708,7 +706,7 @@ func newCmdAndroidPrintIPrintJobStateChangeListener_OnPrintJobStateChanged() *co
 		Use:   "on-print-job-state-changed",
 		Short: "Call OnPrintJobStateChanged(printJobId PrintJobId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -733,11 +731,11 @@ func newCmdAndroidPrintIPrintJobStateChangeListener_OnPrintJobStateChanged() *co
 
 			err = svcProxy.OnPrintJobStateChanged(ctx, flagPrintJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintJobStateChangeListener.OnPrintJobStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -788,7 +786,7 @@ func newCmdAndroidPrintIPrintManager_GetPrintJobInfos() *cobra.Command {
 		Use:   "get-print-job-infos",
 		Short: "Call GetPrintJobInfos(appId int32) -> []PrintJobInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -816,11 +814,11 @@ func newCmdAndroidPrintIPrintManager_GetPrintJobInfos() *cobra.Command {
 
 			result, err := svcProxy.GetPrintJobInfos(ctx, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetPrintJobInfos: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -838,7 +836,7 @@ func newCmdAndroidPrintIPrintManager_GetPrintJobInfo() *cobra.Command {
 		Use:   "get-print-job-info",
 		Short: "Call GetPrintJobInfo(printJobId PrintJobId, appId int32) -> PrintJobInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -868,11 +866,11 @@ func newCmdAndroidPrintIPrintManager_GetPrintJobInfo() *cobra.Command {
 
 			result, err := svcProxy.GetPrintJobInfo(ctx, flagPrintJobId, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetPrintJobInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -890,7 +888,7 @@ func newCmdAndroidPrintIPrintManager_Print() *cobra.Command {
 		Use:   "print",
 		Short: "Call Print(printJobName string, printAdapter IPrintDocumentAdapter, attributes PrintAttributes, packageName string, appId int32) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -940,11 +938,11 @@ func newCmdAndroidPrintIPrintManager_Print() *cobra.Command {
 
 			result, err := svcProxy.Print(ctx, flagPrintJobName, flagPrintAdapter, flagAttributes, flagPackageName, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.Print: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -968,7 +966,7 @@ func newCmdAndroidPrintIPrintManager_CancelPrintJob() *cobra.Command {
 		Use:   "cancel-print-job",
 		Short: "Call CancelPrintJob(printJobId PrintJobId, appId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -998,11 +996,11 @@ func newCmdAndroidPrintIPrintManager_CancelPrintJob() *cobra.Command {
 
 			err = svcProxy.CancelPrintJob(ctx, flagPrintJobId, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.CancelPrintJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1020,7 +1018,7 @@ func newCmdAndroidPrintIPrintManager_RestartPrintJob() *cobra.Command {
 		Use:   "restart-print-job",
 		Short: "Call RestartPrintJob(printJobId PrintJobId, appId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1050,11 +1048,11 @@ func newCmdAndroidPrintIPrintManager_RestartPrintJob() *cobra.Command {
 
 			err = svcProxy.RestartPrintJob(ctx, flagPrintJobId, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.RestartPrintJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1072,7 +1070,7 @@ func newCmdAndroidPrintIPrintManager_AddPrintJobStateChangeListener() *cobra.Com
 		Use:   "add-print-job-state-change-listener",
 		Short: "Call AddPrintJobStateChangeListener(listener IPrintJobStateChangeListener, appId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1110,11 +1108,11 @@ func newCmdAndroidPrintIPrintManager_AddPrintJobStateChangeListener() *cobra.Com
 
 			err = svcProxy.AddPrintJobStateChangeListener(ctx, flagListener, flagAppId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.AddPrintJobStateChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1134,7 +1132,7 @@ func newCmdAndroidPrintIPrintManager_RemovePrintJobStateChangeListener() *cobra.
 		Use:   "remove-print-job-state-change-listener",
 		Short: "Call RemovePrintJobStateChangeListener(listener IPrintJobStateChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1167,11 +1165,11 @@ func newCmdAndroidPrintIPrintManager_RemovePrintJobStateChangeListener() *cobra.
 
 			err = svcProxy.RemovePrintJobStateChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.RemovePrintJobStateChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1189,7 +1187,7 @@ func newCmdAndroidPrintIPrintManager_AddPrintServicesChangeListener() *cobra.Com
 		Use:   "add-print-services-change-listener",
 		Short: "Call AddPrintServicesChangeListener(listener IPrintServicesChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1222,11 +1220,11 @@ func newCmdAndroidPrintIPrintManager_AddPrintServicesChangeListener() *cobra.Com
 
 			err = svcProxy.AddPrintServicesChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.AddPrintServicesChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1244,7 +1242,7 @@ func newCmdAndroidPrintIPrintManager_RemovePrintServicesChangeListener() *cobra.
 		Use:   "remove-print-services-change-listener",
 		Short: "Call RemovePrintServicesChangeListener(listener IPrintServicesChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1277,11 +1275,11 @@ func newCmdAndroidPrintIPrintManager_RemovePrintServicesChangeListener() *cobra.
 
 			err = svcProxy.RemovePrintServicesChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.RemovePrintServicesChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1299,7 +1297,7 @@ func newCmdAndroidPrintIPrintManager_GetPrintServices() *cobra.Command {
 		Use:   "get-print-services",
 		Short: "Call GetPrintServices(selectionFlags int32) -> []PrintServiceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1327,11 +1325,11 @@ func newCmdAndroidPrintIPrintManager_GetPrintServices() *cobra.Command {
 
 			result, err := svcProxy.GetPrintServices(ctx, flagSelectionFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetPrintServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1349,7 +1347,7 @@ func newCmdAndroidPrintIPrintManager_SetPrintServiceEnabled() *cobra.Command {
 		Use:   "set-print-service-enabled",
 		Short: "Call SetPrintServiceEnabled(service ComponentName, isEnabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1379,11 +1377,11 @@ func newCmdAndroidPrintIPrintManager_SetPrintServiceEnabled() *cobra.Command {
 
 			err = svcProxy.SetPrintServiceEnabled(ctx, flagService, flagIsEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.SetPrintServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1401,7 +1399,7 @@ func newCmdAndroidPrintIPrintManager_IsPrintServiceEnabled() *cobra.Command {
 		Use:   "is-print-service-enabled",
 		Short: "Call IsPrintServiceEnabled(service ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1426,11 +1424,11 @@ func newCmdAndroidPrintIPrintManager_IsPrintServiceEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsPrintServiceEnabled(ctx, flagService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.IsPrintServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1446,7 +1444,7 @@ func newCmdAndroidPrintIPrintManager_AddPrintServiceRecommendationsChangeListene
 		Use:   "add-print-service-recommendations-change-listener",
 		Short: "Call AddPrintServiceRecommendationsChangeListener(listener IRecommendationsChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1479,11 +1477,11 @@ func newCmdAndroidPrintIPrintManager_AddPrintServiceRecommendationsChangeListene
 
 			err = svcProxy.AddPrintServiceRecommendationsChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.AddPrintServiceRecommendationsChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1501,7 +1499,7 @@ func newCmdAndroidPrintIPrintManager_RemovePrintServiceRecommendationsChangeList
 		Use:   "remove-print-service-recommendations-change-listener",
 		Short: "Call RemovePrintServiceRecommendationsChangeListener(listener IRecommendationsChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1534,11 +1532,11 @@ func newCmdAndroidPrintIPrintManager_RemovePrintServiceRecommendationsChangeList
 
 			err = svcProxy.RemovePrintServiceRecommendationsChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.RemovePrintServiceRecommendationsChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1556,7 +1554,7 @@ func newCmdAndroidPrintIPrintManager_GetPrintServiceRecommendations() *cobra.Com
 		Use:   "get-print-service-recommendations",
 		Short: "Call GetPrintServiceRecommendations() -> []RecommendationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1579,11 +1577,11 @@ func newCmdAndroidPrintIPrintManager_GetPrintServiceRecommendations() *cobra.Com
 
 			result, err := svcProxy.GetPrintServiceRecommendations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetPrintServiceRecommendations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1599,7 +1597,7 @@ func newCmdAndroidPrintIPrintManager_CreatePrinterDiscoverySession() *cobra.Comm
 		Use:   "create-printer-discovery-session",
 		Short: "Call CreatePrinterDiscoverySession(observer IPrinterDiscoveryObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1632,11 +1630,11 @@ func newCmdAndroidPrintIPrintManager_CreatePrinterDiscoverySession() *cobra.Comm
 
 			err = svcProxy.CreatePrinterDiscoverySession(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.CreatePrinterDiscoverySession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1654,7 +1652,7 @@ func newCmdAndroidPrintIPrintManager_StartPrinterDiscovery() *cobra.Command {
 		Use:   "start-printer-discovery",
 		Short: "Call StartPrinterDiscovery(observer IPrinterDiscoveryObserver, priorityList []PrinterId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1698,11 +1696,11 @@ func newCmdAndroidPrintIPrintManager_StartPrinterDiscovery() *cobra.Command {
 
 			err = svcProxy.StartPrinterDiscovery(ctx, flagObserver, flagPriorityList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.StartPrinterDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1722,7 +1720,7 @@ func newCmdAndroidPrintIPrintManager_StopPrinterDiscovery() *cobra.Command {
 		Use:   "stop-printer-discovery",
 		Short: "Call StopPrinterDiscovery(observer IPrinterDiscoveryObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1755,11 +1753,11 @@ func newCmdAndroidPrintIPrintManager_StopPrinterDiscovery() *cobra.Command {
 
 			err = svcProxy.StopPrinterDiscovery(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.StopPrinterDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1777,7 +1775,7 @@ func newCmdAndroidPrintIPrintManager_ValidatePrinters() *cobra.Command {
 		Use:   "validate-printers",
 		Short: "Call ValidatePrinters(printerIds []PrinterId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1811,11 +1809,11 @@ func newCmdAndroidPrintIPrintManager_ValidatePrinters() *cobra.Command {
 
 			err = svcProxy.ValidatePrinters(ctx, flagPrinterIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.ValidatePrinters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1833,7 +1831,7 @@ func newCmdAndroidPrintIPrintManager_StartPrinterStateTracking() *cobra.Command 
 		Use:   "start-printer-state-tracking",
 		Short: "Call StartPrinterStateTracking(printerId PrinterId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1858,11 +1856,11 @@ func newCmdAndroidPrintIPrintManager_StartPrinterStateTracking() *cobra.Command 
 
 			err = svcProxy.StartPrinterStateTracking(ctx, flagPrinterId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.StartPrinterStateTracking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1878,7 +1876,7 @@ func newCmdAndroidPrintIPrintManager_GetCustomPrinterIcon() *cobra.Command {
 		Use:   "get-custom-printer-icon",
 		Short: "Call GetCustomPrinterIcon(printerId PrinterId) -> Icon",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1903,11 +1901,11 @@ func newCmdAndroidPrintIPrintManager_GetCustomPrinterIcon() *cobra.Command {
 
 			result, err := svcProxy.GetCustomPrinterIcon(ctx, flagPrinterId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetCustomPrinterIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1923,7 +1921,7 @@ func newCmdAndroidPrintIPrintManager_StopPrinterStateTracking() *cobra.Command {
 		Use:   "stop-printer-state-tracking",
 		Short: "Call StopPrinterStateTracking(printerId PrinterId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1948,11 +1946,11 @@ func newCmdAndroidPrintIPrintManager_StopPrinterStateTracking() *cobra.Command {
 
 			err = svcProxy.StopPrinterStateTracking(ctx, flagPrinterId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.StopPrinterStateTracking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1968,7 +1966,7 @@ func newCmdAndroidPrintIPrintManager_DestroyPrinterDiscoverySession() *cobra.Com
 		Use:   "destroy-printer-discovery-session",
 		Short: "Call DestroyPrinterDiscoverySession(observer IPrinterDiscoveryObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2001,11 +1999,11 @@ func newCmdAndroidPrintIPrintManager_DestroyPrinterDiscoverySession() *cobra.Com
 
 			err = svcProxy.DestroyPrinterDiscoverySession(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.DestroyPrinterDiscoverySession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2023,7 +2021,7 @@ func newCmdAndroidPrintIPrintManager_GetBindInstantServiceAllowed() *cobra.Comma
 		Use:   "get-bind-instant-service-allowed",
 		Short: "Call GetBindInstantServiceAllowed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2046,11 +2044,11 @@ func newCmdAndroidPrintIPrintManager_GetBindInstantServiceAllowed() *cobra.Comma
 
 			result, err := svcProxy.GetBindInstantServiceAllowed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.GetBindInstantServiceAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2066,7 +2064,7 @@ func newCmdAndroidPrintIPrintManager_SetBindInstantServiceAllowed() *cobra.Comma
 		Use:   "set-bind-instant-service-allowed",
 		Short: "Call SetBindInstantServiceAllowed(allowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2094,11 +2092,11 @@ func newCmdAndroidPrintIPrintManager_SetBindInstantServiceAllowed() *cobra.Comma
 
 			err = svcProxy.SetBindInstantServiceAllowed(ctx, flagAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintManager.SetBindInstantServiceAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2127,7 +2125,7 @@ func newCmdAndroidPrintIPrintServicesChangeListener_OnPrintServicesChanged() *co
 		Use:   "on-print-services-changed",
 		Short: "Call OnPrintServicesChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2150,11 +2148,11 @@ func newCmdAndroidPrintIPrintServicesChangeListener_OnPrintServicesChanged() *co
 
 			err = svcProxy.OnPrintServicesChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintServicesChangeListener.OnPrintServicesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2196,7 +2194,7 @@ func newCmdAndroidPrintIPrintSpooler_RemoveObsoletePrintJobs() *cobra.Command {
 		Use:   "remove-obsolete-print-jobs",
 		Short: "Call RemoveObsoletePrintJobs()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2219,11 +2217,11 @@ func newCmdAndroidPrintIPrintSpooler_RemoveObsoletePrintJobs() *cobra.Command {
 
 			err = svcProxy.RemoveObsoletePrintJobs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.RemoveObsoletePrintJobs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2239,7 +2237,7 @@ func newCmdAndroidPrintIPrintSpooler_GetPrintJobInfos() *cobra.Command {
 		Use:   "get-print-job-infos",
 		Short: "Call GetPrintJobInfos(callback IPrintSpoolerCallbacks, componentName ComponentName, state int32, appId int32, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2289,11 +2287,11 @@ func newCmdAndroidPrintIPrintSpooler_GetPrintJobInfos() *cobra.Command {
 
 			err = svcProxy.GetPrintJobInfos(ctx, flagCallback, flagComponentName, flagState, flagAppId, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.GetPrintJobInfos: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2317,7 +2315,7 @@ func newCmdAndroidPrintIPrintSpooler_GetPrintJobInfo() *cobra.Command {
 		Use:   "get-print-job-info",
 		Short: "Call GetPrintJobInfo(printJobId PrintJobId, callback IPrintSpoolerCallbacks, appId int32, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2362,11 +2360,11 @@ func newCmdAndroidPrintIPrintSpooler_GetPrintJobInfo() *cobra.Command {
 
 			err = svcProxy.GetPrintJobInfo(ctx, flagPrintJobId, flagCallback, flagAppId, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.GetPrintJobInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2388,7 +2386,7 @@ func newCmdAndroidPrintIPrintSpooler_CreatePrintJob() *cobra.Command {
 		Use:   "create-print-job",
 		Short: "Call CreatePrintJob(printJob PrintJobInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2413,11 +2411,11 @@ func newCmdAndroidPrintIPrintSpooler_CreatePrintJob() *cobra.Command {
 
 			err = svcProxy.CreatePrintJob(ctx, flagPrintJob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.CreatePrintJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2433,7 +2431,7 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobState() *cobra.Command {
 		Use:   "set-print-job-state",
 		Short: "Call SetPrintJobState(printJobId PrintJobId, status int32, stateReason string, callback IPrintSpoolerCallbacks, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2483,11 +2481,11 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobState() *cobra.Command {
 
 			err = svcProxy.SetPrintJobState(ctx, flagPrintJobId, flagStatus, flagStateReason, flagCallback, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetPrintJobState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2511,7 +2509,7 @@ func newCmdAndroidPrintIPrintSpooler_SetProgress() *cobra.Command {
 		Use:   "set-progress",
 		Short: "Call SetProgress(printJobId PrintJobId, progress float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2541,11 +2539,11 @@ func newCmdAndroidPrintIPrintSpooler_SetProgress() *cobra.Command {
 
 			err = svcProxy.SetProgress(ctx, flagPrintJobId, flagProgress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2563,7 +2561,7 @@ func newCmdAndroidPrintIPrintSpooler_SetStatus() *cobra.Command {
 		Use:   "set-status",
 		Short: "Call SetStatus(printJobId PrintJobId, status string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2593,11 +2591,11 @@ func newCmdAndroidPrintIPrintSpooler_SetStatus() *cobra.Command {
 
 			err = svcProxy.SetStatus(ctx, flagPrintJobId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2615,7 +2613,7 @@ func newCmdAndroidPrintIPrintSpooler_SetStatusRes() *cobra.Command {
 		Use:   "set-status-res",
 		Short: "Call SetStatusRes(printJobId PrintJobId, status int32, appPackageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2650,11 +2648,11 @@ func newCmdAndroidPrintIPrintSpooler_SetStatusRes() *cobra.Command {
 
 			err = svcProxy.SetStatusRes(ctx, flagPrintJobId, flagStatus, flagAppPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetStatusRes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2674,7 +2672,7 @@ func newCmdAndroidPrintIPrintSpooler_OnCustomPrinterIconLoaded() *cobra.Command 
 		Use:   "on-custom-printer-icon-loaded",
 		Short: "Call OnCustomPrinterIconLoaded(printerId PrinterId, icon Icon, callbacks IPrintSpoolerCallbacks, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2716,11 +2714,11 @@ func newCmdAndroidPrintIPrintSpooler_OnCustomPrinterIconLoaded() *cobra.Command 
 
 			err = svcProxy.OnCustomPrinterIconLoaded(ctx, flagPrinterId, flagIcon, flagCallbacks, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.OnCustomPrinterIconLoaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2740,7 +2738,7 @@ func newCmdAndroidPrintIPrintSpooler_GetCustomPrinterIcon() *cobra.Command {
 		Use:   "get-custom-printer-icon",
 		Short: "Call GetCustomPrinterIcon(printerId PrinterId, callbacks IPrintSpoolerCallbacks, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2780,11 +2778,11 @@ func newCmdAndroidPrintIPrintSpooler_GetCustomPrinterIcon() *cobra.Command {
 
 			err = svcProxy.GetCustomPrinterIcon(ctx, flagPrinterId, flagCallbacks, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.GetCustomPrinterIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2804,7 +2802,7 @@ func newCmdAndroidPrintIPrintSpooler_ClearCustomPrinterIconCache() *cobra.Comman
 		Use:   "clear-custom-printer-icon-cache",
 		Short: "Call ClearCustomPrinterIconCache(callbacks IPrintSpoolerCallbacks, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2842,11 +2840,11 @@ func newCmdAndroidPrintIPrintSpooler_ClearCustomPrinterIconCache() *cobra.Comman
 
 			err = svcProxy.ClearCustomPrinterIconCache(ctx, flagCallbacks, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.ClearCustomPrinterIconCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2866,7 +2864,7 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobTag() *cobra.Command {
 		Use:   "set-print-job-tag",
 		Short: "Call SetPrintJobTag(printJobId PrintJobId, tag string, callback IPrintSpoolerCallbacks, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2911,11 +2909,11 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobTag() *cobra.Command {
 
 			err = svcProxy.SetPrintJobTag(ctx, flagPrintJobId, flagTag, flagCallback, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetPrintJobTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2937,7 +2935,7 @@ func newCmdAndroidPrintIPrintSpooler_WritePrintJobData() *cobra.Command {
 		Use:   "write-print-job-data",
 		Short: "Call WritePrintJobData(fd int32, printJobId PrintJobId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2967,11 +2965,11 @@ func newCmdAndroidPrintIPrintSpooler_WritePrintJobData() *cobra.Command {
 
 			err = svcProxy.WritePrintJobData(ctx, flagFd, flagPrintJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.WritePrintJobData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2989,7 +2987,7 @@ func newCmdAndroidPrintIPrintSpooler_SetClient() *cobra.Command {
 		Use:   "set-client",
 		Short: "Call SetClient(client IPrintSpoolerClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3022,11 +3020,11 @@ func newCmdAndroidPrintIPrintSpooler_SetClient() *cobra.Command {
 
 			err = svcProxy.SetClient(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3044,7 +3042,7 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobCancelling() *cobra.Command {
 		Use:   "set-print-job-cancelling",
 		Short: "Call SetPrintJobCancelling(printJobId PrintJobId, cancelling bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3074,11 +3072,11 @@ func newCmdAndroidPrintIPrintSpooler_SetPrintJobCancelling() *cobra.Command {
 
 			err = svcProxy.SetPrintJobCancelling(ctx, flagPrintJobId, flagCancelling)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.SetPrintJobCancelling: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3096,7 +3094,7 @@ func newCmdAndroidPrintIPrintSpooler_PruneApprovedPrintServices() *cobra.Command
 		Use:   "prune-approved-print-services",
 		Short: "Call PruneApprovedPrintServices(servicesToKeep []ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3130,11 +3128,11 @@ func newCmdAndroidPrintIPrintSpooler_PruneApprovedPrintServices() *cobra.Command
 
 			err = svcProxy.PruneApprovedPrintServices(ctx, flagServicesToKeep)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpooler.PruneApprovedPrintServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3170,7 +3168,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetPrintJobInfosResult() *cobra.
 		Use:   "on-get-print-job-infos-result",
 		Short: "Call OnGetPrintJobInfosResult(printJob []PrintJobInfo, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3209,11 +3207,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetPrintJobInfosResult() *cobra.
 
 			err = svcProxy.OnGetPrintJobInfosResult(ctx, flagPrintJob, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnGetPrintJobInfosResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3233,7 +3231,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnCancelPrintJobResult() *cobra.Co
 		Use:   "on-cancel-print-job-result",
 		Short: "Call OnCancelPrintJobResult(canceled bool, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3266,11 +3264,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnCancelPrintJobResult() *cobra.Co
 
 			err = svcProxy.OnCancelPrintJobResult(ctx, flagCanceled, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnCancelPrintJobResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3290,7 +3288,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnSetPrintJobStateResult() *cobra.
 		Use:   "on-set-print-job-state-result",
 		Short: "Call OnSetPrintJobStateResult(success bool, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3323,11 +3321,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnSetPrintJobStateResult() *cobra.
 
 			err = svcProxy.OnSetPrintJobStateResult(ctx, flagSuccess, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnSetPrintJobStateResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3347,7 +3345,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnSetPrintJobTagResult() *cobra.Co
 		Use:   "on-set-print-job-tag-result",
 		Short: "Call OnSetPrintJobTagResult(success bool, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3380,11 +3378,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnSetPrintJobTagResult() *cobra.Co
 
 			err = svcProxy.OnSetPrintJobTagResult(ctx, flagSuccess, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnSetPrintJobTagResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3404,7 +3402,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetPrintJobInfoResult() *cobra.C
 		Use:   "on-get-print-job-info-result",
 		Short: "Call OnGetPrintJobInfoResult(printJob PrintJobInfo, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3434,11 +3432,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetPrintJobInfoResult() *cobra.C
 
 			err = svcProxy.OnGetPrintJobInfoResult(ctx, flagPrintJob, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnGetPrintJobInfoResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3456,7 +3454,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetCustomPrinterIconResult() *co
 		Use:   "on-get-custom-printer-icon-result",
 		Short: "Call OnGetCustomPrinterIconResult(icon Icon, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3486,11 +3484,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnGetCustomPrinterIconResult() *co
 
 			err = svcProxy.OnGetCustomPrinterIconResult(ctx, flagIcon, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnGetCustomPrinterIconResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3508,7 +3506,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnCustomPrinterIconCached() *cobra
 		Use:   "on-custom-printer-icon-cached",
 		Short: "Call OnCustomPrinterIconCached(sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3536,11 +3534,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_OnCustomPrinterIconCached() *cobra
 
 			err = svcProxy.OnCustomPrinterIconCached(ctx, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.OnCustomPrinterIconCached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3558,7 +3556,7 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_CustomPrinterIconCacheCleared() *c
 		Use:   "custom-printer-icon-cache-cleared",
 		Short: "Call CustomPrinterIconCacheCleared(sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3586,11 +3584,11 @@ func newCmdAndroidPrintIPrintSpoolerCallbacks_CustomPrinterIconCacheCleared() *c
 
 			err = svcProxy.CustomPrinterIconCacheCleared(ctx, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerCallbacks.CustomPrinterIconCacheCleared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3622,7 +3620,7 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnPrintJobQueued() *cobra.Command {
 		Use:   "on-print-job-queued",
 		Short: "Call OnPrintJobQueued(printJob PrintJobInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3647,11 +3645,11 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnPrintJobQueued() *cobra.Command {
 
 			err = svcProxy.OnPrintJobQueued(ctx, flagPrintJob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerClient.OnPrintJobQueued: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3667,7 +3665,7 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnAllPrintJobsForServiceHandled() *co
 		Use:   "on-all-print-jobs-for-service-handled",
 		Short: "Call OnAllPrintJobsForServiceHandled(printService ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3692,11 +3690,11 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnAllPrintJobsForServiceHandled() *co
 
 			err = svcProxy.OnAllPrintJobsForServiceHandled(ctx, flagPrintService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerClient.OnAllPrintJobsForServiceHandled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3712,7 +3710,7 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnAllPrintJobsHandled() *cobra.Comman
 		Use:   "on-all-print-jobs-handled",
 		Short: "Call OnAllPrintJobsHandled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3735,11 +3733,11 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnAllPrintJobsHandled() *cobra.Comman
 
 			err = svcProxy.OnAllPrintJobsHandled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerClient.OnAllPrintJobsHandled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3755,7 +3753,7 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnPrintJobStateChanged() *cobra.Comma
 		Use:   "on-print-job-state-changed",
 		Short: "Call OnPrintJobStateChanged(printJob PrintJobInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3780,11 +3778,11 @@ func newCmdAndroidPrintIPrintSpoolerClient_OnPrintJobStateChanged() *cobra.Comma
 
 			err = svcProxy.OnPrintJobStateChanged(ctx, flagPrintJob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrintSpoolerClient.OnPrintJobStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3812,7 +3810,7 @@ func newCmdAndroidPrintIPrinterDiscoveryObserver_OnPrintersAdded() *cobra.Comman
 		Use:   "on-printers-added",
 		Short: "Call OnPrintersAdded(printers ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3837,11 +3835,11 @@ func newCmdAndroidPrintIPrinterDiscoveryObserver_OnPrintersAdded() *cobra.Comman
 
 			err = svcProxy.OnPrintersAdded(ctx, flagPrinters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrinterDiscoveryObserver.OnPrintersAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3857,7 +3855,7 @@ func newCmdAndroidPrintIPrinterDiscoveryObserver_OnPrintersRemoved() *cobra.Comm
 		Use:   "on-printers-removed",
 		Short: "Call OnPrintersRemoved(printerIds ParceledListSlice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3882,11 +3880,11 @@ func newCmdAndroidPrintIPrinterDiscoveryObserver_OnPrintersRemoved() *cobra.Comm
 
 			err = svcProxy.OnPrintersRemoved(ctx, flagPrinterIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IPrinterDiscoveryObserver.OnPrintersRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3916,7 +3914,7 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteStarted() *cobra.Command {
 		Use:   "on-write-started",
 		Short: "Call OnWriteStarted(cancellation ICancellationSignal, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3954,11 +3952,11 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteStarted() *cobra.Command {
 
 			err = svcProxy.OnWriteStarted(ctx, flagCancellation, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IWriteResultCallback.OnWriteStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3978,7 +3976,7 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteFinished() *cobra.Command {
 		Use:   "on-write-finished",
 		Short: "Call OnWriteFinished(pages []PageRange, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4017,11 +4015,11 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteFinished() *cobra.Command {
 
 			err = svcProxy.OnWriteFinished(ctx, flagPages, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IWriteResultCallback.OnWriteFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4041,7 +4039,7 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteFailed() *cobra.Command {
 		Use:   "on-write-failed",
 		Short: "Call OnWriteFailed(error_ string, sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4074,11 +4072,11 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteFailed() *cobra.Command {
 
 			err = svcProxy.OnWriteFailed(ctx, flagError_, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IWriteResultCallback.OnWriteFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4098,7 +4096,7 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteCanceled() *cobra.Command {
 		Use:   "on-write-canceled",
 		Short: "Call OnWriteCanceled(sequence int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4126,11 +4124,11 @@ func newCmdAndroidPrintIWriteResultCallback_OnWriteCanceled() *cobra.Command {
 
 			err = svcProxy.OnWriteCanceled(ctx, flagSequence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.print.IWriteResultCallback.OnWriteCanceled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

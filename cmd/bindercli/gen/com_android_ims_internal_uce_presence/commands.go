@@ -5,10 +5,8 @@
 package com_android_ims_internal_uce_presence
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -51,7 +49,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_GetVersionCb() *cob
 		Use:   "get-version-cb",
 		Short: "Call GetVersionCb(version string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_GetVersionCb() *cob
 
 			err = svcProxy.GetVersionCb(ctx, flagVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.GetVersionCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ServiceAvailable() 
 		Use:   "service-available",
 		Short: "Call ServiceAvailable(statusCode StatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ServiceAvailable() 
 
 			err = svcProxy.ServiceAvailable(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.ServiceAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ServiceUnAvailable(
 		Use:   "service-un-available",
 		Short: "Call ServiceUnAvailable(statusCode StatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ServiceUnAvailable(
 
 			err = svcProxy.ServiceUnAvailable(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.ServiceUnAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -191,7 +189,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_PublishTriggering()
 		Use:   "publish-triggering",
 		Short: "Call PublishTriggering(publishTrigger PresPublishTriggerType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -216,11 +214,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_PublishTriggering()
 
 			err = svcProxy.PublishTriggering(ctx, flagPublishTrigger)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.PublishTriggering: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -236,7 +234,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_CmdStatus() *cobra.
 		Use:   "cmd-status",
 		Short: "Call CmdStatus(cmdStatus PresCmdStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -261,11 +259,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_CmdStatus() *cobra.
 
 			err = svcProxy.CmdStatus(ctx, flagCmdStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.CmdStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -281,7 +279,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_SipResponseReceived
 		Use:   "sip-response-received",
 		Short: "Call SipResponseReceived(sipResponse PresSipResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_SipResponseReceived
 
 			err = svcProxy.SipResponseReceived(ctx, flagSipResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.SipResponseReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -326,7 +324,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_CapInfoReceived() *
 		Use:   "cap-info-received",
 		Short: "Call CapInfoReceived(presentityURI string, tupleInfo []PresTupleInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_CapInfoReceived() *
 
 			err = svcProxy.CapInfoReceived(ctx, flagPresentityURI, flagTupleInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.CapInfoReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ListCapInfoReceived
 		Use:   "list-cap-info-received",
 		Short: "Call ListCapInfoReceived(rlmiInfo PresRlmiInfo, resInfo []PresResInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -425,11 +423,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_ListCapInfoReceived
 
 			err = svcProxy.ListCapInfoReceived(ctx, flagRlmiInfo, flagResInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.ListCapInfoReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -447,7 +445,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_UnpublishMessageSen
 		Use:   "unpublish-message-sent",
 		Short: "Call UnpublishMessageSent()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -470,11 +468,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceListener_UnpublishMessageSen
 
 			err = svcProxy.UnpublishMessageSent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceListener.UnpublishMessageSent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetVersion() *cobra.
 		Use:   "get-version",
 		Short: "Call GetVersion(presenceServiceHdl int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -536,11 +534,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetVersion() *cobra.
 
 			result, err := svcProxy.GetVersion(ctx, flagPresenceServiceHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.GetVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -558,7 +556,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_AddListener() *cobra
 		Use:   "add-listener",
 		Short: "Call AddListener(presenceServiceHdl int32, presenceServiceListener IPresenceListener, presenceServiceListenerHdl UceLong) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -598,11 +596,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_AddListener() *cobra
 
 			result, err := svcProxy.AddListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListener, flagPresenceServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -622,7 +620,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_RemoveListener() *co
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(presenceServiceHdl int32, presenceServiceListenerHdl UceLong) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -652,11 +650,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_RemoveListener() *co
 
 			result, err := svcProxy.RemoveListener(ctx, flagPresenceServiceHdl, flagPresenceServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -674,7 +672,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_ReenableService() *c
 		Use:   "reenable-service",
 		Short: "Call ReenableService(presenceServiceHdl int32, userData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -707,11 +705,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_ReenableService() *c
 
 			result, err := svcProxy.ReenableService(ctx, flagPresenceServiceHdl, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.ReenableService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -731,7 +729,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_PublishMyCap() *cobr
 		Use:   "publish-my-cap",
 		Short: "Call PublishMyCap(presenceServiceHdl int32, myCapInfo PresCapInfo, userData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_PublishMyCap() *cobr
 
 			result, err := svcProxy.PublishMyCap(ctx, flagPresenceServiceHdl, flagMyCapInfo, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.PublishMyCap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -790,7 +788,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetContactCap() *cob
 		Use:   "get-contact-cap",
 		Short: "Call GetContactCap(presenceServiceHdl int32, remoteUri string, userData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -828,11 +826,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetContactCap() *cob
 
 			result, err := svcProxy.GetContactCap(ctx, flagPresenceServiceHdl, flagRemoteUri, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.GetContactCap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -854,7 +852,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetContactListCap() 
 		Use:   "get-contact-list-cap",
 		Short: "Call GetContactListCap(presenceServiceHdl int32, remoteUriList []string, userData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -896,11 +894,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_GetContactListCap() 
 
 			result, err := svcProxy.GetContactListCap(ctx, flagPresenceServiceHdl, flagRemoteUriList, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.GetContactListCap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -922,7 +920,7 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_SetNewFeatureTag() *
 		Use:   "set-new-feature-tag",
 		Short: "Call SetNewFeatureTag(presenceServiceHdl int32, featureTag string, serviceInfo PresServiceInfo, userData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -962,11 +960,11 @@ func newCmdComAndroidImsInternalUcePresenceIPresenceService_SetNewFeatureTag() *
 
 			result, err := svcProxy.SetNewFeatureTag(ctx, flagPresenceServiceHdl, flagFeatureTag, flagServiceInfo, flagUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.presence.IPresenceService.SetNewFeatureTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

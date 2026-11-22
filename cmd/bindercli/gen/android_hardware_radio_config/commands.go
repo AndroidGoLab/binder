@@ -5,11 +5,9 @@
 package android_hardware_radio_config
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -54,7 +52,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetHalDeviceCapabilities() *co
 		Use:   "get-hal-device-capabilities",
 		Short: "Call GetHalDeviceCapabilities(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetHalDeviceCapabilities() *co
 
 			err = svcProxy.GetHalDeviceCapabilities(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.GetHalDeviceCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetNumOfLiveModems() *cobra.Co
 		Use:   "get-num-of-live-modems",
 		Short: "Call GetNumOfLiveModems(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -132,11 +130,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetNumOfLiveModems() *cobra.Co
 
 			err = svcProxy.GetNumOfLiveModems(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.GetNumOfLiveModems: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -154,7 +152,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetPhoneCapability() *cobra.Co
 		Use:   "get-phone-capability",
 		Short: "Call GetPhoneCapability(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -182,11 +180,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetPhoneCapability() *cobra.Co
 
 			err = svcProxy.GetPhoneCapability(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.GetPhoneCapability: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetSimSlotsStatus() *cobra.Com
 		Use:   "get-sim-slots-status",
 		Short: "Call GetSimSlotsStatus(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetSimSlotsStatus() *cobra.Com
 
 			err = svcProxy.GetSimSlotsStatus(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.GetSimSlotsStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -254,7 +252,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetNumOfLiveModems() *cobra.Co
 		Use:   "set-num-of-live-modems",
 		Short: "Call SetNumOfLiveModems(serial int32, numOfLiveModems byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -287,11 +285,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetNumOfLiveModems() *cobra.Co
 
 			err = svcProxy.SetNumOfLiveModems(ctx, flagSerial, flagNumOfLiveModems)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.SetNumOfLiveModems: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -311,7 +309,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetPreferredDataModem() *cobra
 		Use:   "set-preferred-data-modem",
 		Short: "Call SetPreferredDataModem(serial int32, modemId byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -344,11 +342,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetPreferredDataModem() *cobra
 
 			err = svcProxy.SetPreferredDataModem(ctx, flagSerial, flagModemId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.SetPreferredDataModem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -368,7 +366,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetResponseFunctions() *cobra.
 		Use:   "set-response-functions",
 		Short: "Call SetResponseFunctions(radioConfigResponse IRadioConfigResponse, radioConfigIndication IRadioConfigIndication)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -411,11 +409,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetResponseFunctions() *cobra.
 
 			err = svcProxy.SetResponseFunctions(ctx, flagRadioConfigResponse, flagRadioConfigIndication)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.SetResponseFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -435,7 +433,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetSimSlotsMapping() *cobra.Co
 		Use:   "set-sim-slots-mapping",
 		Short: "Call SetSimSlotsMapping(serial int32, slotMap []SlotPortMapping)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +472,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_SetSimSlotsMapping() *cobra.Co
 
 			err = svcProxy.SetSimSlotsMapping(ctx, flagSerial, flagSlotMap)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.SetSimSlotsMapping: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -498,7 +496,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetSimultaneousCallingSupport(
 		Use:   "get-simultaneous-calling-support",
 		Short: "Call GetSimultaneousCallingSupport(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -526,11 +524,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfig_GetSimultaneousCallingSupport(
 
 			err = svcProxy.GetSimultaneousCallingSupport(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfig.GetSimultaneousCallingSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -560,7 +558,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_SimSlotsStatusChange
 		Use:   "sim-slots-status-changed",
 		Short: "Call SimSlotsStatusChanged(type_ RadioIndicationType, slotStatus []SimSlotStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -600,11 +598,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_SimSlotsStatusChange
 
 			err = svcProxy.SimSlotsStatusChanged(ctx, flagType_, flagSlotStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigIndication.SimSlotsStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -624,7 +622,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_OnSimultaneousCallin
 		Use:   "on-simultaneous-calling-support-changed",
 		Short: "Call OnSimultaneousCallingSupportChanged(enabledLogicalSlots []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -662,11 +660,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_OnSimultaneousCallin
 
 			err = svcProxy.OnSimultaneousCallingSupportChanged(ctx, flagEnabledLogicalSlots)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigIndication.OnSimultaneousCallingSupportChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -702,7 +700,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetHalDeviceCapabiliti
 		Use:   "get-hal-device-capabilities-response",
 		Short: "Call GetHalDeviceCapabilitiesResponse(info RadioResponseInfo, modemReducedFeatureSet1 bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -737,11 +735,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetHalDeviceCapabiliti
 
 			err = svcProxy.GetHalDeviceCapabilitiesResponse(ctx, flagInfo, flagModemReducedFeatureSet1)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.GetHalDeviceCapabilitiesResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetNumOfLiveModemsResp
 		Use:   "get-num-of-live-modems-response",
 		Short: "Call GetNumOfLiveModemsResponse(info RadioResponseInfo, numOfLiveModems byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -797,11 +795,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetNumOfLiveModemsResp
 
 			err = svcProxy.GetNumOfLiveModemsResponse(ctx, flagInfo, flagNumOfLiveModems)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.GetNumOfLiveModemsResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -822,7 +820,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetPhoneCapabilityResp
 		Use:   "get-phone-capability-response",
 		Short: "Call GetPhoneCapabilityResponse(info RadioResponseInfo, phoneCapability PhoneCapability)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -865,11 +863,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetPhoneCapabilityResp
 
 			err = svcProxy.GetPhoneCapabilityResponse(ctx, flagInfo, flagPhoneCapability)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.GetPhoneCapabilityResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -893,7 +891,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimSlotsStatusRespo
 		Use:   "get-sim-slots-status-response",
 		Short: "Call GetSimSlotsStatusResponse(info RadioResponseInfo, slotStatus []SimSlotStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -934,11 +932,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimSlotsStatusRespo
 
 			err = svcProxy.GetSimSlotsStatusResponse(ctx, flagInfo, flagSlotStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.GetSimSlotsStatusResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -959,7 +957,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetNumOfLiveModemsResp
 		Use:   "set-num-of-live-modems-response",
 		Short: "Call SetNumOfLiveModemsResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -989,11 +987,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetNumOfLiveModemsResp
 
 			err = svcProxy.SetNumOfLiveModemsResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.SetNumOfLiveModemsResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1012,7 +1010,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetPreferredDataModemR
 		Use:   "set-preferred-data-modem-response",
 		Short: "Call SetPreferredDataModemResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetPreferredDataModemR
 
 			err = svcProxy.SetPreferredDataModemResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.SetPreferredDataModemResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1065,7 +1063,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetSimSlotsMappingResp
 		Use:   "set-sim-slots-mapping-response",
 		Short: "Call SetSimSlotsMappingResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1095,11 +1093,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetSimSlotsMappingResp
 
 			err = svcProxy.SetSimSlotsMappingResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.SetSimSlotsMappingResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1118,7 +1116,7 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimultaneousCalling
 		Use:   "get-simultaneous-calling-support-response",
 		Short: "Call GetSimultaneousCallingSupportResponse(info RadioResponseInfo, enabledLogicalSlots []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1163,11 +1161,11 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimultaneousCalling
 
 			err = svcProxy.GetSimultaneousCallingSupportResponse(ctx, flagInfo, flagEnabledLogicalSlots)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.config.IRadioConfigResponse.GetSimultaneousCallingSupportResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package android_media_midi
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -46,7 +44,7 @@ func newCmdAndroidMediaMidiIBluetoothMidiService_AddBluetoothDevice() *cobra.Com
 		Use:   "add-bluetooth-device",
 		Short: "Call AddBluetoothDevice(bluetoothDevice BluetoothDevice) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidMediaMidiIBluetoothMidiService_AddBluetoothDevice() *cobra.Com
 
 			result, err := svcProxy.AddBluetoothDevice(ctx, flagBluetoothDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IBluetoothMidiService.AddBluetoothDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceAdded() *cobra.Command {
 		Use:   "on-device-added",
 		Short: "Call OnDeviceAdded(device MidiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceAdded() *cobra.Command {
 
 			err = svcProxy.OnDeviceAdded(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceListener.OnDeviceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceRemoved() *cobra.Command 
 		Use:   "on-device-removed",
 		Short: "Call OnDeviceRemoved(device MidiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceRemoved() *cobra.Command 
 
 			err = svcProxy.OnDeviceRemoved(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceListener.OnDeviceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -194,7 +192,7 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceStatusChanged() *cobra.Co
 		Use:   "on-device-status-changed",
 		Short: "Call OnDeviceStatusChanged(status MidiDeviceStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidMediaMidiIMidiDeviceListener_OnDeviceStatusChanged() *cobra.Co
 
 			err = svcProxy.OnDeviceStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceListener.OnDeviceStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -250,7 +248,7 @@ func newCmdAndroidMediaMidiIMidiDeviceOpenCallback_OnDeviceOpened() *cobra.Comma
 		Use:   "on-device-opened",
 		Short: "Call OnDeviceOpened(server IMidiDeviceServer, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -292,11 +290,11 @@ func newCmdAndroidMediaMidiIMidiDeviceOpenCallback_OnDeviceOpened() *cobra.Comma
 
 			err = svcProxy.OnDeviceOpened(ctx, flagServer, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceOpenCallback.OnDeviceOpened: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -333,7 +331,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_OpenInputPort() *cobra.Command {
 		Use:   "open-input-port",
 		Short: "Call OpenInputPort(token binder.IBinder, portNumber int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -370,11 +368,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_OpenInputPort() *cobra.Command {
 
 			result, err := svcProxy.OpenInputPort(ctx, flagToken, flagPortNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.OpenInputPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -394,7 +392,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_OpenOutputPort() *cobra.Command {
 		Use:   "open-output-port",
 		Short: "Call OpenOutputPort(token binder.IBinder, portNumber int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -431,11 +429,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_OpenOutputPort() *cobra.Command {
 
 			result, err := svcProxy.OpenOutputPort(ctx, flagToken, flagPortNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.OpenOutputPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -455,7 +453,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_ClosePort() *cobra.Command {
 		Use:   "close-port",
 		Short: "Call ClosePort(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -487,11 +485,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_ClosePort() *cobra.Command {
 
 			err = svcProxy.ClosePort(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.ClosePort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -509,7 +507,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_CloseDevice() *cobra.Command {
 		Use:   "close-device",
 		Short: "Call CloseDevice()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -532,11 +530,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_CloseDevice() *cobra.Command {
 
 			err = svcProxy.CloseDevice(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.CloseDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_ConnectPorts() *cobra.Command {
 		Use:   "connect-ports",
 		Short: "Call ConnectPorts(token binder.IBinder, fd int32, outputPortNumber int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -594,11 +592,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_ConnectPorts() *cobra.Command {
 
 			result, err := svcProxy.ConnectPorts(ctx, flagToken, flagFd, flagOutputPortNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.ConnectPorts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -620,7 +618,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_GetDeviceInfo() *cobra.Command {
 		Use:   "get-device-info",
 		Short: "Call GetDeviceInfo() -> MidiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -643,11 +641,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_GetDeviceInfo() *cobra.Command {
 
 			result, err := svcProxy.GetDeviceInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.GetDeviceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -663,7 +661,7 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_SetDeviceInfo() *cobra.Command {
 		Use:   "set-device-info",
 		Short: "Call SetDeviceInfo(deviceInfo MidiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -688,11 +686,11 @@ func newCmdAndroidMediaMidiIMidiDeviceServer_SetDeviceInfo() *cobra.Command {
 
 			err = svcProxy.SetDeviceInfo(ctx, flagDeviceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiDeviceServer.SetDeviceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -731,7 +729,7 @@ func newCmdAndroidMediaMidiIMidiManager_GetDevices() *cobra.Command {
 		Use:   "get-devices",
 		Short: "Call GetDevices() -> []MidiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -754,11 +752,11 @@ func newCmdAndroidMediaMidiIMidiManager_GetDevices() *cobra.Command {
 
 			result, err := svcProxy.GetDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.GetDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -774,7 +772,7 @@ func newCmdAndroidMediaMidiIMidiManager_GetDevicesForTransport() *cobra.Command 
 		Use:   "get-devices-for-transport",
 		Short: "Call GetDevicesForTransport(transport int32) -> []MidiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -802,11 +800,11 @@ func newCmdAndroidMediaMidiIMidiManager_GetDevicesForTransport() *cobra.Command 
 
 			result, err := svcProxy.GetDevicesForTransport(ctx, flagTransport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.GetDevicesForTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -824,7 +822,7 @@ func newCmdAndroidMediaMidiIMidiManager_RegisterListener() *cobra.Command {
 		Use:   "register-listener",
 		Short: "Call RegisterListener(clientToken binder.IBinder, listener IMidiDeviceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -866,11 +864,11 @@ func newCmdAndroidMediaMidiIMidiManager_RegisterListener() *cobra.Command {
 
 			err = svcProxy.RegisterListener(ctx, flagClientToken, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.RegisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -890,7 +888,7 @@ func newCmdAndroidMediaMidiIMidiManager_UnregisterListener() *cobra.Command {
 		Use:   "unregister-listener",
 		Short: "Call UnregisterListener(clientToken binder.IBinder, listener IMidiDeviceListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -932,11 +930,11 @@ func newCmdAndroidMediaMidiIMidiManager_UnregisterListener() *cobra.Command {
 
 			err = svcProxy.UnregisterListener(ctx, flagClientToken, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.UnregisterListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -956,7 +954,7 @@ func newCmdAndroidMediaMidiIMidiManager_OpenDevice() *cobra.Command {
 		Use:   "open-device",
 		Short: "Call OpenDevice(clientToken binder.IBinder, device MidiDeviceInfo, callback IMidiDeviceOpenCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1000,11 +998,11 @@ func newCmdAndroidMediaMidiIMidiManager_OpenDevice() *cobra.Command {
 
 			err = svcProxy.OpenDevice(ctx, flagClientToken, flagDevice, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.OpenDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1024,7 +1022,7 @@ func newCmdAndroidMediaMidiIMidiManager_OpenBluetoothDevice() *cobra.Command {
 		Use:   "open-bluetooth-device",
 		Short: "Call OpenBluetoothDevice(clientToken binder.IBinder, bluetoothDevice BluetoothDevice, callback IMidiDeviceOpenCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1068,11 +1066,11 @@ func newCmdAndroidMediaMidiIMidiManager_OpenBluetoothDevice() *cobra.Command {
 
 			err = svcProxy.OpenBluetoothDevice(ctx, flagClientToken, flagBluetoothDevice, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.OpenBluetoothDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1092,7 +1090,7 @@ func newCmdAndroidMediaMidiIMidiManager_CloseDevice() *cobra.Command {
 		Use:   "close-device",
 		Short: "Call CloseDevice(clientToken binder.IBinder, deviceToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1133,11 +1131,11 @@ func newCmdAndroidMediaMidiIMidiManager_CloseDevice() *cobra.Command {
 
 			err = svcProxy.CloseDevice(ctx, flagClientToken, flagDeviceToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.CloseDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1157,7 +1155,7 @@ func newCmdAndroidMediaMidiIMidiManager_RegisterDeviceServer() *cobra.Command {
 		Use:   "register-device-server",
 		Short: "Call RegisterDeviceServer(server IMidiDeviceServer, numInputPorts int32, numOutputPorts int32, inputPortNames []string, outputPortNames []string, properties Bundle, type_ int32, defaultProtocol int32) -> MidiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1230,11 +1228,11 @@ func newCmdAndroidMediaMidiIMidiManager_RegisterDeviceServer() *cobra.Command {
 
 			result, err := svcProxy.RegisterDeviceServer(ctx, flagServer, flagNumInputPorts, flagNumOutputPorts, flagInputPortNames, flagOutputPortNames, flagProperties, flagType_, flagDefaultProtocol)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.RegisterDeviceServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1264,7 +1262,7 @@ func newCmdAndroidMediaMidiIMidiManager_UnregisterDeviceServer() *cobra.Command 
 		Use:   "unregister-device-server",
 		Short: "Call UnregisterDeviceServer(server IMidiDeviceServer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1297,11 +1295,11 @@ func newCmdAndroidMediaMidiIMidiManager_UnregisterDeviceServer() *cobra.Command 
 
 			err = svcProxy.UnregisterDeviceServer(ctx, flagServer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.UnregisterDeviceServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1319,7 +1317,7 @@ func newCmdAndroidMediaMidiIMidiManager_GetServiceDeviceInfo() *cobra.Command {
 		Use:   "get-service-device-info",
 		Short: "Call GetServiceDeviceInfo(packageName string, className string) -> MidiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1352,11 +1350,11 @@ func newCmdAndroidMediaMidiIMidiManager_GetServiceDeviceInfo() *cobra.Command {
 
 			result, err := svcProxy.GetServiceDeviceInfo(ctx, flagPackageName, flagClassName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.GetServiceDeviceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1376,7 +1374,7 @@ func newCmdAndroidMediaMidiIMidiManager_GetDeviceStatus() *cobra.Command {
 		Use:   "get-device-status",
 		Short: "Call GetDeviceStatus(deviceInfo MidiDeviceInfo) -> MidiDeviceStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1401,11 +1399,11 @@ func newCmdAndroidMediaMidiIMidiManager_GetDeviceStatus() *cobra.Command {
 
 			result, err := svcProxy.GetDeviceStatus(ctx, flagDeviceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.GetDeviceStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1421,7 +1419,7 @@ func newCmdAndroidMediaMidiIMidiManager_SetDeviceStatus() *cobra.Command {
 		Use:   "set-device-status",
 		Short: "Call SetDeviceStatus(server IMidiDeviceServer, status MidiDeviceStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1456,11 +1454,11 @@ func newCmdAndroidMediaMidiIMidiManager_SetDeviceStatus() *cobra.Command {
 
 			err = svcProxy.SetDeviceStatus(ctx, flagServer, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.SetDeviceStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1478,7 +1476,7 @@ func newCmdAndroidMediaMidiIMidiManager_UpdateTotalBytes() *cobra.Command {
 		Use:   "update-total-bytes",
 		Short: "Call UpdateTotalBytes(server IMidiDeviceServer, inputBytes int32, outputBytes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1521,11 +1519,11 @@ func newCmdAndroidMediaMidiIMidiManager_UpdateTotalBytes() *cobra.Command {
 
 			err = svcProxy.UpdateTotalBytes(ctx, flagServer, flagInputBytes, flagOutputBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.midi.IMidiManager.UpdateTotalBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

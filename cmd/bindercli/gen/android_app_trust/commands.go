@@ -5,9 +5,7 @@
 package android_app_trust
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -44,7 +42,7 @@ func newCmdAndroidAppTrustIStrongAuthTracker_OnStrongAuthRequiredChanged() *cobr
 		Use:   "on-strong-auth-required-changed",
 		Short: "Call OnStrongAuthRequiredChanged(strongAuthRequired int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidAppTrustIStrongAuthTracker_OnStrongAuthRequiredChanged() *cobr
 
 			err = svcProxy.OnStrongAuthRequiredChanged(ctx, flagStrongAuthRequired)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.IStrongAuthTracker.OnStrongAuthRequiredChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -94,7 +92,7 @@ func newCmdAndroidAppTrustIStrongAuthTracker_OnIsNonStrongBiometricAllowedChange
 		Use:   "on-is-non-strong-biometric-allowed-changed",
 		Short: "Call OnIsNonStrongBiometricAllowedChanged(allowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidAppTrustIStrongAuthTracker_OnIsNonStrongBiometricAllowedChange
 
 			err = svcProxy.OnIsNonStrongBiometricAllowedChanged(ctx, flagAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.IStrongAuthTracker.OnIsNonStrongBiometricAllowedChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -159,7 +157,7 @@ func newCmdAndroidAppTrustITrustListener_OnEnabledTrustAgentsChanged() *cobra.Co
 		Use:   "on-enabled-trust-agents-changed",
 		Short: "Call OnEnabledTrustAgentsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -182,11 +180,11 @@ func newCmdAndroidAppTrustITrustListener_OnEnabledTrustAgentsChanged() *cobra.Co
 
 			err = svcProxy.OnEnabledTrustAgentsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustListener.OnEnabledTrustAgentsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -202,7 +200,7 @@ func newCmdAndroidAppTrustITrustListener_OnTrustChanged() *cobra.Command {
 		Use:   "on-trust-changed",
 		Short: "Call OnTrustChanged(enabled bool, newlyUnlocked bool, flags int32, trustGrantedMessages []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidAppTrustITrustListener_OnTrustChanged() *cobra.Command {
 
 			err = svcProxy.OnTrustChanged(ctx, flagEnabled, flagNewlyUnlocked, flagFlags, flagTrustGrantedMessages)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustListener.OnTrustChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -277,7 +275,7 @@ func newCmdAndroidAppTrustITrustListener_OnTrustManagedChanged() *cobra.Command 
 		Use:   "on-trust-managed-changed",
 		Short: "Call OnTrustManagedChanged(managed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -305,11 +303,11 @@ func newCmdAndroidAppTrustITrustListener_OnTrustManagedChanged() *cobra.Command 
 
 			err = svcProxy.OnTrustManagedChanged(ctx, flagManaged)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustListener.OnTrustManagedChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidAppTrustITrustListener_OnTrustError() *cobra.Command {
 		Use:   "on-trust-error",
 		Short: "Call OnTrustError(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdAndroidAppTrustITrustListener_OnTrustError() *cobra.Command {
 
 			err = svcProxy.OnTrustError(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustListener.OnTrustError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdAndroidAppTrustITrustListener_OnIsActiveUnlockRunningChanged() *cobra
 		Use:   "on-is-active-unlock-running-changed",
 		Short: "Call OnIsActiveUnlockRunningChanged(isRunning bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidAppTrustITrustListener_OnIsActiveUnlockRunningChanged() *cobra
 
 			err = svcProxy.OnIsActiveUnlockRunningChanged(ctx, flagIsRunning)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustListener.OnIsActiveUnlockRunningChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -452,7 +450,7 @@ func newCmdAndroidAppTrustITrustManager_ReportUnlockAttempt() *cobra.Command {
 		Use:   "report-unlock-attempt",
 		Short: "Call ReportUnlockAttempt(successful bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -480,11 +478,11 @@ func newCmdAndroidAppTrustITrustManager_ReportUnlockAttempt() *cobra.Command {
 
 			err = svcProxy.ReportUnlockAttempt(ctx, flagSuccessful)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportUnlockAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -502,7 +500,7 @@ func newCmdAndroidAppTrustITrustManager_ReportUserRequestedUnlock() *cobra.Comma
 		Use:   "report-user-requested-unlock",
 		Short: "Call ReportUserRequestedUnlock(dismissKeyguard bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -530,11 +528,11 @@ func newCmdAndroidAppTrustITrustManager_ReportUserRequestedUnlock() *cobra.Comma
 
 			err = svcProxy.ReportUserRequestedUnlock(ctx, flagDismissKeyguard)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportUserRequestedUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidAppTrustITrustManager_ReportUserMayRequestUnlock() *cobra.Comm
 		Use:   "report-user-may-request-unlock",
 		Short: "Call ReportUserMayRequestUnlock()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -575,11 +573,11 @@ func newCmdAndroidAppTrustITrustManager_ReportUserMayRequestUnlock() *cobra.Comm
 
 			err = svcProxy.ReportUserMayRequestUnlock(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportUserMayRequestUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -595,7 +593,7 @@ func newCmdAndroidAppTrustITrustManager_ReportUnlockLockout() *cobra.Command {
 		Use:   "report-unlock-lockout",
 		Short: "Call ReportUnlockLockout(timeoutMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -623,11 +621,11 @@ func newCmdAndroidAppTrustITrustManager_ReportUnlockLockout() *cobra.Command {
 
 			err = svcProxy.ReportUnlockLockout(ctx, flagTimeoutMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportUnlockLockout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdAndroidAppTrustITrustManager_ReportEnabledTrustAgentsChanged() *cobra
 		Use:   "report-enabled-trust-agents-changed",
 		Short: "Call ReportEnabledTrustAgentsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -668,11 +666,11 @@ func newCmdAndroidAppTrustITrustManager_ReportEnabledTrustAgentsChanged() *cobra
 
 			err = svcProxy.ReportEnabledTrustAgentsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportEnabledTrustAgentsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -688,7 +686,7 @@ func newCmdAndroidAppTrustITrustManager_RegisterTrustListener() *cobra.Command {
 		Use:   "register-trust-listener",
 		Short: "Call RegisterTrustListener(trustListener ITrustListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -721,11 +719,11 @@ func newCmdAndroidAppTrustITrustManager_RegisterTrustListener() *cobra.Command {
 
 			err = svcProxy.RegisterTrustListener(ctx, flagTrustListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.RegisterTrustListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -743,7 +741,7 @@ func newCmdAndroidAppTrustITrustManager_UnregisterTrustListener() *cobra.Command
 		Use:   "unregister-trust-listener",
 		Short: "Call UnregisterTrustListener(trustListener ITrustListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -776,11 +774,11 @@ func newCmdAndroidAppTrustITrustManager_UnregisterTrustListener() *cobra.Command
 
 			err = svcProxy.UnregisterTrustListener(ctx, flagTrustListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.UnregisterTrustListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -798,7 +796,7 @@ func newCmdAndroidAppTrustITrustManager_ReportKeyguardShowingChanged() *cobra.Co
 		Use:   "report-keyguard-showing-changed",
 		Short: "Call ReportKeyguardShowingChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -821,11 +819,11 @@ func newCmdAndroidAppTrustITrustManager_ReportKeyguardShowingChanged() *cobra.Co
 
 			err = svcProxy.ReportKeyguardShowingChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ReportKeyguardShowingChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -841,7 +839,7 @@ func newCmdAndroidAppTrustITrustManager_SetDeviceLockedForUser() *cobra.Command 
 		Use:   "set-device-locked-for-user",
 		Short: "Call SetDeviceLockedForUser(locked bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -869,11 +867,11 @@ func newCmdAndroidAppTrustITrustManager_SetDeviceLockedForUser() *cobra.Command 
 
 			err = svcProxy.SetDeviceLockedForUser(ctx, flagLocked)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.SetDeviceLockedForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -891,7 +889,7 @@ func newCmdAndroidAppTrustITrustManager_IsDeviceLocked() *cobra.Command {
 		Use:   "is-device-locked",
 		Short: "Call IsDeviceLocked(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -919,11 +917,11 @@ func newCmdAndroidAppTrustITrustManager_IsDeviceLocked() *cobra.Command {
 
 			result, err := svcProxy.IsDeviceLocked(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.IsDeviceLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -941,7 +939,7 @@ func newCmdAndroidAppTrustITrustManager_IsDeviceSecure() *cobra.Command {
 		Use:   "is-device-secure",
 		Short: "Call IsDeviceSecure(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -969,11 +967,11 @@ func newCmdAndroidAppTrustITrustManager_IsDeviceSecure() *cobra.Command {
 
 			result, err := svcProxy.IsDeviceSecure(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.IsDeviceSecure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -991,7 +989,7 @@ func newCmdAndroidAppTrustITrustManager_IsTrustUsuallyManaged() *cobra.Command {
 		Use:   "is-trust-usually-managed",
 		Short: "Call IsTrustUsuallyManaged() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1014,11 +1012,11 @@ func newCmdAndroidAppTrustITrustManager_IsTrustUsuallyManaged() *cobra.Command {
 
 			result, err := svcProxy.IsTrustUsuallyManaged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.IsTrustUsuallyManaged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1034,7 +1032,7 @@ func newCmdAndroidAppTrustITrustManager_UnlockedByBiometricForUser() *cobra.Comm
 		Use:   "unlocked-by-biometric-for-user",
 		Short: "Call UnlockedByBiometricForUser(source BiometricSourceType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1059,11 +1057,11 @@ func newCmdAndroidAppTrustITrustManager_UnlockedByBiometricForUser() *cobra.Comm
 
 			err = svcProxy.UnlockedByBiometricForUser(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.UnlockedByBiometricForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1079,7 +1077,7 @@ func newCmdAndroidAppTrustITrustManager_ClearAllBiometricRecognized() *cobra.Com
 		Use:   "clear-all-biometric-recognized",
 		Short: "Call ClearAllBiometricRecognized(target BiometricSourceType, unlockedUser int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1109,11 +1107,11 @@ func newCmdAndroidAppTrustITrustManager_ClearAllBiometricRecognized() *cobra.Com
 
 			err = svcProxy.ClearAllBiometricRecognized(ctx, flagTarget, flagUnlockedUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.ClearAllBiometricRecognized: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1131,7 +1129,7 @@ func newCmdAndroidAppTrustITrustManager_IsActiveUnlockRunning() *cobra.Command {
 		Use:   "is-active-unlock-running",
 		Short: "Call IsActiveUnlockRunning() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1154,11 +1152,11 @@ func newCmdAndroidAppTrustITrustManager_IsActiveUnlockRunning() *cobra.Command {
 
 			result, err := svcProxy.IsActiveUnlockRunning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.trust.ITrustManager.IsActiveUnlockRunning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

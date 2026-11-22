@@ -5,10 +5,8 @@
 package com_android_ims_internal
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -104,7 +102,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -147,7 +145,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetCallId() *cobra.Command {
 		Use:   "get-call-id",
 		Short: "Call GetCallId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -170,11 +168,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetCallId() *cobra.Command {
 
 			result, err := svcProxy.GetCallId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetCallId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -190,7 +188,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetCallProfile() *cobra.Command 
 		Use:   "get-call-profile",
 		Short: "Call GetCallProfile() -> ImsCallProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetCallProfile() *cobra.Command 
 
 			result, err := svcProxy.GetCallProfile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetCallProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -233,7 +231,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetLocalCallProfile() *cobra.Com
 		Use:   "get-local-call-profile",
 		Short: "Call GetLocalCallProfile() -> ImsCallProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -256,11 +254,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetLocalCallProfile() *cobra.Com
 
 			result, err := svcProxy.GetLocalCallProfile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetLocalCallProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetRemoteCallProfile() *cobra.Co
 		Use:   "get-remote-call-profile",
 		Short: "Call GetRemoteCallProfile() -> ImsCallProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -299,11 +297,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetRemoteCallProfile() *cobra.Co
 
 			result, err := svcProxy.GetRemoteCallProfile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetRemoteCallProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetProperty() *cobra.Command {
 		Use:   "get-property",
 		Short: "Call GetProperty(name string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -347,11 +345,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetProperty() *cobra.Command {
 
 			result, err := svcProxy.GetProperty(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetProperty: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -369,7 +367,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -392,11 +390,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -412,7 +410,7 @@ func newCmdComAndroidImsInternalIImsCallSession_IsInCall() *cobra.Command {
 		Use:   "is-in-call",
 		Short: "Call IsInCall() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -435,11 +433,11 @@ func newCmdComAndroidImsInternalIImsCallSession_IsInCall() *cobra.Command {
 
 			result, err := svcProxy.IsInCall(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.IsInCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -455,7 +453,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IImsCallSessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -488,11 +486,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -510,7 +508,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SetMute() *cobra.Command {
 		Use:   "set-mute",
 		Short: "Call SetMute(muted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -538,11 +536,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SetMute() *cobra.Command {
 
 			err = svcProxy.SetMute(ctx, flagMuted)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SetMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -560,7 +558,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start(callee string, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -590,11 +588,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx, flagCallee, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -612,7 +610,7 @@ func newCmdComAndroidImsInternalIImsCallSession_StartConference() *cobra.Command
 		Use:   "start-conference",
 		Short: "Call StartConference(participants []string, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -646,11 +644,11 @@ func newCmdComAndroidImsInternalIImsCallSession_StartConference() *cobra.Command
 
 			err = svcProxy.StartConference(ctx, flagParticipants, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.StartConference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -668,7 +666,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Accept() *cobra.Command {
 		Use:   "accept",
 		Short: "Call Accept(callType int32, profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -698,11 +696,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Accept() *cobra.Command {
 
 			err = svcProxy.Accept(ctx, flagCallType, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Accept: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -720,7 +718,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Deflect() *cobra.Command {
 		Use:   "deflect",
 		Short: "Call Deflect(deflectNumber string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -748,11 +746,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Deflect() *cobra.Command {
 
 			err = svcProxy.Deflect(ctx, flagDeflectNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Deflect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -770,7 +768,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Reject() *cobra.Command {
 		Use:   "reject",
 		Short: "Call Reject(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -798,11 +796,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Reject() *cobra.Command {
 
 			err = svcProxy.Reject(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Reject: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -820,7 +818,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Transfer() *cobra.Command {
 		Use:   "transfer",
 		Short: "Call Transfer(number string, isConfirmationRequired bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Transfer() *cobra.Command {
 
 			err = svcProxy.Transfer(ctx, flagNumber, flagIsConfirmationRequired)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Transfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -877,7 +875,7 @@ func newCmdComAndroidImsInternalIImsCallSession_ConsultativeTransfer() *cobra.Co
 		Use:   "consultative-transfer",
 		Short: "Call ConsultativeTransfer(transferToSession IImsCallSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -910,11 +908,11 @@ func newCmdComAndroidImsInternalIImsCallSession_ConsultativeTransfer() *cobra.Co
 
 			err = svcProxy.ConsultativeTransfer(ctx, flagTransferToSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.ConsultativeTransfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -932,7 +930,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Terminate() *cobra.Command {
 		Use:   "terminate",
 		Short: "Call Terminate(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -960,11 +958,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Terminate() *cobra.Command {
 
 			err = svcProxy.Terminate(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Terminate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -982,7 +980,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Hold() *cobra.Command {
 		Use:   "hold",
 		Short: "Call Hold(profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1007,11 +1005,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Hold() *cobra.Command {
 
 			err = svcProxy.Hold(ctx, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Hold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1027,7 +1025,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Resume() *cobra.Command {
 		Use:   "resume",
 		Short: "Call Resume(profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1052,11 +1050,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Resume() *cobra.Command {
 
 			err = svcProxy.Resume(ctx, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Resume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1072,7 +1070,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Merge() *cobra.Command {
 		Use:   "merge",
 		Short: "Call Merge()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1095,11 +1093,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Merge() *cobra.Command {
 
 			err = svcProxy.Merge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Merge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1115,7 +1113,7 @@ func newCmdComAndroidImsInternalIImsCallSession_Update() *cobra.Command {
 		Use:   "update",
 		Short: "Call Update(callType int32, profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1145,11 +1143,11 @@ func newCmdComAndroidImsInternalIImsCallSession_Update() *cobra.Command {
 
 			err = svcProxy.Update(ctx, flagCallType, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.Update: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1167,7 +1165,7 @@ func newCmdComAndroidImsInternalIImsCallSession_ExtendToConference() *cobra.Comm
 		Use:   "extend-to-conference",
 		Short: "Call ExtendToConference(participants []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1199,11 +1197,11 @@ func newCmdComAndroidImsInternalIImsCallSession_ExtendToConference() *cobra.Comm
 
 			err = svcProxy.ExtendToConference(ctx, flagParticipants)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.ExtendToConference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1221,7 +1219,7 @@ func newCmdComAndroidImsInternalIImsCallSession_InviteParticipants() *cobra.Comm
 		Use:   "invite-participants",
 		Short: "Call InviteParticipants(participants []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1253,11 +1251,11 @@ func newCmdComAndroidImsInternalIImsCallSession_InviteParticipants() *cobra.Comm
 
 			err = svcProxy.InviteParticipants(ctx, flagParticipants)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.InviteParticipants: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1275,7 +1273,7 @@ func newCmdComAndroidImsInternalIImsCallSession_RemoveParticipants() *cobra.Comm
 		Use:   "remove-participants",
 		Short: "Call RemoveParticipants(participants []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1307,11 +1305,11 @@ func newCmdComAndroidImsInternalIImsCallSession_RemoveParticipants() *cobra.Comm
 
 			err = svcProxy.RemoveParticipants(ctx, flagParticipants)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.RemoveParticipants: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1329,7 +1327,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendDtmf() *cobra.Command {
 		Use:   "send-dtmf",
 		Short: "Call SendDtmf(c uint16, result Message)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1359,11 +1357,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendDtmf() *cobra.Command {
 
 			err = svcProxy.SendDtmf(ctx, flagC, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1381,7 +1379,7 @@ func newCmdComAndroidImsInternalIImsCallSession_StartDtmf() *cobra.Command {
 		Use:   "start-dtmf",
 		Short: "Call StartDtmf(c uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1409,11 +1407,11 @@ func newCmdComAndroidImsInternalIImsCallSession_StartDtmf() *cobra.Command {
 
 			err = svcProxy.StartDtmf(ctx, flagC)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.StartDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1431,7 +1429,7 @@ func newCmdComAndroidImsInternalIImsCallSession_StopDtmf() *cobra.Command {
 		Use:   "stop-dtmf",
 		Short: "Call StopDtmf()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1454,11 +1452,11 @@ func newCmdComAndroidImsInternalIImsCallSession_StopDtmf() *cobra.Command {
 
 			err = svcProxy.StopDtmf(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.StopDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1474,7 +1472,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendUssd() *cobra.Command {
 		Use:   "send-ussd",
 		Short: "Call SendUssd(ussdMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1502,11 +1500,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendUssd() *cobra.Command {
 
 			err = svcProxy.SendUssd(ctx, flagUssdMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendUssd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1524,7 +1522,7 @@ func newCmdComAndroidImsInternalIImsCallSession_GetVideoCallProvider() *cobra.Co
 		Use:   "get-video-call-provider",
 		Short: "Call GetVideoCallProvider() -> IImsVideoCallProvider",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1547,11 +1545,11 @@ func newCmdComAndroidImsInternalIImsCallSession_GetVideoCallProvider() *cobra.Co
 
 			result, err := svcProxy.GetVideoCallProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.GetVideoCallProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1567,7 +1565,7 @@ func newCmdComAndroidImsInternalIImsCallSession_IsMultiparty() *cobra.Command {
 		Use:   "is-multiparty",
 		Short: "Call IsMultiparty() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1590,11 +1588,11 @@ func newCmdComAndroidImsInternalIImsCallSession_IsMultiparty() *cobra.Command {
 
 			result, err := svcProxy.IsMultiparty(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.IsMultiparty: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1610,7 +1608,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttModifyRequest() *cobra.Co
 		Use:   "send-rtt-modify-request",
 		Short: "Call SendRttModifyRequest(toProfile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1635,11 +1633,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttModifyRequest() *cobra.Co
 
 			err = svcProxy.SendRttModifyRequest(ctx, flagToProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendRttModifyRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1655,7 +1653,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttModifyResponse() *cobra.C
 		Use:   "send-rtt-modify-response",
 		Short: "Call SendRttModifyResponse(status bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1683,11 +1681,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttModifyResponse() *cobra.C
 
 			err = svcProxy.SendRttModifyResponse(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendRttModifyResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1705,7 +1703,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttMessage() *cobra.Command 
 		Use:   "send-rtt-message",
 		Short: "Call SendRttMessage(rttMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1733,11 +1731,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRttMessage() *cobra.Command 
 
 			err = svcProxy.SendRttMessage(ctx, flagRttMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendRttMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1755,7 +1753,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRtpHeaderExtensions() *cobra
 		Use:   "send-rtp-header-extensions",
 		Short: "Call SendRtpHeaderExtensions(extensions []RtpHeaderExtension)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1789,11 +1787,11 @@ func newCmdComAndroidImsInternalIImsCallSession_SendRtpHeaderExtensions() *cobra
 
 			err = svcProxy.SendRtpHeaderExtensions(ctx, flagExtensions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.SendRtpHeaderExtensions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1811,7 +1809,7 @@ func newCmdComAndroidImsInternalIImsCallSession_CallSessionNotifyAnbr() *cobra.C
 		Use:   "call-session-notify-anbr",
 		Short: "Call CallSessionNotifyAnbr(mediaType int32, direction int32, bitsPerSecond int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1849,11 +1847,11 @@ func newCmdComAndroidImsInternalIImsCallSession_CallSessionNotifyAnbr() *cobra.C
 
 			err = svcProxy.CallSessionNotifyAnbr(ctx, flagMediaType, flagDirection, flagBitsPerSecond)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSession.CallSessionNotifyAnbr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1924,7 +1922,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionProgressing()
 		Use:   "call-session-progressing",
 		Short: "Call CallSessionProgressing(session IImsCallSession, profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1959,11 +1957,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionProgressing()
 
 			err = svcProxy.CallSessionProgressing(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionProgressing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1981,7 +1979,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionStarted() *co
 		Use:   "call-session-started",
 		Short: "Call CallSessionStarted(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2016,11 +2014,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionStarted() *co
 
 			err = svcProxy.CallSessionStarted(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2038,7 +2036,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionStartFailed()
 		Use:   "call-session-start-failed",
 		Short: "Call CallSessionStartFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2073,11 +2071,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionStartFailed()
 
 			err = svcProxy.CallSessionStartFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionStartFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2095,7 +2093,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTerminated() 
 		Use:   "call-session-terminated",
 		Short: "Call CallSessionTerminated(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2130,11 +2128,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTerminated() 
 
 			err = svcProxy.CallSessionTerminated(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionTerminated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2152,7 +2150,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHeld() *cobra
 		Use:   "call-session-held",
 		Short: "Call CallSessionHeld(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2187,11 +2185,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHeld() *cobra
 
 			err = svcProxy.CallSessionHeld(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionHeld: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2209,7 +2207,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHoldFailed() 
 		Use:   "call-session-hold-failed",
 		Short: "Call CallSessionHoldFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2244,11 +2242,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHoldFailed() 
 
 			err = svcProxy.CallSessionHoldFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionHoldFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2266,7 +2264,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHoldReceived(
 		Use:   "call-session-hold-received",
 		Short: "Call CallSessionHoldReceived(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2301,11 +2299,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHoldReceived(
 
 			err = svcProxy.CallSessionHoldReceived(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionHoldReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2323,7 +2321,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumed() *co
 		Use:   "call-session-resumed",
 		Short: "Call CallSessionResumed(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2358,11 +2356,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumed() *co
 
 			err = svcProxy.CallSessionResumed(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2380,7 +2378,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumeFailed(
 		Use:   "call-session-resume-failed",
 		Short: "Call CallSessionResumeFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2415,11 +2413,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumeFailed(
 
 			err = svcProxy.CallSessionResumeFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionResumeFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2437,7 +2435,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumeReceive
 		Use:   "call-session-resume-received",
 		Short: "Call CallSessionResumeReceived(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2472,11 +2470,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionResumeReceive
 
 			err = svcProxy.CallSessionResumeReceived(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionResumeReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2494,7 +2492,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeStarted(
 		Use:   "call-session-merge-started",
 		Short: "Call CallSessionMergeStarted(session IImsCallSession, newSession IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2539,11 +2537,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeStarted(
 
 			err = svcProxy.CallSessionMergeStarted(ctx, flagSession, flagNewSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionMergeStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2563,7 +2561,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeComplete
 		Use:   "call-session-merge-complete",
 		Short: "Call CallSessionMergeComplete(session IImsCallSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2596,11 +2594,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeComplete
 
 			err = svcProxy.CallSessionMergeComplete(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionMergeComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2618,7 +2616,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeFailed()
 		Use:   "call-session-merge-failed",
 		Short: "Call CallSessionMergeFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2653,11 +2651,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMergeFailed()
 
 			err = svcProxy.CallSessionMergeFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionMergeFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2675,7 +2673,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdated() *co
 		Use:   "call-session-updated",
 		Short: "Call CallSessionUpdated(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2710,11 +2708,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdated() *co
 
 			err = svcProxy.CallSessionUpdated(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2732,7 +2730,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdateFailed(
 		Use:   "call-session-update-failed",
 		Short: "Call CallSessionUpdateFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2767,11 +2765,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdateFailed(
 
 			err = svcProxy.CallSessionUpdateFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionUpdateFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2789,7 +2787,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdateReceive
 		Use:   "call-session-update-received",
 		Short: "Call CallSessionUpdateReceived(session IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2824,11 +2822,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUpdateReceive
 
 			err = svcProxy.CallSessionUpdateReceived(ctx, flagSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionUpdateReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2846,7 +2844,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 		Use:   "call-session-conference-extended",
 		Short: "Call CallSessionConferenceExtended(session IImsCallSession, newSession IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2891,11 +2889,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 
 			err = svcProxy.CallSessionConferenceExtended(ctx, flagSession, flagNewSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionConferenceExtended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2915,7 +2913,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 		Use:   "call-session-conference-extend-failed",
 		Short: "Call CallSessionConferenceExtendFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2950,11 +2948,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 
 			err = svcProxy.CallSessionConferenceExtendFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionConferenceExtendFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2972,7 +2970,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 		Use:   "call-session-conference-extend-received",
 		Short: "Call CallSessionConferenceExtendReceived(session IImsCallSession, newSession IImsCallSession, profile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3017,11 +3015,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceExt
 
 			err = svcProxy.CallSessionConferenceExtendReceived(ctx, flagSession, flagNewSession, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionConferenceExtendReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3041,7 +3039,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionInvitePartici
 		Use:   "call-session-invite-participants-request-delivered",
 		Short: "Call CallSessionInviteParticipantsRequestDelivered(session IImsCallSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3074,11 +3072,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionInvitePartici
 
 			err = svcProxy.CallSessionInviteParticipantsRequestDelivered(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionInviteParticipantsRequestDelivered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3096,7 +3094,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionInvitePartici
 		Use:   "call-session-invite-participants-request-failed",
 		Short: "Call CallSessionInviteParticipantsRequestFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3131,11 +3129,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionInvitePartici
 
 			err = svcProxy.CallSessionInviteParticipantsRequestFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionInviteParticipantsRequestFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3153,7 +3151,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRemovePartici
 		Use:   "call-session-remove-participants-request-delivered",
 		Short: "Call CallSessionRemoveParticipantsRequestDelivered(session IImsCallSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3186,11 +3184,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRemovePartici
 
 			err = svcProxy.CallSessionRemoveParticipantsRequestDelivered(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRemoveParticipantsRequestDelivered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3208,7 +3206,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRemovePartici
 		Use:   "call-session-remove-participants-request-failed",
 		Short: "Call CallSessionRemoveParticipantsRequestFailed(session IImsCallSession, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3243,11 +3241,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRemovePartici
 
 			err = svcProxy.CallSessionRemoveParticipantsRequestFailed(ctx, flagSession, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRemoveParticipantsRequestFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3265,7 +3263,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceSta
 		Use:   "call-session-conference-state-updated",
 		Short: "Call CallSessionConferenceStateUpdated(session IImsCallSession, state ImsConferenceState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3300,11 +3298,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionConferenceSta
 
 			err = svcProxy.CallSessionConferenceStateUpdated(ctx, flagSession, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionConferenceStateUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3322,7 +3320,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUssdMessageRe
 		Use:   "call-session-ussd-message-received",
 		Short: "Call CallSessionUssdMessageReceived(session IImsCallSession, mode int32, ussdMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3365,11 +3363,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionUssdMessageRe
 
 			err = svcProxy.CallSessionUssdMessageReceived(ctx, flagSession, flagMode, flagUssdMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionUssdMessageReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3391,7 +3389,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHandover() *c
 		Use:   "call-session-handover",
 		Short: "Call CallSessionHandover(session IImsCallSession, srcAccessTech int32, targetAccessTech int32, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3436,11 +3434,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHandover() *c
 
 			err = svcProxy.CallSessionHandover(ctx, flagSession, flagSrcAccessTech, flagTargetAccessTech, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionHandover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3462,7 +3460,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHandoverFaile
 		Use:   "call-session-handover-failed",
 		Short: "Call CallSessionHandoverFailed(session IImsCallSession, srcAccessTech int32, targetAccessTech int32, reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3507,11 +3505,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionHandoverFaile
 
 			err = svcProxy.CallSessionHandoverFailed(ctx, flagSession, flagSrcAccessTech, flagTargetAccessTech, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionHandoverFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3533,7 +3531,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMayHandover()
 		Use:   "call-session-may-handover",
 		Short: "Call CallSessionMayHandover(session IImsCallSession, srcAccessTech int32, targetAccessTech int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3576,11 +3574,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMayHandover()
 
 			err = svcProxy.CallSessionMayHandover(ctx, flagSession, flagSrcAccessTech, flagTargetAccessTech)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionMayHandover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3602,7 +3600,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTtyModeReceiv
 		Use:   "call-session-tty-mode-received",
 		Short: "Call CallSessionTtyModeReceived(session IImsCallSession, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3640,11 +3638,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTtyModeReceiv
 
 			err = svcProxy.CallSessionTtyModeReceived(ctx, flagSession, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionTtyModeReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3664,7 +3662,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMultipartySta
 		Use:   "call-session-multiparty-state-changed",
 		Short: "Call CallSessionMultipartyStateChanged(session IImsCallSession, isMultiParty bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3702,11 +3700,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionMultipartySta
 
 			err = svcProxy.CallSessionMultipartyStateChanged(ctx, flagSession, flagIsMultiParty)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionMultipartyStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3726,7 +3724,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionSuppServiceRe
 		Use:   "call-session-supp-service-received",
 		Short: "Call CallSessionSuppServiceReceived(session IImsCallSession, suppSrvNotification ImsSuppServiceNotification)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3761,11 +3759,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionSuppServiceRe
 
 			err = svcProxy.CallSessionSuppServiceReceived(ctx, flagSession, flagSuppSrvNotification)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionSuppServiceReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3783,7 +3781,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttModifyRequ
 		Use:   "call-session-rtt-modify-request-received",
 		Short: "Call CallSessionRttModifyRequestReceived(session IImsCallSession, callProfile ImsCallProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3818,11 +3816,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttModifyRequ
 
 			err = svcProxy.CallSessionRttModifyRequestReceived(ctx, flagSession, flagCallProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRttModifyRequestReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3840,7 +3838,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttModifyResp
 		Use:   "call-session-rtt-modify-response-received",
 		Short: "Call CallSessionRttModifyResponseReceived(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3868,11 +3866,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttModifyResp
 
 			err = svcProxy.CallSessionRttModifyResponseReceived(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRttModifyResponseReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3890,7 +3888,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttMessageRec
 		Use:   "call-session-rtt-message-received",
 		Short: "Call CallSessionRttMessageReceived(rttMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3918,11 +3916,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttMessageRec
 
 			err = svcProxy.CallSessionRttMessageReceived(ctx, flagRttMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRttMessageReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3940,7 +3938,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttAudioIndic
 		Use:   "call-session-rtt-audio-indicator-changed",
 		Short: "Call CallSessionRttAudioIndicatorChanged(profile ImsStreamMediaProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3965,11 +3963,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionRttAudioIndic
 
 			err = svcProxy.CallSessionRttAudioIndicatorChanged(ctx, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionRttAudioIndicatorChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3985,7 +3983,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTransferred()
 		Use:   "call-session-transferred",
 		Short: "Call CallSessionTransferred()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4008,11 +4006,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTransferred()
 
 			err = svcProxy.CallSessionTransferred(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionTransferred: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4028,7 +4026,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTransferFaile
 		Use:   "call-session-transfer-failed",
 		Short: "Call CallSessionTransferFailed(reasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4053,11 +4051,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionTransferFaile
 
 			err = svcProxy.CallSessionTransferFailed(ctx, flagReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionTransferFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4073,7 +4071,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallQualityChanged() *co
 		Use:   "call-quality-changed",
 		Short: "Call CallQualityChanged(callQuality CallQuality)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4098,11 +4096,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallQualityChanged() *co
 
 			err = svcProxy.CallQualityChanged(ctx, flagCallQuality)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallQualityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4118,7 +4116,7 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionSendAnbrQuery
 		Use:   "call-session-send-anbr-query",
 		Short: "Call CallSessionSendAnbrQuery(mediaType int32, direction int32, bitsPerSecond int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4156,11 +4154,11 @@ func newCmdComAndroidImsInternalIImsCallSessionListener_CallSessionSendAnbrQuery
 
 			err = svcProxy.CallSessionSendAnbrQuery(ctx, flagMediaType, flagDirection, flagBitsPerSecond)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsCallSessionListener.CallSessionSendAnbrQuery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4197,7 +4195,7 @@ func newCmdComAndroidImsInternalIImsConfig_GetProvisionedValue() *cobra.Command 
 		Use:   "get-provisioned-value",
 		Short: "Call GetProvisionedValue(item int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4225,11 +4223,11 @@ func newCmdComAndroidImsInternalIImsConfig_GetProvisionedValue() *cobra.Command 
 
 			result, err := svcProxy.GetProvisionedValue(ctx, flagItem)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsConfig.GetProvisionedValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4247,7 +4245,7 @@ func newCmdComAndroidImsInternalIImsConfig_GetProvisionedStringValue() *cobra.Co
 		Use:   "get-provisioned-string-value",
 		Short: "Call GetProvisionedStringValue(item int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4275,11 +4273,11 @@ func newCmdComAndroidImsInternalIImsConfig_GetProvisionedStringValue() *cobra.Co
 
 			result, err := svcProxy.GetProvisionedStringValue(ctx, flagItem)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsConfig.GetProvisionedStringValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4297,7 +4295,7 @@ func newCmdComAndroidImsInternalIImsConfig_SetProvisionedValue() *cobra.Command 
 		Use:   "set-provisioned-value",
 		Short: "Call SetProvisionedValue(item int32, value int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4330,11 +4328,11 @@ func newCmdComAndroidImsInternalIImsConfig_SetProvisionedValue() *cobra.Command 
 
 			result, err := svcProxy.SetProvisionedValue(ctx, flagItem, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsConfig.SetProvisionedValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4354,7 +4352,7 @@ func newCmdComAndroidImsInternalIImsConfig_SetProvisionedStringValue() *cobra.Co
 		Use:   "set-provisioned-string-value",
 		Short: "Call SetProvisionedStringValue(item int32, value string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4387,11 +4385,11 @@ func newCmdComAndroidImsInternalIImsConfig_SetProvisionedStringValue() *cobra.Co
 
 			result, err := svcProxy.SetProvisionedStringValue(ctx, flagItem, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsConfig.SetProvisionedStringValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4411,7 +4409,7 @@ func newCmdComAndroidImsInternalIImsConfig_GetVolteProvisioned() *cobra.Command 
 		Use:   "get-volte-provisioned",
 		Short: "Call GetVolteProvisioned() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4434,11 +4432,11 @@ func newCmdComAndroidImsInternalIImsConfig_GetVolteProvisioned() *cobra.Command 
 
 			result, err := svcProxy.GetVolteProvisioned(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsConfig.GetVolteProvisioned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4466,7 +4464,7 @@ func newCmdComAndroidImsInternalIImsEcbm_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IImsEcbmListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4499,11 +4497,11 @@ func newCmdComAndroidImsInternalIImsEcbm_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsEcbm.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4521,7 +4519,7 @@ func newCmdComAndroidImsInternalIImsEcbm_ExitEmergencyCallbackMode() *cobra.Comm
 		Use:   "exit-emergency-callback-mode",
 		Short: "Call ExitEmergencyCallbackMode()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4544,11 +4542,11 @@ func newCmdComAndroidImsInternalIImsEcbm_ExitEmergencyCallbackMode() *cobra.Comm
 
 			err = svcProxy.ExitEmergencyCallbackMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsEcbm.ExitEmergencyCallbackMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4576,7 +4574,7 @@ func newCmdComAndroidImsInternalIImsEcbmListener_EnteredECBM() *cobra.Command {
 		Use:   "entered-e-c-b-m",
 		Short: "Call EnteredECBM()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4599,11 +4597,11 @@ func newCmdComAndroidImsInternalIImsEcbmListener_EnteredECBM() *cobra.Command {
 
 			err = svcProxy.EnteredECBM(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsEcbmListener.EnteredECBM: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4619,7 +4617,7 @@ func newCmdComAndroidImsInternalIImsEcbmListener_ExitedECBM() *cobra.Command {
 		Use:   "exited-e-c-b-m",
 		Short: "Call ExitedECBM()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4642,11 +4640,11 @@ func newCmdComAndroidImsInternalIImsEcbmListener_ExitedECBM() *cobra.Command {
 
 			err = svcProxy.ExitedECBM(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsEcbmListener.ExitedECBM: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4673,7 +4671,7 @@ func newCmdComAndroidImsInternalIImsExternalCallStateListener_OnImsExternalCallS
 		Use:   "on-ims-external-call-state-update",
 		Short: "Call OnImsExternalCallStateUpdate(externalCallDialogs []ImsExternalCallState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4707,11 +4705,11 @@ func newCmdComAndroidImsInternalIImsExternalCallStateListener_OnImsExternalCallS
 
 			err = svcProxy.OnImsExternalCallStateUpdate(ctx, flagExternalCallDialogs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsExternalCallStateListener.OnImsExternalCallStateUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4740,7 +4738,7 @@ func newCmdComAndroidImsInternalIImsFeatureStatusCallback_NotifyImsFeatureStatus
 		Use:   "notify-ims-feature-status",
 		Short: "Call NotifyImsFeatureStatus(featureStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4768,11 +4766,11 @@ func newCmdComAndroidImsInternalIImsFeatureStatusCallback_NotifyImsFeatureStatus
 
 			err = svcProxy.NotifyImsFeatureStatus(ctx, flagFeatureStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsFeatureStatusCallback.NotifyImsFeatureStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4817,7 +4815,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_StartSession() *cobra.Command {
 		Use:   "start-session",
 		Short: "Call StartSession(incomingCallIntent PendingIntent, listener IImsRegistrationListener) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4852,11 +4850,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_StartSession() *cobra.Command {
 
 			result, err := svcProxy.StartSession(ctx, flagIncomingCallIntent, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4874,7 +4872,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_EndSession() *cobra.Command {
 		Use:   "end-session",
 		Short: "Call EndSession(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4902,11 +4900,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_EndSession() *cobra.Command {
 
 			err = svcProxy.EndSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.EndSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4924,7 +4922,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_IsConnected() *cobra.Command {
 		Use:   "is-connected",
 		Short: "Call IsConnected(callSessionType int32, callType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4957,11 +4955,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_IsConnected() *cobra.Command {
 
 			result, err := svcProxy.IsConnected(ctx, flagCallSessionType, flagCallType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4981,7 +4979,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_IsOpened() *cobra.Command {
 		Use:   "is-opened",
 		Short: "Call IsOpened() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5004,11 +5002,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_IsOpened() *cobra.Command {
 
 			result, err := svcProxy.IsOpened(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.IsOpened: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5024,7 +5022,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetFeatureStatus() *cobra.Comma
 		Use:   "get-feature-status",
 		Short: "Call GetFeatureStatus() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5047,11 +5045,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetFeatureStatus() *cobra.Comma
 
 			result, err := svcProxy.GetFeatureStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetFeatureStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5067,7 +5065,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_AddRegistrationListener() *cobr
 		Use:   "add-registration-listener",
 		Short: "Call AddRegistrationListener(listener IImsRegistrationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5100,11 +5098,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_AddRegistrationListener() *cobr
 
 			err = svcProxy.AddRegistrationListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.AddRegistrationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5122,7 +5120,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_RemoveRegistrationListener() *c
 		Use:   "remove-registration-listener",
 		Short: "Call RemoveRegistrationListener(listener IImsRegistrationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5155,11 +5153,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_RemoveRegistrationListener() *c
 
 			err = svcProxy.RemoveRegistrationListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.RemoveRegistrationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5177,7 +5175,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_CreateCallProfile() *cobra.Comm
 		Use:   "create-call-profile",
 		Short: "Call CreateCallProfile(sessionId int32, callSessionType int32, callType int32) -> ImsCallProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5215,11 +5213,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_CreateCallProfile() *cobra.Comm
 
 			result, err := svcProxy.CreateCallProfile(ctx, flagSessionId, flagCallSessionType, flagCallType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.CreateCallProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5241,7 +5239,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_CreateCallSession() *cobra.Comm
 		Use:   "create-call-session",
 		Short: "Call CreateCallSession(sessionId int32, profile ImsCallProfile) -> IImsCallSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5271,11 +5269,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_CreateCallSession() *cobra.Comm
 
 			result, err := svcProxy.CreateCallSession(ctx, flagSessionId, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.CreateCallSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5293,7 +5291,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetPendingCallSession() *cobra.
 		Use:   "get-pending-call-session",
 		Short: "Call GetPendingCallSession(sessionId int32, callId string) -> IImsCallSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5326,11 +5324,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetPendingCallSession() *cobra.
 
 			result, err := svcProxy.GetPendingCallSession(ctx, flagSessionId, flagCallId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetPendingCallSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5350,7 +5348,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetUtInterface() *cobra.Command
 		Use:   "get-ut-interface",
 		Short: "Call GetUtInterface() -> IImsUt",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5373,11 +5371,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetUtInterface() *cobra.Command
 
 			result, err := svcProxy.GetUtInterface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetUtInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5393,7 +5391,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetConfigInterface() *cobra.Com
 		Use:   "get-config-interface",
 		Short: "Call GetConfigInterface() -> IImsConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5416,11 +5414,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetConfigInterface() *cobra.Com
 
 			result, err := svcProxy.GetConfigInterface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetConfigInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5436,7 +5434,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_TurnOnIms() *cobra.Command {
 		Use:   "turn-on-ims",
 		Short: "Call TurnOnIms()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5459,11 +5457,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_TurnOnIms() *cobra.Command {
 
 			err = svcProxy.TurnOnIms(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.TurnOnIms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5479,7 +5477,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_TurnOffIms() *cobra.Command {
 		Use:   "turn-off-ims",
 		Short: "Call TurnOffIms()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5502,11 +5500,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_TurnOffIms() *cobra.Command {
 
 			err = svcProxy.TurnOffIms(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.TurnOffIms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5522,7 +5520,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetEcbmInterface() *cobra.Comma
 		Use:   "get-ecbm-interface",
 		Short: "Call GetEcbmInterface() -> IImsEcbm",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5545,11 +5543,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetEcbmInterface() *cobra.Comma
 
 			result, err := svcProxy.GetEcbmInterface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetEcbmInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5565,7 +5563,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_SetUiTTYMode() *cobra.Command {
 		Use:   "set-ui-t-t-y-mode",
 		Short: "Call SetUiTTYMode(uiTtyMode int32, onComplete Message)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5595,11 +5593,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_SetUiTTYMode() *cobra.Command {
 
 			err = svcProxy.SetUiTTYMode(ctx, flagUiTtyMode, flagOnComplete)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.SetUiTTYMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5617,7 +5615,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetMultiEndpointInterface() *co
 		Use:   "get-multi-endpoint-interface",
 		Short: "Call GetMultiEndpointInterface() -> IImsMultiEndpoint",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5640,11 +5638,11 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_GetMultiEndpointInterface() *co
 
 			result, err := svcProxy.GetMultiEndpointInterface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMMTelFeature.GetMultiEndpointInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5672,7 +5670,7 @@ func newCmdComAndroidImsInternalIImsMultiEndpoint_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IImsExternalCallStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5705,11 +5703,11 @@ func newCmdComAndroidImsInternalIImsMultiEndpoint_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMultiEndpoint.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5727,7 +5725,7 @@ func newCmdComAndroidImsInternalIImsMultiEndpoint_RequestImsExternalCallStateInf
 		Use:   "request-ims-external-call-state-info",
 		Short: "Call RequestImsExternalCallStateInfo()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5750,11 +5748,11 @@ func newCmdComAndroidImsInternalIImsMultiEndpoint_RequestImsExternalCallStateInf
 
 			err = svcProxy.RequestImsExternalCallStateInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsMultiEndpoint.RequestImsExternalCallStateInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5792,7 +5790,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationConnected()
 		Use:   "registration-connected",
 		Short: "Call RegistrationConnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5815,11 +5813,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationConnected()
 
 			err = svcProxy.RegistrationConnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5835,7 +5833,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationProgressing
 		Use:   "registration-progressing",
 		Short: "Call RegistrationProgressing()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5858,11 +5856,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationProgressing
 
 			err = svcProxy.RegistrationProgressing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationProgressing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5878,7 +5876,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationConnectedWi
 		Use:   "registration-connected-with-radio-tech",
 		Short: "Call RegistrationConnectedWithRadioTech(imsRadioTech int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5906,11 +5904,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationConnectedWi
 
 			err = svcProxy.RegistrationConnectedWithRadioTech(ctx, flagImsRadioTech)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationConnectedWithRadioTech: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5928,7 +5926,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationProgressing
 		Use:   "registration-progressing-with-radio-tech",
 		Short: "Call RegistrationProgressingWithRadioTech(imsRadioTech int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5956,11 +5954,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationProgressing
 
 			err = svcProxy.RegistrationProgressingWithRadioTech(ctx, flagImsRadioTech)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationProgressingWithRadioTech: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5978,7 +5976,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationDisconnecte
 		Use:   "registration-disconnected",
 		Short: "Call RegistrationDisconnected(imsReasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6003,11 +6001,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationDisconnecte
 
 			err = svcProxy.RegistrationDisconnected(ctx, flagImsReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6023,7 +6021,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationResumed() *
 		Use:   "registration-resumed",
 		Short: "Call RegistrationResumed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6046,11 +6044,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationResumed() *
 
 			err = svcProxy.RegistrationResumed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6066,7 +6064,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationSuspended()
 		Use:   "registration-suspended",
 		Short: "Call RegistrationSuspended()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6089,11 +6087,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationSuspended()
 
 			err = svcProxy.RegistrationSuspended(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6109,7 +6107,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationServiceCapa
 		Use:   "registration-service-capability-changed",
 		Short: "Call RegistrationServiceCapabilityChanged(serviceClass int32, event int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6142,11 +6140,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationServiceCapa
 
 			err = svcProxy.RegistrationServiceCapabilityChanged(ctx, flagServiceClass, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationServiceCapabilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6166,7 +6164,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationFeatureCapa
 		Use:   "registration-feature-capability-changed",
 		Short: "Call RegistrationFeatureCapabilityChanged(serviceClass int32, enabledFeatures []int32, disabledFeatures []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6224,11 +6222,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationFeatureCapa
 
 			err = svcProxy.RegistrationFeatureCapabilityChanged(ctx, flagServiceClass, flagEnabledFeatures, flagDisabledFeatures)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationFeatureCapabilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6250,7 +6248,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_VoiceMessageCountUpdate
 		Use:   "voice-message-count-update",
 		Short: "Call VoiceMessageCountUpdate(count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6278,11 +6276,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_VoiceMessageCountUpdate
 
 			err = svcProxy.VoiceMessageCountUpdate(ctx, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.VoiceMessageCountUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6300,7 +6298,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationAssociatedU
 		Use:   "registration-associated-uri-changed",
 		Short: "Call RegistrationAssociatedUriChanged(uris []Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6334,11 +6332,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationAssociatedU
 
 			err = svcProxy.RegistrationAssociatedUriChanged(ctx, flagUris)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationAssociatedUriChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6356,7 +6354,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationChangeFaile
 		Use:   "registration-change-failed",
 		Short: "Call RegistrationChangeFailed(targetAccessTech int32, imsReasonInfo ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6386,11 +6384,11 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationChangeFaile
 
 			err = svcProxy.RegistrationChangeFailed(ctx, flagTargetAccessTech, flagImsReasonInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsRegistrationListener.RegistrationChangeFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6434,7 +6432,7 @@ func newCmdComAndroidImsInternalIImsService_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(phoneId int32, serviceClass int32, incomingCallIntent PendingIntent, listener IImsRegistrationListener) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6479,11 +6477,11 @@ func newCmdComAndroidImsInternalIImsService_Open() *cobra.Command {
 
 			result, err := svcProxy.Open(ctx, flagPhoneId, flagServiceClass, flagIncomingCallIntent, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6505,7 +6503,7 @@ func newCmdComAndroidImsInternalIImsService_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close(serviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6533,11 +6531,11 @@ func newCmdComAndroidImsInternalIImsService_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx, flagServiceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6555,7 +6553,7 @@ func newCmdComAndroidImsInternalIImsService_IsConnected() *cobra.Command {
 		Use:   "is-connected",
 		Short: "Call IsConnected(serviceId int32, serviceType int32, callType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6593,11 +6591,11 @@ func newCmdComAndroidImsInternalIImsService_IsConnected() *cobra.Command {
 
 			result, err := svcProxy.IsConnected(ctx, flagServiceId, flagServiceType, flagCallType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6619,7 +6617,7 @@ func newCmdComAndroidImsInternalIImsService_IsOpened() *cobra.Command {
 		Use:   "is-opened",
 		Short: "Call IsOpened(serviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6647,11 +6645,11 @@ func newCmdComAndroidImsInternalIImsService_IsOpened() *cobra.Command {
 
 			result, err := svcProxy.IsOpened(ctx, flagServiceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.IsOpened: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6669,7 +6667,7 @@ func newCmdComAndroidImsInternalIImsService_SetRegistrationListener() *cobra.Com
 		Use:   "set-registration-listener",
 		Short: "Call SetRegistrationListener(serviceId int32, listener IImsRegistrationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6707,11 +6705,11 @@ func newCmdComAndroidImsInternalIImsService_SetRegistrationListener() *cobra.Com
 
 			err = svcProxy.SetRegistrationListener(ctx, flagServiceId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.SetRegistrationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6731,7 +6729,7 @@ func newCmdComAndroidImsInternalIImsService_AddRegistrationListener() *cobra.Com
 		Use:   "add-registration-listener",
 		Short: "Call AddRegistrationListener(phoneId int32, serviceClass int32, listener IImsRegistrationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6774,11 +6772,11 @@ func newCmdComAndroidImsInternalIImsService_AddRegistrationListener() *cobra.Com
 
 			err = svcProxy.AddRegistrationListener(ctx, flagPhoneId, flagServiceClass, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.AddRegistrationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6800,7 +6798,7 @@ func newCmdComAndroidImsInternalIImsService_CreateCallProfile() *cobra.Command {
 		Use:   "create-call-profile",
 		Short: "Call CreateCallProfile(serviceId int32, serviceType int32, callType int32) -> ImsCallProfile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6838,11 +6836,11 @@ func newCmdComAndroidImsInternalIImsService_CreateCallProfile() *cobra.Command {
 
 			result, err := svcProxy.CreateCallProfile(ctx, flagServiceId, flagServiceType, flagCallType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.CreateCallProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6864,7 +6862,7 @@ func newCmdComAndroidImsInternalIImsService_CreateCallSession() *cobra.Command {
 		Use:   "create-call-session",
 		Short: "Call CreateCallSession(serviceId int32, profile ImsCallProfile, listener IImsCallSessionListener) -> IImsCallSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6904,11 +6902,11 @@ func newCmdComAndroidImsInternalIImsService_CreateCallSession() *cobra.Command {
 
 			result, err := svcProxy.CreateCallSession(ctx, flagServiceId, flagProfile, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.CreateCallSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6928,7 +6926,7 @@ func newCmdComAndroidImsInternalIImsService_GetPendingCallSession() *cobra.Comma
 		Use:   "get-pending-call-session",
 		Short: "Call GetPendingCallSession(serviceId int32, callId string) -> IImsCallSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6961,11 +6959,11 @@ func newCmdComAndroidImsInternalIImsService_GetPendingCallSession() *cobra.Comma
 
 			result, err := svcProxy.GetPendingCallSession(ctx, flagServiceId, flagCallId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.GetPendingCallSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6985,7 +6983,7 @@ func newCmdComAndroidImsInternalIImsService_GetUtInterface() *cobra.Command {
 		Use:   "get-ut-interface",
 		Short: "Call GetUtInterface(serviceId int32) -> IImsUt",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7013,11 +7011,11 @@ func newCmdComAndroidImsInternalIImsService_GetUtInterface() *cobra.Command {
 
 			result, err := svcProxy.GetUtInterface(ctx, flagServiceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.GetUtInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7035,7 +7033,7 @@ func newCmdComAndroidImsInternalIImsService_GetConfigInterface() *cobra.Command 
 		Use:   "get-config-interface",
 		Short: "Call GetConfigInterface(phoneId int32) -> IImsConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7063,11 +7061,11 @@ func newCmdComAndroidImsInternalIImsService_GetConfigInterface() *cobra.Command 
 
 			result, err := svcProxy.GetConfigInterface(ctx, flagPhoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.GetConfigInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7085,7 +7083,7 @@ func newCmdComAndroidImsInternalIImsService_TurnOnIms() *cobra.Command {
 		Use:   "turn-on-ims",
 		Short: "Call TurnOnIms(phoneId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7113,11 +7111,11 @@ func newCmdComAndroidImsInternalIImsService_TurnOnIms() *cobra.Command {
 
 			err = svcProxy.TurnOnIms(ctx, flagPhoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.TurnOnIms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7135,7 +7133,7 @@ func newCmdComAndroidImsInternalIImsService_TurnOffIms() *cobra.Command {
 		Use:   "turn-off-ims",
 		Short: "Call TurnOffIms(phoneId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7163,11 +7161,11 @@ func newCmdComAndroidImsInternalIImsService_TurnOffIms() *cobra.Command {
 
 			err = svcProxy.TurnOffIms(ctx, flagPhoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.TurnOffIms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7185,7 +7183,7 @@ func newCmdComAndroidImsInternalIImsService_GetEcbmInterface() *cobra.Command {
 		Use:   "get-ecbm-interface",
 		Short: "Call GetEcbmInterface(serviceId int32) -> IImsEcbm",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7213,11 +7211,11 @@ func newCmdComAndroidImsInternalIImsService_GetEcbmInterface() *cobra.Command {
 
 			result, err := svcProxy.GetEcbmInterface(ctx, flagServiceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.GetEcbmInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7235,7 +7233,7 @@ func newCmdComAndroidImsInternalIImsService_SetUiTTYMode() *cobra.Command {
 		Use:   "set-ui-t-t-y-mode",
 		Short: "Call SetUiTTYMode(serviceId int32, uiTtyMode int32, onComplete Message)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7270,11 +7268,11 @@ func newCmdComAndroidImsInternalIImsService_SetUiTTYMode() *cobra.Command {
 
 			err = svcProxy.SetUiTTYMode(ctx, flagServiceId, flagUiTtyMode, flagOnComplete)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.SetUiTTYMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7294,7 +7292,7 @@ func newCmdComAndroidImsInternalIImsService_GetMultiEndpointInterface() *cobra.C
 		Use:   "get-multi-endpoint-interface",
 		Short: "Call GetMultiEndpointInterface(serviceId int32) -> IImsMultiEndpoint",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7322,11 +7320,11 @@ func newCmdComAndroidImsInternalIImsService_GetMultiEndpointInterface() *cobra.C
 
 			result, err := svcProxy.GetMultiEndpointInterface(ctx, flagServiceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsService.GetMultiEndpointInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7360,7 +7358,7 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateEmergencyMMTelFeatur
 		Use:   "create-emergency-m-m-tel-feature",
 		Short: "Call CreateEmergencyMMTelFeature(slotId int32) -> IImsMMTelFeature",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7388,11 +7386,11 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateEmergencyMMTelFeatur
 
 			result, err := svcProxy.CreateEmergencyMMTelFeature(ctx, flagSlotId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.CreateEmergencyMMTelFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7410,7 +7408,7 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateMMTelFeature() *cobr
 		Use:   "create-m-m-tel-feature",
 		Short: "Call CreateMMTelFeature(slotId int32) -> IImsMMTelFeature",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7438,11 +7436,11 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateMMTelFeature() *cobr
 
 			result, err := svcProxy.CreateMMTelFeature(ctx, flagSlotId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.CreateMMTelFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7460,7 +7458,7 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateRcsFeature() *cobra.
 		Use:   "create-rcs-feature",
 		Short: "Call CreateRcsFeature(slotId int32) -> IImsRcsFeature",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7488,11 +7486,11 @@ func newCmdComAndroidImsInternalIImsServiceController_CreateRcsFeature() *cobra.
 
 			result, err := svcProxy.CreateRcsFeature(ctx, flagSlotId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.CreateRcsFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7510,7 +7508,7 @@ func newCmdComAndroidImsInternalIImsServiceController_RemoveImsFeature() *cobra.
 		Use:   "remove-ims-feature",
 		Short: "Call RemoveImsFeature(slotId int32, featureType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7543,11 +7541,11 @@ func newCmdComAndroidImsInternalIImsServiceController_RemoveImsFeature() *cobra.
 
 			err = svcProxy.RemoveImsFeature(ctx, flagSlotId, flagFeatureType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.RemoveImsFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7567,7 +7565,7 @@ func newCmdComAndroidImsInternalIImsServiceController_AddFeatureStatusCallback()
 		Use:   "add-feature-status-callback",
 		Short: "Call AddFeatureStatusCallback(slotId int32, featureType int32, c IImsFeatureStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7610,11 +7608,11 @@ func newCmdComAndroidImsInternalIImsServiceController_AddFeatureStatusCallback()
 
 			err = svcProxy.AddFeatureStatusCallback(ctx, flagSlotId, flagFeatureType, flagC)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.AddFeatureStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7636,7 +7634,7 @@ func newCmdComAndroidImsInternalIImsServiceController_RemoveFeatureStatusCallbac
 		Use:   "remove-feature-status-callback",
 		Short: "Call RemoveFeatureStatusCallback(slotId int32, featureType int32, c IImsFeatureStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7679,11 +7677,11 @@ func newCmdComAndroidImsInternalIImsServiceController_RemoveFeatureStatusCallbac
 
 			err = svcProxy.RemoveFeatureStatusCallback(ctx, flagSlotId, flagFeatureType, flagC)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceController.RemoveFeatureStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7719,7 +7717,7 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsFeatureCreated() *
 		Use:   "ims-feature-created",
 		Short: "Call ImsFeatureCreated(feature ImsFeatureContainer, subId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7749,11 +7747,11 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsFeatureCreated() *
 
 			err = svcProxy.ImsFeatureCreated(ctx, flagFeature, flagSubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceFeatureCallback.ImsFeatureCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7771,7 +7769,7 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsFeatureRemoved() *
 		Use:   "ims-feature-removed",
 		Short: "Call ImsFeatureRemoved(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7799,11 +7797,11 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsFeatureRemoved() *
 
 			err = svcProxy.ImsFeatureRemoved(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceFeatureCallback.ImsFeatureRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7821,7 +7819,7 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsStatusChanged() *c
 		Use:   "ims-status-changed",
 		Short: "Call ImsStatusChanged(status int32, subId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7854,11 +7852,11 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_ImsStatusChanged() *c
 
 			err = svcProxy.ImsStatusChanged(ctx, flagStatus, flagSubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceFeatureCallback.ImsStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7878,7 +7876,7 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_UpdateCapabilities() 
 		Use:   "update-capabilities",
 		Short: "Call UpdateCapabilities(capabilities int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7906,11 +7904,11 @@ func newCmdComAndroidImsInternalIImsServiceFeatureCallback_UpdateCapabilities() 
 
 			err = svcProxy.UpdateCapabilities(ctx, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsServiceFeatureCallback.UpdateCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7939,7 +7937,7 @@ func newCmdComAndroidImsInternalIImsStreamMediaSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7962,11 +7960,11 @@ func newCmdComAndroidImsInternalIImsStreamMediaSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsStreamMediaSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8012,7 +8010,7 @@ func newCmdComAndroidImsInternalIImsUt_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8035,11 +8033,11 @@ func newCmdComAndroidImsInternalIImsUt_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8055,7 +8053,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallBarring() *cobra.Command {
 		Use:   "query-call-barring",
 		Short: "Call QueryCallBarring(cbType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8083,11 +8081,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallBarring() *cobra.Command {
 
 			result, err := svcProxy.QueryCallBarring(ctx, flagCbType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCallBarring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8105,7 +8103,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallForward() *cobra.Command {
 		Use:   "query-call-forward",
 		Short: "Call QueryCallForward(condition int32, number string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8138,11 +8136,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallForward() *cobra.Command {
 
 			result, err := svcProxy.QueryCallForward(ctx, flagCondition, flagNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCallForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8162,7 +8160,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallWaiting() *cobra.Command {
 		Use:   "query-call-waiting",
 		Short: "Call QueryCallWaiting() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8185,11 +8183,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallWaiting() *cobra.Command {
 
 			result, err := svcProxy.QueryCallWaiting(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCallWaiting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8205,7 +8203,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCLIR() *cobra.Command {
 		Use:   "query-c-l-i-r",
 		Short: "Call QueryCLIR() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8228,11 +8226,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCLIR() *cobra.Command {
 
 			result, err := svcProxy.QueryCLIR(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCLIR: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8248,7 +8246,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCLIP() *cobra.Command {
 		Use:   "query-c-l-i-p",
 		Short: "Call QueryCLIP() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8271,11 +8269,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCLIP() *cobra.Command {
 
 			result, err := svcProxy.QueryCLIP(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCLIP: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8291,7 +8289,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCOLR() *cobra.Command {
 		Use:   "query-c-o-l-r",
 		Short: "Call QueryCOLR() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8314,11 +8312,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCOLR() *cobra.Command {
 
 			result, err := svcProxy.QueryCOLR(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCOLR: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8334,7 +8332,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCOLP() *cobra.Command {
 		Use:   "query-c-o-l-p",
 		Short: "Call QueryCOLP() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8357,11 +8355,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCOLP() *cobra.Command {
 
 			result, err := svcProxy.QueryCOLP(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCOLP: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8377,7 +8375,7 @@ func newCmdComAndroidImsInternalIImsUt_Transact() *cobra.Command {
 		Use:   "transact",
 		Short: "Call Transact(ssInfo Bundle) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8402,11 +8400,11 @@ func newCmdComAndroidImsInternalIImsUt_Transact() *cobra.Command {
 
 			result, err := svcProxy.Transact(ctx, flagSsInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.Transact: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8422,7 +8420,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarring() *cobra.Command {
 		Use:   "update-call-barring",
 		Short: "Call UpdateCallBarring(cbType int32, action int32, barrList []string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8464,11 +8462,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarring() *cobra.Command {
 
 			result, err := svcProxy.UpdateCallBarring(ctx, flagCbType, flagAction, flagBarrList)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCallBarring: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8490,7 +8488,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallForward() *cobra.Command {
 		Use:   "update-call-forward",
 		Short: "Call UpdateCallForward(action int32, condition int32, number string, serviceClass int32, timeSeconds int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8538,11 +8536,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallForward() *cobra.Command {
 
 			result, err := svcProxy.UpdateCallForward(ctx, flagAction, flagCondition, flagNumber, flagServiceClass, flagTimeSeconds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCallForward: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8568,7 +8566,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallWaiting() *cobra.Command {
 		Use:   "update-call-waiting",
 		Short: "Call UpdateCallWaiting(enable bool, serviceClass int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8601,11 +8599,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallWaiting() *cobra.Command {
 
 			result, err := svcProxy.UpdateCallWaiting(ctx, flagEnable, flagServiceClass)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCallWaiting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8625,7 +8623,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCLIR() *cobra.Command {
 		Use:   "update-c-l-i-r",
 		Short: "Call UpdateCLIR(clirMode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8653,11 +8651,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCLIR() *cobra.Command {
 
 			result, err := svcProxy.UpdateCLIR(ctx, flagClirMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCLIR: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8675,7 +8673,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCLIP() *cobra.Command {
 		Use:   "update-c-l-i-p",
 		Short: "Call UpdateCLIP(enable bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8703,11 +8701,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCLIP() *cobra.Command {
 
 			result, err := svcProxy.UpdateCLIP(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCLIP: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8725,7 +8723,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCOLR() *cobra.Command {
 		Use:   "update-c-o-l-r",
 		Short: "Call UpdateCOLR(presentation int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8753,11 +8751,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCOLR() *cobra.Command {
 
 			result, err := svcProxy.UpdateCOLR(ctx, flagPresentation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCOLR: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8775,7 +8773,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCOLP() *cobra.Command {
 		Use:   "update-c-o-l-p",
 		Short: "Call UpdateCOLP(enable bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8803,11 +8801,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCOLP() *cobra.Command {
 
 			result, err := svcProxy.UpdateCOLP(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCOLP: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8825,7 +8823,7 @@ func newCmdComAndroidImsInternalIImsUt_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IImsUtListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8858,11 +8856,11 @@ func newCmdComAndroidImsInternalIImsUt_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8880,7 +8878,7 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallBarringForServiceClass() *cobra.
 		Use:   "query-call-barring-for-service-class",
 		Short: "Call QueryCallBarringForServiceClass(cbType int32, serviceClass int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8913,11 +8911,11 @@ func newCmdComAndroidImsInternalIImsUt_QueryCallBarringForServiceClass() *cobra.
 
 			result, err := svcProxy.QueryCallBarringForServiceClass(ctx, flagCbType, flagServiceClass)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.QueryCallBarringForServiceClass: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8937,7 +8935,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarringForServiceClass() *cobra
 		Use:   "update-call-barring-for-service-class",
 		Short: "Call UpdateCallBarringForServiceClass(cbType int32, action int32, barrList []string, serviceClass int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8984,11 +8982,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarringForServiceClass() *cobra
 
 			result, err := svcProxy.UpdateCallBarringForServiceClass(ctx, flagCbType, flagAction, flagBarrList, flagServiceClass)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCallBarringForServiceClass: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9012,7 +9010,7 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarringWithPassword() *cobra.Co
 		Use:   "update-call-barring-with-password",
 		Short: "Call UpdateCallBarringWithPassword(cbType int32, action int32, barrList []string, serviceClass int32, password string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9064,11 +9062,11 @@ func newCmdComAndroidImsInternalIImsUt_UpdateCallBarringWithPassword() *cobra.Co
 
 			result, err := svcProxy.UpdateCallBarringWithPassword(ctx, flagCbType, flagAction, flagBarrList, flagServiceClass, flagPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUt.UpdateCallBarringWithPassword: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9113,7 +9111,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdated() *cobra.C
 		Use:   "ut-configuration-updated",
 		Short: "Call UtConfigurationUpdated(ut IImsUt, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9151,11 +9149,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdated() *cobra.C
 
 			err = svcProxy.UtConfigurationUpdated(ctx, flagUt, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9175,7 +9173,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdateFailed() *co
 		Use:   "ut-configuration-update-failed",
 		Short: "Call UtConfigurationUpdateFailed(ut IImsUt, id int32, error_ ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9215,11 +9213,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationUpdateFailed() *co
 
 			err = svcProxy.UtConfigurationUpdateFailed(ctx, flagUt, flagId, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationUpdateFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9239,7 +9237,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueried() *cobra.C
 		Use:   "ut-configuration-queried",
 		Short: "Call UtConfigurationQueried(ut IImsUt, id int32, ssInfo Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9279,11 +9277,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueried() *cobra.C
 
 			err = svcProxy.UtConfigurationQueried(ctx, flagUt, flagId, flagSsInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationQueried: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9303,7 +9301,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueryFailed() *cob
 		Use:   "ut-configuration-query-failed",
 		Short: "Call UtConfigurationQueryFailed(ut IImsUt, id int32, error_ ImsReasonInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9343,11 +9341,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueryFailed() *cob
 
 			err = svcProxy.UtConfigurationQueryFailed(ctx, flagUt, flagId, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationQueryFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9367,7 +9365,7 @@ func newCmdComAndroidImsInternalIImsUtListener_LineIdentificationSupplementarySe
 		Use:   "line-identification-supplementary-service-response",
 		Short: "Call LineIdentificationSupplementaryServiceResponse(id int32, config ImsSsInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9397,11 +9395,11 @@ func newCmdComAndroidImsInternalIImsUtListener_LineIdentificationSupplementarySe
 
 			err = svcProxy.LineIdentificationSupplementaryServiceResponse(ctx, flagId, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.LineIdentificationSupplementaryServiceResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9419,7 +9417,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallBarringQueried
 		Use:   "ut-configuration-call-barring-queried",
 		Short: "Call UtConfigurationCallBarringQueried(ut IImsUt, id int32, cbInfo []ImsSsInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9468,11 +9466,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallBarringQueried
 
 			err = svcProxy.UtConfigurationCallBarringQueried(ctx, flagUt, flagId, flagCbInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationCallBarringQueried: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9494,7 +9492,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallForwardQueried
 		Use:   "ut-configuration-call-forward-queried",
 		Short: "Call UtConfigurationCallForwardQueried(ut IImsUt, id int32, cfInfo []ImsCallForwardInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9543,11 +9541,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallForwardQueried
 
 			err = svcProxy.UtConfigurationCallForwardQueried(ctx, flagUt, flagId, flagCfInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationCallForwardQueried: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9569,7 +9567,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallWaitingQueried
 		Use:   "ut-configuration-call-waiting-queried",
 		Short: "Call UtConfigurationCallWaitingQueried(ut IImsUt, id int32, cwInfo []ImsSsInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9618,11 +9616,11 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationCallWaitingQueried
 
 			err = svcProxy.UtConfigurationCallWaitingQueried(ctx, flagUt, flagId, flagCwInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.UtConfigurationCallWaitingQueried: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9644,7 +9642,7 @@ func newCmdComAndroidImsInternalIImsUtListener_OnSupplementaryServiceIndication(
 		Use:   "on-supplementary-service-indication",
 		Short: "Call OnSupplementaryServiceIndication(ssData ImsSsData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9669,11 +9667,11 @@ func newCmdComAndroidImsInternalIImsUtListener_OnSupplementaryServiceIndication(
 
 			err = svcProxy.OnSupplementaryServiceIndication(ctx, flagSsData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsUtListener.OnSupplementaryServiceIndication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9706,7 +9704,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ReceiveSessionModifyReques
 		Use:   "receive-session-modify-request",
 		Short: "Call ReceiveSessionModifyRequest(videoProfile VideoProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9731,11 +9729,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ReceiveSessionModifyReques
 
 			err = svcProxy.ReceiveSessionModifyRequest(ctx, flagVideoProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ReceiveSessionModifyRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9751,7 +9749,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ReceiveSessionModifyRespon
 		Use:   "receive-session-modify-response",
 		Short: "Call ReceiveSessionModifyResponse(status int32, requestedProfile VideoProfile, responseProfile VideoProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9783,11 +9781,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ReceiveSessionModifyRespon
 
 			err = svcProxy.ReceiveSessionModifyResponse(ctx, flagStatus, flagRequestedProfile, flagResponseProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ReceiveSessionModifyResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9805,7 +9803,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_HandleCallSessionEvent() *
 		Use:   "handle-call-session-event",
 		Short: "Call HandleCallSessionEvent(event int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9833,11 +9831,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_HandleCallSessionEvent() *
 
 			err = svcProxy.HandleCallSessionEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.HandleCallSessionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9855,7 +9853,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangePeerDimensions() *co
 		Use:   "change-peer-dimensions",
 		Short: "Call ChangePeerDimensions(width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9888,11 +9886,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangePeerDimensions() *co
 
 			err = svcProxy.ChangePeerDimensions(ctx, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ChangePeerDimensions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9912,7 +9910,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeCallDataUsage() *cob
 		Use:   "change-call-data-usage",
 		Short: "Call ChangeCallDataUsage(dataUsage int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9940,11 +9938,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeCallDataUsage() *cob
 
 			err = svcProxy.ChangeCallDataUsage(ctx, flagDataUsage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ChangeCallDataUsage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9962,7 +9960,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeCameraCapabilities()
 		Use:   "change-camera-capabilities",
 		Short: "Call ChangeCameraCapabilities(cameraCapabilities VideoProfileCameraCapabilities)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9987,11 +9985,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeCameraCapabilities()
 
 			err = svcProxy.ChangeCameraCapabilities(ctx, flagCameraCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ChangeCameraCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10007,7 +10005,7 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeVideoQuality() *cobr
 		Use:   "change-video-quality",
 		Short: "Call ChangeVideoQuality(videoQuality int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10035,11 +10033,11 @@ func newCmdComAndroidImsInternalIImsVideoCallCallback_ChangeVideoQuality() *cobr
 
 			err = svcProxy.ChangeVideoQuality(ctx, flagVideoQuality)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallCallback.ChangeVideoQuality: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10078,7 +10076,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetCallback() *cobra.Comma
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IImsVideoCallCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10111,11 +10109,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetCallback() *cobra.Comma
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10133,7 +10131,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetCamera() *cobra.Command
 		Use:   "set-camera",
 		Short: "Call SetCamera(cameraId string, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10166,11 +10164,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetCamera() *cobra.Command
 
 			err = svcProxy.SetCamera(ctx, flagCameraId, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10190,7 +10188,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetPreviewSurface() *cobra
 		Use:   "set-preview-surface",
 		Short: "Call SetPreviewSurface(surface Surface)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10215,11 +10213,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetPreviewSurface() *cobra
 
 			err = svcProxy.SetPreviewSurface(ctx, flagSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetPreviewSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10235,7 +10233,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetDisplaySurface() *cobra
 		Use:   "set-display-surface",
 		Short: "Call SetDisplaySurface(surface Surface)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10260,11 +10258,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetDisplaySurface() *cobra
 
 			err = svcProxy.SetDisplaySurface(ctx, flagSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetDisplaySurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10280,7 +10278,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetDeviceOrientation() *co
 		Use:   "set-device-orientation",
 		Short: "Call SetDeviceOrientation(rotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10308,11 +10306,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetDeviceOrientation() *co
 
 			err = svcProxy.SetDeviceOrientation(ctx, flagRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetDeviceOrientation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10330,7 +10328,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetZoom() *cobra.Command {
 		Use:   "set-zoom",
 		Short: "Call SetZoom(value float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10358,11 +10356,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetZoom() *cobra.Command {
 
 			err = svcProxy.SetZoom(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetZoom: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10380,7 +10378,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SendSessionModifyRequest()
 		Use:   "send-session-modify-request",
 		Short: "Call SendSessionModifyRequest(fromProfile VideoProfile, toProfile VideoProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10407,11 +10405,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SendSessionModifyRequest()
 
 			err = svcProxy.SendSessionModifyRequest(ctx, flagFromProfile, flagToProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SendSessionModifyRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10427,7 +10425,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SendSessionModifyResponse(
 		Use:   "send-session-modify-response",
 		Short: "Call SendSessionModifyResponse(responseProfile VideoProfile)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10452,11 +10450,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SendSessionModifyResponse(
 
 			err = svcProxy.SendSessionModifyResponse(ctx, flagResponseProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SendSessionModifyResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10472,7 +10470,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_RequestCameraCapabilities(
 		Use:   "request-camera-capabilities",
 		Short: "Call RequestCameraCapabilities()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10495,11 +10493,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_RequestCameraCapabilities(
 
 			err = svcProxy.RequestCameraCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.RequestCameraCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10515,7 +10513,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_RequestCallDataUsage() *co
 		Use:   "request-call-data-usage",
 		Short: "Call RequestCallDataUsage()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10538,11 +10536,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_RequestCallDataUsage() *co
 
 			err = svcProxy.RequestCallDataUsage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.RequestCallDataUsage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10558,7 +10556,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetPauseImage() *cobra.Com
 		Use:   "set-pause-image",
 		Short: "Call SetPauseImage(uri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10583,11 +10581,11 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetPauseImage() *cobra.Com
 
 			err = svcProxy.SetPauseImage(ctx, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.IImsVideoCallProvider.SetPauseImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

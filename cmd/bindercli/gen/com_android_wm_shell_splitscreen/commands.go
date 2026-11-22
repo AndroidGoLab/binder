@@ -5,10 +5,8 @@
 package com_android_wm_shell_splitscreen
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -70,7 +68,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RegisterSplitScreenListener(
 		Use:   "register-split-screen-listener",
 		Short: "Call RegisterSplitScreenListener(listener ISplitScreenListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -103,11 +101,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RegisterSplitScreenListener(
 
 			err = svcProxy.RegisterSplitScreenListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.RegisterSplitScreenListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -125,7 +123,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_UnregisterSplitScreenListene
 		Use:   "unregister-split-screen-listener",
 		Short: "Call UnregisterSplitScreenListener(listener ISplitScreenListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -158,11 +156,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_UnregisterSplitScreenListene
 
 			err = svcProxy.UnregisterSplitScreenListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.UnregisterSplitScreenListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -180,7 +178,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RegisterSplitSelectListener(
 		Use:   "register-split-select-listener",
 		Short: "Call RegisterSplitSelectListener(listener ISplitSelectListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RegisterSplitSelectListener(
 
 			err = svcProxy.RegisterSplitSelectListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.RegisterSplitSelectListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_UnregisterSplitSelectListene
 		Use:   "unregister-split-select-listener",
 		Short: "Call UnregisterSplitSelectListener(listener ISplitSelectListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_UnregisterSplitSelectListene
 
 			err = svcProxy.UnregisterSplitSelectListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.UnregisterSplitSelectListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RemoveFromSideStage() *cobra
 		Use:   "remove-from-side-stage",
 		Short: "Call RemoveFromSideStage(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -318,11 +316,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_RemoveFromSideStage() *cobra
 
 			err = svcProxy.RemoveFromSideStage(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.RemoveFromSideStage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -340,7 +338,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_ExitSplitScreen() *cobra.Com
 		Use:   "exit-split-screen",
 		Short: "Call ExitSplitScreen(toTopTaskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -368,11 +366,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_ExitSplitScreen() *cobra.Com
 
 			err = svcProxy.ExitSplitScreen(ctx, flagToTopTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.ExitSplitScreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -390,7 +388,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_ExitSplitScreenOnHide() *cob
 		Use:   "exit-split-screen-on-hide",
 		Short: "Call ExitSplitScreenOnHide(exitSplitScreenOnHide bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -418,11 +416,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_ExitSplitScreenOnHide() *cob
 
 			err = svcProxy.ExitSplitScreenOnHide(ctx, flagExitSplitScreenOnHide)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.ExitSplitScreenOnHide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -440,7 +438,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTask() *cobra.Command {
 		Use:   "start-task",
 		Short: "Call StartTask(taskId int32, position int32, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -475,11 +473,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTask() *cobra.Command {
 
 			err = svcProxy.StartTask(ctx, flagTaskId, flagPosition, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -499,7 +497,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcut() *cobra.Comma
 		Use:   "start-shortcut",
 		Short: "Call StartShortcut(packageName string, shortcutId string, position int32, options Bundle, user UserHandle, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcut() *cobra.Comma
 
 			err = svcProxy.StartShortcut(ctx, flagPackageName, flagShortcutId, flagPosition, flagOptions, flagUser, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartShortcut: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -569,7 +567,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntent() *cobra.Command
 		Use:   "start-intent",
 		Short: "Call StartIntent(intent PendingIntent, fillInIntent Intent, position int32, options Bundle, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -605,11 +603,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntent() *cobra.Command
 
 			err = svcProxy.StartIntent(ctx, flagIntent, flagFillInIntent, flagPosition, flagOptions, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -627,7 +625,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTasks() *cobra.Command 
 		Use:   "start-tasks",
 		Short: "Call StartTasks(taskId1 int32, options1 Bundle, taskId2 int32, options2 Bundle, splitPosition int32, snapPosition int32, remoteTransition RemoteTransition, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -678,11 +676,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTasks() *cobra.Command 
 
 			err = svcProxy.StartTasks(ctx, flagTaskId1, flagOptions1, flagTaskId2, flagOptions2, flagSplitPosition, flagSnapPosition, flagRemoteTransition, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -706,7 +704,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentAndTask() *cobra.
 		Use:   "start-intent-and-task",
 		Short: "Call StartIntentAndTask(pendingIntent PendingIntent, userId1 int32, options1 Bundle, taskId int32, options2 Bundle, sidePosition int32, snapPosition int32, remoteTransition RemoteTransition, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -759,11 +757,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentAndTask() *cobra.
 
 			err = svcProxy.StartIntentAndTask(ctx, flagPendingIntent, flagUserId1, flagOptions1, flagTaskId, flagOptions2, flagSidePosition, flagSnapPosition, flagRemoteTransition, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartIntentAndTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -787,7 +785,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcutAndTask() *cobr
 		Use:   "start-shortcut-and-task",
 		Short: "Call StartShortcutAndTask(shortcutInfo ShortcutInfo, options1 Bundle, taskId int32, options2 Bundle, splitPosition int32, snapPosition int32, remoteTransition RemoteTransition, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -835,11 +833,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcutAndTask() *cobr
 
 			err = svcProxy.StartShortcutAndTask(ctx, flagShortcutInfo, flagOptions1, flagTaskId, flagOptions2, flagSplitPosition, flagSnapPosition, flagRemoteTransition, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartShortcutAndTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -861,7 +859,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTasksWithLegacyTransiti
 		Use:   "start-tasks-with-legacy-transition",
 		Short: "Call StartTasksWithLegacyTransition(taskId1 int32, options1 Bundle, taskId2 int32, options2 Bundle, splitPosition int32, snapPosition int32, adapter RemoteAnimationAdapter, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -912,11 +910,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartTasksWithLegacyTransiti
 
 			err = svcProxy.StartTasksWithLegacyTransition(ctx, flagTaskId1, flagOptions1, flagTaskId2, flagOptions2, flagSplitPosition, flagSnapPosition, flagAdapter, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartTasksWithLegacyTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -940,7 +938,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentAndTaskWithLegacy
 		Use:   "start-intent-and-task-with-legacy-transition",
 		Short: "Call StartIntentAndTaskWithLegacyTransition(pendingIntent PendingIntent, userId1 int32, options1 Bundle, taskId int32, options2 Bundle, splitPosition int32, snapPosition int32, adapter RemoteAnimationAdapter, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -993,11 +991,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentAndTaskWithLegacy
 
 			err = svcProxy.StartIntentAndTaskWithLegacyTransition(ctx, flagPendingIntent, flagUserId1, flagOptions1, flagTaskId, flagOptions2, flagSplitPosition, flagSnapPosition, flagAdapter, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartIntentAndTaskWithLegacyTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1021,7 +1019,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcutAndTaskWithLega
 		Use:   "start-shortcut-and-task-with-legacy-transition",
 		Short: "Call StartShortcutAndTaskWithLegacyTransition(shortcutInfo ShortcutInfo, options1 Bundle, taskId int32, options2 Bundle, splitPosition int32, snapPosition int32, adapter RemoteAnimationAdapter, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1069,11 +1067,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartShortcutAndTaskWithLega
 
 			err = svcProxy.StartShortcutAndTaskWithLegacyTransition(ctx, flagShortcutInfo, flagOptions1, flagTaskId, flagOptions2, flagSplitPosition, flagSnapPosition, flagAdapter, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartShortcutAndTaskWithLegacyTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1095,7 +1093,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentsWithLegacyTransi
 		Use:   "start-intents-with-legacy-transition",
 		Short: "Call StartIntentsWithLegacyTransition(pendingIntent1 PendingIntent, userId1 int32, shortcutInfo1 ShortcutInfo, options1 Bundle, pendingIntent2 PendingIntent, userId2 int32, shortcutInfo2 ShortcutInfo, options2 Bundle, splitPosition int32, snapPosition int32, adapter RemoteAnimationAdapter, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1154,11 +1152,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntentsWithLegacyTransi
 
 			err = svcProxy.StartIntentsWithLegacyTransition(ctx, flagPendingIntent1, flagUserId1, flagShortcutInfo1, flagOptions1, flagPendingIntent2, flagUserId2, flagShortcutInfo2, flagOptions2, flagSplitPosition, flagSnapPosition, flagAdapter, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartIntentsWithLegacyTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1182,7 +1180,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntents() *cobra.Comman
 		Use:   "start-intents",
 		Short: "Call StartIntents(pendingIntent1 PendingIntent, userId1 int32, shortcutInfo1 ShortcutInfo, options1 Bundle, pendingIntent2 PendingIntent, userId2 int32, shortcutInfo2 ShortcutInfo, options2 Bundle, splitPosition int32, snapPosition int32, remoteTransition RemoteTransition, instanceId InstanceId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1241,11 +1239,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_StartIntents() *cobra.Comman
 
 			err = svcProxy.StartIntents(ctx, flagPendingIntent1, flagUserId1, flagShortcutInfo1, flagOptions1, flagPendingIntent2, flagUserId2, flagShortcutInfo2, flagOptions2, flagSplitPosition, flagSnapPosition, flagRemoteTransition, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.StartIntents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1269,7 +1267,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_OnGoingToRecentsLegacy() *co
 		Use:   "on-going-to-recents-legacy",
 		Short: "Call OnGoingToRecentsLegacy(appTargets []RemoteAnimationTarget) -> []RemoteAnimationTarget",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1303,11 +1301,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_OnGoingToRecentsLegacy() *co
 
 			result, err := svcProxy.OnGoingToRecentsLegacy(ctx, flagAppTargets)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.OnGoingToRecentsLegacy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1325,7 +1323,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_OnStartingSplitLegacy() *cob
 		Use:   "on-starting-split-legacy",
 		Short: "Call OnStartingSplitLegacy(appTargets []RemoteAnimationTarget) -> []RemoteAnimationTarget",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1359,11 +1357,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_OnStartingSplitLegacy() *cob
 
 			result, err := svcProxy.OnStartingSplitLegacy(ctx, flagAppTargets)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.OnStartingSplitLegacy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1381,7 +1379,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_SwitchSplitPosition() *cobra
 		Use:   "switch-split-position",
 		Short: "Call SwitchSplitPosition()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1404,11 +1402,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreen_SwitchSplitPosition() *cobra
 
 			err = svcProxy.SwitchSplitPosition(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreen.SwitchSplitPosition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1436,7 +1434,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreenListener_OnStagePositionChang
 		Use:   "on-stage-position-changed",
 		Short: "Call OnStagePositionChanged(stage int32, position int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1469,11 +1467,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreenListener_OnStagePositionChang
 
 			err = svcProxy.OnStagePositionChanged(ctx, flagStage, flagPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreenListener.OnStagePositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1493,7 +1491,7 @@ func newCmdComAndroidWmShellSplitscreenISplitScreenListener_OnTaskStageChanged()
 		Use:   "on-task-stage-changed",
 		Short: "Call OnTaskStageChanged(taskId int32, stage int32, visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1531,11 +1529,11 @@ func newCmdComAndroidWmShellSplitscreenISplitScreenListener_OnTaskStageChanged()
 
 			err = svcProxy.OnTaskStageChanged(ctx, flagTaskId, flagStage, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitScreenListener.OnTaskStageChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1568,7 +1566,7 @@ func newCmdComAndroidWmShellSplitscreenISplitSelectListener_OnRequestSplitSelect
 		Use:   "on-request-split-select",
 		Short: "Call OnRequestSplitSelect(taskInfo ActivityManagerRunningTaskInfo, splitPosition int32, taskBounds Rect) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1600,11 +1598,11 @@ func newCmdComAndroidWmShellSplitscreenISplitSelectListener_OnRequestSplitSelect
 
 			result, err := svcProxy.OnRequestSplitSelect(ctx, flagTaskInfo, flagSplitPosition, flagTaskBounds)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.splitscreen.ISplitSelectListener.OnRequestSplitSelect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

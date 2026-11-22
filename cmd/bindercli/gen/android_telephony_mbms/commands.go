@@ -5,10 +5,8 @@
 package android_telephony_mbms
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidTelephonyMbmsIDownloadProgressListener_OnProgressUpdated() *co
 		Use:   "on-progress-updated",
 		Short: "Call OnProgressUpdated(request DownloadRequest, fileInfo FileInfo, currentDownloadSize int32, fullDownloadSize int32, currentDecodedSize int32, fullDecodedSize int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -93,11 +91,11 @@ func newCmdAndroidTelephonyMbmsIDownloadProgressListener_OnProgressUpdated() *co
 
 			err = svcProxy.OnProgressUpdated(ctx, flagRequest, flagFileInfo, flagCurrentDownloadSize, flagFullDownloadSize, flagCurrentDecodedSize, flagFullDecodedSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IDownloadProgressListener.OnProgressUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -132,7 +130,7 @@ func newCmdAndroidTelephonyMbmsIDownloadStatusListener_OnStatusUpdated() *cobra.
 		Use:   "on-status-updated",
 		Short: "Call OnStatusUpdated(request DownloadRequest, fileInfo FileInfo, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -164,11 +162,11 @@ func newCmdAndroidTelephonyMbmsIDownloadStatusListener_OnStatusUpdated() *cobra.
 
 			err = svcProxy.OnStatusUpdated(ctx, flagRequest, flagFileInfo, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IDownloadStatusListener.OnStatusUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IGroupCallCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -256,7 +254,7 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnGroupCallStateChanged() *cob
 		Use:   "on-group-call-state-changed",
 		Short: "Call OnGroupCallStateChanged(state int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -289,11 +287,11 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnGroupCallStateChanged() *cob
 
 			err = svcProxy.OnGroupCallStateChanged(ctx, flagState, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IGroupCallCallback.OnGroupCallStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -313,7 +311,7 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnBroadcastSignalStrengthUpdat
 		Use:   "on-broadcast-signal-strength-updated",
 		Short: "Call OnBroadcastSignalStrengthUpdated(signalStrength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -341,11 +339,11 @@ func newCmdAndroidTelephonyMbmsIGroupCallCallback_OnBroadcastSignalStrengthUpdat
 
 			err = svcProxy.OnBroadcastSignalStrengthUpdated(ctx, flagSignalStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IGroupCallCallback.OnBroadcastSignalStrengthUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -376,7 +374,7 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnError() *cobra.Com
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -409,11 +407,11 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnError() *cobra.Com
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsDownloadSessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -433,7 +431,7 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnFileServicesUpdate
 		Use:   "on-file-services-updated",
 		Short: "Call OnFileServicesUpdated(services []FileServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -467,11 +465,11 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnFileServicesUpdate
 
 			err = svcProxy.OnFileServicesUpdated(ctx, flagServices)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsDownloadSessionCallback.OnFileServicesUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -489,7 +487,7 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnMiddlewareReady() 
 		Use:   "on-middleware-ready",
 		Short: "Call OnMiddlewareReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -512,11 +510,11 @@ func newCmdAndroidTelephonyMbmsIMbmsDownloadSessionCallback_OnMiddlewareReady() 
 
 			err = svcProxy.OnMiddlewareReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsDownloadSessionCallback.OnMiddlewareReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -546,7 +544,7 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnError() *cobra.Co
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -579,11 +577,11 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnError() *cobra.Co
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsGroupCallSessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -603,7 +601,7 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnAvailableSaisUpda
 		Use:   "on-available-sais-updated",
 		Short: "Call OnAvailableSaisUpdated(currentSai []any, availableSais []any)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -648,11 +646,11 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnAvailableSaisUpda
 
 			err = svcProxy.OnAvailableSaisUpdated(ctx, flagCurrentSai, flagAvailableSais)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsGroupCallSessionCallback.OnAvailableSaisUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -672,7 +670,7 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnServiceInterfaceA
 		Use:   "on-service-interface-available",
 		Short: "Call OnServiceInterfaceAvailable(interfaceName string, index int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnServiceInterfaceA
 
 			err = svcProxy.OnServiceInterfaceAvailable(ctx, flagInterfaceName, flagIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsGroupCallSessionCallback.OnServiceInterfaceAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -729,7 +727,7 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnMiddlewareReady()
 		Use:   "on-middleware-ready",
 		Short: "Call OnMiddlewareReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -752,11 +750,11 @@ func newCmdAndroidTelephonyMbmsIMbmsGroupCallSessionCallback_OnMiddlewareReady()
 
 			err = svcProxy.OnMiddlewareReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsGroupCallSessionCallback.OnMiddlewareReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -785,7 +783,7 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnError() *cobra.Co
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -818,11 +816,11 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnError() *cobra.Co
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsStreamingSessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -842,7 +840,7 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnStreamingServices
 		Use:   "on-streaming-services-updated",
 		Short: "Call OnStreamingServicesUpdated(services []StreamingServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -876,11 +874,11 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnStreamingServices
 
 			err = svcProxy.OnStreamingServicesUpdated(ctx, flagServices)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsStreamingSessionCallback.OnStreamingServicesUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -898,7 +896,7 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnMiddlewareReady()
 		Use:   "on-middleware-ready",
 		Short: "Call OnMiddlewareReady()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -921,11 +919,11 @@ func newCmdAndroidTelephonyMbmsIMbmsStreamingSessionCallback_OnMiddlewareReady()
 
 			err = svcProxy.OnMiddlewareReady(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IMbmsStreamingSessionCallback.OnMiddlewareReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -956,7 +954,7 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnError() *cobra.Comman
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -989,11 +987,11 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnError() *cobra.Comman
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IStreamingServiceCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1013,7 +1011,7 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnStreamStateUpdated() 
 		Use:   "on-stream-state-updated",
 		Short: "Call OnStreamStateUpdated(state int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1046,11 +1044,11 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnStreamStateUpdated() 
 
 			err = svcProxy.OnStreamStateUpdated(ctx, flagState, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IStreamingServiceCallback.OnStreamStateUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1070,7 +1068,7 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnMediaDescriptionUpdat
 		Use:   "on-media-description-updated",
 		Short: "Call OnMediaDescriptionUpdated()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1093,11 +1091,11 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnMediaDescriptionUpdat
 
 			err = svcProxy.OnMediaDescriptionUpdated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IStreamingServiceCallback.OnMediaDescriptionUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1113,7 +1111,7 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnBroadcastSignalStreng
 		Use:   "on-broadcast-signal-strength-updated",
 		Short: "Call OnBroadcastSignalStrengthUpdated(signalStrength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1141,11 +1139,11 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnBroadcastSignalStreng
 
 			err = svcProxy.OnBroadcastSignalStrengthUpdated(ctx, flagSignalStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IStreamingServiceCallback.OnBroadcastSignalStrengthUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1163,7 +1161,7 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnStreamMethodUpdated()
 		Use:   "on-stream-method-updated",
 		Short: "Call OnStreamMethodUpdated(methodType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1191,11 +1189,11 @@ func newCmdAndroidTelephonyMbmsIStreamingServiceCallback_OnStreamMethodUpdated()
 
 			err = svcProxy.OnStreamMethodUpdated(ctx, flagMethodType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.mbms.IStreamingServiceCallback.OnStreamMethodUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

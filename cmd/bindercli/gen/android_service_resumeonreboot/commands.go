@@ -5,10 +5,8 @@
 package android_service_resumeonreboot
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidServiceResumeonrebootIResumeOnRebootService_WrapSecret() *cobr
 		Use:   "wrap-secret",
 		Short: "Call WrapSecret(unwrappedBlob []byte, lifeTimeInMillis int64, resultCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidServiceResumeonrebootIResumeOnRebootService_WrapSecret() *cobr
 
 			err = svcProxy.WrapSecret(ctx, flagUnwrappedBlob, flagLifeTimeInMillis, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.resumeonreboot.IResumeOnRebootService.WrapSecret: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidServiceResumeonrebootIResumeOnRebootService_Unwrap() *cobra.Co
 		Use:   "unwrap",
 		Short: "Call Unwrap(wrappedBlob []byte, resultCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidServiceResumeonrebootIResumeOnRebootService_Unwrap() *cobra.Co
 
 			err = svcProxy.Unwrap(ctx, flagWrappedBlob, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.resumeonreboot.IResumeOnRebootService.Unwrap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

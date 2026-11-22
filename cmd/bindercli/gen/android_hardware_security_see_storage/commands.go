@@ -5,10 +5,8 @@
 package android_hardware_security_see_storage
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIDir_ReadNextFilenames() *cobra.Comm
 		Use:   "read-next-filenames",
 		Short: "Call ReadNextFilenames(maxCount int32) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIDir_ReadNextFilenames() *cobra.Comm
 
 			result, err := svcProxy.ReadNextFilenames(ctx, flagMaxCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IDir.ReadNextFilenames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -108,7 +106,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Read() *cobra.Command {
 		Use:   "read",
 		Short: "Call Read(size int64, offset int64) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -141,11 +139,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Read() *cobra.Command {
 
 			result, err := svcProxy.Read(ctx, flagSize, flagOffset)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IFile.Read: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -165,7 +163,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Write() *cobra.Command {
 		Use:   "write",
 		Short: "Call Write(offset int64, buffer []byte) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -202,11 +200,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Write() *cobra.Command {
 
 			result, err := svcProxy.Write(ctx, flagOffset, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IFile.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_GetSize() *cobra.Command {
 		Use:   "get-size",
 		Short: "Call GetSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_GetSize() *cobra.Command {
 
 			result, err := svcProxy.GetSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IFile.GetSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_SetSize() *cobra.Command {
 		Use:   "set-size",
 		Short: "Call SetSize(newSize int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -297,11 +295,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_SetSize() *cobra.Command {
 
 			err = svcProxy.SetSize(ctx, flagNewSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IFile.SetSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Rename() *cobra.Command {
 		Use:   "rename",
 		Short: "Call Rename(destPath string, destCreateMode CreationMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -353,11 +351,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIFile_Rename() *cobra.Command {
 
 			err = svcProxy.Rename(ctx, flagDestPath, flagDestCreateMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IFile.Rename: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -388,7 +386,7 @@ func newCmdAndroidHardwareSecuritySeeStorageISecureStorage_StartSession() *cobra
 		Use:   "start-session",
 		Short: "Call StartSession(properties FileProperties) -> IStorageSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -418,11 +416,11 @@ func newCmdAndroidHardwareSecuritySeeStorageISecureStorage_StartSession() *cobra
 
 			result, err := svcProxy.StartSession(ctx, flagProperties)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.ISecureStorage.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -457,7 +455,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_CommitChanges() *cob
 		Use:   "commit-changes",
 		Short: "Call CommitChanges()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -480,11 +478,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_CommitChanges() *cob
 
 			err = svcProxy.CommitChanges(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.CommitChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -500,7 +498,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_AbandonChanges() *co
 		Use:   "abandon-changes",
 		Short: "Call AbandonChanges()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_AbandonChanges() *co
 
 			err = svcProxy.AbandonChanges(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.AbandonChanges: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -543,7 +541,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_OpenFile() *cobra.Co
 		Use:   "open-file",
 		Short: "Call OpenFile(filePath string, options OpenOptions) -> IFile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -581,11 +579,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_OpenFile() *cobra.Co
 
 			result, err := svcProxy.OpenFile(ctx, flagFilePath, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.OpenFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -608,7 +606,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_DeleteFile() *cobra.
 		Use:   "delete-file",
 		Short: "Call DeleteFile(filePath string, options DeleteOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -641,11 +639,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_DeleteFile() *cobra.
 
 			err = svcProxy.DeleteFile(ctx, flagFilePath, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.DeleteFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -665,7 +663,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_RenameFile() *cobra.
 		Use:   "rename-file",
 		Short: "Call RenameFile(currentPath string, destPath string, options RenameOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_RenameFile() *cobra.
 
 			err = svcProxy.RenameFile(ctx, flagCurrentPath, flagDestPath, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.RenameFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -732,7 +730,7 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_OpenDir() *cobra.Com
 		Use:   "open-dir",
 		Short: "Call OpenDir(path string, readIntegrity ReadIntegrity) -> IDir",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdAndroidHardwareSecuritySeeStorageIStorageSession_OpenDir() *cobra.Com
 
 			result, err := svcProxy.OpenDir(ctx, flagPath, flagReadIntegrity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.see.storage.IStorageSession.OpenDir: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

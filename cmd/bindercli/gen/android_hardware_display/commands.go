@@ -5,9 +5,8 @@
 package android_hardware_display
 
 import (
-	"context"
+	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -17,11 +16,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"errors"
 	"github.com/AndroidGoLab/binder/android/hardware/display"
 	"github.com/AndroidGoLab/binder/android/media/projection"
 	"github.com/AndroidGoLab/binder/android/view"
-	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -72,7 +69,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsDeviceColorManaged() *co
 		Use:   "is-device-color-managed",
 		Short: "Call IsDeviceColorManaged() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -95,11 +92,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsDeviceColorManaged() *co
 
 			result, err := svcProxy.IsDeviceColorManaged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.IsDeviceColorManaged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -115,7 +112,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetSaturationLevel() *cobr
 		Use:   "set-saturation-level",
 		Short: "Call SetSaturationLevel(saturationLevel int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +140,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetSaturationLevel() *cobr
 
 			result, err := svcProxy.SetSaturationLevel(ctx, flagSaturationLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetSaturationLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -165,7 +162,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetAppSaturationLevel() *c
 		Use:   "set-app-saturation-level",
 		Short: "Call SetAppSaturationLevel(packageName string, saturationLevel int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +195,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetAppSaturationLevel() *c
 
 			result, err := svcProxy.SetAppSaturationLevel(ctx, flagPackageName, flagSaturationLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetAppSaturationLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -222,7 +219,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsSaturationActivated() *c
 		Use:   "is-saturation-activated",
 		Short: "Call IsSaturationActivated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -245,11 +242,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsSaturationActivated() *c
 
 			result, err := svcProxy.IsSaturationActivated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.IsSaturationActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -265,7 +262,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetTransformCapabilities()
 		Use:   "get-transform-capabilities",
 		Short: "Call GetTransformCapabilities() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -288,11 +285,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetTransformCapabilities()
 
 			result, err := svcProxy.GetTransformCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetTransformCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -308,7 +305,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsNightDisplayActivated() 
 		Use:   "is-night-display-activated",
 		Short: "Call IsNightDisplayActivated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +328,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsNightDisplayActivated() 
 
 			result, err := svcProxy.IsNightDisplayActivated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.IsNightDisplayActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -351,7 +348,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayActivated()
 		Use:   "set-night-display-activated",
 		Short: "Call SetNightDisplayActivated(activated bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -379,11 +376,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayActivated()
 
 			result, err := svcProxy.SetNightDisplayActivated(ctx, flagActivated)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetNightDisplayActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -401,7 +398,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayColorTemper
 		Use:   "get-night-display-color-temperature",
 		Short: "Call GetNightDisplayColorTemperature() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -424,11 +421,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayColorTemper
 
 			result, err := svcProxy.GetNightDisplayColorTemperature(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetNightDisplayColorTemperature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -444,7 +441,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayColorTemper
 		Use:   "set-night-display-color-temperature",
 		Short: "Call SetNightDisplayColorTemperature(temperature int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -472,11 +469,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayColorTemper
 
 			result, err := svcProxy.SetNightDisplayColorTemperature(ctx, flagTemperature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetNightDisplayColorTemperature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -494,7 +491,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayAutoMode() 
 		Use:   "get-night-display-auto-mode",
 		Short: "Call GetNightDisplayAutoMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -517,11 +514,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayAutoMode() 
 
 			result, err := svcProxy.GetNightDisplayAutoMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetNightDisplayAutoMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -537,7 +534,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayAutoModeRaw
 		Use:   "get-night-display-auto-mode-raw",
 		Short: "Call GetNightDisplayAutoModeRaw() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -560,11 +557,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayAutoModeRaw
 
 			result, err := svcProxy.GetNightDisplayAutoModeRaw(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetNightDisplayAutoModeRaw: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -580,7 +577,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayAutoMode() 
 		Use:   "set-night-display-auto-mode",
 		Short: "Call SetNightDisplayAutoMode(autoMode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -608,11 +605,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayAutoMode() 
 
 			result, err := svcProxy.SetNightDisplayAutoMode(ctx, flagAutoMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetNightDisplayAutoMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -630,7 +627,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayCustomStart
 		Use:   "get-night-display-custom-start-time",
 		Short: "Call GetNightDisplayCustomStartTime() -> Time",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -653,11 +650,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayCustomStart
 
 			result, err := svcProxy.GetNightDisplayCustomStartTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetNightDisplayCustomStartTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -673,7 +670,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayCustomStart
 		Use:   "set-night-display-custom-start-time",
 		Short: "Call SetNightDisplayCustomStartTime(time Time) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -698,11 +695,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayCustomStart
 
 			result, err := svcProxy.SetNightDisplayCustomStartTime(ctx, flagTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetNightDisplayCustomStartTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -718,7 +715,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayCustomEndTi
 		Use:   "get-night-display-custom-end-time",
 		Short: "Call GetNightDisplayCustomEndTime() -> Time",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -741,11 +738,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetNightDisplayCustomEndTi
 
 			result, err := svcProxy.GetNightDisplayCustomEndTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetNightDisplayCustomEndTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -761,7 +758,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayCustomEndTi
 		Use:   "set-night-display-custom-end-time",
 		Short: "Call SetNightDisplayCustomEndTime(time Time) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -786,11 +783,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetNightDisplayCustomEndTi
 
 			result, err := svcProxy.SetNightDisplayCustomEndTime(ctx, flagTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetNightDisplayCustomEndTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -806,7 +803,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetColorMode() *cobra.Comm
 		Use:   "get-color-mode",
 		Short: "Call GetColorMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -829,11 +826,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetColorMode() *cobra.Comm
 
 			result, err := svcProxy.GetColorMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetColorMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -849,7 +846,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetColorMode() *cobra.Comm
 		Use:   "set-color-mode",
 		Short: "Call SetColorMode(colorMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -877,11 +874,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetColorMode() *cobra.Comm
 
 			err = svcProxy.SetColorMode(ctx, flagColorMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetColorMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -899,7 +896,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsDisplayWhiteBalanceEnabl
 		Use:   "is-display-white-balance-enabled",
 		Short: "Call IsDisplayWhiteBalanceEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -922,11 +919,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsDisplayWhiteBalanceEnabl
 
 			result, err := svcProxy.IsDisplayWhiteBalanceEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.IsDisplayWhiteBalanceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -942,7 +939,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetDisplayWhiteBalanceEnab
 		Use:   "set-display-white-balance-enabled",
 		Short: "Call SetDisplayWhiteBalanceEnabled(enabled bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -970,11 +967,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetDisplayWhiteBalanceEnab
 
 			result, err := svcProxy.SetDisplayWhiteBalanceEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetDisplayWhiteBalanceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -992,7 +989,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsReduceBrightColorsActiva
 		Use:   "is-reduce-bright-colors-activated",
 		Short: "Call IsReduceBrightColorsActivated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1015,11 +1012,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_IsReduceBrightColorsActiva
 
 			result, err := svcProxy.IsReduceBrightColorsActivated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.IsReduceBrightColorsActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1035,7 +1032,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetReduceBrightColorsActiv
 		Use:   "set-reduce-bright-colors-activated",
 		Short: "Call SetReduceBrightColorsActivated(activated bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1063,11 +1060,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetReduceBrightColorsActiv
 
 			result, err := svcProxy.SetReduceBrightColorsActivated(ctx, flagActivated)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetReduceBrightColorsActivated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1085,7 +1082,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetReduceBrightColorsStren
 		Use:   "get-reduce-bright-colors-strength",
 		Short: "Call GetReduceBrightColorsStrength() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1108,11 +1105,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetReduceBrightColorsStren
 
 			result, err := svcProxy.GetReduceBrightColorsStrength(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetReduceBrightColorsStrength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1128,7 +1125,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetReduceBrightColorsStren
 		Use:   "set-reduce-bright-colors-strength",
 		Short: "Call SetReduceBrightColorsStrength(strength int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1156,11 +1153,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_SetReduceBrightColorsStren
 
 			result, err := svcProxy.SetReduceBrightColorsStrength(ctx, flagStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.SetReduceBrightColorsStrength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1178,7 +1175,7 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetReduceBrightColorsOffse
 		Use:   "get-reduce-bright-colors-offset-factor",
 		Short: "Call GetReduceBrightColorsOffsetFactor() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1201,11 +1198,11 @@ func newCmdAndroidHardwareDisplayIColorDisplayManager_GetReduceBrightColorsOffse
 
 			result, err := svcProxy.GetReduceBrightColorsOffsetFactor(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IColorDisplayManager.GetReduceBrightColorsOffsetFactor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1288,7 +1285,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayInfo() *cobra.Command
 		Use:   "get-display-info",
 		Short: "Call GetDisplayInfo(displayId int32) -> DisplayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1316,11 +1313,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayInfo() *cobra.Command
 
 			result, err := svcProxy.GetDisplayInfo(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetDisplayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1338,7 +1335,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayIds() *cobra.Command 
 		Use:   "get-display-ids",
 		Short: "Call GetDisplayIds(includeDisabled bool) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1366,11 +1363,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayIds() *cobra.Command 
 
 			result, err := svcProxy.GetDisplayIds(ctx, flagIncludeDisabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetDisplayIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1388,7 +1385,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_IsUidPresentOnDisplay() *cobra.
 		Use:   "is-uid-present-on-display",
 		Short: "Call IsUidPresentOnDisplay(uid int32, displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1421,11 +1418,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_IsUidPresentOnDisplay() *cobra.
 
 			result, err := svcProxy.IsUidPresentOnDisplay(ctx, flagUid, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.IsUidPresentOnDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1445,7 +1442,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RegisterCallback() *cobra.Comma
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IDisplayManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1478,11 +1475,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RegisterCallback() *cobra.Comma
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1500,7 +1497,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RegisterCallbackWithEventMask()
 		Use:   "register-callback-with-event-mask",
 		Short: "Call RegisterCallbackWithEventMask(callback IDisplayManagerCallback, eventsMask int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1538,11 +1535,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RegisterCallbackWithEventMask()
 
 			err = svcProxy.RegisterCallbackWithEventMask(ctx, flagCallback, flagEventsMask)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.RegisterCallbackWithEventMask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1562,7 +1559,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_StartWifiDisplayScan() *cobra.C
 		Use:   "start-wifi-display-scan",
 		Short: "Call StartWifiDisplayScan()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1585,11 +1582,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_StartWifiDisplayScan() *cobra.C
 
 			err = svcProxy.StartWifiDisplayScan(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.StartWifiDisplayScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1605,7 +1602,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_StopWifiDisplayScan() *cobra.Co
 		Use:   "stop-wifi-display-scan",
 		Short: "Call StopWifiDisplayScan()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1628,11 +1625,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_StopWifiDisplayScan() *cobra.Co
 
 			err = svcProxy.StopWifiDisplayScan(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.StopWifiDisplayScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1648,7 +1645,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ConnectWifiDisplay() *cobra.Com
 		Use:   "connect-wifi-display",
 		Short: "Call ConnectWifiDisplay(address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1676,11 +1673,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ConnectWifiDisplay() *cobra.Com
 
 			err = svcProxy.ConnectWifiDisplay(ctx, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ConnectWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1698,7 +1695,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_DisconnectWifiDisplay() *cobra.
 		Use:   "disconnect-wifi-display",
 		Short: "Call DisconnectWifiDisplay()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1721,11 +1718,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_DisconnectWifiDisplay() *cobra.
 
 			err = svcProxy.DisconnectWifiDisplay(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.DisconnectWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1741,7 +1738,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RenameWifiDisplay() *cobra.Comm
 		Use:   "rename-wifi-display",
 		Short: "Call RenameWifiDisplay(address string, alias string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1774,11 +1771,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RenameWifiDisplay() *cobra.Comm
 
 			err = svcProxy.RenameWifiDisplay(ctx, flagAddress, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.RenameWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1798,7 +1795,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ForgetWifiDisplay() *cobra.Comm
 		Use:   "forget-wifi-display",
 		Short: "Call ForgetWifiDisplay(address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1826,11 +1823,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ForgetWifiDisplay() *cobra.Comm
 
 			err = svcProxy.ForgetWifiDisplay(ctx, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ForgetWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1848,7 +1845,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_PauseWifiDisplay() *cobra.Comma
 		Use:   "pause-wifi-display",
 		Short: "Call PauseWifiDisplay()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1871,11 +1868,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_PauseWifiDisplay() *cobra.Comma
 
 			err = svcProxy.PauseWifiDisplay(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.PauseWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1891,7 +1888,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ResumeWifiDisplay() *cobra.Comm
 		Use:   "resume-wifi-display",
 		Short: "Call ResumeWifiDisplay()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1914,11 +1911,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ResumeWifiDisplay() *cobra.Comm
 
 			err = svcProxy.ResumeWifiDisplay(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ResumeWifiDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1934,7 +1931,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetWifiDisplayStatus() *cobra.C
 		Use:   "get-wifi-display-status",
 		Short: "Call GetWifiDisplayStatus() -> WifiDisplayStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1957,11 +1954,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetWifiDisplayStatus() *cobra.C
 
 			result, err := svcProxy.GetWifiDisplayStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetWifiDisplayStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1977,7 +1974,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserDisabledHdrTypes() *cobr
 		Use:   "set-user-disabled-hdr-types",
 		Short: "Call SetUserDisabledHdrTypes(userDisabledTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2015,11 +2012,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserDisabledHdrTypes() *cobr
 
 			err = svcProxy.SetUserDisabledHdrTypes(ctx, flagUserDisabledTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetUserDisabledHdrTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2037,7 +2034,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetAreUserDisabledHdrTypesAllow
 		Use:   "set-are-user-disabled-hdr-types-allowed",
 		Short: "Call SetAreUserDisabledHdrTypesAllowed(areUserDisabledHdrTypesAllowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2065,11 +2062,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetAreUserDisabledHdrTypesAllow
 
 			err = svcProxy.SetAreUserDisabledHdrTypesAllowed(ctx, flagAreUserDisabledHdrTypesAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetAreUserDisabledHdrTypesAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2087,7 +2084,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_AreUserDisabledHdrTypesAllowed(
 		Use:   "are-user-disabled-hdr-types-allowed",
 		Short: "Call AreUserDisabledHdrTypesAllowed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2110,11 +2107,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_AreUserDisabledHdrTypesAllowed(
 
 			result, err := svcProxy.AreUserDisabledHdrTypesAllowed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.AreUserDisabledHdrTypesAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2130,7 +2127,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserDisabledHdrTypes() *cobr
 		Use:   "get-user-disabled-hdr-types",
 		Short: "Call GetUserDisabledHdrTypes() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2153,11 +2150,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserDisabledHdrTypes() *cobr
 
 			result, err := svcProxy.GetUserDisabledHdrTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetUserDisabledHdrTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2173,7 +2170,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_OverrideHdrTypes() *cobra.Comma
 		Use:   "override-hdr-types",
 		Short: "Call OverrideHdrTypes(displayId int32, modes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2216,11 +2213,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_OverrideHdrTypes() *cobra.Comma
 
 			err = svcProxy.OverrideHdrTypes(ctx, flagDisplayId, flagModes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.OverrideHdrTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2240,7 +2237,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RequestColorMode() *cobra.Comma
 		Use:   "request-color-mode",
 		Short: "Call RequestColorMode(displayId int32, colorMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2273,11 +2270,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_RequestColorMode() *cobra.Comma
 
 			err = svcProxy.RequestColorMode(ctx, flagDisplayId, flagColorMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.RequestColorMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2297,7 +2294,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_CreateVirtualDisplay() *cobra.C
 		Use:   "create-virtual-display",
 		Short: "Call CreateVirtualDisplay(virtualDisplayConfig VirtualDisplayConfig, callback IVirtualDisplayCallback, projectionToken IMediaProjection, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2347,11 +2344,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_CreateVirtualDisplay() *cobra.C
 
 			result, err := svcProxy.CreateVirtualDisplay(ctx, flagVirtualDisplayConfig, flagCallback, flagProjectionToken, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.CreateVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2373,7 +2370,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ResizeVirtualDisplay() *cobra.C
 		Use:   "resize-virtual-display",
 		Short: "Call ResizeVirtualDisplay(token IVirtualDisplayCallback, width int32, height int32, densityDpi int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2421,11 +2418,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ResizeVirtualDisplay() *cobra.C
 
 			err = svcProxy.ResizeVirtualDisplay(ctx, flagToken, flagWidth, flagHeight, flagDensityDpi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ResizeVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2449,7 +2446,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetVirtualDisplaySurface() *cob
 		Use:   "set-virtual-display-surface",
 		Short: "Call SetVirtualDisplaySurface(token IVirtualDisplayCallback, surface Surface)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2484,11 +2481,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetVirtualDisplaySurface() *cob
 
 			err = svcProxy.SetVirtualDisplaySurface(ctx, flagToken, flagSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetVirtualDisplaySurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2506,7 +2503,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ReleaseVirtualDisplay() *cobra.
 		Use:   "release-virtual-display",
 		Short: "Call ReleaseVirtualDisplay(token IVirtualDisplayCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2539,11 +2536,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ReleaseVirtualDisplay() *cobra.
 
 			err = svcProxy.ReleaseVirtualDisplay(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ReleaseVirtualDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2561,7 +2558,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetVirtualDisplayState() *cobra
 		Use:   "set-virtual-display-state",
 		Short: "Call SetVirtualDisplayState(token IVirtualDisplayCallback, isOn bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2599,11 +2596,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetVirtualDisplayState() *cobra
 
 			err = svcProxy.SetVirtualDisplayState(ctx, flagToken, flagIsOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetVirtualDisplayState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2623,7 +2620,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetStableDisplaySize() *cobra.C
 		Use:   "get-stable-display-size",
 		Short: "Call GetStableDisplaySize() -> Point",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2646,11 +2643,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetStableDisplaySize() *cobra.C
 
 			result, err := svcProxy.GetStableDisplaySize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetStableDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2666,7 +2663,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessEvents() *cobra.Co
 		Use:   "get-brightness-events",
 		Short: "Call GetBrightnessEvents() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2689,11 +2686,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessEvents() *cobra.Co
 
 			result, err := svcProxy.GetBrightnessEvents(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetBrightnessEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2709,7 +2706,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetAmbientBrightnessStats() *co
 		Use:   "get-ambient-brightness-stats",
 		Short: "Call GetAmbientBrightnessStats() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2732,11 +2729,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetAmbientBrightnessStats() *co
 
 			result, err := svcProxy.GetAmbientBrightnessStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetAmbientBrightnessStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2752,7 +2749,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightnessConfigurationForUs
 		Use:   "set-brightness-configuration-for-user",
 		Short: "Call SetBrightnessConfigurationForUser(c BrightnessConfiguration, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2782,11 +2779,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightnessConfigurationForUs
 
 			err = svcProxy.SetBrightnessConfigurationForUser(ctx, flagC, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetBrightnessConfigurationForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2804,7 +2801,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightnessConfigurationForDi
 		Use:   "set-brightness-configuration-for-display",
 		Short: "Call SetBrightnessConfigurationForDisplay(c BrightnessConfiguration, uniqueDisplayId string, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2839,11 +2836,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightnessConfigurationForDi
 
 			err = svcProxy.SetBrightnessConfigurationForDisplay(ctx, flagC, flagUniqueDisplayId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetBrightnessConfigurationForDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2863,7 +2860,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessConfigurationForDi
 		Use:   "get-brightness-configuration-for-display",
 		Short: "Call GetBrightnessConfigurationForDisplay(uniqueDisplayId string) -> BrightnessConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2891,11 +2888,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessConfigurationForDi
 
 			result, err := svcProxy.GetBrightnessConfigurationForDisplay(ctx, flagUniqueDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetBrightnessConfigurationForDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2913,7 +2910,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessConfigurationForUs
 		Use:   "get-brightness-configuration-for-user",
 		Short: "Call GetBrightnessConfigurationForUser() -> BrightnessConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2936,11 +2933,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessConfigurationForUs
 
 			result, err := svcProxy.GetBrightnessConfigurationForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetBrightnessConfigurationForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2956,7 +2953,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDefaultBrightnessConfigurati
 		Use:   "get-default-brightness-configuration",
 		Short: "Call GetDefaultBrightnessConfiguration() -> BrightnessConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2979,11 +2976,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDefaultBrightnessConfigurati
 
 			result, err := svcProxy.GetDefaultBrightnessConfiguration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetDefaultBrightnessConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2999,7 +2996,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_IsMinimalPostProcessingRequeste
 		Use:   "is-minimal-post-processing-requested",
 		Short: "Call IsMinimalPostProcessingRequested(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3027,11 +3024,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_IsMinimalPostProcessingRequeste
 
 			result, err := svcProxy.IsMinimalPostProcessingRequested(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.IsMinimalPostProcessingRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3049,7 +3046,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetTemporaryBrightness() *cobra
 		Use:   "set-temporary-brightness",
 		Short: "Call SetTemporaryBrightness(displayId int32, brightness float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3082,11 +3079,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetTemporaryBrightness() *cobra
 
 			err = svcProxy.SetTemporaryBrightness(ctx, flagDisplayId, flagBrightness)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetTemporaryBrightness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3106,7 +3103,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightness() *cobra.Command 
 		Use:   "set-brightness",
 		Short: "Call SetBrightness(displayId int32, brightness float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3139,11 +3136,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetBrightness() *cobra.Command 
 
 			err = svcProxy.SetBrightness(ctx, flagDisplayId, flagBrightness)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetBrightness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3163,7 +3160,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightness() *cobra.Command 
 		Use:   "get-brightness",
 		Short: "Call GetBrightness(displayId int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3191,11 +3188,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightness() *cobra.Command 
 
 			result, err := svcProxy.GetBrightness(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetBrightness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3213,7 +3210,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetTemporaryAutoBrightnessAdjus
 		Use:   "set-temporary-auto-brightness-adjustment",
 		Short: "Call SetTemporaryAutoBrightnessAdjustment(adjustment float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3241,11 +3238,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetTemporaryAutoBrightnessAdjus
 
 			err = svcProxy.SetTemporaryAutoBrightnessAdjustment(ctx, flagAdjustment)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetTemporaryAutoBrightnessAdjustment: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3263,7 +3260,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetMinimumBrightnessCurve() *co
 		Use:   "get-minimum-brightness-curve",
 		Short: "Call GetMinimumBrightnessCurve() -> Curve",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3286,11 +3283,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetMinimumBrightnessCurve() *co
 
 			result, err := svcProxy.GetMinimumBrightnessCurve(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetMinimumBrightnessCurve: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3306,7 +3303,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessInfo() *cobra.Comm
 		Use:   "get-brightness-info",
 		Short: "Call GetBrightnessInfo(displayId int32) -> BrightnessInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3334,11 +3331,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetBrightnessInfo() *cobra.Comm
 
 			result, err := svcProxy.GetBrightnessInfo(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetBrightnessInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3356,7 +3353,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetPreferredWideGamutColorSpace
 		Use:   "get-preferred-wide-gamut-color-space-id",
 		Short: "Call GetPreferredWideGamutColorSpaceId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3379,11 +3376,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetPreferredWideGamutColorSpace
 
 			result, err := svcProxy.GetPreferredWideGamutColorSpaceId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetPreferredWideGamutColorSpaceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3399,7 +3396,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 		Use:   "set-user-preferred-display-mode",
 		Short: "Call SetUserPreferredDisplayMode(displayId int32, mode *DisplayMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3425,14 +3422,24 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
+			flagModeJSON, err := cmd.Flags().GetString("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
 			var flagMode *view.DisplayMode
+			if flagModeJSON != "" {
+				if err := json.Unmarshal([]byte(flagModeJSON), &flagMode); err != nil {
+					return fmt.Errorf("invalid JSON for mode: %w", err)
+				}
+			}
+
 			err = svcProxy.SetUserPreferredDisplayMode(ctx, flagDisplayId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetUserPreferredDisplayMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3441,6 +3448,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
 	_ = cmd.MarkFlagRequired("displayId")
+	cmd.Flags().String("mode", "", "mode (optional JSON object; omit to clear)")
 
 	return cmd
 }
@@ -3450,7 +3458,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserPreferredDisplayMode() *
 		Use:   "get-user-preferred-display-mode",
 		Short: "Call GetUserPreferredDisplayMode(displayId int32) -> *DisplayMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3476,15 +3484,14 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserPreferredDisplayMode() *
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			_, err = svcProxy.GetUserPreferredDisplayMode(ctx, flagDisplayId)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetUserPreferredDisplayMode(ctx, flagDisplayId)
+			if err != nil {
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetUserPreferredDisplayMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("present", result != nil)
 			return nil
 		},
 	}
@@ -3501,7 +3508,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetSystemPreferredDisplayMode()
 		Use:   "get-system-preferred-display-mode",
 		Short: "Call GetSystemPreferredDisplayMode(displayId int32) -> *DisplayMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3527,15 +3534,14 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetSystemPreferredDisplayMode()
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			_, err = svcProxy.GetSystemPreferredDisplayMode(ctx, flagDisplayId)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetSystemPreferredDisplayMode(ctx, flagDisplayId)
+			if err != nil {
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetSystemPreferredDisplayMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("present", result != nil)
 			return nil
 		},
 	}
@@ -3552,7 +3558,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetHdrConversionMode() *cobra.C
 		Use:   "set-hdr-conversion-mode",
 		Short: "Call SetHdrConversionMode(hdrConversionMode HdrConversionMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3577,11 +3583,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetHdrConversionMode() *cobra.C
 
 			err = svcProxy.SetHdrConversionMode(ctx, flagHdrConversionMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetHdrConversionMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3597,7 +3603,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetHdrConversionModeSetting() *
 		Use:   "get-hdr-conversion-mode-setting",
 		Short: "Call GetHdrConversionModeSetting() -> HdrConversionMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3620,11 +3626,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetHdrConversionModeSetting() *
 
 			result, err := svcProxy.GetHdrConversionModeSetting(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetHdrConversionModeSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3640,7 +3646,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetHdrConversionMode() *cobra.C
 		Use:   "get-hdr-conversion-mode",
 		Short: "Call GetHdrConversionMode() -> HdrConversionMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3663,11 +3669,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetHdrConversionMode() *cobra.C
 
 			result, err := svcProxy.GetHdrConversionMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetHdrConversionMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3683,7 +3689,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetSupportedHdrOutputTypes() *c
 		Use:   "get-supported-hdr-output-types",
 		Short: "Call GetSupportedHdrOutputTypes() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3706,11 +3712,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetSupportedHdrOutputTypes() *c
 
 			result, err := svcProxy.GetSupportedHdrOutputTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetSupportedHdrOutputTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3726,7 +3732,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetShouldAlwaysRespectAppReques
 		Use:   "set-should-always-respect-app-requested-mode",
 		Short: "Call SetShouldAlwaysRespectAppRequestedMode(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3754,11 +3760,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetShouldAlwaysRespectAppReques
 
 			err = svcProxy.SetShouldAlwaysRespectAppRequestedMode(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetShouldAlwaysRespectAppRequestedMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3776,7 +3782,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ShouldAlwaysRespectAppRequested
 		Use:   "should-always-respect-app-requested-mode",
 		Short: "Call ShouldAlwaysRespectAppRequestedMode() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3799,11 +3805,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_ShouldAlwaysRespectAppRequested
 
 			result, err := svcProxy.ShouldAlwaysRespectAppRequestedMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.ShouldAlwaysRespectAppRequestedMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3819,7 +3825,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetRefreshRateSwitchingType() *
 		Use:   "set-refresh-rate-switching-type",
 		Short: "Call SetRefreshRateSwitchingType(newValue int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3847,11 +3853,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetRefreshRateSwitchingType() *
 
 			err = svcProxy.SetRefreshRateSwitchingType(ctx, flagNewValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetRefreshRateSwitchingType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3869,7 +3875,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetRefreshRateSwitchingType() *
 		Use:   "get-refresh-rate-switching-type",
 		Short: "Call GetRefreshRateSwitchingType() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3892,11 +3898,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetRefreshRateSwitchingType() *
 
 			result, err := svcProxy.GetRefreshRateSwitchingType(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetRefreshRateSwitchingType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3912,7 +3918,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayDecorationSupport() *
 		Use:   "get-display-decoration-support",
 		Short: "Call GetDisplayDecorationSupport(displayId int32) -> DisplayDecorationSupport",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3940,11 +3946,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetDisplayDecorationSupport() *
 
 			result, err := svcProxy.GetDisplayDecorationSupport(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetDisplayDecorationSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3962,7 +3968,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetDisplayIdToMirror() *cobra.C
 		Use:   "set-display-id-to-mirror",
 		Short: "Call SetDisplayIdToMirror(token binder.IBinder, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3999,11 +4005,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetDisplayIdToMirror() *cobra.C
 
 			err = svcProxy.SetDisplayIdToMirror(ctx, flagToken, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.SetDisplayIdToMirror: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4023,7 +4029,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetOverlaySupport() *cobra.Comm
 		Use:   "get-overlay-support",
 		Short: "Call GetOverlaySupport() -> OverlayProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4046,11 +4052,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetOverlaySupport() *cobra.Comm
 
 			result, err := svcProxy.GetOverlaySupport(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.GetOverlaySupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4066,7 +4072,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_EnableConnectedDisplay() *cobra
 		Use:   "enable-connected-display",
 		Short: "Call EnableConnectedDisplay(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4094,11 +4100,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_EnableConnectedDisplay() *cobra
 
 			err = svcProxy.EnableConnectedDisplay(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.EnableConnectedDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4116,7 +4122,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_DisableConnectedDisplay() *cobr
 		Use:   "disable-connected-display",
 		Short: "Call DisableConnectedDisplay(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4144,11 +4150,11 @@ func newCmdAndroidHardwareDisplayIDisplayManager_DisableConnectedDisplay() *cobr
 
 			err = svcProxy.DisableConnectedDisplay(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManager.DisableConnectedDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4177,7 +4183,7 @@ func newCmdAndroidHardwareDisplayIDisplayManagerCallback_OnDisplayEvent() *cobra
 		Use:   "on-display-event",
 		Short: "Call OnDisplayEvent(displayId int32, event int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4210,11 +4216,11 @@ func newCmdAndroidHardwareDisplayIDisplayManagerCallback_OnDisplayEvent() *cobra
 
 			err = svcProxy.OnDisplayEvent(ctx, flagDisplayId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IDisplayManagerCallback.OnDisplayEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4247,7 +4253,7 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnPaused() *cobra.Comma
 		Use:   "on-paused",
 		Short: "Call OnPaused()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4270,11 +4276,11 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnPaused() *cobra.Comma
 
 			err = svcProxy.OnPaused(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IVirtualDisplayCallback.OnPaused: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4290,7 +4296,7 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnResumed() *cobra.Comm
 		Use:   "on-resumed",
 		Short: "Call OnResumed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4313,11 +4319,11 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnResumed() *cobra.Comm
 
 			err = svcProxy.OnResumed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IVirtualDisplayCallback.OnResumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4333,7 +4339,7 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnStopped() *cobra.Comm
 		Use:   "on-stopped",
 		Short: "Call OnStopped()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4356,11 +4362,11 @@ func newCmdAndroidHardwareDisplayIVirtualDisplayCallback_OnStopped() *cobra.Comm
 
 			err = svcProxy.OnStopped(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.display.IVirtualDisplayCallback.OnStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

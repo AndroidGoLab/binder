@@ -5,10 +5,8 @@
 package android_hardware_input
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -52,7 +50,7 @@ func newCmdAndroidHardwareInputIInputDeviceBatteryListener_OnBatteryStateChanged
 		Use:   "on-battery-state-changed",
 		Short: "Call OnBatteryStateChanged(batteryState IInputDeviceBatteryState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidHardwareInputIInputDeviceBatteryListener_OnBatteryStateChanged
 
 			err = svcProxy.OnBatteryStateChanged(ctx, flagBatteryState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputDeviceBatteryListener.OnBatteryStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidHardwareInputIInputDevicesChangedListener_OnInputDevicesChange
 		Use:   "on-input-devices-changed",
 		Short: "Call OnInputDevicesChanged(deviceIdAndGeneration []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -156,11 +154,11 @@ func newCmdAndroidHardwareInputIInputDevicesChangedListener_OnInputDevicesChange
 
 			err = svcProxy.OnInputDevicesChanged(ctx, flagDeviceIdAndGeneration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputDevicesChangedListener.OnInputDevicesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -260,7 +258,7 @@ func newCmdAndroidHardwareInputIInputManager_GetVelocityTrackerStrategy() *cobra
 		Use:   "get-velocity-tracker-strategy",
 		Short: "Call GetVelocityTrackerStrategy() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -283,11 +281,11 @@ func newCmdAndroidHardwareInputIInputManager_GetVelocityTrackerStrategy() *cobra
 
 			result, err := svcProxy.GetVelocityTrackerStrategy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetVelocityTrackerStrategy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDevice() *cobra.Command {
 		Use:   "get-input-device",
 		Short: "Call GetInputDevice(deviceId int32) -> InputDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDevice() *cobra.Command {
 
 			result, err := svcProxy.GetInputDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -353,7 +351,7 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDeviceIds() *cobra.Command 
 		Use:   "get-input-device-ids",
 		Short: "Call GetInputDeviceIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -376,11 +374,11 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDeviceIds() *cobra.Command 
 
 			result, err := svcProxy.GetInputDeviceIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetInputDeviceIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -396,7 +394,7 @@ func newCmdAndroidHardwareInputIInputManager_IsInputDeviceEnabled() *cobra.Comma
 		Use:   "is-input-device-enabled",
 		Short: "Call IsInputDeviceEnabled(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -424,11 +422,11 @@ func newCmdAndroidHardwareInputIInputManager_IsInputDeviceEnabled() *cobra.Comma
 
 			result, err := svcProxy.IsInputDeviceEnabled(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.IsInputDeviceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidHardwareInputIInputManager_EnableInputDevice() *cobra.Command 
 		Use:   "enable-input-device",
 		Short: "Call EnableInputDevice(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +472,11 @@ func newCmdAndroidHardwareInputIInputManager_EnableInputDevice() *cobra.Command 
 
 			err = svcProxy.EnableInputDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.EnableInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -496,7 +494,7 @@ func newCmdAndroidHardwareInputIInputManager_DisableInputDevice() *cobra.Command
 		Use:   "disable-input-device",
 		Short: "Call DisableInputDevice(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -524,11 +522,11 @@ func newCmdAndroidHardwareInputIInputManager_DisableInputDevice() *cobra.Command
 
 			err = svcProxy.DisableInputDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.DisableInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -546,7 +544,7 @@ func newCmdAndroidHardwareInputIInputManager_HasKeys() *cobra.Command {
 		Use:   "has-keys",
 		Short: "Call HasKeys(deviceId int32, sourceMask int32, keyCodes []int32, keyExists []bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -595,11 +593,11 @@ func newCmdAndroidHardwareInputIInputManager_HasKeys() *cobra.Command {
 			var flagKeyExists []bool
 			result, err := svcProxy.HasKeys(ctx, flagDeviceId, flagSourceMask, flagKeyCodes, flagKeyExists)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.HasKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -621,7 +619,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyCodeForKeyLocation() *cobra.C
 		Use:   "get-key-code-for-key-location",
 		Short: "Call GetKeyCodeForKeyLocation(deviceId int32, locationKeyCode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -654,11 +652,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyCodeForKeyLocation() *cobra.C
 
 			result, err := svcProxy.GetKeyCodeForKeyLocation(ctx, flagDeviceId, flagLocationKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyCodeForKeyLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -678,7 +676,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyCharacterMap() *cobra.Command
 		Use:   "get-key-character-map",
 		Short: "Call GetKeyCharacterMap(layoutDescriptor string) -> KeyCharacterMap",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -706,11 +704,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyCharacterMap() *cobra.Command
 
 			result, err := svcProxy.GetKeyCharacterMap(ctx, flagLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyCharacterMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -728,7 +726,7 @@ func newCmdAndroidHardwareInputIInputManager_GetMousePointerSpeed() *cobra.Comma
 		Use:   "get-mouse-pointer-speed",
 		Short: "Call GetMousePointerSpeed() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -751,11 +749,11 @@ func newCmdAndroidHardwareInputIInputManager_GetMousePointerSpeed() *cobra.Comma
 
 			result, err := svcProxy.GetMousePointerSpeed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetMousePointerSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -771,7 +769,7 @@ func newCmdAndroidHardwareInputIInputManager_TryPointerSpeed() *cobra.Command {
 		Use:   "try-pointer-speed",
 		Short: "Call TryPointerSpeed(speed int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -799,11 +797,11 @@ func newCmdAndroidHardwareInputIInputManager_TryPointerSpeed() *cobra.Command {
 
 			err = svcProxy.TryPointerSpeed(ctx, flagSpeed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.TryPointerSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -821,7 +819,7 @@ func newCmdAndroidHardwareInputIInputManager_InjectInputEvent() *cobra.Command {
 		Use:   "inject-input-event",
 		Short: "Call InjectInputEvent(ev InputEvent, mode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -851,11 +849,11 @@ func newCmdAndroidHardwareInputIInputManager_InjectInputEvent() *cobra.Command {
 
 			result, err := svcProxy.InjectInputEvent(ctx, flagEv, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.InjectInputEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -873,7 +871,7 @@ func newCmdAndroidHardwareInputIInputManager_InjectInputEventToTarget() *cobra.C
 		Use:   "inject-input-event-to-target",
 		Short: "Call InjectInputEventToTarget(ev InputEvent, mode int32, targetUid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -908,11 +906,11 @@ func newCmdAndroidHardwareInputIInputManager_InjectInputEventToTarget() *cobra.C
 
 			result, err := svcProxy.InjectInputEventToTarget(ctx, flagEv, flagMode, flagTargetUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.InjectInputEventToTarget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -932,7 +930,7 @@ func newCmdAndroidHardwareInputIInputManager_VerifyInputEvent() *cobra.Command {
 		Use:   "verify-input-event",
 		Short: "Call VerifyInputEvent(ev InputEvent) -> VerifiedInputEvent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -957,11 +955,11 @@ func newCmdAndroidHardwareInputIInputManager_VerifyInputEvent() *cobra.Command {
 
 			result, err := svcProxy.VerifyInputEvent(ctx, flagEv)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.VerifyInputEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -977,7 +975,7 @@ func newCmdAndroidHardwareInputIInputManager_GetTouchCalibrationForInputDevice()
 		Use:   "get-touch-calibration-for-input-device",
 		Short: "Call GetTouchCalibrationForInputDevice(inputDeviceDescriptor string, rotation int32) -> TouchCalibration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1010,11 +1008,11 @@ func newCmdAndroidHardwareInputIInputManager_GetTouchCalibrationForInputDevice()
 
 			result, err := svcProxy.GetTouchCalibrationForInputDevice(ctx, flagInputDeviceDescriptor, flagRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetTouchCalibrationForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1034,7 +1032,7 @@ func newCmdAndroidHardwareInputIInputManager_SetTouchCalibrationForInputDevice()
 		Use:   "set-touch-calibration-for-input-device",
 		Short: "Call SetTouchCalibrationForInputDevice(inputDeviceDescriptor string, rotation int32, calibration TouchCalibration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1069,11 +1067,11 @@ func newCmdAndroidHardwareInputIInputManager_SetTouchCalibrationForInputDevice()
 
 			err = svcProxy.SetTouchCalibrationForInputDevice(ctx, flagInputDeviceDescriptor, flagRotation, flagCalibration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetTouchCalibrationForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1093,7 +1091,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayouts() *cobra.Command
 		Use:   "get-keyboard-layouts",
 		Short: "Call GetKeyboardLayouts() -> []KeyboardLayout",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1116,11 +1114,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayouts() *cobra.Command
 
 			result, err := svcProxy.GetKeyboardLayouts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyboardLayouts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1136,7 +1134,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutsForInputDevice() 
 		Use:   "get-keyboard-layouts-for-input-device",
 		Short: "Call GetKeyboardLayoutsForInputDevice(identifier InputDeviceIdentifier) -> []KeyboardLayout",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1161,11 +1159,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutsForInputDevice() 
 
 			result, err := svcProxy.GetKeyboardLayoutsForInputDevice(ctx, flagIdentifier)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyboardLayoutsForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1181,7 +1179,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayout() *cobra.Command 
 		Use:   "get-keyboard-layout",
 		Short: "Call GetKeyboardLayout(keyboardLayoutDescriptor string) -> KeyboardLayout",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1209,11 +1207,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayout() *cobra.Command 
 
 			result, err := svcProxy.GetKeyboardLayout(ctx, flagKeyboardLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyboardLayout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1231,7 +1229,7 @@ func newCmdAndroidHardwareInputIInputManager_GetCurrentKeyboardLayoutForInputDev
 		Use:   "get-current-keyboard-layout-for-input-device",
 		Short: "Call GetCurrentKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1256,11 +1254,11 @@ func newCmdAndroidHardwareInputIInputManager_GetCurrentKeyboardLayoutForInputDev
 
 			result, err := svcProxy.GetCurrentKeyboardLayoutForInputDevice(ctx, flagIdentifier)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetCurrentKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1276,7 +1274,7 @@ func newCmdAndroidHardwareInputIInputManager_SetCurrentKeyboardLayoutForInputDev
 		Use:   "set-current-keyboard-layout-for-input-device",
 		Short: "Call SetCurrentKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier, keyboardLayoutDescriptor string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1306,11 +1304,11 @@ func newCmdAndroidHardwareInputIInputManager_SetCurrentKeyboardLayoutForInputDev
 
 			err = svcProxy.SetCurrentKeyboardLayoutForInputDevice(ctx, flagIdentifier, flagKeyboardLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetCurrentKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1328,7 +1326,7 @@ func newCmdAndroidHardwareInputIInputManager_GetEnabledKeyboardLayoutsForInputDe
 		Use:   "get-enabled-keyboard-layouts-for-input-device",
 		Short: "Call GetEnabledKeyboardLayoutsForInputDevice(identifier InputDeviceIdentifier) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1353,11 +1351,11 @@ func newCmdAndroidHardwareInputIInputManager_GetEnabledKeyboardLayoutsForInputDe
 
 			result, err := svcProxy.GetEnabledKeyboardLayoutsForInputDevice(ctx, flagIdentifier)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetEnabledKeyboardLayoutsForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1373,7 +1371,7 @@ func newCmdAndroidHardwareInputIInputManager_AddKeyboardLayoutForInputDevice() *
 		Use:   "add-keyboard-layout-for-input-device",
 		Short: "Call AddKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier, keyboardLayoutDescriptor string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1403,11 +1401,11 @@ func newCmdAndroidHardwareInputIInputManager_AddKeyboardLayoutForInputDevice() *
 
 			err = svcProxy.AddKeyboardLayoutForInputDevice(ctx, flagIdentifier, flagKeyboardLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.AddKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1425,7 +1423,7 @@ func newCmdAndroidHardwareInputIInputManager_RemoveKeyboardLayoutForInputDevice(
 		Use:   "remove-keyboard-layout-for-input-device",
 		Short: "Call RemoveKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier, keyboardLayoutDescriptor string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1455,11 +1453,11 @@ func newCmdAndroidHardwareInputIInputManager_RemoveKeyboardLayoutForInputDevice(
 
 			err = svcProxy.RemoveKeyboardLayoutForInputDevice(ctx, flagIdentifier, flagKeyboardLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RemoveKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1477,7 +1475,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutForInputDevice() *
 		Use:   "get-keyboard-layout-for-input-device",
 		Short: "Call GetKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier, imeInfo InputMethodInfo, imeSubtype InputMethodSubtype) -> KeyboardLayoutSelectionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1506,11 +1504,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutForInputDevice() *
 
 			result, err := svcProxy.GetKeyboardLayoutForInputDevice(ctx, flagIdentifier, flagImeInfo, flagImeSubtype)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1526,7 +1524,7 @@ func newCmdAndroidHardwareInputIInputManager_SetKeyboardLayoutForInputDevice() *
 		Use:   "set-keyboard-layout-for-input-device",
 		Short: "Call SetKeyboardLayoutForInputDevice(identifier InputDeviceIdentifier, imeInfo InputMethodInfo, imeSubtype InputMethodSubtype, keyboardLayoutDescriptor string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1560,11 +1558,11 @@ func newCmdAndroidHardwareInputIInputManager_SetKeyboardLayoutForInputDevice() *
 
 			err = svcProxy.SetKeyboardLayoutForInputDevice(ctx, flagIdentifier, flagImeInfo, flagImeSubtype, flagKeyboardLayoutDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetKeyboardLayoutForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1582,7 +1580,7 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutListForInputDevice
 		Use:   "get-keyboard-layout-list-for-input-device",
 		Short: "Call GetKeyboardLayoutListForInputDevice(identifier InputDeviceIdentifier, imeInfo InputMethodInfo, imeSubtype InputMethodSubtype) -> []KeyboardLayout",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1611,11 +1609,11 @@ func newCmdAndroidHardwareInputIInputManager_GetKeyboardLayoutListForInputDevice
 
 			result, err := svcProxy.GetKeyboardLayoutListForInputDevice(ctx, flagIdentifier, flagImeInfo, flagImeSubtype)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetKeyboardLayoutListForInputDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1631,7 +1629,7 @@ func newCmdAndroidHardwareInputIInputManager_RemapModifierKey() *cobra.Command {
 		Use:   "remap-modifier-key",
 		Short: "Call RemapModifierKey(fromKey int32, toKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1664,11 +1662,11 @@ func newCmdAndroidHardwareInputIInputManager_RemapModifierKey() *cobra.Command {
 
 			err = svcProxy.RemapModifierKey(ctx, flagFromKey, flagToKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RemapModifierKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1688,7 +1686,7 @@ func newCmdAndroidHardwareInputIInputManager_ClearAllModifierKeyRemappings() *co
 		Use:   "clear-all-modifier-key-remappings",
 		Short: "Call ClearAllModifierKeyRemappings()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1711,11 +1709,11 @@ func newCmdAndroidHardwareInputIInputManager_ClearAllModifierKeyRemappings() *co
 
 			err = svcProxy.ClearAllModifierKeyRemappings(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.ClearAllModifierKeyRemappings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1731,7 +1729,7 @@ func newCmdAndroidHardwareInputIInputManager_GetModifierKeyRemapping() *cobra.Co
 		Use:   "get-modifier-key-remapping",
 		Short: "Call GetModifierKeyRemapping() -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1754,11 +1752,11 @@ func newCmdAndroidHardwareInputIInputManager_GetModifierKeyRemapping() *cobra.Co
 
 			result, err := svcProxy.GetModifierKeyRemapping(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetModifierKeyRemapping: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1774,7 +1772,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterInputDevicesChangedListener
 		Use:   "register-input-devices-changed-listener",
 		Short: "Call RegisterInputDevicesChangedListener(listener IInputDevicesChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1807,11 +1805,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterInputDevicesChangedListener
 
 			err = svcProxy.RegisterInputDevicesChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterInputDevicesChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1829,7 +1827,7 @@ func newCmdAndroidHardwareInputIInputManager_IsInTabletMode() *cobra.Command {
 		Use:   "is-in-tablet-mode",
 		Short: "Call IsInTabletMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1852,11 +1850,11 @@ func newCmdAndroidHardwareInputIInputManager_IsInTabletMode() *cobra.Command {
 
 			result, err := svcProxy.IsInTabletMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.IsInTabletMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1872,7 +1870,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterTabletModeChangedListener()
 		Use:   "register-tablet-mode-changed-listener",
 		Short: "Call RegisterTabletModeChangedListener(listener ITabletModeChangedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1905,11 +1903,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterTabletModeChangedListener()
 
 			err = svcProxy.RegisterTabletModeChangedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterTabletModeChangedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1927,7 +1925,7 @@ func newCmdAndroidHardwareInputIInputManager_IsMicMuted() *cobra.Command {
 		Use:   "is-mic-muted",
 		Short: "Call IsMicMuted() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1950,11 +1948,11 @@ func newCmdAndroidHardwareInputIInputManager_IsMicMuted() *cobra.Command {
 
 			result, err := svcProxy.IsMicMuted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.IsMicMuted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1970,7 +1968,7 @@ func newCmdAndroidHardwareInputIInputManager_Vibrate() *cobra.Command {
 		Use:   "vibrate",
 		Short: "Call Vibrate(deviceId int32, effect VibrationEffect, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2009,11 +2007,11 @@ func newCmdAndroidHardwareInputIInputManager_Vibrate() *cobra.Command {
 
 			err = svcProxy.Vibrate(ctx, flagDeviceId, flagEffect, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.Vibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2033,7 +2031,7 @@ func newCmdAndroidHardwareInputIInputManager_VibrateCombined() *cobra.Command {
 		Use:   "vibrate-combined",
 		Short: "Call VibrateCombined(deviceId int32, vibration CombinedVibration, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2072,11 +2070,11 @@ func newCmdAndroidHardwareInputIInputManager_VibrateCombined() *cobra.Command {
 
 			err = svcProxy.VibrateCombined(ctx, flagDeviceId, flagVibration, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.VibrateCombined: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2096,7 +2094,7 @@ func newCmdAndroidHardwareInputIInputManager_CancelVibrate() *cobra.Command {
 		Use:   "cancel-vibrate",
 		Short: "Call CancelVibrate(deviceId int32, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2133,11 +2131,11 @@ func newCmdAndroidHardwareInputIInputManager_CancelVibrate() *cobra.Command {
 
 			err = svcProxy.CancelVibrate(ctx, flagDeviceId, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.CancelVibrate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2157,7 +2155,7 @@ func newCmdAndroidHardwareInputIInputManager_GetVibratorIds() *cobra.Command {
 		Use:   "get-vibrator-ids",
 		Short: "Call GetVibratorIds(deviceId int32) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2185,11 +2183,11 @@ func newCmdAndroidHardwareInputIInputManager_GetVibratorIds() *cobra.Command {
 
 			result, err := svcProxy.GetVibratorIds(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetVibratorIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2207,7 +2205,7 @@ func newCmdAndroidHardwareInputIInputManager_IsVibrating() *cobra.Command {
 		Use:   "is-vibrating",
 		Short: "Call IsVibrating(deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2235,11 +2233,11 @@ func newCmdAndroidHardwareInputIInputManager_IsVibrating() *cobra.Command {
 
 			result, err := svcProxy.IsVibrating(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.IsVibrating: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2257,7 +2255,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterVibratorStateListener() *co
 		Use:   "register-vibrator-state-listener",
 		Short: "Call RegisterVibratorStateListener(deviceId int32, listener IVibratorStateListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2295,11 +2293,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterVibratorStateListener() *co
 
 			result, err := svcProxy.RegisterVibratorStateListener(ctx, flagDeviceId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterVibratorStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2319,7 +2317,7 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterVibratorStateListener() *
 		Use:   "unregister-vibrator-state-listener",
 		Short: "Call UnregisterVibratorStateListener(deviceId int32, listener IVibratorStateListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2357,11 +2355,11 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterVibratorStateListener() *
 
 			result, err := svcProxy.UnregisterVibratorStateListener(ctx, flagDeviceId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.UnregisterVibratorStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2381,7 +2379,7 @@ func newCmdAndroidHardwareInputIInputManager_GetBatteryState() *cobra.Command {
 		Use:   "get-battery-state",
 		Short: "Call GetBatteryState(deviceId int32) -> IInputDeviceBatteryState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2409,11 +2407,11 @@ func newCmdAndroidHardwareInputIInputManager_GetBatteryState() *cobra.Command {
 
 			result, err := svcProxy.GetBatteryState(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetBatteryState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2431,7 +2429,7 @@ func newCmdAndroidHardwareInputIInputManager_SetPointerIconType() *cobra.Command
 		Use:   "set-pointer-icon-type",
 		Short: "Call SetPointerIconType(typeId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2459,11 +2457,11 @@ func newCmdAndroidHardwareInputIInputManager_SetPointerIconType() *cobra.Command
 
 			err = svcProxy.SetPointerIconType(ctx, flagTypeId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetPointerIconType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2481,7 +2479,7 @@ func newCmdAndroidHardwareInputIInputManager_SetCustomPointerIcon() *cobra.Comma
 		Use:   "set-custom-pointer-icon",
 		Short: "Call SetCustomPointerIcon(icon PointerIcon)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2506,11 +2504,11 @@ func newCmdAndroidHardwareInputIInputManager_SetCustomPointerIcon() *cobra.Comma
 
 			err = svcProxy.SetCustomPointerIcon(ctx, flagIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetCustomPointerIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2526,7 +2524,7 @@ func newCmdAndroidHardwareInputIInputManager_SetPointerIcon() *cobra.Command {
 		Use:   "set-pointer-icon",
 		Short: "Call SetPointerIcon(icon PointerIcon, displayId int32, deviceId int32, pointerId int32, inputToken binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2575,11 +2573,11 @@ func newCmdAndroidHardwareInputIInputManager_SetPointerIcon() *cobra.Command {
 
 			result, err := svcProxy.SetPointerIcon(ctx, flagIcon, flagDisplayId, flagDeviceId, flagPointerId, flagInputToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetPointerIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2603,7 +2601,7 @@ func newCmdAndroidHardwareInputIInputManager_RequestPointerCapture() *cobra.Comm
 		Use:   "request-pointer-capture",
 		Short: "Call RequestPointerCapture(inputChannelToken binder.IBinder, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2640,11 +2638,11 @@ func newCmdAndroidHardwareInputIInputManager_RequestPointerCapture() *cobra.Comm
 
 			err = svcProxy.RequestPointerCapture(ctx, flagInputChannelToken, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RequestPointerCapture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2664,7 +2662,7 @@ func newCmdAndroidHardwareInputIInputManager_MonitorGestureInput() *cobra.Comman
 		Use:   "monitor-gesture-input",
 		Short: "Call MonitorGestureInput(token binder.IBinder, name string, displayId int32) -> InputMonitor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2706,11 +2704,11 @@ func newCmdAndroidHardwareInputIInputManager_MonitorGestureInput() *cobra.Comman
 
 			result, err := svcProxy.MonitorGestureInput(ctx, flagToken, flagName, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.MonitorGestureInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2732,7 +2730,7 @@ func newCmdAndroidHardwareInputIInputManager_AddPortAssociation() *cobra.Command
 		Use:   "add-port-association",
 		Short: "Call AddPortAssociation(inputPort string, displayPort int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2765,11 +2763,11 @@ func newCmdAndroidHardwareInputIInputManager_AddPortAssociation() *cobra.Command
 
 			err = svcProxy.AddPortAssociation(ctx, flagInputPort, flagDisplayPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.AddPortAssociation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2789,7 +2787,7 @@ func newCmdAndroidHardwareInputIInputManager_RemovePortAssociation() *cobra.Comm
 		Use:   "remove-port-association",
 		Short: "Call RemovePortAssociation(inputPort string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2817,11 +2815,11 @@ func newCmdAndroidHardwareInputIInputManager_RemovePortAssociation() *cobra.Comm
 
 			err = svcProxy.RemovePortAssociation(ctx, flagInputPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RemovePortAssociation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2839,7 +2837,7 @@ func newCmdAndroidHardwareInputIInputManager_AddUniqueIdAssociation() *cobra.Com
 		Use:   "add-unique-id-association",
 		Short: "Call AddUniqueIdAssociation(inputPort string, displayUniqueId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2872,11 +2870,11 @@ func newCmdAndroidHardwareInputIInputManager_AddUniqueIdAssociation() *cobra.Com
 
 			err = svcProxy.AddUniqueIdAssociation(ctx, flagInputPort, flagDisplayUniqueId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.AddUniqueIdAssociation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2896,7 +2894,7 @@ func newCmdAndroidHardwareInputIInputManager_RemoveUniqueIdAssociation() *cobra.
 		Use:   "remove-unique-id-association",
 		Short: "Call RemoveUniqueIdAssociation(inputPort string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2924,11 +2922,11 @@ func newCmdAndroidHardwareInputIInputManager_RemoveUniqueIdAssociation() *cobra.
 
 			err = svcProxy.RemoveUniqueIdAssociation(ctx, flagInputPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RemoveUniqueIdAssociation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2946,7 +2944,7 @@ func newCmdAndroidHardwareInputIInputManager_GetSensorList() *cobra.Command {
 		Use:   "get-sensor-list",
 		Short: "Call GetSensorList(deviceId int32) -> []InputSensorInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2974,11 +2972,11 @@ func newCmdAndroidHardwareInputIInputManager_GetSensorList() *cobra.Command {
 
 			result, err := svcProxy.GetSensorList(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetSensorList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2996,7 +2994,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterSensorListener() *cobra.Com
 		Use:   "register-sensor-listener",
 		Short: "Call RegisterSensorListener(listener IInputSensorEventListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3029,11 +3027,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterSensorListener() *cobra.Com
 
 			result, err := svcProxy.RegisterSensorListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterSensorListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3051,7 +3049,7 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterSensorListener() *cobra.C
 		Use:   "unregister-sensor-listener",
 		Short: "Call UnregisterSensorListener(listener IInputSensorEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3084,11 +3082,11 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterSensorListener() *cobra.C
 
 			err = svcProxy.UnregisterSensorListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.UnregisterSensorListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3106,7 +3104,7 @@ func newCmdAndroidHardwareInputIInputManager_EnableSensor() *cobra.Command {
 		Use:   "enable-sensor",
 		Short: "Call EnableSensor(deviceId int32, sensorType int32, samplingPeriodUs int32, maxBatchReportLatencyUs int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3149,11 +3147,11 @@ func newCmdAndroidHardwareInputIInputManager_EnableSensor() *cobra.Command {
 
 			result, err := svcProxy.EnableSensor(ctx, flagDeviceId, flagSensorType, flagSamplingPeriodUs, flagMaxBatchReportLatencyUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.EnableSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3177,7 +3175,7 @@ func newCmdAndroidHardwareInputIInputManager_DisableSensor() *cobra.Command {
 		Use:   "disable-sensor",
 		Short: "Call DisableSensor(deviceId int32, sensorType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3210,11 +3208,11 @@ func newCmdAndroidHardwareInputIInputManager_DisableSensor() *cobra.Command {
 
 			err = svcProxy.DisableSensor(ctx, flagDeviceId, flagSensorType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.DisableSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3234,7 +3232,7 @@ func newCmdAndroidHardwareInputIInputManager_FlushSensor() *cobra.Command {
 		Use:   "flush-sensor",
 		Short: "Call FlushSensor(deviceId int32, sensorType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3267,11 +3265,11 @@ func newCmdAndroidHardwareInputIInputManager_FlushSensor() *cobra.Command {
 
 			result, err := svcProxy.FlushSensor(ctx, flagDeviceId, flagSensorType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.FlushSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3291,7 +3289,7 @@ func newCmdAndroidHardwareInputIInputManager_GetLights() *cobra.Command {
 		Use:   "get-lights",
 		Short: "Call GetLights(deviceId int32) -> []Light",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3319,11 +3317,11 @@ func newCmdAndroidHardwareInputIInputManager_GetLights() *cobra.Command {
 
 			result, err := svcProxy.GetLights(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetLights: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3341,7 +3339,7 @@ func newCmdAndroidHardwareInputIInputManager_GetLightState() *cobra.Command {
 		Use:   "get-light-state",
 		Short: "Call GetLightState(deviceId int32, lightId int32) -> LightState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3374,11 +3372,11 @@ func newCmdAndroidHardwareInputIInputManager_GetLightState() *cobra.Command {
 
 			result, err := svcProxy.GetLightState(ctx, flagDeviceId, flagLightId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetLightState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3398,7 +3396,7 @@ func newCmdAndroidHardwareInputIInputManager_SetLightStates() *cobra.Command {
 		Use:   "set-light-states",
 		Short: "Call SetLightStates(deviceId int32, lightIds []int32, states []LightState, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3461,11 +3459,11 @@ func newCmdAndroidHardwareInputIInputManager_SetLightStates() *cobra.Command {
 
 			err = svcProxy.SetLightStates(ctx, flagDeviceId, flagLightIds, flagStates, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.SetLightStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3489,7 +3487,7 @@ func newCmdAndroidHardwareInputIInputManager_OpenLightSession() *cobra.Command {
 		Use:   "open-light-session",
 		Short: "Call OpenLightSession(deviceId int32, opPkg string, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3531,11 +3529,11 @@ func newCmdAndroidHardwareInputIInputManager_OpenLightSession() *cobra.Command {
 
 			err = svcProxy.OpenLightSession(ctx, flagDeviceId, flagOpPkg, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.OpenLightSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3557,7 +3555,7 @@ func newCmdAndroidHardwareInputIInputManager_CloseLightSession() *cobra.Command 
 		Use:   "close-light-session",
 		Short: "Call CloseLightSession(deviceId int32, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3594,11 +3592,11 @@ func newCmdAndroidHardwareInputIInputManager_CloseLightSession() *cobra.Command 
 
 			err = svcProxy.CloseLightSession(ctx, flagDeviceId, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.CloseLightSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3618,7 +3616,7 @@ func newCmdAndroidHardwareInputIInputManager_CancelCurrentTouch() *cobra.Command
 		Use:   "cancel-current-touch",
 		Short: "Call CancelCurrentTouch()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3641,11 +3639,11 @@ func newCmdAndroidHardwareInputIInputManager_CancelCurrentTouch() *cobra.Command
 
 			err = svcProxy.CancelCurrentTouch(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.CancelCurrentTouch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3661,7 +3659,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterBatteryListener() *cobra.Co
 		Use:   "register-battery-listener",
 		Short: "Call RegisterBatteryListener(deviceId int32, listener IInputDeviceBatteryListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3699,11 +3697,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterBatteryListener() *cobra.Co
 
 			err = svcProxy.RegisterBatteryListener(ctx, flagDeviceId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterBatteryListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3723,7 +3721,7 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterBatteryListener() *cobra.
 		Use:   "unregister-battery-listener",
 		Short: "Call UnregisterBatteryListener(deviceId int32, listener IInputDeviceBatteryListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3761,11 +3759,11 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterBatteryListener() *cobra.
 
 			err = svcProxy.UnregisterBatteryListener(ctx, flagDeviceId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.UnregisterBatteryListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3785,7 +3783,7 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDeviceBluetoothAddress() *c
 		Use:   "get-input-device-bluetooth-address",
 		Short: "Call GetInputDeviceBluetoothAddress(deviceId int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3813,11 +3811,11 @@ func newCmdAndroidHardwareInputIInputManager_GetInputDeviceBluetoothAddress() *c
 
 			result, err := svcProxy.GetInputDeviceBluetoothAddress(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetInputDeviceBluetoothAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3835,7 +3833,7 @@ func newCmdAndroidHardwareInputIInputManager_PilferPointers() *cobra.Command {
 		Use:   "pilfer-pointers",
 		Short: "Call PilferPointers(inputChannelToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3867,11 +3865,11 @@ func newCmdAndroidHardwareInputIInputManager_PilferPointers() *cobra.Command {
 
 			err = svcProxy.PilferPointers(ctx, flagInputChannelToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.PilferPointers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3889,7 +3887,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterKeyboardBacklightListener()
 		Use:   "register-keyboard-backlight-listener",
 		Short: "Call RegisterKeyboardBacklightListener(listener IKeyboardBacklightListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3922,11 +3920,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterKeyboardBacklightListener()
 
 			err = svcProxy.RegisterKeyboardBacklightListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterKeyboardBacklightListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3944,7 +3942,7 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterKeyboardBacklightListener
 		Use:   "unregister-keyboard-backlight-listener",
 		Short: "Call UnregisterKeyboardBacklightListener(listener IKeyboardBacklightListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3977,11 +3975,11 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterKeyboardBacklightListener
 
 			err = svcProxy.UnregisterKeyboardBacklightListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.UnregisterKeyboardBacklightListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3999,7 +3997,7 @@ func newCmdAndroidHardwareInputIInputManager_GetHostUsiVersionFromDisplayConfig(
 		Use:   "get-host-usi-version-from-display-config",
 		Short: "Call GetHostUsiVersionFromDisplayConfig(displayId int32) -> HostUsiVersion",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4027,11 +4025,11 @@ func newCmdAndroidHardwareInputIInputManager_GetHostUsiVersionFromDisplayConfig(
 
 			result, err := svcProxy.GetHostUsiVersionFromDisplayConfig(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.GetHostUsiVersionFromDisplayConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4049,7 +4047,7 @@ func newCmdAndroidHardwareInputIInputManager_RegisterStickyModifierStateListener
 		Use:   "register-sticky-modifier-state-listener",
 		Short: "Call RegisterStickyModifierStateListener(listener IStickyModifierStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4082,11 +4080,11 @@ func newCmdAndroidHardwareInputIInputManager_RegisterStickyModifierStateListener
 
 			err = svcProxy.RegisterStickyModifierStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.RegisterStickyModifierStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4104,7 +4102,7 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterStickyModifierStateListen
 		Use:   "unregister-sticky-modifier-state-listener",
 		Short: "Call UnregisterStickyModifierStateListener(listener IStickyModifierStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4137,11 +4135,11 @@ func newCmdAndroidHardwareInputIInputManager_UnregisterStickyModifierStateListen
 
 			err = svcProxy.UnregisterStickyModifierStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputManager.UnregisterStickyModifierStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4171,7 +4169,7 @@ func newCmdAndroidHardwareInputIInputSensorEventListener_OnInputSensorChanged() 
 		Use:   "on-input-sensor-changed",
 		Short: "Call OnInputSensorChanged(deviceId int32, sensorId int32, accuracy int32, timestamp int64, values []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4229,11 +4227,11 @@ func newCmdAndroidHardwareInputIInputSensorEventListener_OnInputSensorChanged() 
 
 			err = svcProxy.OnInputSensorChanged(ctx, flagDeviceId, flagSensorId, flagAccuracy, flagTimestamp, flagValues)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputSensorEventListener.OnInputSensorChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4259,7 +4257,7 @@ func newCmdAndroidHardwareInputIInputSensorEventListener_OnInputSensorAccuracyCh
 		Use:   "on-input-sensor-accuracy-changed",
 		Short: "Call OnInputSensorAccuracyChanged(deviceId int32, sensorId int32, accuracy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4297,11 +4295,11 @@ func newCmdAndroidHardwareInputIInputSensorEventListener_OnInputSensorAccuracyCh
 
 			err = svcProxy.OnInputSensorAccuracyChanged(ctx, flagDeviceId, flagSensorId, flagAccuracy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IInputSensorEventListener.OnInputSensorAccuracyChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4334,7 +4332,7 @@ func newCmdAndroidHardwareInputIKeyboardBacklightListener_OnBrightnessChanged() 
 		Use:   "on-brightness-changed",
 		Short: "Call OnBrightnessChanged(deviceId int32, state IKeyboardBacklightState, isTriggeredByKeyPress bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4371,11 +4369,11 @@ func newCmdAndroidHardwareInputIKeyboardBacklightListener_OnBrightnessChanged() 
 
 			err = svcProxy.OnBrightnessChanged(ctx, flagDeviceId, flagState, flagIsTriggeredByKeyPress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IKeyboardBacklightListener.OnBrightnessChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4408,7 +4406,7 @@ func newCmdAndroidHardwareInputIStickyModifierStateListener_OnStickyModifierStat
 		Use:   "on-sticky-modifier-state-changed",
 		Short: "Call OnStickyModifierStateChanged(modifierState int32, lockedModifierState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4441,11 +4439,11 @@ func newCmdAndroidHardwareInputIStickyModifierStateListener_OnStickyModifierStat
 
 			err = svcProxy.OnStickyModifierStateChanged(ctx, flagModifierState, flagLockedModifierState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.IStickyModifierStateListener.OnStickyModifierStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4476,7 +4474,7 @@ func newCmdAndroidHardwareInputITabletModeChangedListener_OnTabletModeChanged() 
 		Use:   "on-tablet-mode-changed",
 		Short: "Call OnTabletModeChanged(whenNanos int64, inTabletMode bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4509,11 +4507,11 @@ func newCmdAndroidHardwareInputITabletModeChangedListener_OnTabletModeChanged() 
 
 			err = svcProxy.OnTabletModeChanged(ctx, flagWhenNanos, flagInTabletMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.input.ITabletModeChangedListener.OnTabletModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

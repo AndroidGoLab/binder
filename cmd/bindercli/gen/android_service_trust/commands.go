@@ -5,11 +5,9 @@
 package android_service_trust
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -55,7 +53,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUnlockAttempt() *cobra.Comman
 		Use:   "on-unlock-attempt",
 		Short: "Call OnUnlockAttempt(successful bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUnlockAttempt() *cobra.Comman
 
 			err = svcProxy.OnUnlockAttempt(ctx, flagSuccessful)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnUnlockAttempt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUserRequestedUnlock() *cobra.
 		Use:   "on-user-requested-unlock",
 		Short: "Call OnUserRequestedUnlock(dismissKeyguard bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUserRequestedUnlock() *cobra.
 
 			err = svcProxy.OnUserRequestedUnlock(ctx, flagDismissKeyguard)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnUserRequestedUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -155,7 +153,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUserMayRequestUnlock() *cobra
 		Use:   "on-user-may-request-unlock",
 		Short: "Call OnUserMayRequestUnlock()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -178,11 +176,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUserMayRequestUnlock() *cobra
 
 			err = svcProxy.OnUserMayRequestUnlock(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnUserMayRequestUnlock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -198,7 +196,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUnlockLockout() *cobra.Comman
 		Use:   "on-unlock-lockout",
 		Short: "Call OnUnlockLockout(timeoutMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -226,11 +224,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnUnlockLockout() *cobra.Comman
 
 			err = svcProxy.OnUnlockLockout(ctx, flagTimeoutMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnUnlockLockout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -248,7 +246,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnTrustTimeout() *cobra.Command
 		Use:   "on-trust-timeout",
 		Short: "Call OnTrustTimeout()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnTrustTimeout() *cobra.Command
 
 			err = svcProxy.OnTrustTimeout(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnTrustTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -291,7 +289,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnDeviceLocked() *cobra.Command
 		Use:   "on-device-locked",
 		Short: "Call OnDeviceLocked()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -314,11 +312,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnDeviceLocked() *cobra.Command
 
 			err = svcProxy.OnDeviceLocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnDeviceLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnDeviceUnlocked() *cobra.Comma
 		Use:   "on-device-unlocked",
 		Short: "Call OnDeviceUnlocked()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -357,11 +355,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnDeviceUnlocked() *cobra.Comma
 
 			err = svcProxy.OnDeviceUnlocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnDeviceUnlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnConfigure() *cobra.Command {
 		Use:   "on-configure",
 		Short: "Call OnConfigure(options []PersistableBundle, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnConfigure() *cobra.Command {
 
 			err = svcProxy.OnConfigure(ctx, flagOptions, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnConfigure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -444,7 +442,7 @@ func newCmdAndroidServiceTrustITrustAgentService_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback ITrustAgentServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -477,11 +475,11 @@ func newCmdAndroidServiceTrustITrustAgentService_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -499,7 +497,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnEscrowTokenAdded() *cobra.Com
 		Use:   "on-escrow-token-added",
 		Short: "Call OnEscrowTokenAdded(token []byte, handle int64, user UserHandle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -538,11 +536,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnEscrowTokenAdded() *cobra.Com
 
 			err = svcProxy.OnEscrowTokenAdded(ctx, flagToken, flagHandle, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnEscrowTokenAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -562,7 +560,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnTokenStateReceived() *cobra.C
 		Use:   "on-token-state-received",
 		Short: "Call OnTokenStateReceived(handle int64, tokenState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -595,11 +593,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnTokenStateReceived() *cobra.C
 
 			err = svcProxy.OnTokenStateReceived(ctx, flagHandle, flagTokenState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnTokenStateReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -619,7 +617,7 @@ func newCmdAndroidServiceTrustITrustAgentService_OnEscrowTokenRemoved() *cobra.C
 		Use:   "on-escrow-token-removed",
 		Short: "Call OnEscrowTokenRemoved(handle int64, successful bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -652,11 +650,11 @@ func newCmdAndroidServiceTrustITrustAgentService_OnEscrowTokenRemoved() *cobra.C
 
 			err = svcProxy.OnEscrowTokenRemoved(ctx, flagHandle, flagSuccessful)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentService.OnEscrowTokenRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -696,7 +694,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_GrantTrust() *cobra.Com
 		Use:   "grant-trust",
 		Short: "Call GrantTrust(message string, durationMs int64, flags int32, resultCallback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -736,11 +734,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_GrantTrust() *cobra.Com
 
 			err = svcProxy.GrantTrust(ctx, flagMessage, flagDurationMs, flagFlags, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.GrantTrust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_RevokeTrust() *cobra.Co
 		Use:   "revoke-trust",
 		Short: "Call RevokeTrust()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -785,11 +783,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_RevokeTrust() *cobra.Co
 
 			err = svcProxy.RevokeTrust(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.RevokeTrust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -805,7 +803,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_LockUser() *cobra.Comma
 		Use:   "lock-user",
 		Short: "Call LockUser()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -828,11 +826,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_LockUser() *cobra.Comma
 
 			err = svcProxy.LockUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.LockUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -848,7 +846,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_SetManagingTrust() *cob
 		Use:   "set-managing-trust",
 		Short: "Call SetManagingTrust(managingTrust bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -876,11 +874,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_SetManagingTrust() *cob
 
 			err = svcProxy.SetManagingTrust(ctx, flagManagingTrust)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.SetManagingTrust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -898,7 +896,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_OnConfigureCompleted() 
 		Use:   "on-configure-completed",
 		Short: "Call OnConfigureCompleted(result bool, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -935,11 +933,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_OnConfigureCompleted() 
 
 			err = svcProxy.OnConfigureCompleted(ctx, flagResult, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.OnConfigureCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -959,7 +957,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_AddEscrowToken() *cobra
 		Use:   "add-escrow-token",
 		Short: "Call AddEscrowToken(token []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -991,11 +989,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_AddEscrowToken() *cobra
 
 			err = svcProxy.AddEscrowToken(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.AddEscrowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1013,7 +1011,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_IsEscrowTokenActive() *
 		Use:   "is-escrow-token-active",
 		Short: "Call IsEscrowTokenActive(handle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1041,11 +1039,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_IsEscrowTokenActive() *
 
 			err = svcProxy.IsEscrowTokenActive(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.IsEscrowTokenActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1063,7 +1061,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_RemoveEscrowToken() *co
 		Use:   "remove-escrow-token",
 		Short: "Call RemoveEscrowToken(handle int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1091,11 +1089,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_RemoveEscrowToken() *co
 
 			err = svcProxy.RemoveEscrowToken(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.RemoveEscrowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1113,7 +1111,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_UnlockUserWithToken() *
 		Use:   "unlock-user-with-token",
 		Short: "Call UnlockUserWithToken(handle int64, token []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1150,11 +1148,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_UnlockUserWithToken() *
 
 			err = svcProxy.UnlockUserWithToken(ctx, flagHandle, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.UnlockUserWithToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1174,7 +1172,7 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_ShowKeyguardErrorMessag
 		Use:   "show-keyguard-error-message",
 		Short: "Call ShowKeyguardErrorMessage(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1202,11 +1200,11 @@ func newCmdAndroidServiceTrustITrustAgentServiceCallback_ShowKeyguardErrorMessag
 
 			err = svcProxy.ShowKeyguardErrorMessage(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.trust.ITrustAgentServiceCallback.ShowKeyguardErrorMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

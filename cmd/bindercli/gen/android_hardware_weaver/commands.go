@@ -5,10 +5,8 @@
 package android_hardware_weaver
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareWeaverIWeaver_GetConfig() *cobra.Command {
 		Use:   "get-config",
 		Short: "Call GetConfig() -> WeaverConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidHardwareWeaverIWeaver_GetConfig() *cobra.Command {
 
 			result, err := svcProxy.GetConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.weaver.IWeaver.GetConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +83,7 @@ func newCmdAndroidHardwareWeaverIWeaver_Read() *cobra.Command {
 		Use:   "read",
 		Short: "Call Read(slotId int32, key []byte) -> WeaverReadResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidHardwareWeaverIWeaver_Read() *cobra.Command {
 
 			result, err := svcProxy.Read(ctx, flagSlotId, flagKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.weaver.IWeaver.Read: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidHardwareWeaverIWeaver_Write() *cobra.Command {
 		Use:   "write",
 		Short: "Call Write(slotId int32, key []byte, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -192,11 +190,11 @@ func newCmdAndroidHardwareWeaverIWeaver_Write() *cobra.Command {
 
 			err = svcProxy.Write(ctx, flagSlotId, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.weaver.IWeaver.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

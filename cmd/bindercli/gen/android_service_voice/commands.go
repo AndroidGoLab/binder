@@ -5,9 +5,7 @@
 package android_service_voice
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -58,7 +56,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionStorageService_OpenFile() *cobra.C
 		Use:   "open-file",
 		Short: "Call OpenFile(filename string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionStorageService_OpenFile() *cobra.C
 
 			err = svcProxy.OpenFile(ctx, flagFilename, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionStorageService.OpenFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -126,7 +124,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnAtt
 		Use:   "on-attention-gained",
 		Short: "Call OnAttentionGained(attentionResult VisualQueryAttentionResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -151,11 +149,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnAtt
 
 			err = svcProxy.OnAttentionGained(ctx, flagAttentionResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnAttentionGained: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -171,7 +169,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnAtt
 		Use:   "on-attention-lost",
 		Short: "Call OnAttentionLost(interactionIntention int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -199,11 +197,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnAtt
 
 			err = svcProxy.OnAttentionLost(ctx, flagInteractionIntention)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnAttentionLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 		Use:   "on-query-detected",
 		Short: "Call OnQueryDetected(partialQuery string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -249,11 +247,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 
 			err = svcProxy.OnQueryDetected(ctx, flagPartialQuery)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnQueryDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -271,7 +269,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnRes
 		Use:   "on-result-detected",
 		Short: "Call OnResultDetected(partialResult VisualQueryDetectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -296,11 +294,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnRes
 
 			err = svcProxy.OnResultDetected(ctx, flagPartialResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnResultDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -316,7 +314,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 		Use:   "on-query-finished",
 		Short: "Call OnQueryFinished()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 
 			err = svcProxy.OnQueryFinished(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnQueryFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -359,7 +357,7 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 		Use:   "on-query-rejected",
 		Short: "Call OnQueryRejected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -382,11 +380,11 @@ func newCmdAndroidServiceVoiceIDetectorSessionVisualQueryDetectionCallback_OnQue
 
 			err = svcProxy.OnQueryRejected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDetectorSessionVisualQueryDetectionCallback.OnQueryRejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -414,7 +412,7 @@ func newCmdAndroidServiceVoiceIDspHotwordDetectionCallback_OnDetected() *cobra.C
 		Use:   "on-detected",
 		Short: "Call OnDetected(hotwordDetectedResult HotwordDetectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -439,11 +437,11 @@ func newCmdAndroidServiceVoiceIDspHotwordDetectionCallback_OnDetected() *cobra.C
 
 			err = svcProxy.OnDetected(ctx, flagHotwordDetectedResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDspHotwordDetectionCallback.OnDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -459,7 +457,7 @@ func newCmdAndroidServiceVoiceIDspHotwordDetectionCallback_OnRejected() *cobra.C
 		Use:   "on-rejected",
 		Short: "Call OnRejected(result HotwordRejectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -484,11 +482,11 @@ func newCmdAndroidServiceVoiceIDspHotwordDetectionCallback_OnRejected() *cobra.C
 
 			err = svcProxy.OnRejected(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IDspHotwordDetectionCallback.OnRejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -517,7 +515,7 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 		Use:   "on-detected",
 		Short: "Call OnDetected(hotwordDetectedResult HotwordDetectedResult, audioFormat AudioFormat, audioStream int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -549,11 +547,11 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 
 			err = svcProxy.OnDetected(ctx, flagHotwordDetectedResult, flagAudioFormat, flagAudioStream)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback.OnDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -571,7 +569,7 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 		Use:   "on-hotword-detection-service-failure",
 		Short: "Call OnHotwordDetectionServiceFailure(hotwordDetectionServiceFailure HotwordDetectionServiceFailure)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -596,11 +594,11 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 
 			err = svcProxy.OnHotwordDetectionServiceFailure(ctx, flagHotwordDetectionServiceFailure)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback.OnHotwordDetectionServiceFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -616,7 +614,7 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 		Use:   "on-rejected",
 		Short: "Call OnRejected(hotwordRejectedResult HotwordRejectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -641,11 +639,11 @@ func newCmdAndroidServiceVoiceIMicrophoneHotwordDetectionVoiceInteractionCallbac
 
 			err = svcProxy.OnRejected(ctx, flagHotwordRejectedResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback.OnRejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -681,7 +679,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectFromDspSource() *
 		Use:   "detect-from-dsp-source",
 		Short: "Call DetectFromDspSource(event SoundTriggerKeyphraseRecognitionEvent, audioFormat AudioFormat, timeoutMillis int64, callback IDspHotwordDetectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -723,11 +721,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectFromDspSource() *
 
 			err = svcProxy.DetectFromDspSource(ctx, flagEvent, flagAudioFormat, flagTimeoutMillis, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.DetectFromDspSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -747,7 +745,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectFromMicrophoneSou
 		Use:   "detect-from-microphone-source",
 		Short: "Call DetectFromMicrophoneSource(audioStream int32, audioSource int32, audioFormat AudioFormat, options PersistableBundle, callback IDspHotwordDetectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -794,11 +792,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectFromMicrophoneSou
 
 			err = svcProxy.DetectFromMicrophoneSource(ctx, flagAudioStream, flagAudioSource, flagAudioFormat, flagOptions, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.DetectFromMicrophoneSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -820,7 +818,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectWithVisualSignals
 		Use:   "detect-with-visual-signals",
 		Short: "Call DetectWithVisualSignals(callback IDetectorSessionVisualQueryDetectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_DetectWithVisualSignals
 
 			err = svcProxy.DetectWithVisualSignals(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.DetectWithVisualSignals: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -875,7 +873,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateState() *cobra.Co
 		Use:   "update-state",
 		Short: "Call UpdateState(options PersistableBundle, sharedMemory SharedMemory, callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -912,11 +910,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateState() *cobra.Co
 
 			err = svcProxy.UpdateState(ctx, flagOptions, flagSharedMemory, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.UpdateState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -934,7 +932,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateAudioFlinger() *c
 		Use:   "update-audio-flinger",
 		Short: "Call UpdateAudioFlinger(audioFlinger binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -966,11 +964,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateAudioFlinger() *c
 
 			err = svcProxy.UpdateAudioFlinger(ctx, flagAudioFlinger)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.UpdateAudioFlinger: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -988,7 +986,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateContentCaptureMan
 		Use:   "update-content-capture-manager",
 		Short: "Call UpdateContentCaptureManager(contentCaptureManager IContentCaptureManager, options ContentCaptureOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1023,11 +1021,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateContentCaptureMan
 
 			err = svcProxy.UpdateContentCaptureManager(ctx, flagContentCaptureManager, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.UpdateContentCaptureManager: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1045,7 +1043,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateRecognitionServic
 		Use:   "update-recognition-service-manager",
 		Short: "Call UpdateRecognitionServiceManager(recognitionServiceManager IRecognitionServiceManager)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1078,11 +1076,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_UpdateRecognitionServic
 
 			err = svcProxy.UpdateRecognitionServiceManager(ctx, flagRecognitionServiceManager)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.UpdateRecognitionServiceManager: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1100,7 +1098,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_Ping() *cobra.Command {
 		Use:   "ping",
 		Short: "Call Ping(callback IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1133,11 +1131,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_Ping() *cobra.Command {
 
 			err = svcProxy.Ping(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.Ping: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1155,7 +1153,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_StopDetection() *cobra.
 		Use:   "stop-detection",
 		Short: "Call StopDetection()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1178,11 +1176,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_StopDetection() *cobra.
 
 			err = svcProxy.StopDetection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.StopDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1198,7 +1196,7 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_RegisterRemoteStorageSe
 		Use:   "register-remote-storage-service",
 		Short: "Call RegisterRemoteStorageService(detectorSessionStorageService IDetectorSessionStorageService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1231,11 +1229,11 @@ func newCmdAndroidServiceVoiceISandboxedDetectionService_RegisterRemoteStorageSe
 
 			err = svcProxy.RegisterRemoteStorageService(ctx, flagDetectorSessionStorageService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.ISandboxedDetectionService.RegisterRemoteStorageService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1268,7 +1266,7 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 		Use:   "on-query-detected",
 		Short: "Call OnQueryDetected(partialQuery string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1296,11 +1294,11 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 
 			err = svcProxy.OnQueryDetected(ctx, flagPartialQuery)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVisualQueryDetectionVoiceInteractionCallback.OnQueryDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1318,7 +1316,7 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnRe
 		Use:   "on-result-detected",
 		Short: "Call OnResultDetected(partialResult VisualQueryDetectedResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1343,11 +1341,11 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnRe
 
 			err = svcProxy.OnResultDetected(ctx, flagPartialResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVisualQueryDetectionVoiceInteractionCallback.OnResultDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1363,7 +1361,7 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 		Use:   "on-query-finished",
 		Short: "Call OnQueryFinished()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1386,11 +1384,11 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 
 			err = svcProxy.OnQueryFinished(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVisualQueryDetectionVoiceInteractionCallback.OnQueryFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1406,7 +1404,7 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 		Use:   "on-query-rejected",
 		Short: "Call OnQueryRejected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1429,11 +1427,11 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnQu
 
 			err = svcProxy.OnQueryRejected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVisualQueryDetectionVoiceInteractionCallback.OnQueryRejected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1449,7 +1447,7 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnVi
 		Use:   "on-visual-query-detection-service-failure",
 		Short: "Call OnVisualQueryDetectionServiceFailure(visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1474,11 +1472,11 @@ func newCmdAndroidServiceVoiceIVisualQueryDetectionVoiceInteractionCallback_OnVi
 
 			err = svcProxy.OnVisualQueryDetectionServiceFailure(ctx, flagVisualQueryDetectionServiceFailure)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVisualQueryDetectionVoiceInteractionCallback.OnVisualQueryDetectionServiceFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1512,7 +1510,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_Ready() *cobra.Command {
 		Use:   "ready",
 		Short: "Call Ready()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1535,11 +1533,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_Ready() *cobra.Command {
 
 			err = svcProxy.Ready(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.Ready: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1555,7 +1553,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_SoundModelsChanged() *cob
 		Use:   "sound-models-changed",
 		Short: "Call SoundModelsChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1578,11 +1576,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_SoundModelsChanged() *cob
 
 			err = svcProxy.SoundModelsChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.SoundModelsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1598,7 +1596,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_Shutdown() *cobra.Command
 		Use:   "shutdown",
 		Short: "Call Shutdown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1621,11 +1619,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_Shutdown() *cobra.Command
 
 			err = svcProxy.Shutdown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.Shutdown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1641,7 +1639,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_LaunchVoiceAssistFromKeyg
 		Use:   "launch-voice-assist-from-keyguard",
 		Short: "Call LaunchVoiceAssistFromKeyguard()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1664,11 +1662,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_LaunchVoiceAssistFromKeyg
 
 			err = svcProxy.LaunchVoiceAssistFromKeyguard(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.LaunchVoiceAssistFromKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1684,7 +1682,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_GetActiveServiceSupported
 		Use:   "get-active-service-supported-actions",
 		Short: "Call GetActiveServiceSupportedActions(voiceActions []string, callback IVoiceActionCheckCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1726,11 +1724,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_GetActiveServiceSupported
 
 			err = svcProxy.GetActiveServiceSupportedActions(ctx, flagVoiceActions, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.GetActiveServiceSupportedActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1750,7 +1748,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_PrepareToShowSession() *c
 		Use:   "prepare-to-show-session",
 		Short: "Call PrepareToShowSession(args Bundle, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1780,11 +1778,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_PrepareToShowSession() *c
 
 			err = svcProxy.PrepareToShowSession(ctx, flagArgs, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.PrepareToShowSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1802,7 +1800,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_ShowSessionFailed() *cobr
 		Use:   "show-session-failed",
 		Short: "Call ShowSessionFailed(args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1827,11 +1825,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_ShowSessionFailed() *cobr
 
 			err = svcProxy.ShowSessionFailed(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.ShowSessionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1847,7 +1845,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_DetectorRemoteExceptionOc
 		Use:   "detector-remote-exception-occurred",
 		Short: "Call DetectorRemoteExceptionOccurred(token binder.IBinder, detectorType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1884,11 +1882,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionService_DetectorRemoteExceptionOc
 
 			err = svcProxy.DetectorRemoteExceptionOccurred(ctx, flagToken, flagDetectorType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionService.DetectorRemoteExceptionOccurred: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1928,7 +1926,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Show() *cobra.Command {
 		Use:   "show",
 		Short: "Call Show(sessionArgs Bundle, flags int32, showCallback IVoiceInteractionSessionShowCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1968,11 +1966,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Show() *cobra.Command {
 
 			err = svcProxy.Show(ctx, flagSessionArgs, flagFlags, flagShowCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.Show: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1992,7 +1990,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Hide() *cobra.Command {
 		Use:   "hide",
 		Short: "Call Hide()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2015,11 +2013,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Hide() *cobra.Command {
 
 			err = svcProxy.Hide(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.Hide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2035,7 +2033,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleAssist() *cobra.Com
 		Use:   "handle-assist",
 		Short: "Call HandleAssist(taskId int32, activityId binder.IBinder, assistData Bundle, structure AssistStructure, content AssistContent, index int32, count int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2088,11 +2086,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleAssist() *cobra.Com
 
 			err = svcProxy.HandleAssist(ctx, flagTaskId, flagActivityId, flagAssistData, flagStructure, flagContent, flagIndex, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.HandleAssist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2116,7 +2114,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleScreenshot() *cobra
 		Use:   "handle-screenshot",
 		Short: "Call HandleScreenshot(screenshot Bitmap)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2141,11 +2139,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleScreenshot() *cobra
 
 			err = svcProxy.HandleScreenshot(ctx, flagScreenshot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.HandleScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2161,7 +2159,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskStarted() *cobra.Comm
 		Use:   "task-started",
 		Short: "Call TaskStarted(intent Intent, taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2191,11 +2189,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskStarted() *cobra.Comm
 
 			err = svcProxy.TaskStarted(ctx, flagIntent, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.TaskStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2213,7 +2211,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskFinished() *cobra.Com
 		Use:   "task-finished",
 		Short: "Call TaskFinished(intent Intent, taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2243,11 +2241,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskFinished() *cobra.Com
 
 			err = svcProxy.TaskFinished(ctx, flagIntent, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.TaskFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2265,7 +2263,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_CloseSystemDialogs() *cob
 		Use:   "close-system-dialogs",
 		Short: "Call CloseSystemDialogs()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2288,11 +2286,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_CloseSystemDialogs() *cob
 
 			err = svcProxy.CloseSystemDialogs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.CloseSystemDialogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2308,7 +2306,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_OnLockscreenShown() *cobr
 		Use:   "on-lockscreen-shown",
 		Short: "Call OnLockscreenShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2331,11 +2329,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_OnLockscreenShown() *cobr
 
 			err = svcProxy.OnLockscreenShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.OnLockscreenShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2351,7 +2349,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Destroy() *cobra.Command 
 		Use:   "destroy",
 		Short: "Call Destroy()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2374,11 +2372,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_Destroy() *cobra.Command 
 
 			err = svcProxy.Destroy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.Destroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2394,7 +2392,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_NotifyVisibleActivityInfo
 		Use:   "notify-visible-activity-info-changed",
 		Short: "Call NotifyVisibleActivityInfoChanged(visibleActivityInfo VisibleActivityInfo, type_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2424,11 +2422,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_NotifyVisibleActivityInfo
 
 			err = svcProxy.NotifyVisibleActivityInfoChanged(ctx, flagVisibleActivityInfo, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSession.NotifyVisibleActivityInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2457,7 +2455,7 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSessionService_NewSession() *cobr
 		Use:   "new-session",
 		Short: "Call NewSession(token binder.IBinder, args Bundle, startFlags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2496,11 +2494,11 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSessionService_NewSession() *cobr
 
 			err = svcProxy.NewSession(ctx, flagToken, flagArgs, flagStartFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.voice.IVoiceInteractionSessionService.NewSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

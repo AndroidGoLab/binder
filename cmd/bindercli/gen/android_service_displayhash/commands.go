@@ -5,10 +5,8 @@
 package android_service_displayhash
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -47,7 +45,7 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GenerateDisplayHash()
 		Use:   "generate-display-hash",
 		Short: "Call GenerateDisplayHash(salt []byte, buffer HardwareBuffer, bounds Rect, hashAlgorithm string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -90,11 +88,11 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GenerateDisplayHash()
 
 			err = svcProxy.GenerateDisplayHash(ctx, flagSalt, flagBuffer, flagBounds, flagHashAlgorithm, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.displayhash.IDisplayHashingService.GenerateDisplayHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -114,7 +112,7 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_VerifyDisplayHash() *
 		Use:   "verify-display-hash",
 		Short: "Call VerifyDisplayHash(salt []byte, displayHash DisplayHash, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_VerifyDisplayHash() *
 
 			err = svcProxy.VerifyDisplayHash(ctx, flagSalt, flagDisplayHash, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.displayhash.IDisplayHashingService.VerifyDisplayHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GetDisplayHashAlgorit
 		Use:   "get-display-hash-algorithms",
 		Short: "Call GetDisplayHashAlgorithms(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -197,11 +195,11 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GetDisplayHashAlgorit
 
 			err = svcProxy.GetDisplayHashAlgorithms(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.displayhash.IDisplayHashingService.GetDisplayHashAlgorithms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -217,7 +215,7 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GetIntervalBetweenReq
 		Use:   "get-interval-between-requests-millis",
 		Short: "Call GetIntervalBetweenRequestsMillis(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -242,11 +240,11 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService_GetIntervalBetweenReq
 
 			err = svcProxy.GetIntervalBetweenRequestsMillis(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.displayhash.IDisplayHashingService.GetIntervalBetweenRequestsMillis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,11 +5,9 @@
 package android_hardware_fingerprint
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintAuthenticatorsRegisteredCallbac
 		Use:   "on-all-authenticators-registered",
 		Short: "Call OnAllAuthenticatorsRegistered(sensors []FingerprintSensorPropertiesInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintAuthenticatorsRegisteredCallbac
 
 			err = svcProxy.OnAllAuthenticatorsRegistered(ctx, flagSensors)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintAuthenticatorsRegisteredCallback.OnAllAuthenticatorsRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintClientActiveCallback_OnClientAc
 		Use:   "on-client-active-changed",
 		Short: "Call OnClientActiveChanged(isActive bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -145,11 +143,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintClientActiveCallback_OnClientAc
 
 			err = svcProxy.OnClientActiveChanged(ctx, flagIsActive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintClientActiveCallback.OnClientActiveChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CreateTestSession() *co
 		Use:   "create-test-session",
 		Short: "Call CreateTestSession(sensorId int32, callback ITestSessionCallback) -> ITestSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -259,11 +257,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CreateTestSession() *co
 
 			result, err := svcProxy.CreateTestSession(ctx, flagSensorId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.CreateTestSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -283,7 +281,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_DumpSensorServiceStateP
 		Use:   "dump-sensor-service-state-proto",
 		Short: "Call DumpSensorServiceStateProto(sensorId int32, clearSchedulerBuffer bool) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -316,11 +314,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_DumpSensorServiceStateP
 
 			result, err := svcProxy.DumpSensorServiceStateProto(ctx, flagSensorId, flagClearSchedulerBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.DumpSensorServiceStateProto: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -340,7 +338,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetSensorPropertiesInte
 		Use:   "get-sensor-properties-internal",
 		Short: "Call GetSensorPropertiesInternal() -> []FingerprintSensorPropertiesInternal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -363,11 +361,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetSensorPropertiesInte
 
 			result, err := svcProxy.GetSensorPropertiesInternal(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GetSensorPropertiesInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -383,7 +381,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetSensorProperties() *
 		Use:   "get-sensor-properties",
 		Short: "Call GetSensorProperties(sensorId int32) -> FingerprintSensorPropertiesInternal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -411,11 +409,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetSensorProperties() *
 
 			result, err := svcProxy.GetSensorProperties(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GetSensorProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -433,7 +431,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Authenticate() *cobra.C
 		Use:   "authenticate",
 		Short: "Call Authenticate(token binder.IBinder, operationId int64, receiver IFingerprintServiceReceiver, options FingerprintAuthenticateOptions) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -482,11 +480,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Authenticate() *cobra.C
 
 			result, err := svcProxy.Authenticate(ctx, flagToken, flagOperationId, flagReceiver, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.Authenticate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_DetectFingerprint() *co
 		Use:   "detect-fingerprint",
 		Short: "Call DetectFingerprint(token binder.IBinder, receiver IFingerprintServiceReceiver, options FingerprintAuthenticateOptions) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -552,11 +550,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_DetectFingerprint() *co
 
 			result, err := svcProxy.DetectFingerprint(ctx, flagToken, flagReceiver, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.DetectFingerprint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -576,7 +574,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_PrepareForAuthenticatio
 		Use:   "prepare-for-authentication",
 		Short: "Call PrepareForAuthentication(token binder.IBinder, operationId int64, sensorReceiver IBiometricSensorReceiver, options FingerprintAuthenticateOptions, requestId int64, cookie int32, allowBackgroundAuthentication bool, isForLegacyFingerprintManager bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -645,11 +643,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_PrepareForAuthenticatio
 
 			err = svcProxy.PrepareForAuthentication(ctx, flagToken, flagOperationId, flagSensorReceiver, flagOptions, flagRequestId, flagCookie, flagAllowBackgroundAuthentication, flagIsForLegacyFingerprintManager)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.PrepareForAuthentication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -679,7 +677,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_StartPreparedClient() *
 		Use:   "start-prepared-client",
 		Short: "Call StartPreparedClient(sensorId int32, cookie int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_StartPreparedClient() *
 
 			err = svcProxy.StartPreparedClient(ctx, flagSensorId, flagCookie)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.StartPreparedClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -736,7 +734,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelAuthentication() 
 		Use:   "cancel-authentication",
 		Short: "Call CancelAuthentication(token binder.IBinder, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -773,11 +771,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelAuthentication() 
 
 			err = svcProxy.CancelAuthentication(ctx, flagToken, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.CancelAuthentication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -797,7 +795,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelFingerprintDetect
 		Use:   "cancel-fingerprint-detect",
 		Short: "Call CancelFingerprintDetect(token binder.IBinder, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -834,11 +832,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelFingerprintDetect
 
 			err = svcProxy.CancelFingerprintDetect(ctx, flagToken, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.CancelFingerprintDetect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -858,7 +856,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelAuthenticationFro
 		Use:   "cancel-authentication-from-service",
 		Short: "Call CancelAuthenticationFromService(sensorId int32, token binder.IBinder, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -900,11 +898,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelAuthenticationFro
 
 			err = svcProxy.CancelAuthenticationFromService(ctx, flagSensorId, flagToken, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.CancelAuthenticationFromService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -926,7 +924,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Enroll() *cobra.Command
 		Use:   "enroll",
 		Short: "Call Enroll(token binder.IBinder, hardwareAuthToken []byte, receiver IFingerprintServiceReceiver, enrollReason int32, options FingerprintEnrollOptions) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -984,11 +982,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Enroll() *cobra.Command
 
 			result, err := svcProxy.Enroll(ctx, flagToken, flagHardwareAuthToken, flagReceiver, flagEnrollReason, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.Enroll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1012,7 +1010,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelEnrollment() *cob
 		Use:   "cancel-enrollment",
 		Short: "Call CancelEnrollment(token binder.IBinder, requestId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1049,11 +1047,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_CancelEnrollment() *cob
 
 			err = svcProxy.CancelEnrollment(ctx, flagToken, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.CancelEnrollment: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1073,7 +1071,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Remove() *cobra.Command
 		Use:   "remove",
 		Short: "Call Remove(token binder.IBinder, fingerId int32, receiver IFingerprintServiceReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1120,11 +1118,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Remove() *cobra.Command
 
 			err = svcProxy.Remove(ctx, flagToken, flagFingerId, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.Remove: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1146,7 +1144,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RemoveAll() *cobra.Comm
 		Use:   "remove-all",
 		Short: "Call RemoveAll(token binder.IBinder, receiver IFingerprintServiceReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1188,11 +1186,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RemoveAll() *cobra.Comm
 
 			err = svcProxy.RemoveAll(ctx, flagToken, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RemoveAll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1212,7 +1210,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Rename() *cobra.Command
 		Use:   "rename",
 		Short: "Call Rename(fingerId int32, name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1245,11 +1243,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_Rename() *cobra.Command
 
 			err = svcProxy.Rename(ctx, flagFingerId, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.Rename: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1269,7 +1267,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetEnrolledFingerprints
 		Use:   "get-enrolled-fingerprints",
 		Short: "Call GetEnrolledFingerprints() -> []Fingerprint",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1292,11 +1290,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetEnrolledFingerprints
 
 			result, err := svcProxy.GetEnrolledFingerprints(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GetEnrolledFingerprints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1312,7 +1310,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsHardwareDetectedDepre
 		Use:   "is-hardware-detected-deprecated",
 		Short: "Call IsHardwareDetectedDeprecated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1335,11 +1333,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsHardwareDetectedDepre
 
 			result, err := svcProxy.IsHardwareDetectedDeprecated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.IsHardwareDetectedDeprecated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1355,7 +1353,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsHardwareDetected() *c
 		Use:   "is-hardware-detected",
 		Short: "Call IsHardwareDetected(sensorId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1383,11 +1381,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsHardwareDetected() *c
 
 			result, err := svcProxy.IsHardwareDetected(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.IsHardwareDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1405,7 +1403,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GenerateChallenge() *co
 		Use:   "generate-challenge",
 		Short: "Call GenerateChallenge(token binder.IBinder, sensorId int32, receiver IFingerprintServiceReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1452,11 +1450,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GenerateChallenge() *co
 
 			err = svcProxy.GenerateChallenge(ctx, flagToken, flagSensorId, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GenerateChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1478,7 +1476,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RevokeChallenge() *cobr
 		Use:   "revoke-challenge",
 		Short: "Call RevokeChallenge(token binder.IBinder, sensorId int32, challenge int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1520,11 +1518,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RevokeChallenge() *cobr
 
 			err = svcProxy.RevokeChallenge(ctx, flagToken, flagSensorId, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RevokeChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1546,7 +1544,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_HasEnrolledFingerprints
 		Use:   "has-enrolled-fingerprints-deprecated",
 		Short: "Call HasEnrolledFingerprintsDeprecated() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1569,11 +1567,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_HasEnrolledFingerprints
 
 			result, err := svcProxy.HasEnrolledFingerprintsDeprecated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.HasEnrolledFingerprintsDeprecated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1589,7 +1587,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_HasEnrolledFingerprints
 		Use:   "has-enrolled-fingerprints",
 		Short: "Call HasEnrolledFingerprints(sensorId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1617,11 +1615,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_HasEnrolledFingerprints
 
 			result, err := svcProxy.HasEnrolledFingerprints(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.HasEnrolledFingerprints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1639,7 +1637,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetLockoutModeForUser()
 		Use:   "get-lockout-mode-for-user",
 		Short: "Call GetLockoutModeForUser(sensorId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1667,11 +1665,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetLockoutModeForUser()
 
 			result, err := svcProxy.GetLockoutModeForUser(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GetLockoutModeForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1689,7 +1687,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_InvalidateAuthenticator
 		Use:   "invalidate-authenticator-id",
 		Short: "Call InvalidateAuthenticatorId(sensorId int32, callback IInvalidationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1727,11 +1725,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_InvalidateAuthenticator
 
 			err = svcProxy.InvalidateAuthenticatorId(ctx, flagSensorId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.InvalidateAuthenticatorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1751,7 +1749,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetAuthenticatorId() *c
 		Use:   "get-authenticator-id",
 		Short: "Call GetAuthenticatorId(sensorId int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1779,11 +1777,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_GetAuthenticatorId() *c
 
 			result, err := svcProxy.GetAuthenticatorId(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.GetAuthenticatorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1801,7 +1799,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_ResetLockout() *cobra.C
 		Use:   "reset-lockout",
 		Short: "Call ResetLockout(token binder.IBinder, sensorId int32, hardwareAuthToken []byte, opPackageNAame string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1852,11 +1850,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_ResetLockout() *cobra.C
 
 			err = svcProxy.ResetLockout(ctx, flagToken, flagSensorId, flagHardwareAuthToken, flagOpPackageNAame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.ResetLockout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1880,7 +1878,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddLockoutResetCallback
 		Use:   "add-lockout-reset-callback",
 		Short: "Call AddLockoutResetCallback(callback IBiometricServiceLockoutResetCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1913,11 +1911,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddLockoutResetCallback
 
 			err = svcProxy.AddLockoutResetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.AddLockoutResetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1935,7 +1933,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsClientActive() *cobra
 		Use:   "is-client-active",
 		Short: "Call IsClientActive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1958,11 +1956,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_IsClientActive() *cobra
 
 			result, err := svcProxy.IsClientActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.IsClientActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1978,7 +1976,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddClientActiveCallback
 		Use:   "add-client-active-callback",
 		Short: "Call AddClientActiveCallback(callback IFingerprintClientActiveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2011,11 +2009,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddClientActiveCallback
 
 			err = svcProxy.AddClientActiveCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.AddClientActiveCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2033,7 +2031,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RemoveClientActiveCallb
 		Use:   "remove-client-active-callback",
 		Short: "Call RemoveClientActiveCallback(callback IFingerprintClientActiveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2066,11 +2064,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RemoveClientActiveCallb
 
 			err = svcProxy.RemoveClientActiveCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RemoveClientActiveCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2088,7 +2086,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticatorsL
 		Use:   "register-authenticators-legacy",
 		Short: "Call RegisterAuthenticatorsLegacy(fingerprintSensorConfigurations FingerprintSensorConfigurations)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2113,11 +2111,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticatorsL
 
 			err = svcProxy.RegisterAuthenticatorsLegacy(ctx, flagFingerprintSensorConfigurations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RegisterAuthenticatorsLegacy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2133,7 +2131,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticators(
 		Use:   "register-authenticators",
 		Short: "Call RegisterAuthenticators(hidlSensors []FingerprintSensorPropertiesInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2167,11 +2165,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticators(
 
 			err = svcProxy.RegisterAuthenticators(ctx, flagHidlSensors)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RegisterAuthenticators: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2189,7 +2187,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddAuthenticatorsRegist
 		Use:   "add-authenticators-registered-callback",
 		Short: "Call AddAuthenticatorsRegisteredCallback(callback IFingerprintAuthenticatorsRegisteredCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2222,11 +2220,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddAuthenticatorsRegist
 
 			err = svcProxy.AddAuthenticatorsRegisteredCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.AddAuthenticatorsRegisteredCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2244,7 +2242,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerDown() *cobra.
 		Use:   "on-pointer-down",
 		Short: "Call OnPointerDown(requestId int64, sensorId int32, pc PointerContext)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2288,11 +2286,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerDown() *cobra.
 
 			err = svcProxy.OnPointerDown(ctx, flagRequestId, flagSensorId, flagPc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.OnPointerDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2321,7 +2319,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerUp() *cobra.Co
 		Use:   "on-pointer-up",
 		Short: "Call OnPointerUp(requestId int64, sensorId int32, pc PointerContext)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2365,11 +2363,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerUp() *cobra.Co
 
 			err = svcProxy.OnPointerUp(ctx, flagRequestId, flagSensorId, flagPc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.OnPointerUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2398,7 +2396,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnUdfpsUiEvent() *cobra
 		Use:   "on-udfps-ui-event",
 		Short: "Call OnUdfpsUiEvent(event int32, requestId int64, sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2436,11 +2434,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnUdfpsUiEvent() *cobra
 
 			err = svcProxy.OnUdfpsUiEvent(ctx, flagEvent, flagRequestId, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.OnUdfpsUiEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2462,7 +2460,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_SetUdfpsOverlayControll
 		Use:   "set-udfps-overlay-controller",
 		Short: "Call SetUdfpsOverlayController(controller IUdfpsOverlayController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2495,11 +2493,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_SetUdfpsOverlayControll
 
 			err = svcProxy.SetUdfpsOverlayController(ctx, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.SetUdfpsOverlayController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2517,7 +2515,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_SetSidefpsController() 
 		Use:   "set-sidefps-controller",
 		Short: "Call SetSidefpsController(controller ISidefpsController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2550,11 +2548,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_SetSidefpsController() 
 
 			err = svcProxy.SetSidefpsController(ctx, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.SetSidefpsController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2572,7 +2570,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticationS
 		Use:   "register-authentication-state-listener",
 		Short: "Call RegisterAuthenticationStateListener(listener AuthenticationStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2605,11 +2603,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticationS
 
 			err = svcProxy.RegisterAuthenticationStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RegisterAuthenticationStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2627,7 +2625,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_UnregisterAuthenticatio
 		Use:   "unregister-authentication-state-listener",
 		Short: "Call UnregisterAuthenticationStateListener(listener AuthenticationStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2660,11 +2658,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_UnregisterAuthenticatio
 
 			err = svcProxy.UnregisterAuthenticationStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.UnregisterAuthenticationStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2682,7 +2680,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterBiometricStateL
 		Use:   "register-biometric-state-listener",
 		Short: "Call RegisterBiometricStateListener(listener IBiometricStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2715,11 +2713,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_RegisterBiometricStateL
 
 			err = svcProxy.RegisterBiometricStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.RegisterBiometricStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2737,7 +2735,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPowerPressed() *cobra
 		Use:   "on-power-pressed",
 		Short: "Call OnPowerPressed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2760,11 +2758,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_OnPowerPressed() *cobra
 
 			err = svcProxy.OnPowerPressed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.OnPowerPressed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2780,7 +2778,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_ScheduleWatchdog() *cob
 		Use:   "schedule-watchdog",
 		Short: "Call ScheduleWatchdog()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2803,11 +2801,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_ScheduleWatchdog() *cob
 
 			err = svcProxy.ScheduleWatchdog(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintService.ScheduleWatchdog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2844,7 +2842,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnEnrollResult(
 		Use:   "on-enroll-result",
 		Short: "Call OnEnrollResult(fp Fingerprint, remaining int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2874,11 +2872,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnEnrollResult(
 
 			err = svcProxy.OnEnrollResult(ctx, flagFp, flagRemaining)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnEnrollResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2896,7 +2894,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAcquired() *c
 		Use:   "on-acquired",
 		Short: "Call OnAcquired(acquiredInfo int32, vendorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2929,11 +2927,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAcquired() *c
 
 			err = svcProxy.OnAcquired(ctx, flagAcquiredInfo, flagVendorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnAcquired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2953,7 +2951,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAuthenticatio
 		Use:   "on-authentication-succeeded",
 		Short: "Call OnAuthenticationSucceeded(fp Fingerprint, isStrongBiometric bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2983,11 +2981,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAuthenticatio
 
 			err = svcProxy.OnAuthenticationSucceeded(ctx, flagFp, flagIsStrongBiometric)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnAuthenticationSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3005,7 +3003,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnFingerprintDe
 		Use:   "on-fingerprint-detected",
 		Short: "Call OnFingerprintDetected(sensorId int32, isStrongBiometric bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3038,11 +3036,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnFingerprintDe
 
 			err = svcProxy.OnFingerprintDetected(ctx, flagSensorId, flagIsStrongBiometric)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnFingerprintDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3062,7 +3060,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAuthenticatio
 		Use:   "on-authentication-failed",
 		Short: "Call OnAuthenticationFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3085,11 +3083,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnAuthenticatio
 
 			err = svcProxy.OnAuthenticationFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnAuthenticationFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3105,7 +3103,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnError() *cobr
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32, vendorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3138,11 +3136,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnError() *cobr
 
 			err = svcProxy.OnError(ctx, flagError_, flagVendorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3162,7 +3160,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnRemoved() *co
 		Use:   "on-removed",
 		Short: "Call OnRemoved(fp Fingerprint, remaining int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3192,11 +3190,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnRemoved() *co
 
 			err = svcProxy.OnRemoved(ctx, flagFp, flagRemaining)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3214,7 +3212,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnChallengeGene
 		Use:   "on-challenge-generated",
 		Short: "Call OnChallengeGenerated(sensorId int32, challenge int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3247,11 +3245,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnChallengeGene
 
 			err = svcProxy.OnChallengeGenerated(ctx, flagSensorId, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnChallengeGenerated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3271,7 +3269,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsPointerD
 		Use:   "on-udfps-pointer-down",
 		Short: "Call OnUdfpsPointerDown(sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3299,11 +3297,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsPointerD
 
 			err = svcProxy.OnUdfpsPointerDown(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnUdfpsPointerDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3321,7 +3319,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsPointerU
 		Use:   "on-udfps-pointer-up",
 		Short: "Call OnUdfpsPointerUp(sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3349,11 +3347,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsPointerU
 
 			err = svcProxy.OnUdfpsPointerUp(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnUdfpsPointerUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3371,7 +3369,7 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsOverlayS
 		Use:   "on-udfps-overlay-shown",
 		Short: "Call OnUdfpsOverlayShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3394,11 +3392,11 @@ func newCmdAndroidHardwareFingerprintIFingerprintServiceReceiver_OnUdfpsOverlayS
 
 			err = svcProxy.OnUdfpsOverlayShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IFingerprintServiceReceiver.OnUdfpsOverlayShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3426,7 +3424,7 @@ func newCmdAndroidHardwareFingerprintISidefpsController_Show() *cobra.Command {
 		Use:   "show",
 		Short: "Call Show(sensorId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3459,11 +3457,11 @@ func newCmdAndroidHardwareFingerprintISidefpsController_Show() *cobra.Command {
 
 			err = svcProxy.Show(ctx, flagSensorId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.ISidefpsController.Show: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3483,7 +3481,7 @@ func newCmdAndroidHardwareFingerprintISidefpsController_Hide() *cobra.Command {
 		Use:   "hide",
 		Short: "Call Hide(sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3511,11 +3509,11 @@ func newCmdAndroidHardwareFingerprintISidefpsController_Hide() *cobra.Command {
 
 			err = svcProxy.Hide(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.ISidefpsController.Hide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3549,7 +3547,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_ShowUdfpsOverlay() 
 		Use:   "show-udfps-overlay",
 		Short: "Call ShowUdfpsOverlay(requestId int64, sensorId int32, reason int32, callback IUdfpsOverlayControllerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3597,11 +3595,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_ShowUdfpsOverlay() 
 
 			err = svcProxy.ShowUdfpsOverlay(ctx, flagRequestId, flagSensorId, flagReason, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.ShowUdfpsOverlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3625,7 +3623,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_HideUdfpsOverlay() 
 		Use:   "hide-udfps-overlay",
 		Short: "Call HideUdfpsOverlay(sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3653,11 +3651,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_HideUdfpsOverlay() 
 
 			err = svcProxy.HideUdfpsOverlay(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.HideUdfpsOverlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3675,7 +3673,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnAcquired() *cobra
 		Use:   "on-acquired",
 		Short: "Call OnAcquired(sensorId int32, acquiredInfo int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3708,11 +3706,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnAcquired() *cobra
 
 			err = svcProxy.OnAcquired(ctx, flagSensorId, flagAcquiredInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.OnAcquired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3732,7 +3730,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnEnrollmentProgres
 		Use:   "on-enrollment-progress",
 		Short: "Call OnEnrollmentProgress(sensorId int32, remaining int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3765,11 +3763,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnEnrollmentProgres
 
 			err = svcProxy.OnEnrollmentProgress(ctx, flagSensorId, flagRemaining)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.OnEnrollmentProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3789,7 +3787,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnEnrollmentHelp() 
 		Use:   "on-enrollment-help",
 		Short: "Call OnEnrollmentHelp(sensorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3817,11 +3815,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_OnEnrollmentHelp() 
 
 			err = svcProxy.OnEnrollmentHelp(ctx, flagSensorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.OnEnrollmentHelp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3839,7 +3837,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_SetDebugMessage() *
 		Use:   "set-debug-message",
 		Short: "Call SetDebugMessage(sensorId int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3872,11 +3870,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayController_SetDebugMessage() *
 
 			err = svcProxy.SetDebugMessage(ctx, flagSensorId, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayController.SetDebugMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3907,7 +3905,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayControllerCallback_OnUserCance
 		Use:   "on-user-canceled",
 		Short: "Call OnUserCanceled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3930,11 +3928,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsOverlayControllerCallback_OnUserCance
 
 			err = svcProxy.OnUserCanceled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsOverlayControllerCallback.OnUserCanceled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3963,7 +3961,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnRequestE
 		Use:   "on-request-enabled",
 		Short: "Call OnRequestEnabled(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3991,11 +3989,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnRequestE
 
 			err = svcProxy.OnRequestEnabled(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsRefreshRateRequestCallback.OnRequestEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4013,7 +4011,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnRequestD
 		Use:   "on-request-disabled",
 		Short: "Call OnRequestDisabled(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4041,11 +4039,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnRequestD
 
 			err = svcProxy.OnRequestDisabled(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsRefreshRateRequestCallback.OnRequestDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4063,7 +4061,7 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnAuthenti
 		Use:   "on-authentication-possible",
 		Short: "Call OnAuthenticationPossible(displayId int32, isPossible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4096,11 +4094,11 @@ func newCmdAndroidHardwareFingerprintIUdfpsRefreshRateRequestCallback_OnAuthenti
 
 			err = svcProxy.OnAuthenticationPossible(ctx, flagDisplayId, flagIsPossible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.fingerprint.IUdfpsRefreshRateRequestCallback.OnAuthenticationPossible: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

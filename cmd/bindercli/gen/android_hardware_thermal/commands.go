@@ -5,9 +5,7 @@
 package android_hardware_thermal
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidHardwareThermalICoolingDeviceChangedCallback_NotifyCoolingDevi
 		Use:   "notify-cooling-device-changed",
 		Short: "Call NotifyCoolingDeviceChanged(coolingDevice CoolingDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidHardwareThermalICoolingDeviceChangedCallback_NotifyCoolingDevi
 
 			err = svcProxy.NotifyCoolingDeviceChanged(ctx, flagCoolingDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.ICoolingDeviceChangedCallback.NotifyCoolingDeviceChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -120,7 +118,7 @@ func newCmdAndroidHardwareThermalIThermal_GetCoolingDevices() *cobra.Command {
 		Use:   "get-cooling-devices",
 		Short: "Call GetCoolingDevices() -> []CoolingDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +141,11 @@ func newCmdAndroidHardwareThermalIThermal_GetCoolingDevices() *cobra.Command {
 
 			result, err := svcProxy.GetCoolingDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetCoolingDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdAndroidHardwareThermalIThermal_GetCoolingDevicesWithType() *cobra.Com
 		Use:   "get-cooling-devices-with-type",
 		Short: "Call GetCoolingDevicesWithType(type_ CoolingType) -> []CoolingDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -192,11 +190,11 @@ func newCmdAndroidHardwareThermalIThermal_GetCoolingDevicesWithType() *cobra.Com
 
 			result, err := svcProxy.GetCoolingDevicesWithType(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetCoolingDevicesWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -214,7 +212,7 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatures() *cobra.Command {
 		Use:   "get-temperatures",
 		Short: "Call GetTemperatures() -> []Temperature",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -237,11 +235,11 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatures() *cobra.Command {
 
 			result, err := svcProxy.GetTemperatures(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetTemperatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperaturesWithType() *cobra.Comma
 		Use:   "get-temperatures-with-type",
 		Short: "Call GetTemperaturesWithType(type_ TemperatureType) -> []Temperature",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -286,11 +284,11 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperaturesWithType() *cobra.Comma
 
 			result, err := svcProxy.GetTemperaturesWithType(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetTemperaturesWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -308,7 +306,7 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatureThresholds() *cobra.Comm
 		Use:   "get-temperature-thresholds",
 		Short: "Call GetTemperatureThresholds() -> []TemperatureThreshold",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatureThresholds() *cobra.Comm
 
 			result, err := svcProxy.GetTemperatureThresholds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetTemperatureThresholds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -351,7 +349,7 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatureThresholdsWithType() *co
 		Use:   "get-temperature-thresholds-with-type",
 		Short: "Call GetTemperatureThresholdsWithType(type_ TemperatureType) -> []TemperatureThreshold",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -380,11 +378,11 @@ func newCmdAndroidHardwareThermalIThermal_GetTemperatureThresholdsWithType() *co
 
 			result, err := svcProxy.GetTemperatureThresholdsWithType(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.GetTemperatureThresholdsWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -402,7 +400,7 @@ func newCmdAndroidHardwareThermalIThermal_RegisterThermalChangedCallback() *cobr
 		Use:   "register-thermal-changed-callback",
 		Short: "Call RegisterThermalChangedCallback(callback IThermalChangedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -435,11 +433,11 @@ func newCmdAndroidHardwareThermalIThermal_RegisterThermalChangedCallback() *cobr
 
 			err = svcProxy.RegisterThermalChangedCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.RegisterThermalChangedCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -457,7 +455,7 @@ func newCmdAndroidHardwareThermalIThermal_RegisterThermalChangedCallbackWithType
 		Use:   "register-thermal-changed-callback-with-type",
 		Short: "Call RegisterThermalChangedCallbackWithType(callback IThermalChangedCallback, type_ TemperatureType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -496,11 +494,11 @@ func newCmdAndroidHardwareThermalIThermal_RegisterThermalChangedCallbackWithType
 
 			err = svcProxy.RegisterThermalChangedCallbackWithType(ctx, flagCallback, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.RegisterThermalChangedCallbackWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -520,7 +518,7 @@ func newCmdAndroidHardwareThermalIThermal_UnregisterThermalChangedCallback() *co
 		Use:   "unregister-thermal-changed-callback",
 		Short: "Call UnregisterThermalChangedCallback(callback IThermalChangedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -553,11 +551,11 @@ func newCmdAndroidHardwareThermalIThermal_UnregisterThermalChangedCallback() *co
 
 			err = svcProxy.UnregisterThermalChangedCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.UnregisterThermalChangedCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -575,7 +573,7 @@ func newCmdAndroidHardwareThermalIThermal_RegisterCoolingDeviceChangedCallbackWi
 		Use:   "register-cooling-device-changed-callback-with-type",
 		Short: "Call RegisterCoolingDeviceChangedCallbackWithType(callback ICoolingDeviceChangedCallback, type_ CoolingType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -614,11 +612,11 @@ func newCmdAndroidHardwareThermalIThermal_RegisterCoolingDeviceChangedCallbackWi
 
 			err = svcProxy.RegisterCoolingDeviceChangedCallbackWithType(ctx, flagCallback, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.RegisterCoolingDeviceChangedCallbackWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -638,7 +636,7 @@ func newCmdAndroidHardwareThermalIThermal_UnregisterCoolingDeviceChangedCallback
 		Use:   "unregister-cooling-device-changed-callback",
 		Short: "Call UnregisterCoolingDeviceChangedCallback(callback ICoolingDeviceChangedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -671,11 +669,11 @@ func newCmdAndroidHardwareThermalIThermal_UnregisterCoolingDeviceChangedCallback
 
 			err = svcProxy.UnregisterCoolingDeviceChangedCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermal.UnregisterCoolingDeviceChangedCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -704,7 +702,7 @@ func newCmdAndroidHardwareThermalIThermalChangedCallback_NotifyThrottling() *cob
 		Use:   "notify-throttling",
 		Short: "Call NotifyThrottling(temperature Temperature)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -735,11 +733,11 @@ func newCmdAndroidHardwareThermalIThermalChangedCallback_NotifyThrottling() *cob
 
 			err = svcProxy.NotifyThrottling(ctx, flagTemperature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.thermal.IThermalChangedCallback.NotifyThrottling: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

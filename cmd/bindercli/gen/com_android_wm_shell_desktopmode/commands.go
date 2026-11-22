@@ -5,9 +5,7 @@
 package com_android_wm_shell_desktopmode
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_ShowDesktopApps() *cobra.Com
 		Use:   "show-desktop-apps",
 		Short: "Call ShowDesktopApps(displayId int32, remoteTransition RemoteTransition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_ShowDesktopApps() *cobra.Com
 
 			err = svcProxy.ShowDesktopApps(ctx, flagDisplayId, flagRemoteTransition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.ShowDesktopApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_StashDesktopApps() *cobra.Co
 		Use:   "stash-desktop-apps",
 		Short: "Call StashDesktopApps(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -128,11 +126,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_StashDesktopApps() *cobra.Co
 
 			err = svcProxy.StashDesktopApps(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.StashDesktopApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_HideStashedDesktopApps() *co
 		Use:   "hide-stashed-desktop-apps",
 		Short: "Call HideStashedDesktopApps(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -178,11 +176,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_HideStashedDesktopApps() *co
 
 			err = svcProxy.HideStashedDesktopApps(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.HideStashedDesktopApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -200,7 +198,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_ShowDesktopApp() *cobra.Comm
 		Use:   "show-desktop-app",
 		Short: "Call ShowDesktopApp(taskId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -228,11 +226,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_ShowDesktopApp() *cobra.Comm
 
 			err = svcProxy.ShowDesktopApp(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.ShowDesktopApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -250,7 +248,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_GetVisibleTaskCount() *cobra
 		Use:   "get-visible-task-count",
 		Short: "Call GetVisibleTaskCount(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -278,11 +276,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_GetVisibleTaskCount() *cobra
 
 			result, err := svcProxy.GetVisibleTaskCount(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.GetVisibleTaskCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -300,7 +298,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_OnDesktopSplitSelectAnimComp
 		Use:   "on-desktop-split-select-anim-complete",
 		Short: "Call OnDesktopSplitSelectAnimComplete(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -325,11 +323,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_OnDesktopSplitSelectAnimComp
 
 			err = svcProxy.OnDesktopSplitSelectAnimComplete(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.OnDesktopSplitSelectAnimComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -345,7 +343,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_SetTaskListener() *cobra.Com
 		Use:   "set-task-listener",
 		Short: "Call SetTaskListener(listener IDesktopTaskListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -378,11 +376,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_SetTaskListener() *cobra.Com
 
 			err = svcProxy.SetTaskListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopMode.SetTaskListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -412,7 +410,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopTaskListener_OnTasksVisibilityCha
 		Use:   "on-tasks-visibility-changed",
 		Short: "Call OnTasksVisibilityChanged(displayId int32, visibleTasksCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -445,11 +443,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopTaskListener_OnTasksVisibilityCha
 
 			err = svcProxy.OnTasksVisibilityChanged(ctx, flagDisplayId, flagVisibleTasksCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopTaskListener.OnTasksVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -469,7 +467,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopTaskListener_OnStashedChanged() *
 		Use:   "on-stashed-changed",
 		Short: "Call OnStashedChanged(displayId int32, stashed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -502,11 +500,11 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopTaskListener_OnStashedChanged() *
 
 			err = svcProxy.OnStashedChanged(ctx, flagDisplayId, flagStashed)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.desktopmode.IDesktopTaskListener.OnStashedChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_hardware_macsec
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_AddTestKey() *cobra.Command {
 		Use:   "add-test-key",
 		Short: "Call AddTestKey(keyId []byte, CAK []byte, CKN []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -94,11 +92,11 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_AddTestKey() *cobra.Command {
 
 			err = svcProxy.AddTestKey(ctx, flagKeyId, flagCAK, flagCKN)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.macsec.IMacsecPskPlugin.AddTestKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -120,7 +118,7 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_CalcIcv() *cobra.Command {
 		Use:   "calc-icv",
 		Short: "Call CalcIcv(keyId []byte, data []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_CalcIcv() *cobra.Command {
 
 			result, err := svcProxy.CalcIcv(ctx, flagKeyId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.macsec.IMacsecPskPlugin.CalcIcv: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -185,7 +183,7 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_GenerateSak() *cobra.Command {
 		Use:   "generate-sak",
 		Short: "Call GenerateSak(keyId []byte, data []byte, sakLength int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -231,11 +229,11 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_GenerateSak() *cobra.Command {
 
 			result, err := svcProxy.GenerateSak(ctx, flagKeyId, flagData, flagSakLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.macsec.IMacsecPskPlugin.GenerateSak: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_WrapSak() *cobra.Command {
 		Use:   "wrap-sak",
 		Short: "Call WrapSak(keyId []byte, sak []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -298,11 +296,11 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_WrapSak() *cobra.Command {
 
 			result, err := svcProxy.WrapSak(ctx, flagKeyId, flagSak)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.macsec.IMacsecPskPlugin.WrapSak: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -322,7 +320,7 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_UnwrapSak() *cobra.Command {
 		Use:   "unwrap-sak",
 		Short: "Call UnwrapSak(keyId []byte, sak []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -363,11 +361,11 @@ func newCmdAndroidHardwareMacsecIMacsecPskPlugin_UnwrapSak() *cobra.Command {
 
 			result, err := svcProxy.UnwrapSak(ctx, flagKeyId, flagSak)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.macsec.IMacsecPskPlugin.UnwrapSak: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

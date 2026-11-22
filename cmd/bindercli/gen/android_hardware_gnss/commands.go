@@ -5,11 +5,9 @@
 package android_hardware_gnss
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -68,7 +66,7 @@ func newCmdAndroidHardwareGnssIAGnss_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IAGnssCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -101,11 +99,11 @@ func newCmdAndroidHardwareGnssIAGnss_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnss.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -123,7 +121,7 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnClosed() *cobra.Command {
 		Use:   "data-conn-closed",
 		Short: "Call DataConnClosed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnClosed() *cobra.Command {
 
 			err = svcProxy.DataConnClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnss.DataConnClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -166,7 +164,7 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnFailed() *cobra.Command {
 		Use:   "data-conn-failed",
 		Short: "Call DataConnFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnFailed() *cobra.Command {
 
 			err = svcProxy.DataConnFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnss.DataConnFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -209,7 +207,7 @@ func newCmdAndroidHardwareGnssIAGnss_SetServer() *cobra.Command {
 		Use:   "set-server",
 		Short: "Call SetServer(type_ IAGnssCallbackAGnssType, hostname string, port int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -248,11 +246,11 @@ func newCmdAndroidHardwareGnssIAGnss_SetServer() *cobra.Command {
 
 			err = svcProxy.SetServer(ctx, flagType_, flagHostname, flagPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnss.SetServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -274,7 +272,7 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnOpen() *cobra.Command {
 		Use:   "data-conn-open",
 		Short: "Call DataConnOpen(networkHandle int64, apn string, apnIpType IAGnssApnIpType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -313,11 +311,11 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnOpen() *cobra.Command {
 
 			err = svcProxy.DataConnOpen(ctx, flagNetworkHandle, flagApn, flagApnIpType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnss.DataConnOpen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -350,7 +348,7 @@ func newCmdAndroidHardwareGnssIAGnssCallback_AgnssStatusCb() *cobra.Command {
 		Use:   "agnss-status-cb",
 		Short: "Call AgnssStatusCb(type_ IAGnssCallbackAGnssType, status IAGnssCallbackAGnssStatusValue)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -385,11 +383,11 @@ func newCmdAndroidHardwareGnssIAGnssCallback_AgnssStatusCb() *cobra.Command {
 
 			err = svcProxy.AgnssStatusCb(ctx, flagType_, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssCallback.AgnssStatusCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -424,7 +422,7 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IAGnssRilCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -457,11 +455,11 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRil.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -479,7 +477,7 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetRefLocation() *cobra.Command {
 		Use:   "set-ref-location",
 		Short: "Call SetRefLocation(agnssReflocation IAGnssRilAGnssRefLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -515,11 +513,11 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetRefLocation() *cobra.Command {
 
 			err = svcProxy.SetRefLocation(ctx, flagAgnssReflocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRil.SetRefLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -544,7 +542,7 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetSetId() *cobra.Command {
 		Use:   "set-set-id",
 		Short: "Call SetSetId(type_ IAGnssRilSetIdType, setid string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -578,11 +576,11 @@ func newCmdAndroidHardwareGnssIAGnssRil_SetSetId() *cobra.Command {
 
 			err = svcProxy.SetSetId(ctx, flagType_, flagSetid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRil.SetSetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -602,7 +600,7 @@ func newCmdAndroidHardwareGnssIAGnssRil_UpdateNetworkState() *cobra.Command {
 		Use:   "update-network-state",
 		Short: "Call UpdateNetworkState(attributes IAGnssRilNetworkAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -631,11 +629,11 @@ func newCmdAndroidHardwareGnssIAGnssRil_UpdateNetworkState() *cobra.Command {
 
 			err = svcProxy.UpdateNetworkState(ctx, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRil.UpdateNetworkState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -655,7 +653,7 @@ func newCmdAndroidHardwareGnssIAGnssRil_InjectNiSuplMessageData() *cobra.Command
 		Use:   "inject-ni-supl-message-data",
 		Short: "Call InjectNiSuplMessageData(msgData []byte, slotIndex int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -692,11 +690,11 @@ func newCmdAndroidHardwareGnssIAGnssRil_InjectNiSuplMessageData() *cobra.Command
 
 			err = svcProxy.InjectNiSuplMessageData(ctx, flagMsgData, flagSlotIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRil.InjectNiSuplMessageData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -728,7 +726,7 @@ func newCmdAndroidHardwareGnssIAGnssRilCallback_RequestSetIdCb() *cobra.Command 
 		Use:   "request-set-id-cb",
 		Short: "Call RequestSetIdCb(setIdflag int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -756,11 +754,11 @@ func newCmdAndroidHardwareGnssIAGnssRilCallback_RequestSetIdCb() *cobra.Command 
 
 			err = svcProxy.RequestSetIdCb(ctx, flagSetIdflag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRilCallback.RequestSetIdCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -778,7 +776,7 @@ func newCmdAndroidHardwareGnssIAGnssRilCallback_RequestRefLocCb() *cobra.Command
 		Use:   "request-ref-loc-cb",
 		Short: "Call RequestRefLocCb()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -801,11 +799,11 @@ func newCmdAndroidHardwareGnssIAGnssRilCallback_RequestRefLocCb() *cobra.Command
 
 			err = svcProxy.RequestRefLocCb(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IAGnssRilCallback.RequestRefLocCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -857,7 +855,7 @@ func newCmdAndroidHardwareGnssIGnss_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -890,11 +888,11 @@ func newCmdAndroidHardwareGnssIGnss_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -912,7 +910,7 @@ func newCmdAndroidHardwareGnssIGnss_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -935,11 +933,11 @@ func newCmdAndroidHardwareGnssIGnss_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -955,7 +953,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionPsds() *cobra.Command {
 		Use:   "get-extension-psds",
 		Short: "Call GetExtensionPsds() -> IGnssPsds",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -978,11 +976,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionPsds() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionPsds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionPsds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -998,7 +996,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssConfiguration() *cobra.Comma
 		Use:   "get-extension-gnss-configuration",
 		Short: "Call GetExtensionGnssConfiguration() -> IGnssConfiguration",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1021,11 +1019,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssConfiguration() *cobra.Comma
 
 			result, err := svcProxy.GetExtensionGnssConfiguration(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1041,7 +1039,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssMeasurement() *cobra.Command
 		Use:   "get-extension-gnss-measurement",
 		Short: "Call GetExtensionGnssMeasurement() -> IGnssMeasurementInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1064,11 +1062,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssMeasurement() *cobra.Command
 
 			result, err := svcProxy.GetExtensionGnssMeasurement(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssMeasurement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1084,7 +1082,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssPowerIndication() *cobra.Com
 		Use:   "get-extension-gnss-power-indication",
 		Short: "Call GetExtensionGnssPowerIndication() -> IGnssPowerIndication",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1107,11 +1105,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssPowerIndication() *cobra.Com
 
 			result, err := svcProxy.GetExtensionGnssPowerIndication(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssPowerIndication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1127,7 +1125,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssBatching() *cobra.Command {
 		Use:   "get-extension-gnss-batching",
 		Short: "Call GetExtensionGnssBatching() -> IGnssBatching",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1150,11 +1148,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssBatching() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionGnssBatching(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssBatching: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1170,7 +1168,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssGeofence() *cobra.Command {
 		Use:   "get-extension-gnss-geofence",
 		Short: "Call GetExtensionGnssGeofence() -> IGnssGeofence",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1193,11 +1191,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssGeofence() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionGnssGeofence(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1213,7 +1211,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssNavigationMessage() *cobra.C
 		Use:   "get-extension-gnss-navigation-message",
 		Short: "Call GetExtensionGnssNavigationMessage() -> IGnssNavigationMessageInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1236,11 +1234,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssNavigationMessage() *cobra.C
 
 			result, err := svcProxy.GetExtensionGnssNavigationMessage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssNavigationMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1256,7 +1254,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionAGnss() *cobra.Command {
 		Use:   "get-extension-a-gnss",
 		Short: "Call GetExtensionAGnss() -> IAGnss",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1279,11 +1277,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionAGnss() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionAGnss(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionAGnss: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1299,7 +1297,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionAGnssRil() *cobra.Command {
 		Use:   "get-extension-a-gnss-ril",
 		Short: "Call GetExtensionAGnssRil() -> IAGnssRil",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1322,11 +1320,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionAGnssRil() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionAGnssRil(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionAGnssRil: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1342,7 +1340,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssDebug() *cobra.Command {
 		Use:   "get-extension-gnss-debug",
 		Short: "Call GetExtensionGnssDebug() -> IGnssDebug",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1365,11 +1363,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssDebug() *cobra.Command {
 
 			result, err := svcProxy.GetExtensionGnssDebug(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssDebug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1385,7 +1383,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssVisibilityControl() *cobra.C
 		Use:   "get-extension-gnss-visibility-control",
 		Short: "Call GetExtensionGnssVisibilityControl() -> IGnssVisibilityControl",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1408,11 +1406,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssVisibilityControl() *cobra.C
 
 			result, err := svcProxy.GetExtensionGnssVisibilityControl(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssVisibilityControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1428,7 +1426,7 @@ func newCmdAndroidHardwareGnssIGnss_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1451,11 +1449,11 @@ func newCmdAndroidHardwareGnssIGnss_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1471,7 +1469,7 @@ func newCmdAndroidHardwareGnssIGnss_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1494,11 +1492,11 @@ func newCmdAndroidHardwareGnssIGnss_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1514,7 +1512,7 @@ func newCmdAndroidHardwareGnssIGnss_InjectTime() *cobra.Command {
 		Use:   "inject-time",
 		Short: "Call InjectTime(timeMs int64, timeReferenceMs int64, uncertaintyMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1552,11 +1550,11 @@ func newCmdAndroidHardwareGnssIGnss_InjectTime() *cobra.Command {
 
 			err = svcProxy.InjectTime(ctx, flagTimeMs, flagTimeReferenceMs, flagUncertaintyMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.InjectTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1578,7 +1576,7 @@ func newCmdAndroidHardwareGnssIGnss_InjectLocation() *cobra.Command {
 		Use:   "inject-location",
 		Short: "Call InjectLocation(location GnssLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1617,11 +1615,11 @@ func newCmdAndroidHardwareGnssIGnss_InjectLocation() *cobra.Command {
 
 			err = svcProxy.InjectLocation(ctx, flagLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.InjectLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1651,7 +1649,7 @@ func newCmdAndroidHardwareGnssIGnss_InjectBestLocation() *cobra.Command {
 		Use:   "inject-best-location",
 		Short: "Call InjectBestLocation(location GnssLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1690,11 +1688,11 @@ func newCmdAndroidHardwareGnssIGnss_InjectBestLocation() *cobra.Command {
 
 			err = svcProxy.InjectBestLocation(ctx, flagLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.InjectBestLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1724,7 +1722,7 @@ func newCmdAndroidHardwareGnssIGnss_DeleteAidingData() *cobra.Command {
 		Use:   "delete-aiding-data",
 		Short: "Call DeleteAidingData(aidingDataFlags IGnssGnssAidingData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1753,11 +1751,11 @@ func newCmdAndroidHardwareGnssIGnss_DeleteAidingData() *cobra.Command {
 
 			err = svcProxy.DeleteAidingData(ctx, flagAidingDataFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.DeleteAidingData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1775,7 +1773,7 @@ func newCmdAndroidHardwareGnssIGnss_SetPositionMode() *cobra.Command {
 		Use:   "set-position-mode",
 		Short: "Call SetPositionMode(options IGnssPositionModeOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1808,11 +1806,11 @@ func newCmdAndroidHardwareGnssIGnss_SetPositionMode() *cobra.Command {
 
 			err = svcProxy.SetPositionMode(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.SetPositionMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1834,7 +1832,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssAntennaInfo() *cobra.Command
 		Use:   "get-extension-gnss-antenna-info",
 		Short: "Call GetExtensionGnssAntennaInfo() -> IGnssAntennaInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1857,11 +1855,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssAntennaInfo() *cobra.Command
 
 			result, err := svcProxy.GetExtensionGnssAntennaInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionGnssAntennaInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1877,7 +1875,7 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionMeasurementCorrections() *cobra.
 		Use:   "get-extension-measurement-corrections",
 		Short: "Call GetExtensionMeasurementCorrections() -> IMeasurementCorrectionsInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1900,11 +1898,11 @@ func newCmdAndroidHardwareGnssIGnss_GetExtensionMeasurementCorrections() *cobra.
 
 			result, err := svcProxy.GetExtensionMeasurementCorrections(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.GetExtensionMeasurementCorrections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1920,7 +1918,7 @@ func newCmdAndroidHardwareGnssIGnss_StartSvStatus() *cobra.Command {
 		Use:   "start-sv-status",
 		Short: "Call StartSvStatus()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1943,11 +1941,11 @@ func newCmdAndroidHardwareGnssIGnss_StartSvStatus() *cobra.Command {
 
 			err = svcProxy.StartSvStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.StartSvStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1963,7 +1961,7 @@ func newCmdAndroidHardwareGnssIGnss_StopSvStatus() *cobra.Command {
 		Use:   "stop-sv-status",
 		Short: "Call StopSvStatus()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1986,11 +1984,11 @@ func newCmdAndroidHardwareGnssIGnss_StopSvStatus() *cobra.Command {
 
 			err = svcProxy.StopSvStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.StopSvStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2006,7 +2004,7 @@ func newCmdAndroidHardwareGnssIGnss_StartNmea() *cobra.Command {
 		Use:   "start-nmea",
 		Short: "Call StartNmea()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2029,11 +2027,11 @@ func newCmdAndroidHardwareGnssIGnss_StartNmea() *cobra.Command {
 
 			err = svcProxy.StartNmea(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.StartNmea: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2049,7 +2047,7 @@ func newCmdAndroidHardwareGnssIGnss_StopNmea() *cobra.Command {
 		Use:   "stop-nmea",
 		Short: "Call StopNmea()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2072,11 +2070,11 @@ func newCmdAndroidHardwareGnssIGnss_StopNmea() *cobra.Command {
 
 			err = svcProxy.StopNmea(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnss.StopNmea: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2104,7 +2102,7 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssAntennaInfoCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2137,11 +2135,11 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssAntennaInfo.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2159,7 +2157,7 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2182,11 +2180,11 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssAntennaInfo.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2213,7 +2211,7 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfoCallback_GnssAntennaInfoCb() *cobr
 		Use:   "gnss-antenna-info-cb",
 		Short: "Call GnssAntennaInfoCb(gnssAntennaInfos []IGnssAntennaInfoCallbackGnssAntennaInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2247,11 +2245,11 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfoCallback_GnssAntennaInfoCb() *cobr
 
 			err = svcProxy.GnssAntennaInfoCb(ctx, flagGnssAntennaInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssAntennaInfoCallback.GnssAntennaInfoCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2285,7 +2283,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_Init() *cobra.Command {
 		Use:   "init",
 		Short: "Call Init(callback IGnssBatchingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2318,11 +2316,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_Init() *cobra.Command {
 
 			err = svcProxy.Init(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.Init: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2340,7 +2338,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_GetBatchSize() *cobra.Command {
 		Use:   "get-batch-size",
 		Short: "Call GetBatchSize() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2363,11 +2361,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_GetBatchSize() *cobra.Command {
 
 			result, err := svcProxy.GetBatchSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.GetBatchSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2383,7 +2381,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start(options IGnssBatchingOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2411,11 +2409,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2434,7 +2432,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_Flush() *cobra.Command {
 		Use:   "flush",
 		Short: "Call Flush()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2457,11 +2455,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_Flush() *cobra.Command {
 
 			err = svcProxy.Flush(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2477,7 +2475,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2500,11 +2498,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2520,7 +2518,7 @@ func newCmdAndroidHardwareGnssIGnssBatching_Cleanup() *cobra.Command {
 		Use:   "cleanup",
 		Short: "Call Cleanup()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2543,11 +2541,11 @@ func newCmdAndroidHardwareGnssIGnssBatching_Cleanup() *cobra.Command {
 
 			err = svcProxy.Cleanup(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatching.Cleanup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2574,7 +2572,7 @@ func newCmdAndroidHardwareGnssIGnssBatchingCallback_GnssLocationBatchCb() *cobra
 		Use:   "gnss-location-batch-cb",
 		Short: "Call GnssLocationBatchCb(locations []GnssLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2608,11 +2606,11 @@ func newCmdAndroidHardwareGnssIGnssBatchingCallback_GnssLocationBatchCb() *cobra
 
 			err = svcProxy.GnssLocationBatchCb(ctx, flagLocations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssBatchingCallback.GnssLocationBatchCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2651,7 +2649,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetCapabilitiesCb() *cobra.Comma
 		Use:   "gnss-set-capabilities-cb",
 		Short: "Call GnssSetCapabilitiesCb(capabilities int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2679,11 +2677,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetCapabilitiesCb() *cobra.Comma
 
 			err = svcProxy.GnssSetCapabilitiesCb(ctx, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssSetCapabilitiesCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2701,7 +2699,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssStatusCb() *cobra.Command {
 		Use:   "gnss-status-cb",
 		Short: "Call GnssStatusCb(status IGnssCallbackGnssStatusValue)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2730,11 +2728,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssStatusCb() *cobra.Command {
 
 			err = svcProxy.GnssStatusCb(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssStatusCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2752,7 +2750,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSvStatusCb() *cobra.Command {
 		Use:   "gnss-sv-status-cb",
 		Short: "Call GnssSvStatusCb(svInfoList []IGnssCallbackGnssSvInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2786,11 +2784,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSvStatusCb() *cobra.Command {
 
 			err = svcProxy.GnssSvStatusCb(ctx, flagSvInfoList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssSvStatusCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2808,7 +2806,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssLocationCb() *cobra.Command {
 		Use:   "gnss-location-cb",
 		Short: "Call GnssLocationCb(location GnssLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2847,11 +2845,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssLocationCb() *cobra.Command {
 
 			err = svcProxy.GnssLocationCb(ctx, flagLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssLocationCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2881,7 +2879,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssNmeaCb() *cobra.Command {
 		Use:   "gnss-nmea-cb",
 		Short: "Call GnssNmeaCb(timestamp int64, nmea string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2914,11 +2912,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssNmeaCb() *cobra.Command {
 
 			err = svcProxy.GnssNmeaCb(ctx, flagTimestamp, flagNmea)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssNmeaCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2938,7 +2936,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssAcquireWakelockCb() *cobra.Comma
 		Use:   "gnss-acquire-wakelock-cb",
 		Short: "Call GnssAcquireWakelockCb()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2961,11 +2959,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssAcquireWakelockCb() *cobra.Comma
 
 			err = svcProxy.GnssAcquireWakelockCb(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssAcquireWakelockCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2981,7 +2979,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssReleaseWakelockCb() *cobra.Comma
 		Use:   "gnss-release-wakelock-cb",
 		Short: "Call GnssReleaseWakelockCb()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3004,11 +3002,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssReleaseWakelockCb() *cobra.Comma
 
 			err = svcProxy.GnssReleaseWakelockCb(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssReleaseWakelockCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3024,7 +3022,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetSystemInfoCb() *cobra.Command
 		Use:   "gnss-set-system-info-cb",
 		Short: "Call GnssSetSystemInfoCb(info IGnssCallbackGnssSystemInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3051,11 +3049,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetSystemInfoCb() *cobra.Command
 
 			err = svcProxy.GnssSetSystemInfoCb(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssSetSystemInfoCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3073,7 +3071,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssRequestTimeCb() *cobra.Command {
 		Use:   "gnss-request-time-cb",
 		Short: "Call GnssRequestTimeCb()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3096,11 +3094,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssRequestTimeCb() *cobra.Command {
 
 			err = svcProxy.GnssRequestTimeCb(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssRequestTimeCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3116,7 +3114,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssRequestLocationCb() *cobra.Comma
 		Use:   "gnss-request-location-cb",
 		Short: "Call GnssRequestLocationCb(independentFromGnss bool, isUserEmergency bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3149,11 +3147,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssRequestLocationCb() *cobra.Comma
 
 			err = svcProxy.GnssRequestLocationCb(ctx, flagIndependentFromGnss, flagIsUserEmergency)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssRequestLocationCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3173,7 +3171,7 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetSignalTypeCapabilitiesCb() *c
 		Use:   "gnss-set-signal-type-capabilities-cb",
 		Short: "Call GnssSetSignalTypeCapabilitiesCb(gnssSignalTypes []GnssSignalType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3207,11 +3205,11 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetSignalTypeCapabilitiesCb() *c
 
 			err = svcProxy.GnssSetSignalTypeCapabilitiesCb(ctx, flagGnssSignalTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssCallback.GnssSetSignalTypeCapabilitiesCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3246,7 +3244,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetSuplVersion() *cobra.Command
 		Use:   "set-supl-version",
 		Short: "Call SetSuplVersion(version int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3274,11 +3272,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetSuplVersion() *cobra.Command
 
 			err = svcProxy.SetSuplVersion(ctx, flagVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetSuplVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3296,7 +3294,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetSuplMode() *cobra.Command {
 		Use:   "set-supl-mode",
 		Short: "Call SetSuplMode(mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3324,11 +3322,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetSuplMode() *cobra.Command {
 
 			err = svcProxy.SetSuplMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetSuplMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3346,7 +3344,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetLppProfile() *cobra.Command 
 		Use:   "set-lpp-profile",
 		Short: "Call SetLppProfile(lppProfile int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3374,11 +3372,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetLppProfile() *cobra.Command 
 
 			err = svcProxy.SetLppProfile(ctx, flagLppProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetLppProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3396,7 +3394,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetGlonassPositioningProtocol()
 		Use:   "set-glonass-positioning-protocol",
 		Short: "Call SetGlonassPositioningProtocol(protocol int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3424,11 +3422,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetGlonassPositioningProtocol()
 
 			err = svcProxy.SetGlonassPositioningProtocol(ctx, flagProtocol)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetGlonassPositioningProtocol: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3446,7 +3444,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetEmergencySuplPdn() *cobra.Co
 		Use:   "set-emergency-supl-pdn",
 		Short: "Call SetEmergencySuplPdn(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3474,11 +3472,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetEmergencySuplPdn() *cobra.Co
 
 			err = svcProxy.SetEmergencySuplPdn(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetEmergencySuplPdn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3496,7 +3494,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetEsExtensionSec() *cobra.Comm
 		Use:   "set-es-extension-sec",
 		Short: "Call SetEsExtensionSec(emergencyExtensionSeconds int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3524,11 +3522,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetEsExtensionSec() *cobra.Comm
 
 			err = svcProxy.SetEsExtensionSec(ctx, flagEmergencyExtensionSeconds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetEsExtensionSec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3546,7 +3544,7 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetBlocklist() *cobra.Command {
 		Use:   "set-blocklist",
 		Short: "Call SetBlocklist(blocklist []BlocklistedSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3580,11 +3578,11 @@ func newCmdAndroidHardwareGnssIGnssConfiguration_SetBlocklist() *cobra.Command {
 
 			err = svcProxy.SetBlocklist(ctx, flagBlocklist)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssConfiguration.SetBlocklist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3613,7 +3611,7 @@ func newCmdAndroidHardwareGnssIGnssDebug_GetDebugData() *cobra.Command {
 		Use:   "get-debug-data",
 		Short: "Call GetDebugData() -> IGnssDebugDebugData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3636,11 +3634,11 @@ func newCmdAndroidHardwareGnssIGnssDebug_GetDebugData() *cobra.Command {
 
 			result, err := svcProxy.GetDebugData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssDebug.GetDebugData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3671,7 +3669,7 @@ func newCmdAndroidHardwareGnssIGnssGeofence_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssGeofenceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3704,11 +3702,11 @@ func newCmdAndroidHardwareGnssIGnssGeofence_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofence.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3726,7 +3724,7 @@ func newCmdAndroidHardwareGnssIGnssGeofence_AddGeofence() *cobra.Command {
 		Use:   "add-geofence",
 		Short: "Call AddGeofence(geofenceId int32, latitudeDegrees float64, longitudeDegrees float64, radiusMeters float64, lastTransition int32, monitorTransitions int32, notificationResponsivenessMs int32, unknownTimerMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3789,11 +3787,11 @@ func newCmdAndroidHardwareGnssIGnssGeofence_AddGeofence() *cobra.Command {
 
 			err = svcProxy.AddGeofence(ctx, flagGeofenceId, flagLatitudeDegrees, flagLongitudeDegrees, flagRadiusMeters, flagLastTransition, flagMonitorTransitions, flagNotificationResponsivenessMs, flagUnknownTimerMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofence.AddGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3825,7 +3823,7 @@ func newCmdAndroidHardwareGnssIGnssGeofence_PauseGeofence() *cobra.Command {
 		Use:   "pause-geofence",
 		Short: "Call PauseGeofence(geofenceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3853,11 +3851,11 @@ func newCmdAndroidHardwareGnssIGnssGeofence_PauseGeofence() *cobra.Command {
 
 			err = svcProxy.PauseGeofence(ctx, flagGeofenceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofence.PauseGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3875,7 +3873,7 @@ func newCmdAndroidHardwareGnssIGnssGeofence_ResumeGeofence() *cobra.Command {
 		Use:   "resume-geofence",
 		Short: "Call ResumeGeofence(geofenceId int32, monitorTransitions int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3908,11 +3906,11 @@ func newCmdAndroidHardwareGnssIGnssGeofence_ResumeGeofence() *cobra.Command {
 
 			err = svcProxy.ResumeGeofence(ctx, flagGeofenceId, flagMonitorTransitions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofence.ResumeGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3932,7 +3930,7 @@ func newCmdAndroidHardwareGnssIGnssGeofence_RemoveGeofence() *cobra.Command {
 		Use:   "remove-geofence",
 		Short: "Call RemoveGeofence(geofenceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3960,11 +3958,11 @@ func newCmdAndroidHardwareGnssIGnssGeofence_RemoveGeofence() *cobra.Command {
 
 			err = svcProxy.RemoveGeofence(ctx, flagGeofenceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofence.RemoveGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3998,7 +3996,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceTransitionCb() *
 		Use:   "gnss-geofence-transition-cb",
 		Short: "Call GnssGeofenceTransitionCb(geofenceId int32, location GnssLocation, transition int32, timestampMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4052,11 +4050,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceTransitionCb() *
 
 			err = svcProxy.GnssGeofenceTransitionCb(ctx, flagGeofenceId, flagLocation, flagTransition, flagTimestampMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofenceTransitionCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4092,7 +4090,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceStatusCb() *cobr
 		Use:   "gnss-geofence-status-cb",
 		Short: "Call GnssGeofenceStatusCb(availability int32, lastLocation GnssLocation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4136,11 +4134,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceStatusCb() *cobr
 
 			err = svcProxy.GnssGeofenceStatusCb(ctx, flagAvailability, flagLastLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofenceStatusCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4172,7 +4170,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceAddCb() *cobra.C
 		Use:   "gnss-geofence-add-cb",
 		Short: "Call GnssGeofenceAddCb(geofenceId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4205,11 +4203,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceAddCb() *cobra.C
 
 			err = svcProxy.GnssGeofenceAddCb(ctx, flagGeofenceId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofenceAddCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4229,7 +4227,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceRemoveCb() *cobr
 		Use:   "gnss-geofence-remove-cb",
 		Short: "Call GnssGeofenceRemoveCb(geofenceId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4262,11 +4260,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceRemoveCb() *cobr
 
 			err = svcProxy.GnssGeofenceRemoveCb(ctx, flagGeofenceId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofenceRemoveCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4286,7 +4284,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofencePauseCb() *cobra
 		Use:   "gnss-geofence-pause-cb",
 		Short: "Call GnssGeofencePauseCb(geofenceId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4319,11 +4317,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofencePauseCb() *cobra
 
 			err = svcProxy.GnssGeofencePauseCb(ctx, flagGeofenceId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofencePauseCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4343,7 +4341,7 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceResumeCb() *cobr
 		Use:   "gnss-geofence-resume-cb",
 		Short: "Call GnssGeofenceResumeCb(geofenceId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4376,11 +4374,11 @@ func newCmdAndroidHardwareGnssIGnssGeofenceCallback_GnssGeofenceResumeCb() *cobr
 
 			err = svcProxy.GnssGeofenceResumeCb(ctx, flagGeofenceId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssGeofenceCallback.GnssGeofenceResumeCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4411,7 +4409,7 @@ func newCmdAndroidHardwareGnssIGnssMeasurementCallback_GnssMeasurementCb() *cobr
 		Use:   "gnss-measurement-cb",
 		Short: "Call GnssMeasurementCb(data GnssData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4464,11 +4462,11 @@ func newCmdAndroidHardwareGnssIGnssMeasurementCallback_GnssMeasurementCb() *cobr
 
 			err = svcProxy.GnssMeasurementCb(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssMeasurementCallback.GnssMeasurementCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4516,7 +4514,7 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallback() *cobra.Com
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssMeasurementCallback, enableFullTracking bool, enableCorrVecOutputs bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4559,11 +4557,11 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallback() *cobra.Com
 
 			err = svcProxy.SetCallback(ctx, flagCallback, flagEnableFullTracking, flagEnableCorrVecOutputs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssMeasurementInterface.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4585,7 +4583,7 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4608,11 +4606,11 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssMeasurementInterface.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4628,7 +4626,7 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallbackWithOptions()
 		Use:   "set-callback-with-options",
 		Short: "Call SetCallbackWithOptions(callback IGnssMeasurementCallback, options IGnssMeasurementInterfaceOptions)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4666,11 +4664,11 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallbackWithOptions()
 
 			err = svcProxy.SetCallbackWithOptions(ctx, flagCallback, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssMeasurementInterface.SetCallbackWithOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4702,7 +4700,7 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageCallback_GnssNavigationMessa
 		Use:   "gnss-navigation-message-cb",
 		Short: "Call GnssNavigationMessageCb(message IGnssNavigationMessageCallbackGnssNavigationMessage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4740,11 +4738,11 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageCallback_GnssNavigationMessa
 
 			err = svcProxy.GnssNavigationMessageCb(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssNavigationMessageCallback.GnssNavigationMessageCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4778,7 +4776,7 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_SetCallback() *cob
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssNavigationMessageCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4811,11 +4809,11 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_SetCallback() *cob
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssNavigationMessageInterface.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4833,7 +4831,7 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_Close() *cobra.Com
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4856,11 +4854,11 @@ func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_Close() *cobra.Com
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssNavigationMessageInterface.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4888,7 +4886,7 @@ func newCmdAndroidHardwareGnssIGnssPowerIndication_SetCallback() *cobra.Command 
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssPowerIndicationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4921,11 +4919,11 @@ func newCmdAndroidHardwareGnssIGnssPowerIndication_SetCallback() *cobra.Command 
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPowerIndication.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4943,7 +4941,7 @@ func newCmdAndroidHardwareGnssIGnssPowerIndication_RequestGnssPowerStats() *cobr
 		Use:   "request-gnss-power-stats",
 		Short: "Call RequestGnssPowerStats()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4966,11 +4964,11 @@ func newCmdAndroidHardwareGnssIGnssPowerIndication_RequestGnssPowerStats() *cobr
 
 			err = svcProxy.RequestGnssPowerStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPowerIndication.RequestGnssPowerStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4998,7 +4996,7 @@ func newCmdAndroidHardwareGnssIGnssPowerIndicationCallback_SetCapabilitiesCb() *
 		Use:   "set-capabilities-cb",
 		Short: "Call SetCapabilitiesCb(capabilities int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5026,11 +5024,11 @@ func newCmdAndroidHardwareGnssIGnssPowerIndicationCallback_SetCapabilitiesCb() *
 
 			err = svcProxy.SetCapabilitiesCb(ctx, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPowerIndicationCallback.SetCapabilitiesCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5048,7 +5046,7 @@ func newCmdAndroidHardwareGnssIGnssPowerIndicationCallback_GnssPowerStatsCb() *c
 		Use:   "gnss-power-stats-cb",
 		Short: "Call GnssPowerStatsCb(gnssPowerStats GnssPowerStats)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5090,11 +5088,11 @@ func newCmdAndroidHardwareGnssIGnssPowerIndicationCallback_GnssPowerStatsCb() *c
 
 			err = svcProxy.GnssPowerStatsCb(ctx, flagGnssPowerStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPowerIndicationCallback.GnssPowerStatsCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5131,7 +5129,7 @@ func newCmdAndroidHardwareGnssIGnssPsds_InjectPsdsData() *cobra.Command {
 		Use:   "inject-psds-data",
 		Short: "Call InjectPsdsData(psdsType PsdsType, psdsData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5169,11 +5167,11 @@ func newCmdAndroidHardwareGnssIGnssPsds_InjectPsdsData() *cobra.Command {
 
 			err = svcProxy.InjectPsdsData(ctx, flagPsdsType, flagPsdsData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPsds.InjectPsdsData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5193,7 +5191,7 @@ func newCmdAndroidHardwareGnssIGnssPsds_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IGnssPsdsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5226,11 +5224,11 @@ func newCmdAndroidHardwareGnssIGnssPsds_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPsds.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5259,7 +5257,7 @@ func newCmdAndroidHardwareGnssIGnssPsdsCallback_DownloadRequestCb() *cobra.Comma
 		Use:   "download-request-cb",
 		Short: "Call DownloadRequestCb(psdsType PsdsType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5288,11 +5286,11 @@ func newCmdAndroidHardwareGnssIGnssPsdsCallback_DownloadRequestCb() *cobra.Comma
 
 			err = svcProxy.DownloadRequestCb(ctx, flagPsdsType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gnss.IGnssPsdsCallback.DownloadRequestCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

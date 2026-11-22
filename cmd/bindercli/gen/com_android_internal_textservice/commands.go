@@ -5,10 +5,8 @@
 package com_android_internal_textservice
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -47,7 +45,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerService_GetISpellCheckerSes
 		Use:   "get-i-spell-checker-session",
 		Short: "Call GetISpellCheckerSession(locale string, listener ISpellCheckerSessionListener, bundle Bundle, supportedAttributes int32, callback ISpellCheckerServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -102,11 +100,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerService_GetISpellCheckerSes
 
 			err = svcProxy.GetISpellCheckerSession(ctx, flagLocale, flagListener, flagBundle, flagSupportedAttributes, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerService.GetISpellCheckerSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -141,7 +139,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerServiceCallback_OnSessionCr
 		Use:   "on-session-created",
 		Short: "Call OnSessionCreated(newSession ISpellCheckerSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerServiceCallback_OnSessionCr
 
 			err = svcProxy.OnSessionCreated(ctx, flagNewSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerServiceCallback.OnSessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -210,7 +208,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSuggestionsMul
 		Use:   "on-get-suggestions-multiple",
 		Short: "Call OnGetSuggestionsMultiple(textInfos []TextInfo, suggestionsLimit int32, multipleWords bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSuggestionsMul
 
 			err = svcProxy.OnGetSuggestionsMultiple(ctx, flagTextInfos, flagSuggestionsLimit, flagMultipleWords)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSession.OnGetSuggestionsMultiple: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSentenceSugges
 		Use:   "on-get-sentence-suggestions-multiple",
 		Short: "Call OnGetSentenceSuggestionsMultiple(textInfos []TextInfo, suggestionsLimit int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -319,11 +317,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSentenceSugges
 
 			err = svcProxy.OnGetSentenceSuggestionsMultiple(ctx, flagTextInfos, flagSuggestionsLimit)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSession.OnGetSentenceSuggestionsMultiple: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -343,7 +341,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnCancel() *cobra.C
 		Use:   "on-cancel",
 		Short: "Call OnCancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -366,11 +364,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnCancel() *cobra.C
 
 			err = svcProxy.OnCancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSession.OnCancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -386,7 +384,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnClose() *cobra.Co
 		Use:   "on-close",
 		Short: "Call OnClose()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -409,11 +407,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnClose() *cobra.Co
 
 			err = svcProxy.OnClose(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSession.OnClose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -441,7 +439,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSugges
 		Use:   "on-get-suggestions",
 		Short: "Call OnGetSuggestions(results []SuggestionsInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -475,11 +473,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSugges
 
 			err = svcProxy.OnGetSuggestions(ctx, flagResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSessionListener.OnGetSuggestions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -497,7 +495,7 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSenten
 		Use:   "on-get-sentence-suggestions",
 		Short: "Call OnGetSentenceSuggestions(result []SentenceSuggestionsInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -531,11 +529,11 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSenten
 
 			err = svcProxy.OnGetSentenceSuggestions(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ISpellCheckerSessionListener.OnGetSentenceSuggestions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -569,7 +567,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetCurrentSpellChec
 		Use:   "get-current-spell-checker",
 		Short: "Call GetCurrentSpellChecker(locale string) -> SpellCheckerInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -597,11 +595,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetCurrentSpellChec
 
 			result, err := svcProxy.GetCurrentSpellChecker(ctx, flagLocale)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.GetCurrentSpellChecker: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -619,7 +617,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetCurrentSpellChec
 		Use:   "get-current-spell-checker-subtype",
 		Short: "Call GetCurrentSpellCheckerSubtype(allowImplicitlySelectedSubtype bool) -> SpellCheckerSubtype",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -647,11 +645,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetCurrentSpellChec
 
 			result, err := svcProxy.GetCurrentSpellCheckerSubtype(ctx, flagAllowImplicitlySelectedSubtype)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.GetCurrentSpellCheckerSubtype: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetSpellCheckerServ
 		Use:   "get-spell-checker-service",
 		Short: "Call GetSpellCheckerService(sciId string, locale string, tsListener ITextServicesSessionListener, scListener ISpellCheckerSessionListener, bundle Bundle, supportedAttributes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -729,11 +727,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetSpellCheckerServ
 
 			err = svcProxy.GetSpellCheckerService(ctx, flagSciId, flagLocale, flagTsListener, flagScListener, flagBundle, flagSupportedAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.GetSpellCheckerService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -759,7 +757,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_FinishSpellCheckerS
 		Use:   "finish-spell-checker-service",
 		Short: "Call FinishSpellCheckerService(listener ISpellCheckerSessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -792,11 +790,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_FinishSpellCheckerS
 
 			err = svcProxy.FinishSpellCheckerService(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.FinishSpellCheckerService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -814,7 +812,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_IsSpellCheckerEnabl
 		Use:   "is-spell-checker-enabled",
 		Short: "Call IsSpellCheckerEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -837,11 +835,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_IsSpellCheckerEnabl
 
 			result, err := svcProxy.IsSpellCheckerEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.IsSpellCheckerEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -857,7 +855,7 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetEnabledSpellChec
 		Use:   "get-enabled-spell-checkers",
 		Short: "Call GetEnabledSpellCheckers() -> []SpellCheckerInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -880,11 +878,11 @@ func newCmdComAndroidInternalTextserviceITextServicesManager_GetEnabledSpellChec
 
 			result, err := svcProxy.GetEnabledSpellCheckers(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesManager.GetEnabledSpellCheckers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -911,7 +909,7 @@ func newCmdComAndroidInternalTextserviceITextServicesSessionListener_OnServiceCo
 		Use:   "on-service-connected",
 		Short: "Call OnServiceConnected(spellCheckerSession ISpellCheckerSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -944,11 +942,11 @@ func newCmdComAndroidInternalTextserviceITextServicesSessionListener_OnServiceCo
 
 			err = svcProxy.OnServiceConnected(ctx, flagSpellCheckerSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.textservice.ITextServicesSessionListener.OnServiceConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

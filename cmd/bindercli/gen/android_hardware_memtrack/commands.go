@@ -5,9 +5,7 @@
 package android_hardware_memtrack
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidHardwareMemtrackIMemtrack_GetMemory() *cobra.Command {
 		Use:   "get-memory",
 		Short: "Call GetMemory(pid int32, type_ MemtrackType) -> []MemtrackRecord",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdAndroidHardwareMemtrackIMemtrack_GetMemory() *cobra.Command {
 
 			result, err := svcProxy.GetMemory(ctx, flagPid, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.memtrack.IMemtrack.GetMemory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidHardwareMemtrackIMemtrack_GetGpuDeviceInfo() *cobra.Command {
 		Use:   "get-gpu-device-info",
 		Short: "Call GetGpuDeviceInfo() -> []DeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -121,11 +119,11 @@ func newCmdAndroidHardwareMemtrackIMemtrack_GetGpuDeviceInfo() *cobra.Command {
 
 			result, err := svcProxy.GetGpuDeviceInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.memtrack.IMemtrack.GetGpuDeviceInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

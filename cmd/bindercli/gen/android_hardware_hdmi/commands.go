@@ -5,10 +5,8 @@
 package android_hardware_hdmi
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -51,7 +49,7 @@ func newCmdAndroidHardwareHdmiIHdmiCecSettingChangeListener_OnChange() *cobra.Co
 		Use:   "on-change",
 		Short: "Call OnChange(setting string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidHardwareHdmiIHdmiCecSettingChangeListener_OnChange() *cobra.Co
 
 			err = svcProxy.OnChange(ctx, flagSetting)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiCecSettingChangeListener.OnChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -112,7 +110,7 @@ func newCmdAndroidHardwareHdmiIHdmiCecVolumeControlFeatureListener_OnHdmiCecVolu
 		Use:   "on-hdmi-cec-volume-control-feature",
 		Short: "Call OnHdmiCecVolumeControlFeature(hdmiCecVolumeControl int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidHardwareHdmiIHdmiCecVolumeControlFeatureListener_OnHdmiCecVolu
 
 			err = svcProxy.OnHdmiCecVolumeControlFeature(ctx, flagHdmiCecVolumeControl)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiCecVolumeControlFeatureListener.OnHdmiCecVolumeControlFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -173,7 +171,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlCallback_OnComplete() *cobra.Command {
 		Use:   "on-complete",
 		Short: "Call OnComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlCallback_OnComplete() *cobra.Command {
 
 			err = svcProxy.OnComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlCallback.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -291,7 +289,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetSupportedTypes() *cobra.Com
 		Use:   "get-supported-types",
 		Short: "Call GetSupportedTypes() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -314,11 +312,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetSupportedTypes() *cobra.Com
 
 			result, err := svcProxy.GetSupportedTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetSupportedTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetActiveSource() *cobra.Comma
 		Use:   "get-active-source",
 		Short: "Call GetActiveSource() -> HdmiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -357,11 +355,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetActiveSource() *cobra.Comma
 
 			result, err := svcProxy.GetActiveSource(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetActiveSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_OneTouchPlay() *cobra.Command 
 		Use:   "one-touch-play",
 		Short: "Call OneTouchPlay(callback IHdmiControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -410,11 +408,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_OneTouchPlay() *cobra.Command 
 
 			err = svcProxy.OneTouchPlay(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.OneTouchPlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -432,7 +430,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ToggleAndFollowTvPower() *cobr
 		Use:   "toggle-and-follow-tv-power",
 		Short: "Call ToggleAndFollowTvPower()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ToggleAndFollowTvPower() *cobr
 
 			err = svcProxy.ToggleAndFollowTvPower(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.ToggleAndFollowTvPower: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -475,7 +473,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ShouldHandleTvPowerKey() *cobr
 		Use:   "should-handle-tv-power-key",
 		Short: "Call ShouldHandleTvPowerKey() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ShouldHandleTvPowerKey() *cobr
 
 			result, err := svcProxy.ShouldHandleTvPowerKey(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.ShouldHandleTvPowerKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -518,7 +516,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_QueryDisplayStatus() *cobra.Co
 		Use:   "query-display-status",
 		Short: "Call QueryDisplayStatus(callback IHdmiControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -551,11 +549,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_QueryDisplayStatus() *cobra.Co
 
 			err = svcProxy.QueryDisplayStatus(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.QueryDisplayStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -573,7 +571,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiControlStatusChangeList
 		Use:   "add-hdmi-control-status-change-listener",
 		Short: "Call AddHdmiControlStatusChangeListener(listener IHdmiControlStatusChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -606,11 +604,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiControlStatusChangeList
 
 			err = svcProxy.AddHdmiControlStatusChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddHdmiControlStatusChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -628,7 +626,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHdmiControlStatusChangeL
 		Use:   "remove-hdmi-control-status-change-listener",
 		Short: "Call RemoveHdmiControlStatusChangeListener(listener IHdmiControlStatusChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -661,11 +659,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHdmiControlStatusChangeL
 
 			err = svcProxy.RemoveHdmiControlStatusChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.RemoveHdmiControlStatusChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -683,7 +681,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiCecVolumeControlFeature
 		Use:   "add-hdmi-cec-volume-control-feature-listener",
 		Short: "Call AddHdmiCecVolumeControlFeatureListener(listener IHdmiCecVolumeControlFeatureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -716,11 +714,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiCecVolumeControlFeature
 
 			err = svcProxy.AddHdmiCecVolumeControlFeatureListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddHdmiCecVolumeControlFeatureListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -738,7 +736,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHdmiCecVolumeControlFeat
 		Use:   "remove-hdmi-cec-volume-control-feature-listener",
 		Short: "Call RemoveHdmiCecVolumeControlFeatureListener(listener IHdmiCecVolumeControlFeatureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -771,11 +769,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHdmiCecVolumeControlFeat
 
 			err = svcProxy.RemoveHdmiCecVolumeControlFeatureListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.RemoveHdmiCecVolumeControlFeatureListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -793,7 +791,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHotplugEventListener() *cob
 		Use:   "add-hotplug-event-listener",
 		Short: "Call AddHotplugEventListener(listener IHdmiHotplugEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -826,11 +824,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHotplugEventListener() *cob
 
 			err = svcProxy.AddHotplugEventListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddHotplugEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -848,7 +846,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHotplugEventListener() *
 		Use:   "remove-hotplug-event-listener",
 		Short: "Call RemoveHotplugEventListener(listener IHdmiHotplugEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -881,11 +879,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveHotplugEventListener() *
 
 			err = svcProxy.RemoveHotplugEventListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.RemoveHotplugEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -903,7 +901,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddDeviceEventListener() *cobr
 		Use:   "add-device-event-listener",
 		Short: "Call AddDeviceEventListener(listener IHdmiDeviceEventListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -936,11 +934,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddDeviceEventListener() *cobr
 
 			err = svcProxy.AddDeviceEventListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddDeviceEventListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -958,7 +956,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_DeviceSelect() *cobra.Command 
 		Use:   "device-select",
 		Short: "Call DeviceSelect(deviceId int32, callback IHdmiControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -996,11 +994,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_DeviceSelect() *cobra.Command 
 
 			err = svcProxy.DeviceSelect(ctx, flagDeviceId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.DeviceSelect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1020,7 +1018,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PortSelect() *cobra.Command {
 		Use:   "port-select",
 		Short: "Call PortSelect(portId int32, callback IHdmiControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1058,11 +1056,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PortSelect() *cobra.Command {
 
 			err = svcProxy.PortSelect(ctx, flagPortId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.PortSelect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1082,7 +1080,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendKeyEvent() *cobra.Command 
 		Use:   "send-key-event",
 		Short: "Call SendKeyEvent(deviceType int32, keyCode int32, isPressed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1120,11 +1118,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendKeyEvent() *cobra.Command 
 
 			err = svcProxy.SendKeyEvent(ctx, flagDeviceType, flagKeyCode, flagIsPressed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SendKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1146,7 +1144,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendVolumeKeyEvent() *cobra.Co
 		Use:   "send-volume-key-event",
 		Short: "Call SendVolumeKeyEvent(deviceType int32, keyCode int32, isPressed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1184,11 +1182,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendVolumeKeyEvent() *cobra.Co
 
 			err = svcProxy.SendVolumeKeyEvent(ctx, flagDeviceType, flagKeyCode, flagIsPressed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SendVolumeKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1210,7 +1208,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetPortInfo() *cobra.Command {
 		Use:   "get-port-info",
 		Short: "Call GetPortInfo() -> []HdmiPortInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1233,11 +1231,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetPortInfo() *cobra.Command {
 
 			result, err := svcProxy.GetPortInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetPortInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1253,7 +1251,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_CanChangeSystemAudioMode() *co
 		Use:   "can-change-system-audio-mode",
 		Short: "Call CanChangeSystemAudioMode() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1276,11 +1274,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_CanChangeSystemAudioMode() *co
 
 			result, err := svcProxy.CanChangeSystemAudioMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.CanChangeSystemAudioMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1296,7 +1294,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetSystemAudioMode() *cobra.Co
 		Use:   "get-system-audio-mode",
 		Short: "Call GetSystemAudioMode() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1319,11 +1317,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetSystemAudioMode() *cobra.Co
 
 			result, err := svcProxy.GetSystemAudioMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetSystemAudioMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1339,7 +1337,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetPhysicalAddress() *cobra.Co
 		Use:   "get-physical-address",
 		Short: "Call GetPhysicalAddress() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1362,11 +1360,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetPhysicalAddress() *cobra.Co
 
 			result, err := svcProxy.GetPhysicalAddress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetPhysicalAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1382,7 +1380,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioMode() *cobra.Co
 		Use:   "set-system-audio-mode",
 		Short: "Call SetSystemAudioMode(enabled bool, callback IHdmiControlCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1420,11 +1418,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioMode() *cobra.Co
 
 			err = svcProxy.SetSystemAudioMode(ctx, flagEnabled, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetSystemAudioMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1444,7 +1442,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddSystemAudioModeChangeListen
 		Use:   "add-system-audio-mode-change-listener",
 		Short: "Call AddSystemAudioModeChangeListener(listener IHdmiSystemAudioModeChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1477,11 +1475,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddSystemAudioModeChangeListen
 
 			err = svcProxy.AddSystemAudioModeChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddSystemAudioModeChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1499,7 +1497,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveSystemAudioModeChangeLis
 		Use:   "remove-system-audio-mode-change-listener",
 		Short: "Call RemoveSystemAudioModeChangeListener(listener IHdmiSystemAudioModeChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1532,11 +1530,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveSystemAudioModeChangeLis
 
 			err = svcProxy.RemoveSystemAudioModeChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.RemoveSystemAudioModeChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1554,7 +1552,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetArcMode() *cobra.Command {
 		Use:   "set-arc-mode",
 		Short: "Call SetArcMode(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1582,11 +1580,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetArcMode() *cobra.Command {
 
 			err = svcProxy.SetArcMode(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetArcMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1604,7 +1602,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetProhibitMode() *cobra.Comma
 		Use:   "set-prohibit-mode",
 		Short: "Call SetProhibitMode(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1632,11 +1630,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetProhibitMode() *cobra.Comma
 
 			err = svcProxy.SetProhibitMode(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetProhibitMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1654,7 +1652,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioVolume() *cobra.
 		Use:   "set-system-audio-volume",
 		Short: "Call SetSystemAudioVolume(oldIndex int32, newIndex int32, maxIndex int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1692,11 +1690,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioVolume() *cobra.
 
 			err = svcProxy.SetSystemAudioVolume(ctx, flagOldIndex, flagNewIndex, flagMaxIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetSystemAudioVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1718,7 +1716,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioMute() *cobra.Co
 		Use:   "set-system-audio-mute",
 		Short: "Call SetSystemAudioMute(mute bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1746,11 +1744,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioMute() *cobra.Co
 
 			err = svcProxy.SetSystemAudioMute(ctx, flagMute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetSystemAudioMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1768,7 +1766,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetInputChangeListener() *cobr
 		Use:   "set-input-change-listener",
 		Short: "Call SetInputChangeListener(listener IHdmiInputChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1801,11 +1799,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetInputChangeListener() *cobr
 
 			err = svcProxy.SetInputChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetInputChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1823,7 +1821,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetInputDevices() *cobra.Comma
 		Use:   "get-input-devices",
 		Short: "Call GetInputDevices() -> []HdmiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1846,11 +1844,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetInputDevices() *cobra.Comma
 
 			result, err := svcProxy.GetInputDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetInputDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1866,7 +1864,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetDeviceList() *cobra.Command
 		Use:   "get-device-list",
 		Short: "Call GetDeviceList() -> []HdmiDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1889,11 +1887,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetDeviceList() *cobra.Command
 
 			result, err := svcProxy.GetDeviceList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetDeviceList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1909,7 +1907,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PowerOffRemoteDevice() *cobra.
 		Use:   "power-off-remote-device",
 		Short: "Call PowerOffRemoteDevice(logicalAddress int32, powerStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1942,11 +1940,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PowerOffRemoteDevice() *cobra.
 
 			err = svcProxy.PowerOffRemoteDevice(ctx, flagLogicalAddress, flagPowerStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.PowerOffRemoteDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1966,7 +1964,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PowerOnRemoteDevice() *cobra.C
 		Use:   "power-on-remote-device",
 		Short: "Call PowerOnRemoteDevice(logicalAddress int32, powerStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1999,11 +1997,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_PowerOnRemoteDevice() *cobra.C
 
 			err = svcProxy.PowerOnRemoteDevice(ctx, flagLogicalAddress, flagPowerStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.PowerOnRemoteDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2023,7 +2021,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AskRemoteDeviceToBecomeActiveS
 		Use:   "ask-remote-device-to-become-active-source",
 		Short: "Call AskRemoteDeviceToBecomeActiveSource(physicalAddress int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2051,11 +2049,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AskRemoteDeviceToBecomeActiveS
 
 			err = svcProxy.AskRemoteDeviceToBecomeActiveSource(ctx, flagPhysicalAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AskRemoteDeviceToBecomeActiveSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2073,7 +2071,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendVendorCommand() *cobra.Com
 		Use:   "send-vendor-command",
 		Short: "Call SendVendorCommand(deviceType int32, targetAddress int32, params []byte, hasVendorId bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2120,11 +2118,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendVendorCommand() *cobra.Com
 
 			err = svcProxy.SendVendorCommand(ctx, flagDeviceType, flagTargetAddress, flagParams, flagHasVendorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SendVendorCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2148,7 +2146,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddVendorCommandListener() *co
 		Use:   "add-vendor-command-listener",
 		Short: "Call AddVendorCommandListener(listener IHdmiVendorCommandListener, vendorId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2186,11 +2184,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddVendorCommandListener() *co
 
 			err = svcProxy.AddVendorCommandListener(ctx, flagListener, flagVendorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddVendorCommandListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2210,7 +2208,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendStandby() *cobra.Command {
 		Use:   "send-standby",
 		Short: "Call SendStandby(deviceType int32, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2243,11 +2241,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendStandby() *cobra.Command {
 
 			err = svcProxy.SendStandby(ctx, flagDeviceType, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SendStandby: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2267,7 +2265,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetHdmiRecordListener() *cobra
 		Use:   "set-hdmi-record-listener",
 		Short: "Call SetHdmiRecordListener(callback IHdmiRecordListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2300,11 +2298,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetHdmiRecordListener() *cobra
 
 			err = svcProxy.SetHdmiRecordListener(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetHdmiRecordListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2322,7 +2320,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StartOneTouchRecord() *cobra.C
 		Use:   "start-one-touch-record",
 		Short: "Call StartOneTouchRecord(recorderAddress int32, recordSource []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2359,11 +2357,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StartOneTouchRecord() *cobra.C
 
 			err = svcProxy.StartOneTouchRecord(ctx, flagRecorderAddress, flagRecordSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.StartOneTouchRecord: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2383,7 +2381,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StopOneTouchRecord() *cobra.Co
 		Use:   "stop-one-touch-record",
 		Short: "Call StopOneTouchRecord(recorderAddress int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2411,11 +2409,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StopOneTouchRecord() *cobra.Co
 
 			err = svcProxy.StopOneTouchRecord(ctx, flagRecorderAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.StopOneTouchRecord: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2433,7 +2431,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StartTimerRecording() *cobra.C
 		Use:   "start-timer-recording",
 		Short: "Call StartTimerRecording(recorderAddress int32, sourceType int32, recordSource []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2475,11 +2473,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_StartTimerRecording() *cobra.C
 
 			err = svcProxy.StartTimerRecording(ctx, flagRecorderAddress, flagSourceType, flagRecordSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.StartTimerRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2501,7 +2499,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ClearTimerRecording() *cobra.C
 		Use:   "clear-timer-recording",
 		Short: "Call ClearTimerRecording(recorderAddress int32, sourceType int32, recordSource []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2543,11 +2541,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ClearTimerRecording() *cobra.C
 
 			err = svcProxy.ClearTimerRecording(ctx, flagRecorderAddress, flagSourceType, flagRecordSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.ClearTimerRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2569,7 +2567,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendMhlVendorCommand() *cobra.
 		Use:   "send-mhl-vendor-command",
 		Short: "Call SendMhlVendorCommand(portId int32, offset int32, length int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2616,11 +2614,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SendMhlVendorCommand() *cobra.
 
 			err = svcProxy.SendMhlVendorCommand(ctx, flagPortId, flagOffset, flagLength, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SendMhlVendorCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2644,7 +2642,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiMhlVendorCommandListene
 		Use:   "add-hdmi-mhl-vendor-command-listener",
 		Short: "Call AddHdmiMhlVendorCommandListener(listener IHdmiMhlVendorCommandListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2677,11 +2675,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddHdmiMhlVendorCommandListene
 
 			err = svcProxy.AddHdmiMhlVendorCommandListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddHdmiMhlVendorCommandListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2699,7 +2697,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetStandbyMode() *cobra.Comman
 		Use:   "set-standby-mode",
 		Short: "Call SetStandbyMode(isStandbyModeOn bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2727,11 +2725,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetStandbyMode() *cobra.Comman
 
 			err = svcProxy.SetStandbyMode(ctx, flagIsStandbyModeOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetStandbyMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2749,7 +2747,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ReportAudioStatus() *cobra.Com
 		Use:   "report-audio-status",
 		Short: "Call ReportAudioStatus(deviceType int32, volume int32, maxVolume int32, isMute bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2792,11 +2790,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_ReportAudioStatus() *cobra.Com
 
 			err = svcProxy.ReportAudioStatus(ctx, flagDeviceType, flagVolume, flagMaxVolume, flagIsMute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.ReportAudioStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2820,7 +2818,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioModeOnForAudioOn
 		Use:   "set-system-audio-mode-on-for-audio-only-source",
 		Short: "Call SetSystemAudioModeOnForAudioOnlySource()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2843,11 +2841,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetSystemAudioModeOnForAudioOn
 
 			err = svcProxy.SetSystemAudioModeOnForAudioOnlySource(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetSystemAudioModeOnForAudioOnlySource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2863,7 +2861,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetMessageHistorySize() *cobra
 		Use:   "set-message-history-size",
 		Short: "Call SetMessageHistorySize(newSize int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2891,11 +2889,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetMessageHistorySize() *cobra
 
 			result, err := svcProxy.SetMessageHistorySize(ctx, flagNewSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetMessageHistorySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2913,7 +2911,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetMessageHistorySize() *cobra
 		Use:   "get-message-history-size",
 		Short: "Call GetMessageHistorySize() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2936,11 +2934,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetMessageHistorySize() *cobra
 
 			result, err := svcProxy.GetMessageHistorySize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetMessageHistorySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2956,7 +2954,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddCecSettingChangeListener() 
 		Use:   "add-cec-setting-change-listener",
 		Short: "Call AddCecSettingChangeListener(name string, listener IHdmiCecSettingChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2994,11 +2992,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_AddCecSettingChangeListener() 
 
 			err = svcProxy.AddCecSettingChangeListener(ctx, flagName, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.AddCecSettingChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3018,7 +3016,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveCecSettingChangeListener
 		Use:   "remove-cec-setting-change-listener",
 		Short: "Call RemoveCecSettingChangeListener(name string, listener IHdmiCecSettingChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3056,11 +3054,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_RemoveCecSettingChangeListener
 
 			err = svcProxy.RemoveCecSettingChangeListener(ctx, flagName, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.RemoveCecSettingChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3080,7 +3078,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetUserCecSettings() *cobra.Co
 		Use:   "get-user-cec-settings",
 		Short: "Call GetUserCecSettings() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3103,11 +3101,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetUserCecSettings() *cobra.Co
 
 			result, err := svcProxy.GetUserCecSettings(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetUserCecSettings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3123,7 +3121,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetAllowedCecSettingStringValu
 		Use:   "get-allowed-cec-setting-string-values",
 		Short: "Call GetAllowedCecSettingStringValues(name string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3151,11 +3149,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetAllowedCecSettingStringValu
 
 			result, err := svcProxy.GetAllowedCecSettingStringValues(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetAllowedCecSettingStringValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3173,7 +3171,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetAllowedCecSettingIntValues(
 		Use:   "get-allowed-cec-setting-int-values",
 		Short: "Call GetAllowedCecSettingIntValues(name string) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3201,11 +3199,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetAllowedCecSettingIntValues(
 
 			result, err := svcProxy.GetAllowedCecSettingIntValues(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetAllowedCecSettingIntValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3223,7 +3221,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetCecSettingStringValue() *co
 		Use:   "get-cec-setting-string-value",
 		Short: "Call GetCecSettingStringValue(name string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3251,11 +3249,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetCecSettingStringValue() *co
 
 			result, err := svcProxy.GetCecSettingStringValue(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetCecSettingStringValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3273,7 +3271,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetCecSettingStringValue() *co
 		Use:   "set-cec-setting-string-value",
 		Short: "Call SetCecSettingStringValue(name string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3306,11 +3304,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetCecSettingStringValue() *co
 
 			err = svcProxy.SetCecSettingStringValue(ctx, flagName, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetCecSettingStringValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3330,7 +3328,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetCecSettingIntValue() *cobra
 		Use:   "get-cec-setting-int-value",
 		Short: "Call GetCecSettingIntValue(name string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3358,11 +3356,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_GetCecSettingIntValue() *cobra
 
 			result, err := svcProxy.GetCecSettingIntValue(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.GetCecSettingIntValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3380,7 +3378,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetCecSettingIntValue() *cobra
 		Use:   "set-cec-setting-int-value",
 		Short: "Call SetCecSettingIntValue(name string, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3413,11 +3411,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlService_SetCecSettingIntValue() *cobra
 
 			err = svcProxy.SetCecSettingIntValue(ctx, flagName, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlService.SetCecSettingIntValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3448,7 +3446,7 @@ func newCmdAndroidHardwareHdmiIHdmiControlStatusChangeListener_OnStatusChange() 
 		Use:   "on-status-change",
 		Short: "Call OnStatusChange(isCecEnabled int32, isCecAvailable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3481,11 +3479,11 @@ func newCmdAndroidHardwareHdmiIHdmiControlStatusChangeListener_OnStatusChange() 
 
 			err = svcProxy.OnStatusChange(ctx, flagIsCecEnabled, flagIsCecAvailable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiControlStatusChangeListener.OnStatusChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3516,7 +3514,7 @@ func newCmdAndroidHardwareHdmiIHdmiDeviceEventListener_OnStatusChanged() *cobra.
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(deviceInfo HdmiDeviceInfo, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3546,11 +3544,11 @@ func newCmdAndroidHardwareHdmiIHdmiDeviceEventListener_OnStatusChanged() *cobra.
 
 			err = svcProxy.OnStatusChanged(ctx, flagDeviceInfo, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiDeviceEventListener.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3579,7 +3577,7 @@ func newCmdAndroidHardwareHdmiIHdmiHotplugEventListener_OnReceived() *cobra.Comm
 		Use:   "on-received",
 		Short: "Call OnReceived(event HdmiHotplugEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3604,11 +3602,11 @@ func newCmdAndroidHardwareHdmiIHdmiHotplugEventListener_OnReceived() *cobra.Comm
 
 			err = svcProxy.OnReceived(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiHotplugEventListener.OnReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3635,7 +3633,7 @@ func newCmdAndroidHardwareHdmiIHdmiInputChangeListener_OnChanged() *cobra.Comman
 		Use:   "on-changed",
 		Short: "Call OnChanged(device HdmiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3660,11 +3658,11 @@ func newCmdAndroidHardwareHdmiIHdmiInputChangeListener_OnChanged() *cobra.Comman
 
 			err = svcProxy.OnChanged(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiInputChangeListener.OnChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3691,7 +3689,7 @@ func newCmdAndroidHardwareHdmiIHdmiMhlVendorCommandListener_OnReceived() *cobra.
 		Use:   "on-received",
 		Short: "Call OnReceived(portId int32, offset int32, length int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3738,11 +3736,11 @@ func newCmdAndroidHardwareHdmiIHdmiMhlVendorCommandListener_OnReceived() *cobra.
 
 			err = svcProxy.OnReceived(ctx, flagPortId, flagOffset, flagLength, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiMhlVendorCommandListener.OnReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3780,7 +3778,7 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_GetOneTouchRecordSource() *cob
 		Use:   "get-one-touch-record-source",
 		Short: "Call GetOneTouchRecordSource(recorderAddress int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3808,11 +3806,11 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_GetOneTouchRecordSource() *cob
 
 			result, err := svcProxy.GetOneTouchRecordSource(ctx, flagRecorderAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiRecordListener.GetOneTouchRecordSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3830,7 +3828,7 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnOneTouchRecordResult() *cobr
 		Use:   "on-one-touch-record-result",
 		Short: "Call OnOneTouchRecordResult(recorderAddress int32, result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3863,11 +3861,11 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnOneTouchRecordResult() *cobr
 
 			err = svcProxy.OnOneTouchRecordResult(ctx, flagRecorderAddress, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiRecordListener.OnOneTouchRecordResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3887,7 +3885,7 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnTimerRecordingResult() *cobr
 		Use:   "on-timer-recording-result",
 		Short: "Call OnTimerRecordingResult(recorderAddress int32, result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3920,11 +3918,11 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnTimerRecordingResult() *cobr
 
 			err = svcProxy.OnTimerRecordingResult(ctx, flagRecorderAddress, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiRecordListener.OnTimerRecordingResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3944,7 +3942,7 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnClearTimerRecordingResult() 
 		Use:   "on-clear-timer-recording-result",
 		Short: "Call OnClearTimerRecordingResult(recorderAddress int32, result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3977,11 +3975,11 @@ func newCmdAndroidHardwareHdmiIHdmiRecordListener_OnClearTimerRecordingResult() 
 
 			err = svcProxy.OnClearTimerRecordingResult(ctx, flagRecorderAddress, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiRecordListener.OnClearTimerRecordingResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4012,7 +4010,7 @@ func newCmdAndroidHardwareHdmiIHdmiSystemAudioModeChangeListener_OnStatusChanged
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4040,11 +4038,11 @@ func newCmdAndroidHardwareHdmiIHdmiSystemAudioModeChangeListener_OnStatusChanged
 
 			err = svcProxy.OnStatusChanged(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiSystemAudioModeChangeListener.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4074,7 +4072,7 @@ func newCmdAndroidHardwareHdmiIHdmiVendorCommandListener_OnReceived() *cobra.Com
 		Use:   "on-received",
 		Short: "Call OnReceived(logicalAddress int32, destAddress int32, operands []byte, hasVendorId bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4121,11 +4119,11 @@ func newCmdAndroidHardwareHdmiIHdmiVendorCommandListener_OnReceived() *cobra.Com
 
 			err = svcProxy.OnReceived(ctx, flagLogicalAddress, flagDestAddress, flagOperands, flagHasVendorId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiVendorCommandListener.OnReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4149,7 +4147,7 @@ func newCmdAndroidHardwareHdmiIHdmiVendorCommandListener_OnControlStateChanged()
 		Use:   "on-control-state-changed",
 		Short: "Call OnControlStateChanged(enabled bool, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4182,11 +4180,11 @@ func newCmdAndroidHardwareHdmiIHdmiVendorCommandListener_OnControlStateChanged()
 
 			err = svcProxy.OnControlStateChanged(ctx, flagEnabled, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.hdmi.IHdmiVendorCommandListener.OnControlStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_media_audio
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameterIds()
 		Use:   "parse-vendor-parameter-ids",
 		Short: "Call ParseVendorParameterIds(scope IHalAdapterVendorExtensionParameterScope, rawKeys string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameterIds()
 
 			result, err := svcProxy.ParseVendorParameterIds(ctx, flagScope, flagRawKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseVendorParameterIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *
 		Use:   "parse-vendor-parameters",
 		Short: "Call ParseVendorParameters(scope IHalAdapterVendorExtensionParameterScope, rawKeysAndValues string, syncParameters []VendorParameter, asyncParameters []VendorParameter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *
 			var flagAsyncParameters []core.VendorParameter
 			err = svcProxy.ParseVendorParameters(ctx, flagScope, flagRawKeysAndValues, flagSyncParameters, flagAsyncParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothA2dpReconfi
 		Use:   "parse-bluetooth-a2dp-reconfigure-offload",
 		Short: "Call ParseBluetoothA2dpReconfigureOffload(rawValue string) -> []VendorParameter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -191,11 +189,11 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothA2dpReconfi
 
 			result, err := svcProxy.ParseBluetoothA2dpReconfigureOffload(ctx, flagRawValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseBluetoothA2dpReconfigureOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -213,7 +211,7 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothLeReconfigu
 		Use:   "parse-bluetooth-le-reconfigure-offload",
 		Short: "Call ParseBluetoothLeReconfigureOffload(rawValue string) -> []VendorParameter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -241,11 +239,11 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothLeReconfigu
 
 			result, err := svcProxy.ParseBluetoothLeReconfigureOffload(ctx, flagRawValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseBluetoothLeReconfigureOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -263,7 +261,7 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ProcessVendorParameters()
 		Use:   "process-vendor-parameters",
 		Short: "Call ProcessVendorParameters(scope IHalAdapterVendorExtensionParameterScope, parameters []VendorParameter) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -303,11 +301,11 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ProcessVendorParameters()
 
 			result, err := svcProxy.ProcessVendorParameters(ctx, flagScope, flagParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ProcessVendorParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

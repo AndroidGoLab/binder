@@ -5,9 +5,7 @@
 package com_android_wm_shell_back
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdComAndroidWmShellBackIBackAnimation_SetBackToLauncherCallback() *cobr
 		Use:   "set-back-to-launcher-callback",
 		Short: "Call SetBackToLauncherCallback(callback IOnBackInvokedCallback, runner IRemoteAnimationRunner)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdComAndroidWmShellBackIBackAnimation_SetBackToLauncherCallback() *cobr
 
 			err = svcProxy.SetBackToLauncherCallback(ctx, flagCallback, flagRunner)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.back.IBackAnimation.SetBackToLauncherCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdComAndroidWmShellBackIBackAnimation_ClearBackToLauncherCallback() *co
 		Use:   "clear-back-to-launcher-callback",
 		Short: "Call ClearBackToLauncherCallback()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdComAndroidWmShellBackIBackAnimation_ClearBackToLauncherCallback() *co
 
 			err = svcProxy.ClearBackToLauncherCallback(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.back.IBackAnimation.ClearBackToLauncherCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -154,7 +152,7 @@ func newCmdComAndroidWmShellBackIBackAnimation_CustomizeStatusBarAppearance() *c
 		Use:   "customize-status-bar-appearance",
 		Short: "Call CustomizeStatusBarAppearance(appearance AppearanceRegion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdComAndroidWmShellBackIBackAnimation_CustomizeStatusBarAppearance() *c
 
 			err = svcProxy.CustomizeStatusBarAppearance(ctx, flagAppearance)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.back.IBackAnimation.CustomizeStatusBarAppearance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

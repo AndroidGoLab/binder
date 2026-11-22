@@ -5,9 +5,7 @@
 package android_system_suspend
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -44,7 +42,7 @@ func newCmdAndroidSystemSuspendISuspendCallback_NotifyWakeup() *cobra.Command {
 		Use:   "notify-wakeup",
 		Short: "Call NotifyWakeup(success bool, wakeupReasons []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidSystemSuspendISuspendCallback_NotifyWakeup() *cobra.Command {
 
 			err = svcProxy.NotifyWakeup(ctx, flagSuccess, flagWakeupReasons)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.ISuspendCallback.NotifyWakeup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdAndroidSystemSuspendISuspendControlService_RegisterCallback() *cobra.
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback ISuspendCallback) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdAndroidSystemSuspendISuspendControlService_RegisterCallback() *cobra.
 
 			result, err := svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.ISuspendControlService.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdAndroidSystemSuspendISuspendControlService_RegisterWakelockCallback()
 		Use:   "register-wakelock-callback",
 		Short: "Call RegisterWakelockCallback(callback IWakelockCallback, name string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -210,11 +208,11 @@ func newCmdAndroidSystemSuspendISuspendControlService_RegisterWakelockCallback()
 
 			result, err := svcProxy.RegisterWakelockCallback(ctx, flagCallback, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.ISuspendControlService.RegisterWakelockCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -245,7 +243,7 @@ func newCmdAndroidSystemSuspendISystemSuspend_AcquireWakeLock() *cobra.Command {
 		Use:   "acquire-wake-lock",
 		Short: "Call AcquireWakeLock(type_ WakeLockType, name string) -> IWakeLock",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -279,11 +277,11 @@ func newCmdAndroidSystemSuspendISystemSuspend_AcquireWakeLock() *cobra.Command {
 
 			result, err := svcProxy.AcquireWakeLock(ctx, flagType_, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.ISystemSuspend.AcquireWakeLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -314,7 +312,7 @@ func newCmdAndroidSystemSuspendIWakeLock_Release() *cobra.Command {
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -337,11 +335,11 @@ func newCmdAndroidSystemSuspendIWakeLock_Release() *cobra.Command {
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.IWakeLock.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -369,7 +367,7 @@ func newCmdAndroidSystemSuspendIWakelockCallback_NotifyAcquired() *cobra.Command
 		Use:   "notify-acquired",
 		Short: "Call NotifyAcquired()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -392,11 +390,11 @@ func newCmdAndroidSystemSuspendIWakelockCallback_NotifyAcquired() *cobra.Command
 
 			err = svcProxy.NotifyAcquired(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.IWakelockCallback.NotifyAcquired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -412,7 +410,7 @@ func newCmdAndroidSystemSuspendIWakelockCallback_NotifyReleased() *cobra.Command
 		Use:   "notify-released",
 		Short: "Call NotifyReleased()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -435,11 +433,11 @@ func newCmdAndroidSystemSuspendIWakelockCallback_NotifyReleased() *cobra.Command
 
 			err = svcProxy.NotifyReleased(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.system.suspend.IWakelockCallback.NotifyReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

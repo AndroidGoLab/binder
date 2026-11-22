@@ -5,9 +5,7 @@
 package android_hardware_tetheroffload
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -48,7 +46,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_InitOffload() *cobra.Command {
 		Use:   "init-offload",
 		Short: "Call InitOffload(fd1 int32, fd2 int32, cb ITetheringOffloadCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -91,11 +89,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_InitOffload() *cobra.Command {
 
 			err = svcProxy.InitOffload(ctx, flagFd1, flagFd2, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.InitOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_StopOffload() *cobra.Command {
 		Use:   "stop-offload",
 		Short: "Call StopOffload()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_StopOffload() *cobra.Command {
 
 			err = svcProxy.StopOffload(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.StopOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -160,7 +158,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetLocalPrefixes() *cobra.Comman
 		Use:   "set-local-prefixes",
 		Short: "Call SetLocalPrefixes(prefixes []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -192,11 +190,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetLocalPrefixes() *cobra.Comman
 
 			err = svcProxy.SetLocalPrefixes(ctx, flagPrefixes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.SetLocalPrefixes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -214,7 +212,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_GetForwardedStats() *cobra.Comma
 		Use:   "get-forwarded-stats",
 		Short: "Call GetForwardedStats(upstream string) -> ForwardedStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -242,11 +240,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_GetForwardedStats() *cobra.Comma
 
 			result, err := svcProxy.GetForwardedStats(ctx, flagUpstream)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.GetForwardedStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -264,7 +262,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetDataWarningAndLimit() *cobra.
 		Use:   "set-data-warning-and-limit",
 		Short: "Call SetDataWarningAndLimit(upstream string, warningBytes int64, limitBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -302,11 +300,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetDataWarningAndLimit() *cobra.
 
 			err = svcProxy.SetDataWarningAndLimit(ctx, flagUpstream, flagWarningBytes, flagLimitBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.SetDataWarningAndLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -328,7 +326,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetUpstreamParameters() *cobra.C
 		Use:   "set-upstream-parameters",
 		Short: "Call SetUpstreamParameters(iface string, v4Addr string, v4Gw string, v6Gws []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -375,11 +373,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_SetUpstreamParameters() *cobra.C
 
 			err = svcProxy.SetUpstreamParameters(ctx, flagIface, flagV4Addr, flagV4Gw, flagV6Gws)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.SetUpstreamParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -403,7 +401,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_AddDownstream() *cobra.Command {
 		Use:   "add-downstream",
 		Short: "Call AddDownstream(iface string, prefix string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -436,11 +434,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_AddDownstream() *cobra.Command {
 
 			err = svcProxy.AddDownstream(ctx, flagIface, flagPrefix)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.AddDownstream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -460,7 +458,7 @@ func newCmdAndroidHardwareTetheroffloadIOffload_RemoveDownstream() *cobra.Comman
 		Use:   "remove-downstream",
 		Short: "Call RemoveDownstream(iface string, prefix string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -493,11 +491,11 @@ func newCmdAndroidHardwareTetheroffloadIOffload_RemoveDownstream() *cobra.Comman
 
 			err = svcProxy.RemoveDownstream(ctx, flagIface, flagPrefix)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.IOffload.RemoveDownstream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdAndroidHardwareTetheroffloadITetheringOffloadCallback_OnEvent() *cobr
 		Use:   "on-event",
 		Short: "Call OnEvent(event OffloadCallbackEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -558,11 +556,11 @@ func newCmdAndroidHardwareTetheroffloadITetheringOffloadCallback_OnEvent() *cobr
 
 			err = svcProxy.OnEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.ITetheringOffloadCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -580,7 +578,7 @@ func newCmdAndroidHardwareTetheroffloadITetheringOffloadCallback_UpdateTimeout()
 		Use:   "update-timeout",
 		Short: "Call UpdateTimeout(params NatTimeoutUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -611,11 +609,11 @@ func newCmdAndroidHardwareTetheroffloadITetheringOffloadCallback_UpdateTimeout()
 
 			err = svcProxy.UpdateTimeout(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tetheroffload.ITetheringOffloadCallback.UpdateTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

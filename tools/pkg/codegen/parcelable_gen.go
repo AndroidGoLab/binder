@@ -112,6 +112,11 @@ func GenerateParcelable(
 			nullableStrings[wire.Name] = true
 		}
 	}
+	if isRepairedJavaWireBody(opts.CurrentDef) {
+		f.P("// %s carries the fields written by its Android Parcelable.", structName)
+		f.P("//")
+		f.P("// Example: read the complete body before decoding subsequent Binder arguments.")
+	}
 	f.P("type %s struct {", structName)
 	for _, field := range decl.Fields {
 		goType := resolveTypeRef(typeRef, field.Type)
@@ -973,13 +978,15 @@ type javaWireMethodInfo struct {
 }
 
 var javaWireMethodMap = map[string]javaWireMethodInfo{
-	"bool":     {writeMethod: "WriteBool", readMethod: "ReadBool", zeroValue: "false"},
-	"int32":    {writeMethod: "WriteInt32", readMethod: "ReadInt32", zeroValue: "0"},
-	"int64":    {writeMethod: "WriteInt64", readMethod: "ReadInt64", zeroValue: "0"},
-	"float32":  {writeMethod: "WriteFloat32", readMethod: "ReadFloat32", zeroValue: "0"},
-	"float64":  {writeMethod: "WriteFloat64", readMethod: "ReadFloat64", zeroValue: "0"},
-	"string8":  {writeMethod: "WriteString", readMethod: "ReadString", zeroValue: `""`},
-	"string16": {writeMethod: "WriteString16", readMethod: "ReadString16", zeroValue: `""`},
+	"bool":                 {writeMethod: "WriteBool", readMethod: "ReadBool", zeroValue: "false"},
+	"int32":                {writeMethod: "WriteInt32", readMethod: "ReadInt32", zeroValue: "0"},
+	"int64":                {writeMethod: "WriteInt64", readMethod: "ReadInt64", zeroValue: "0"},
+	"float32":              {writeMethod: "WriteFloat32", readMethod: "ReadFloat32", zeroValue: "0"},
+	"float64":              {writeMethod: "WriteFloat64", readMethod: "ReadFloat64", zeroValue: "0"},
+	"string8":              {writeMethod: "WriteString", readMethod: "ReadString", zeroValue: `""`},
+	"string16":             {writeMethod: "WriteString16", readMethod: "ReadString16", zeroValue: `""`},
+	"required_int_array":   {writeMethod: "WriteRequiredIntArray", readMethod: "ReadRequiredIntArray", zeroValue: "nil"},
+	"required_float_array": {writeMethod: "WriteRequiredFloatArray", readMethod: "ReadRequiredFloatArray", zeroValue: "nil"},
 }
 
 // javaWireConditionToGo converts a spec condition like "FieldsMask & 256"
@@ -1057,6 +1064,18 @@ func nullableStringSuffix(field parser.JavaWireField) string {
 	return ""
 }
 
+// isRepairedJavaWireBody selects the explicitly maintained framing contracts.
+//
+// Example: Configuration has an unsized body followed by outer callback arguments.
+func isRepairedJavaWireBody(identity string) bool {
+	switch identity {
+	case windowConfigurationIdentity, "android.content.res.Configuration", "android.view.Display.Mode":
+		return true
+	default:
+		return false
+	}
+}
+
 // writeJavaWireMarshalParcel generates a MarshalParcel method that follows
 // the Java writeToParcel() wire format, including conditional fields.
 // Java-defined parcelables do not use the AIDL header/footer framing;
@@ -1068,12 +1087,15 @@ func writeJavaWireMarshalParcel(
 	typeRef *TypeRefResolver,
 	opts GenOptions,
 ) {
+	if isRepairedJavaWireBody(opts.CurrentDef) {
+		f.P("// MarshalParcel writes the Android Parcelable body without a size header.")
+		f.P("//")
+		f.P("// Example: a typed object marker is written by the caller, not by this method.")
+	}
 	f.P("func (s *%s) MarshalParcel(", structName)
 	f.P("\tctx context.Context,")
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
-
-
 
 	for _, wf := range wireFields {
 		if wf.NullableString {
@@ -1229,6 +1251,11 @@ func writeJavaWireMarshalParcel(
 		}
 
 		goName := AIDLToGoName(wf.Name)
+		switch wf.WriteMethod {
+		case "required_int_array", "required_float_array":
+			f.P("\tif _err := p.%s(s.%s); _err != nil { return _err }", info.writeMethod, goName)
+			continue
+		}
 		if wf.Condition == "_null_flag" {
 			// Nullable primitive: write int32 flag, then value if non-zero.
 			f.P("\tif s.%s != %s {", goName, info.zeroValue)
@@ -1313,6 +1340,11 @@ func writeJavaWireUnmarshalParcel(
 	typeRef *TypeRefResolver,
 	opts GenOptions,
 ) {
+	if isRepairedJavaWireBody(opts.CurrentDef) {
+		f.P("// UnmarshalParcel reads the Android Parcelable body without a size header.")
+		f.P("//")
+		f.P("// Example: callers handle any enclosing typed object marker before decoding.")
+	}
 	f.P("func (s *%s) UnmarshalParcel(", structName)
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
@@ -1752,6 +1784,9 @@ func resolveJavaWireGoType(
 	aidlQualifiedName string,
 ) string {
 	if typeRef != nil {
+		if aidlQualifiedName == windowConfigurationIdentity {
+			return typeRef.ensureImport("android.app.windowconfiguration") + ".WindowConfiguration"
+		}
 		// Check whether importing the target package would create a
 		// cycle by testing for a path from target back to source. If
 		// so, redirect to a types sub-package.

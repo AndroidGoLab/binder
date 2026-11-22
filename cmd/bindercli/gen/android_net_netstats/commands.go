@@ -5,8 +5,7 @@
 package android_net_netstats
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +39,7 @@ func newCmdAndroidNetNetstatsIUsageCallback_OnThresholdReached() *cobra.Command 
 		Use:   "on-threshold-reached",
 		Short: "Call OnThresholdReached(request *DataUsageRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -64,11 +63,11 @@ func newCmdAndroidNetNetstatsIUsageCallback_OnThresholdReached() *cobra.Command 
 			var flagRequest *types.DataUsageRequest
 			err = svcProxy.OnThresholdReached(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.IUsageCallback.OnThresholdReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -84,7 +83,7 @@ func newCmdAndroidNetNetstatsIUsageCallback_OnCallbackReleased() *cobra.Command 
 		Use:   "on-callback-released",
 		Short: "Call OnCallbackReleased(request *DataUsageRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -108,11 +107,11 @@ func newCmdAndroidNetNetstatsIUsageCallback_OnCallbackReleased() *cobra.Command 
 			var flagRequest *types.DataUsageRequest
 			err = svcProxy.OnCallbackReleased(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.IUsageCallback.OnCallbackReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

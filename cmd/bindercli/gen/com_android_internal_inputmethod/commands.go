@@ -5,10 +5,8 @@
 package com_android_internal_inputmethod
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -64,7 +62,7 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_UpdateS
 		Use:   "update-selection",
 		Short: "Call UpdateSelection(oldSelStart int32, oldSelEnd int32, newSelStart int32, newSelEnd int32, candidatesStart int32, candidatesEnd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -117,11 +115,11 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_UpdateS
 
 			err = svcProxy.UpdateSelection(ctx, flagOldSelStart, flagOldSelEnd, flagNewSelStart, flagNewSelEnd, flagCandidatesStart, flagCandidatesEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IAccessibilityInputMethodSession.UpdateSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_FinishI
 		Use:   "finish-input",
 		Short: "Call FinishInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -172,11 +170,11 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_FinishI
 
 			err = svcProxy.FinishInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IAccessibilityInputMethodSession.FinishInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_FinishS
 		Use:   "finish-session",
 		Short: "Call FinishSession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_FinishS
 
 			err = svcProxy.FinishSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IAccessibilityInputMethodSession.FinishSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_Invalid
 		Use:   "invalidate-input",
 		Short: "Call InvalidateInput(editorInfo EditorInfo, connection IRemoteAccessibilityInputConnection, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -275,11 +273,11 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSession_Invalid
 
 			err = svcProxy.InvalidateInput(ctx, flagEditorInfo, flagConnection, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IAccessibilityInputMethodSession.InvalidateInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -310,7 +308,7 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSessionCallback
 		Use:   "session-created",
 		Short: "Call SessionCreated(session IAccessibilityInputMethodSession, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -348,11 +346,11 @@ func newCmdComAndroidInternalInputmethodIAccessibilityInputMethodSessionCallback
 
 			err = svcProxy.SessionCreated(ctx, flagSession, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IAccessibilityInputMethodSessionCallback.SessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -383,7 +381,7 @@ func newCmdComAndroidInternalInputmethodIBooleanListener_OnResult() *cobra.Comma
 		Use:   "on-result",
 		Short: "Call OnResult(value bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -411,11 +409,11 @@ func newCmdComAndroidInternalInputmethodIBooleanListener_OnResult() *cobra.Comma
 
 			err = svcProxy.OnResult(ctx, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IBooleanListener.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -445,7 +443,7 @@ func newCmdComAndroidInternalInputmethodIConnectionlessHandwritingCallback_OnRes
 		Use:   "on-result",
 		Short: "Call OnResult(text string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -473,11 +471,11 @@ func newCmdComAndroidInternalInputmethodIConnectionlessHandwritingCallback_OnRes
 
 			err = svcProxy.OnResult(ctx, flagText)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IConnectionlessHandwritingCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -495,7 +493,7 @@ func newCmdComAndroidInternalInputmethodIConnectionlessHandwritingCallback_OnErr
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdComAndroidInternalInputmethodIConnectionlessHandwritingCallback_OnErr
 
 			err = svcProxy.OnError(ctx, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IConnectionlessHandwritingCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -562,7 +560,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnStart() *cobra.Command {
 		Use:   "on-start",
 		Short: "Call OnStart(tag string, uid int32, type_ int32, origin int32, reason int32, fromUser bool) -> ImeTrackerToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -615,11 +613,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnStart() *cobra.Command {
 
 			result, err := svcProxy.OnStart(ctx, flagTag, flagUid, flagType_, flagOrigin, flagReason, flagFromUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -647,7 +645,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnProgress() *cobra.Command 
 		Use:   "on-progress",
 		Short: "Call OnProgress(binder_ binder.IBinder, phase int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnProgress() *cobra.Command 
 
 			err = svcProxy.OnProgress(ctx, flagBinder_, flagPhase)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -708,7 +706,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnFailed() *cobra.Command {
 		Use:   "on-failed",
 		Short: "Call OnFailed(statsToken ImeTrackerToken, phase int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -738,11 +736,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnFailed() *cobra.Command {
 
 			err = svcProxy.OnFailed(ctx, flagStatsToken, flagPhase)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -760,7 +758,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnCancelled() *cobra.Command
 		Use:   "on-cancelled",
 		Short: "Call OnCancelled(statsToken ImeTrackerToken, phase int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -790,11 +788,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnCancelled() *cobra.Command
 
 			err = svcProxy.OnCancelled(ctx, flagStatsToken, flagPhase)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -812,7 +810,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnShown() *cobra.Command {
 		Use:   "on-shown",
 		Short: "Call OnShown(statsToken ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -837,11 +835,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnShown() *cobra.Command {
 
 			err = svcProxy.OnShown(ctx, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -857,7 +855,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnHidden() *cobra.Command {
 		Use:   "on-hidden",
 		Short: "Call OnHidden(statsToken ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -882,11 +880,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_OnHidden() *cobra.Command {
 
 			err = svcProxy.OnHidden(ctx, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.OnHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -902,7 +900,7 @@ func newCmdComAndroidInternalInputmethodIImeTracker_HasPendingImeVisibilityReque
 		Use:   "has-pending-ime-visibility-requests",
 		Short: "Call HasPendingImeVisibilityRequests() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -925,11 +923,11 @@ func newCmdComAndroidInternalInputmethodIImeTracker_HasPendingImeVisibilityReque
 
 			result, err := svcProxy.HasPendingImeVisibilityRequests(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IImeTracker.HasPendingImeVisibilityRequests: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -963,7 +961,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 		Use:   "on-inline-suggestions-unsupported",
 		Short: "Call OnInlineSuggestionsUnsupported()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -986,11 +984,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 
 			err = svcProxy.OnInlineSuggestionsUnsupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInlineSuggestionsUnsupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1006,7 +1004,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 		Use:   "on-inline-suggestions-request",
 		Short: "Call OnInlineSuggestionsRequest(request InlineSuggestionsRequest, callback IInlineSuggestionsResponseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1041,11 +1039,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 
 			err = svcProxy.OnInlineSuggestionsRequest(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInlineSuggestionsRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1063,7 +1061,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 		Use:   "on-input-method-start-input",
 		Short: "Call OnInputMethodStartInput(imeFieldId AutofillId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1088,11 +1086,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 
 			err = svcProxy.OnInputMethodStartInput(ctx, flagImeFieldId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInputMethodStartInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1108,7 +1106,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 		Use:   "on-input-method-show-input-requested",
 		Short: "Call OnInputMethodShowInputRequested(requestResult bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1136,11 +1134,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 
 			err = svcProxy.OnInputMethodShowInputRequested(ctx, flagRequestResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInputMethodShowInputRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1158,7 +1156,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 		Use:   "on-input-method-start-input-view",
 		Short: "Call OnInputMethodStartInputView()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1181,11 +1179,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 
 			err = svcProxy.OnInputMethodStartInputView(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInputMethodStartInputView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1201,7 +1199,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 		Use:   "on-input-method-finish-input-view",
 		Short: "Call OnInputMethodFinishInputView()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1224,11 +1222,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 
 			err = svcProxy.OnInputMethodFinishInputView(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInputMethodFinishInputView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1244,7 +1242,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 		Use:   "on-input-method-finish-input",
 		Short: "Call OnInputMethodFinishInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1267,11 +1265,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInpu
 
 			err = svcProxy.OnInputMethodFinishInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInputMethodFinishInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1287,7 +1285,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 		Use:   "on-inline-suggestions-session-invalidated",
 		Short: "Call OnInlineSuggestionsSessionInvalidated()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1310,11 +1308,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsRequestCallback_OnInli
 
 			err = svcProxy.OnInlineSuggestionsSessionInvalidated(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsRequestCallback.OnInlineSuggestionsSessionInvalidated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1341,7 +1339,7 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsResponseCallback_OnInl
 		Use:   "on-inline-suggestions-response",
 		Short: "Call OnInlineSuggestionsResponse(fieldId AutofillId, response InlineSuggestionsResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1368,11 +1366,11 @@ func newCmdComAndroidInternalInputmethodIInlineSuggestionsResponseCallback_OnInl
 
 			err = svcProxy.OnInlineSuggestionsResponse(ctx, flagFieldId, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInlineSuggestionsResponseCallback.OnInlineSuggestionsResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1400,7 +1398,7 @@ func newCmdComAndroidInternalInputmethodIInputContentUriToken_Take() *cobra.Comm
 		Use:   "take",
 		Short: "Call Take()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1423,11 +1421,11 @@ func newCmdComAndroidInternalInputmethodIInputContentUriToken_Take() *cobra.Comm
 
 			err = svcProxy.Take(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputContentUriToken.Take: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1443,7 +1441,7 @@ func newCmdComAndroidInternalInputmethodIInputContentUriToken_Release() *cobra.C
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1466,11 +1464,11 @@ func newCmdComAndroidInternalInputmethodIInputContentUriToken_Release() *cobra.C
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputContentUriToken.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1516,7 +1514,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_InitializeInternal() *cobra
 		Use:   "initialize-internal",
 		Short: "Call InitializeInternal(params IInputMethodInitParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1552,11 +1550,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_InitializeInternal() *cobra
 
 			err = svcProxy.InitializeInternal(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.InitializeInternal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1575,7 +1573,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_OnCreateInlineSuggestionsRe
 		Use:   "on-create-inline-suggestions-request",
 		Short: "Call OnCreateInlineSuggestionsRequest(requestInfo InlineSuggestionsRequestInfo, cb IInlineSuggestionsRequestCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1610,11 +1608,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_OnCreateInlineSuggestionsRe
 
 			err = svcProxy.OnCreateInlineSuggestionsRequest(ctx, flagRequestInfo, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.OnCreateInlineSuggestionsRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1632,7 +1630,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_BindInput() *cobra.Command 
 		Use:   "bind-input",
 		Short: "Call BindInput(binding InputBinding)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1657,11 +1655,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_BindInput() *cobra.Command 
 
 			err = svcProxy.BindInput(ctx, flagBinding)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.BindInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1677,7 +1675,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_UnbindInput() *cobra.Comman
 		Use:   "unbind-input",
 		Short: "Call UnbindInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1700,11 +1698,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_UnbindInput() *cobra.Comman
 
 			err = svcProxy.UnbindInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.UnbindInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1720,7 +1718,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_StartInput() *cobra.Command
 		Use:   "start-input",
 		Short: "Call StartInput(params IInputMethodStartInputParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1757,11 +1755,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_StartInput() *cobra.Command
 
 			err = svcProxy.StartInput(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.StartInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1781,7 +1779,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_OnNavButtonFlagsChanged() *
 		Use:   "on-nav-button-flags-changed",
 		Short: "Call OnNavButtonFlagsChanged(navButtonFlags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1809,11 +1807,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_OnNavButtonFlagsChanged() *
 
 			err = svcProxy.OnNavButtonFlagsChanged(ctx, flagNavButtonFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.OnNavButtonFlagsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1831,7 +1829,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CreateSession() *cobra.Comm
 		Use:   "create-session",
 		Short: "Call CreateSession(channel InputChannel, callback IInputMethodSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1866,11 +1864,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CreateSession() *cobra.Comm
 
 			err = svcProxy.CreateSession(ctx, flagChannel, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1888,7 +1886,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_SetSessionEnabled() *cobra.
 		Use:   "set-session-enabled",
 		Short: "Call SetSessionEnabled(session IInputMethodSession, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1926,11 +1924,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_SetSessionEnabled() *cobra.
 
 			err = svcProxy.SetSessionEnabled(ctx, flagSession, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.SetSessionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1950,7 +1948,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_ShowSoftInput() *cobra.Comm
 		Use:   "show-soft-input",
 		Short: "Call ShowSoftInput(showInputToken binder.IBinder, statsToken ImeTrackerToken, flags int32, resultReceiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1991,11 +1989,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_ShowSoftInput() *cobra.Comm
 
 			err = svcProxy.ShowSoftInput(ctx, flagShowInputToken, flagStatsToken, flagFlags, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.ShowSoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2015,7 +2013,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_HideSoftInput() *cobra.Comm
 		Use:   "hide-soft-input",
 		Short: "Call HideSoftInput(hideInputToken binder.IBinder, statsToken ImeTrackerToken, flags int32, resultReceiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2056,11 +2054,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_HideSoftInput() *cobra.Comm
 
 			err = svcProxy.HideSoftInput(ctx, flagHideInputToken, flagStatsToken, flagFlags, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.HideSoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2080,7 +2078,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_UpdateEditorToolType() *cob
 		Use:   "update-editor-tool-type",
 		Short: "Call UpdateEditorToolType(toolType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2108,11 +2106,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_UpdateEditorToolType() *cob
 
 			err = svcProxy.UpdateEditorToolType(ctx, flagToolType)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.UpdateEditorToolType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2130,7 +2128,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_ChangeInputMethodSubtype() 
 		Use:   "change-input-method-subtype",
 		Short: "Call ChangeInputMethodSubtype(subtype InputMethodSubtype)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2155,11 +2153,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_ChangeInputMethodSubtype() 
 
 			err = svcProxy.ChangeInputMethodSubtype(ctx, flagSubtype)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.ChangeInputMethodSubtype: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2175,7 +2173,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CanStartStylusHandwriting()
 		Use:   "can-start-stylus-handwriting",
 		Short: "Call CanStartStylusHandwriting(requestId int32, connectionlessCallback IConnectionlessHandwritingCallback, cursorAnchorInfo CursorAnchorInfo, isConnectionlessForDelegation bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2220,11 +2218,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CanStartStylusHandwriting()
 
 			err = svcProxy.CanStartStylusHandwriting(ctx, flagRequestId, flagConnectionlessCallback, flagCursorAnchorInfo, flagIsConnectionlessForDelegation)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.CanStartStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2246,7 +2244,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_StartStylusHandwriting() *c
 		Use:   "start-stylus-handwriting",
 		Short: "Call StartStylusHandwriting(requestId int32, channel InputChannel, events []MotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2287,11 +2285,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_StartStylusHandwriting() *c
 
 			err = svcProxy.StartStylusHandwriting(ctx, flagRequestId, flagChannel, flagEvents)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.StartStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2311,7 +2309,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CommitHandwritingDelegation
 		Use:   "commit-handwriting-delegation-text-if-available",
 		Short: "Call CommitHandwritingDelegationTextIfAvailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2334,11 +2332,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_CommitHandwritingDelegation
 
 			err = svcProxy.CommitHandwritingDelegationTextIfAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.CommitHandwritingDelegationTextIfAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2354,7 +2352,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_DiscardHandwritingDelegatio
 		Use:   "discard-handwriting-delegation-text",
 		Short: "Call DiscardHandwritingDelegationText()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2377,11 +2375,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_DiscardHandwritingDelegatio
 
 			err = svcProxy.DiscardHandwritingDelegationText(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.DiscardHandwritingDelegationText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2397,7 +2395,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_InitInkWindow() *cobra.Comm
 		Use:   "init-ink-window",
 		Short: "Call InitInkWindow()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2420,11 +2418,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_InitInkWindow() *cobra.Comm
 
 			err = svcProxy.InitInkWindow(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.InitInkWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2440,7 +2438,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_FinishStylusHandwriting() *
 		Use:   "finish-stylus-handwriting",
 		Short: "Call FinishStylusHandwriting()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2463,11 +2461,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_FinishStylusHandwriting() *
 
 			err = svcProxy.FinishStylusHandwriting(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.FinishStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2483,7 +2481,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_RemoveStylusHandwritingWind
 		Use:   "remove-stylus-handwriting-window",
 		Short: "Call RemoveStylusHandwritingWindow()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2506,11 +2504,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_RemoveStylusHandwritingWind
 
 			err = svcProxy.RemoveStylusHandwritingWindow(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.RemoveStylusHandwritingWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2526,7 +2524,7 @@ func newCmdComAndroidInternalInputmethodIInputMethod_SetStylusWindowIdleTimeoutF
 		Use:   "set-stylus-window-idle-timeout-for-test",
 		Short: "Call SetStylusWindowIdleTimeoutForTest(timeout int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2554,11 +2552,11 @@ func newCmdComAndroidInternalInputmethodIInputMethod_SetStylusWindowIdleTimeoutF
 
 			err = svcProxy.SetStylusWindowIdleTimeoutForTest(ctx, flagTimeout)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethod.SetStylusWindowIdleTimeoutForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2597,7 +2595,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnBindMethod() *cobra
 		Use:   "on-bind-method",
 		Short: "Call OnBindMethod(res InputBindResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2622,11 +2620,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnBindMethod() *cobra
 
 			err = svcProxy.OnBindMethod(ctx, flagRes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.OnBindMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2642,7 +2640,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnStartInputResult() 
 		Use:   "on-start-input-result",
 		Short: "Call OnStartInputResult(res InputBindResult, startInputSeq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2672,11 +2670,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnStartInputResult() 
 
 			err = svcProxy.OnStartInputResult(ctx, flagRes, flagStartInputSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.OnStartInputResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2694,7 +2692,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnBindAccessibilitySe
 		Use:   "on-bind-accessibility-service",
 		Short: "Call OnBindAccessibilityService(res InputBindResult, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2724,11 +2722,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnBindAccessibilitySe
 
 			err = svcProxy.OnBindAccessibilityService(ctx, flagRes, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.OnBindAccessibilityService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2746,7 +2744,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnUnbindMethod() *cob
 		Use:   "on-unbind-method",
 		Short: "Call OnUnbindMethod(sequence int32, unbindReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2779,11 +2777,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnUnbindMethod() *cob
 
 			err = svcProxy.OnUnbindMethod(ctx, flagSequence, flagUnbindReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.OnUnbindMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2803,7 +2801,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnUnbindAccessibility
 		Use:   "on-unbind-accessibility-service",
 		Short: "Call OnUnbindAccessibilityService(sequence int32, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2836,11 +2834,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_OnUnbindAccessibility
 
 			err = svcProxy.OnUnbindAccessibilityService(ctx, flagSequence, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.OnUnbindAccessibilityService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2860,7 +2858,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetActive() *cobra.Co
 		Use:   "set-active",
 		Short: "Call SetActive(active bool, fullscreen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2893,11 +2891,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetActive() *cobra.Co
 
 			err = svcProxy.SetActive(ctx, flagActive, flagFullscreen)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.SetActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2917,7 +2915,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetInteractive() *cob
 		Use:   "set-interactive",
 		Short: "Call SetInteractive(active bool, fullscreen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2950,11 +2948,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetInteractive() *cob
 
 			err = svcProxy.SetInteractive(ctx, flagActive, flagFullscreen)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.SetInteractive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2974,7 +2972,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ScheduleStartInputIfN
 		Use:   "schedule-start-input-if-necessary",
 		Short: "Call ScheduleStartInputIfNecessary(fullscreen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3002,11 +3000,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ScheduleStartInputIfN
 
 			err = svcProxy.ScheduleStartInputIfNecessary(ctx, flagFullscreen)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.ScheduleStartInputIfNecessary: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3024,7 +3022,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ReportFullscreenMode(
 		Use:   "report-fullscreen-mode",
 		Short: "Call ReportFullscreenMode(fullscreen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3052,11 +3050,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ReportFullscreenMode(
 
 			err = svcProxy.ReportFullscreenMode(ctx, flagFullscreen)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.ReportFullscreenMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3074,7 +3072,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetImeTraceEnabled() 
 		Use:   "set-ime-trace-enabled",
 		Short: "Call SetImeTraceEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3102,11 +3100,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_SetImeTraceEnabled() 
 
 			err = svcProxy.SetImeTraceEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.SetImeTraceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3124,7 +3122,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ThrowExceptionFromSys
 		Use:   "throw-exception-from-system",
 		Short: "Call ThrowExceptionFromSystem(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3152,11 +3150,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodClient_ThrowExceptionFromSys
 
 			err = svcProxy.ThrowExceptionFromSystem(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodClient.ThrowExceptionFromSystem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3201,7 +3199,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetImeW
 		Use:   "set-ime-window-status-async",
 		Short: "Call SetImeWindowStatusAsync(vis int32, backDisposition int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3234,11 +3232,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetImeW
 
 			err = svcProxy.SetImeWindowStatusAsync(ctx, flagVis, flagBackDisposition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SetImeWindowStatusAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3258,7 +3256,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ReportS
 		Use:   "report-start-input-async",
 		Short: "Call ReportStartInputAsync(startInputToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3290,11 +3288,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ReportS
 
 			err = svcProxy.ReportStartInputAsync(ctx, flagStartInputToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ReportStartInputAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3312,7 +3310,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_CreateI
 		Use:   "create-input-content-uri-token",
 		Short: "Call CreateInputContentUriToken(contentUri Uri, packageName string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3344,11 +3342,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_CreateI
 
 			err = svcProxy.CreateInputContentUriToken(ctx, flagContentUri, flagPackageName, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.CreateInputContentUriToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3366,7 +3364,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ReportF
 		Use:   "report-fullscreen-mode-async",
 		Short: "Call ReportFullscreenModeAsync(fullscreen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3394,11 +3392,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ReportF
 
 			err = svcProxy.ReportFullscreenModeAsync(ctx, flagFullscreen)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ReportFullscreenModeAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3416,7 +3414,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetInpu
 		Use:   "set-input-method",
 		Short: "Call SetInputMethod(id string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3446,11 +3444,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetInpu
 
 			err = svcProxy.SetInputMethod(ctx, flagId, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SetInputMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3468,7 +3466,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetInpu
 		Use:   "set-input-method-and-subtype",
 		Short: "Call SetInputMethodAndSubtype(id string, subtype InputMethodSubtype, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3500,11 +3498,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SetInpu
 
 			err = svcProxy.SetInputMethodAndSubtype(ctx, flagId, flagSubtype, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SetInputMethodAndSubtype: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3522,7 +3520,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_HideMyS
 		Use:   "hide-my-soft-input",
 		Short: "Call HideMySoftInput(statsToken ImeTrackerToken, flags int32, reason int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3559,11 +3557,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_HideMyS
 
 			err = svcProxy.HideMySoftInput(ctx, flagStatsToken, flagFlags, flagReason, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.HideMySoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3583,7 +3581,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ShowMyS
 		Use:   "show-my-soft-input",
 		Short: "Call ShowMySoftInput(statsToken ImeTrackerToken, flags int32, reason int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3620,11 +3618,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ShowMyS
 
 			err = svcProxy.ShowMySoftInput(ctx, flagStatsToken, flagFlags, flagReason, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ShowMySoftInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3644,7 +3642,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_UpdateS
 		Use:   "update-status-icon-async",
 		Short: "Call UpdateStatusIconAsync(packageName string, iconId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3677,11 +3675,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_UpdateS
 
 			err = svcProxy.UpdateStatusIconAsync(ctx, flagPackageName, flagIconId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.UpdateStatusIconAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3701,7 +3699,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchT
 		Use:   "switch-to-previous-input-method",
 		Short: "Call SwitchToPreviousInputMethod(future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3726,11 +3724,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchT
 
 			err = svcProxy.SwitchToPreviousInputMethod(ctx, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SwitchToPreviousInputMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3746,7 +3744,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchT
 		Use:   "switch-to-next-input-method",
 		Short: "Call SwitchToNextInputMethod(onlyCurrentIme bool, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3776,11 +3774,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchT
 
 			err = svcProxy.SwitchToNextInputMethod(ctx, flagOnlyCurrentIme, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SwitchToNextInputMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3798,7 +3796,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ShouldO
 		Use:   "should-offer-switching-to-next-input-method",
 		Short: "Call ShouldOfferSwitchingToNextInputMethod(future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3823,11 +3821,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ShouldO
 
 			err = svcProxy.ShouldOfferSwitchingToNextInputMethod(ctx, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ShouldOfferSwitchingToNextInputMethod: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3843,7 +3841,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_NotifyU
 		Use:   "notify-user-action-async",
 		Short: "Call NotifyUserActionAsync()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3866,11 +3864,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_NotifyU
 
 			err = svcProxy.NotifyUserActionAsync(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.NotifyUserActionAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3886,7 +3884,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ApplyIm
 		Use:   "apply-ime-visibility-async",
 		Short: "Call ApplyImeVisibilityAsync(showOrHideInputToken binder.IBinder, setVisible bool, statsToken ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3925,11 +3923,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ApplyIm
 
 			err = svcProxy.ApplyImeVisibilityAsync(ctx, flagShowOrHideInputToken, flagSetVisible, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ApplyImeVisibilityAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3949,7 +3947,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_OnStylu
 		Use:   "on-stylus-handwriting-ready",
 		Short: "Call OnStylusHandwritingReady(requestId int32, pid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3982,11 +3980,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_OnStylu
 
 			err = svcProxy.OnStylusHandwritingReady(ctx, flagRequestId, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.OnStylusHandwritingReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4006,7 +4004,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ResetSt
 		Use:   "reset-stylus-handwriting",
 		Short: "Call ResetStylusHandwriting(requestId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4034,11 +4032,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_ResetSt
 
 			err = svcProxy.ResetStylusHandwriting(ctx, flagRequestId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.ResetStylusHandwriting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4056,7 +4054,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchK
 		Use:   "switch-keyboard-layout-async",
 		Short: "Call SwitchKeyboardLayoutAsync(direction int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4084,11 +4082,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodPrivilegedOperations_SwitchK
 
 			err = svcProxy.SwitchKeyboardLayoutAsync(ctx, flagDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodPrivilegedOperations.SwitchKeyboardLayoutAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4127,7 +4125,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateExtractedText(
 		Use:   "update-extracted-text",
 		Short: "Call UpdateExtractedText(token int32, text ExtractedText)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4157,11 +4155,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateExtractedText(
 
 			err = svcProxy.UpdateExtractedText(ctx, flagToken, flagText)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.UpdateExtractedText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4179,7 +4177,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateSelection() *c
 		Use:   "update-selection",
 		Short: "Call UpdateSelection(oldSelStart int32, oldSelEnd int32, newSelStart int32, newSelEnd int32, candidatesStart int32, candidatesEnd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4232,11 +4230,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateSelection() *c
 
 			err = svcProxy.UpdateSelection(ctx, flagOldSelStart, flagOldSelEnd, flagNewSelStart, flagNewSelEnd, flagCandidatesStart, flagCandidatesEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.UpdateSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4264,7 +4262,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_ViewClicked() *cobra
 		Use:   "view-clicked",
 		Short: "Call ViewClicked(focusChanged bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4292,11 +4290,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_ViewClicked() *cobra
 
 			err = svcProxy.ViewClicked(ctx, flagFocusChanged)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.ViewClicked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4314,7 +4312,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateCursor() *cobr
 		Use:   "update-cursor",
 		Short: "Call UpdateCursor(newCursor Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4339,11 +4337,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateCursor() *cobr
 
 			err = svcProxy.UpdateCursor(ctx, flagNewCursor)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.UpdateCursor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4359,7 +4357,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_DisplayCompletions()
 		Use:   "display-completions",
 		Short: "Call DisplayCompletions(completions []CompletionInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4393,11 +4391,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_DisplayCompletions()
 
 			err = svcProxy.DisplayCompletions(ctx, flagCompletions)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.DisplayCompletions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4415,7 +4413,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_AppPrivateCommand() 
 		Use:   "app-private-command",
 		Short: "Call AppPrivateCommand(action string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4445,11 +4443,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_AppPrivateCommand() 
 
 			err = svcProxy.AppPrivateCommand(ctx, flagAction, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.AppPrivateCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4467,7 +4465,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_FinishSession() *cob
 		Use:   "finish-session",
 		Short: "Call FinishSession()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4490,11 +4488,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_FinishSession() *cob
 
 			err = svcProxy.FinishSession(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.FinishSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4510,7 +4508,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateCursorAnchorIn
 		Use:   "update-cursor-anchor-info",
 		Short: "Call UpdateCursorAnchorInfo(cursorAnchorInfo CursorAnchorInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4535,11 +4533,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_UpdateCursorAnchorIn
 
 			err = svcProxy.UpdateCursorAnchorInfo(ctx, flagCursorAnchorInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.UpdateCursorAnchorInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4555,7 +4553,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_RemoveImeSurface() *
 		Use:   "remove-ime-surface",
 		Short: "Call RemoveImeSurface()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4578,11 +4576,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_RemoveImeSurface() *
 
 			err = svcProxy.RemoveImeSurface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.RemoveImeSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4598,7 +4596,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_FinishInput() *cobra
 		Use:   "finish-input",
 		Short: "Call FinishInput()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4621,11 +4619,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_FinishInput() *cobra
 
 			err = svcProxy.FinishInput(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.FinishInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4641,7 +4639,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_InvalidateInput() *c
 		Use:   "invalidate-input",
 		Short: "Call InvalidateInput(editorInfo EditorInfo, inputConnection IRemoteInputConnection, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4681,11 +4679,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSession_InvalidateInput() *c
 
 			err = svcProxy.InvalidateInput(ctx, flagEditorInfo, flagInputConnection, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSession.InvalidateInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4716,7 +4714,7 @@ func newCmdComAndroidInternalInputmethodIInputMethodSessionCallback_SessionCreat
 		Use:   "session-created",
 		Short: "Call SessionCreated(session IInputMethodSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4749,11 +4747,11 @@ func newCmdComAndroidInternalInputmethodIInputMethodSessionCallback_SessionCreat
 
 			err = svcProxy.SessionCreated(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IInputMethodSessionCallback.SessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4790,7 +4788,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Comm
 		Use:   "commit-text",
 		Short: "Call CommitText(header InputConnectionCommandHeader, text string, newCursorPosition int32, textAttribute TextAttribute)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4827,11 +4825,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Comm
 
 			err = svcProxy.CommitText(ctx, flagHeader, flagText, flagNewCursorPosition, flagTextAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.CommitText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4851,7 +4849,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_SetS
 		Use:   "set-selection",
 		Short: "Call SetSelection(header InputConnectionCommandHeader, start int32, end int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4886,11 +4884,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_SetS
 
 			err = svcProxy.SetSelection(ctx, flagHeader, flagStart, flagEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.SetSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4910,7 +4908,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_GetS
 		Use:   "get-surrounding-text",
 		Short: "Call GetSurroundingText(header InputConnectionCommandHeader, beforeLength int32, afterLength int32, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4952,11 +4950,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_GetS
 
 			err = svcProxy.GetSurroundingText(ctx, flagHeader, flagBeforeLength, flagAfterLength, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.GetSurroundingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4978,7 +4976,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Dele
 		Use:   "delete-surrounding-text",
 		Short: "Call DeleteSurroundingText(header InputConnectionCommandHeader, beforeLength int32, afterLength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5013,11 +5011,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Dele
 
 			err = svcProxy.DeleteSurroundingText(ctx, flagHeader, flagBeforeLength, flagAfterLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.DeleteSurroundingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5037,7 +5035,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Send
 		Use:   "send-key-event",
 		Short: "Call SendKeyEvent(header InputConnectionCommandHeader, event KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5064,11 +5062,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Send
 
 			err = svcProxy.SendKeyEvent(ctx, flagHeader, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.SendKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5084,7 +5082,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Perf
 		Use:   "perform-editor-action",
 		Short: "Call PerformEditorAction(header InputConnectionCommandHeader, actionCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5114,11 +5112,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Perf
 
 			err = svcProxy.PerformEditorAction(ctx, flagHeader, flagActionCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.PerformEditorAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5136,7 +5134,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Perf
 		Use:   "perform-context-menu-action",
 		Short: "Call PerformContextMenuAction(header InputConnectionCommandHeader, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5166,11 +5164,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Perf
 
 			err = svcProxy.PerformContextMenuAction(ctx, flagHeader, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.PerformContextMenuAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5188,7 +5186,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_GetC
 		Use:   "get-cursor-caps-mode",
 		Short: "Call GetCursorCapsMode(header InputConnectionCommandHeader, reqModes int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5220,11 +5218,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_GetC
 
 			err = svcProxy.GetCursorCapsMode(ctx, flagHeader, flagReqModes, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.GetCursorCapsMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5242,7 +5240,7 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Clea
 		Use:   "clear-meta-key-states",
 		Short: "Call ClearMetaKeyStates(header InputConnectionCommandHeader, states int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5272,11 +5270,11 @@ func newCmdComAndroidInternalInputmethodIRemoteAccessibilityInputConnection_Clea
 
 			err = svcProxy.ClearMetaKeyStates(ctx, flagHeader, flagStates)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteAccessibilityInputConnection.ClearMetaKeyStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5340,7 +5338,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetTextBeforeCurs
 		Use:   "get-text-before-cursor",
 		Short: "Call GetTextBeforeCursor(header InputConnectionCommandHeader, length int32, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5377,11 +5375,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetTextBeforeCurs
 
 			err = svcProxy.GetTextBeforeCursor(ctx, flagHeader, flagLength, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetTextBeforeCursor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5401,7 +5399,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetTextAfterCurso
 		Use:   "get-text-after-cursor",
 		Short: "Call GetTextAfterCursor(header InputConnectionCommandHeader, length int32, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5438,11 +5436,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetTextAfterCurso
 
 			err = svcProxy.GetTextAfterCursor(ctx, flagHeader, flagLength, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetTextAfterCursor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5462,7 +5460,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetCursorCapsMode
 		Use:   "get-cursor-caps-mode",
 		Short: "Call GetCursorCapsMode(header InputConnectionCommandHeader, reqModes int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5494,11 +5492,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetCursorCapsMode
 
 			err = svcProxy.GetCursorCapsMode(ctx, flagHeader, flagReqModes, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetCursorCapsMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5516,7 +5514,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetExtractedText(
 		Use:   "get-extracted-text",
 		Short: "Call GetExtractedText(header InputConnectionCommandHeader, request ExtractedTextRequest, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5550,11 +5548,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetExtractedText(
 
 			err = svcProxy.GetExtractedText(ctx, flagHeader, flagRequest, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetExtractedText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5572,7 +5570,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_DeleteSurrounding
 		Use:   "delete-surrounding-text",
 		Short: "Call DeleteSurroundingText(header InputConnectionCommandHeader, beforeLength int32, afterLength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5607,11 +5605,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_DeleteSurrounding
 
 			err = svcProxy.DeleteSurroundingText(ctx, flagHeader, flagBeforeLength, flagAfterLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.DeleteSurroundingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5631,7 +5629,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_DeleteSurrounding
 		Use:   "delete-surrounding-text-in-code-points",
 		Short: "Call DeleteSurroundingTextInCodePoints(header InputConnectionCommandHeader, beforeLength int32, afterLength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5666,11 +5664,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_DeleteSurrounding
 
 			err = svcProxy.DeleteSurroundingTextInCodePoints(ctx, flagHeader, flagBeforeLength, flagAfterLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.DeleteSurroundingTextInCodePoints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5690,7 +5688,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingText(
 		Use:   "set-composing-text",
 		Short: "Call SetComposingText(header InputConnectionCommandHeader, text string, newCursorPosition int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5725,11 +5723,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingText(
 
 			err = svcProxy.SetComposingText(ctx, flagHeader, flagText, flagNewCursorPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetComposingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5749,7 +5747,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingTextW
 		Use:   "set-composing-text-with-text-attribute",
 		Short: "Call SetComposingTextWithTextAttribute(header InputConnectionCommandHeader, text string, newCursorPosition int32, textAttribute TextAttribute)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5786,11 +5784,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingTextW
 
 			err = svcProxy.SetComposingTextWithTextAttribute(ctx, flagHeader, flagText, flagNewCursorPosition, flagTextAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetComposingTextWithTextAttribute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5810,7 +5808,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_FinishComposingTe
 		Use:   "finish-composing-text",
 		Short: "Call FinishComposingText(header InputConnectionCommandHeader)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5835,11 +5833,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_FinishComposingTe
 
 			err = svcProxy.FinishComposingText(ctx, flagHeader)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.FinishComposingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5855,7 +5853,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitText() *cob
 		Use:   "commit-text",
 		Short: "Call CommitText(header InputConnectionCommandHeader, text string, newCursorPosition int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5890,11 +5888,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitText() *cob
 
 			err = svcProxy.CommitText(ctx, flagHeader, flagText, flagNewCursorPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CommitText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5914,7 +5912,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitTextWithTex
 		Use:   "commit-text-with-text-attribute",
 		Short: "Call CommitTextWithTextAttribute(header InputConnectionCommandHeader, text string, newCursorPosition int32, textAttribute TextAttribute)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5951,11 +5949,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitTextWithTex
 
 			err = svcProxy.CommitTextWithTextAttribute(ctx, flagHeader, flagText, flagNewCursorPosition, flagTextAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CommitTextWithTextAttribute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5975,7 +5973,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitCompletion(
 		Use:   "commit-completion",
 		Short: "Call CommitCompletion(header InputConnectionCommandHeader, completion CompletionInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6002,11 +6000,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitCompletion(
 
 			err = svcProxy.CommitCompletion(ctx, flagHeader, flagCompletion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CommitCompletion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6022,7 +6020,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitCorrection(
 		Use:   "commit-correction",
 		Short: "Call CommitCorrection(header InputConnectionCommandHeader, correction CorrectionInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6049,11 +6047,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitCorrection(
 
 			err = svcProxy.CommitCorrection(ctx, flagHeader, flagCorrection)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CommitCorrection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6069,7 +6067,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetSelection() *c
 		Use:   "set-selection",
 		Short: "Call SetSelection(header InputConnectionCommandHeader, start int32, end int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6104,11 +6102,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetSelection() *c
 
 			err = svcProxy.SetSelection(ctx, flagHeader, flagStart, flagEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6128,7 +6126,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformEditorActi
 		Use:   "perform-editor-action",
 		Short: "Call PerformEditorAction(header InputConnectionCommandHeader, actionCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6158,11 +6156,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformEditorActi
 
 			err = svcProxy.PerformEditorAction(ctx, flagHeader, flagActionCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PerformEditorAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6180,7 +6178,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformContextMen
 		Use:   "perform-context-menu-action",
 		Short: "Call PerformContextMenuAction(header InputConnectionCommandHeader, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6210,11 +6208,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformContextMen
 
 			err = svcProxy.PerformContextMenuAction(ctx, flagHeader, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PerformContextMenuAction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6232,7 +6230,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_BeginBatchEdit() 
 		Use:   "begin-batch-edit",
 		Short: "Call BeginBatchEdit(header InputConnectionCommandHeader)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6257,11 +6255,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_BeginBatchEdit() 
 
 			err = svcProxy.BeginBatchEdit(ctx, flagHeader)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.BeginBatchEdit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6277,7 +6275,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_EndBatchEdit() *c
 		Use:   "end-batch-edit",
 		Short: "Call EndBatchEdit(header InputConnectionCommandHeader)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6302,11 +6300,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_EndBatchEdit() *c
 
 			err = svcProxy.EndBatchEdit(ctx, flagHeader)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.EndBatchEdit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6322,7 +6320,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SendKeyEvent() *c
 		Use:   "send-key-event",
 		Short: "Call SendKeyEvent(header InputConnectionCommandHeader, event KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6349,11 +6347,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SendKeyEvent() *c
 
 			err = svcProxy.SendKeyEvent(ctx, flagHeader, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SendKeyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6369,7 +6367,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ClearMetaKeyState
 		Use:   "clear-meta-key-states",
 		Short: "Call ClearMetaKeyStates(header InputConnectionCommandHeader, states int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6399,11 +6397,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ClearMetaKeyState
 
 			err = svcProxy.ClearMetaKeyStates(ctx, flagHeader, flagStates)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.ClearMetaKeyStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6421,7 +6419,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformSpellCheck
 		Use:   "perform-spell-check",
 		Short: "Call PerformSpellCheck(header InputConnectionCommandHeader)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6446,11 +6444,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformSpellCheck
 
 			err = svcProxy.PerformSpellCheck(ctx, flagHeader)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PerformSpellCheck: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6466,7 +6464,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformPrivateCom
 		Use:   "perform-private-command",
 		Short: "Call PerformPrivateCommand(header InputConnectionCommandHeader, action string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6498,11 +6496,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformPrivateCom
 
 			err = svcProxy.PerformPrivateCommand(ctx, flagHeader, flagAction, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PerformPrivateCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6520,7 +6518,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformHandwritin
 		Use:   "perform-handwriting-gesture",
 		Short: "Call PerformHandwritingGesture(header InputConnectionCommandHeader, gesture ParcelableHandwritingGesture, resultReceiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6549,11 +6547,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PerformHandwritin
 
 			err = svcProxy.PerformHandwritingGesture(ctx, flagHeader, flagGesture, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PerformHandwritingGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6569,7 +6567,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PreviewHandwritin
 		Use:   "preview-handwriting-gesture",
 		Short: "Call PreviewHandwritingGesture(header InputConnectionCommandHeader, gesture ParcelableHandwritingGesture, cancellationSignal binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6605,11 +6603,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_PreviewHandwritin
 
 			err = svcProxy.PreviewHandwritingGesture(ctx, flagHeader, flagGesture, flagCancellationSignal)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.PreviewHandwritingGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6627,7 +6625,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingRegio
 		Use:   "set-composing-region",
 		Short: "Call SetComposingRegion(header InputConnectionCommandHeader, start int32, end int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6662,11 +6660,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingRegio
 
 			err = svcProxy.SetComposingRegion(ctx, flagHeader, flagStart, flagEnd)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetComposingRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6686,7 +6684,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingRegio
 		Use:   "set-composing-region-with-text-attribute",
 		Short: "Call SetComposingRegionWithTextAttribute(header InputConnectionCommandHeader, start int32, end int32, textAttribute TextAttribute)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6723,11 +6721,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetComposingRegio
 
 			err = svcProxy.SetComposingRegionWithTextAttribute(ctx, flagHeader, flagStart, flagEnd, flagTextAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetComposingRegionWithTextAttribute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6747,7 +6745,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetSelectedText()
 		Use:   "get-selected-text",
 		Short: "Call GetSelectedText(header InputConnectionCommandHeader, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6779,11 +6777,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetSelectedText()
 
 			err = svcProxy.GetSelectedText(ctx, flagHeader, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetSelectedText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6801,7 +6799,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestCursorUpda
 		Use:   "request-cursor-updates",
 		Short: "Call RequestCursorUpdates(header InputConnectionCommandHeader, cursorUpdateMode int32, imeDisplayId int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6838,11 +6836,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestCursorUpda
 
 			err = svcProxy.RequestCursorUpdates(ctx, flagHeader, flagCursorUpdateMode, flagImeDisplayId, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.RequestCursorUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6862,7 +6860,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestCursorUpda
 		Use:   "request-cursor-updates-with-filter",
 		Short: "Call RequestCursorUpdatesWithFilter(header InputConnectionCommandHeader, cursorUpdateMode int32, cursorUpdateFilter int32, imeDisplayId int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6904,11 +6902,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestCursorUpda
 
 			err = svcProxy.RequestCursorUpdatesWithFilter(ctx, flagHeader, flagCursorUpdateMode, flagCursorUpdateFilter, flagImeDisplayId, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.RequestCursorUpdatesWithFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6930,7 +6928,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestTextBounds
 		Use:   "request-text-bounds-info",
 		Short: "Call RequestTextBoundsInfo(header InputConnectionCommandHeader, bounds RectF, resultReceiver ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6959,11 +6957,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_RequestTextBounds
 
 			err = svcProxy.RequestTextBoundsInfo(ctx, flagHeader, flagBounds, flagResultReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.RequestTextBoundsInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6979,7 +6977,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitContent() *
 		Use:   "commit-content",
 		Short: "Call CommitContent(header InputConnectionCommandHeader, inputContentInfo InputContentInfo, flags int32, opts Bundle, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7015,11 +7013,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CommitContent() *
 
 			err = svcProxy.CommitContent(ctx, flagHeader, flagInputContentInfo, flagFlags, flagOpts, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CommitContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7037,7 +7035,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetSurroundingTex
 		Use:   "get-surrounding-text",
 		Short: "Call GetSurroundingText(header InputConnectionCommandHeader, beforeLength int32, afterLength int32, flags int32, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7079,11 +7077,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_GetSurroundingTex
 
 			err = svcProxy.GetSurroundingText(ctx, flagHeader, flagBeforeLength, flagAfterLength, flagFlags, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.GetSurroundingText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7105,7 +7103,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetImeConsumesInp
 		Use:   "set-ime-consumes-input",
 		Short: "Call SetImeConsumesInput(header InputConnectionCommandHeader, imeConsumesInput bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7135,11 +7133,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_SetImeConsumesInp
 
 			err = svcProxy.SetImeConsumesInput(ctx, flagHeader, flagImeConsumesInput)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.SetImeConsumesInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7157,7 +7155,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ReplaceText() *co
 		Use:   "replace-text",
 		Short: "Call ReplaceText(header InputConnectionCommandHeader, start int32, end int32, text string, newCursorPosition int32, textAttribute TextAttribute)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7204,11 +7202,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ReplaceText() *co
 
 			err = svcProxy.ReplaceText(ctx, flagHeader, flagStart, flagEnd, flagText, flagNewCursorPosition, flagTextAttribute)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.ReplaceText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7232,7 +7230,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CancelCancellatio
 		Use:   "cancel-cancellation-signal",
 		Short: "Call CancelCancellationSignal(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7264,11 +7262,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_CancelCancellatio
 
 			err = svcProxy.CancelCancellationSignal(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.CancelCancellationSignal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7286,7 +7284,7 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ForgetCancellatio
 		Use:   "forget-cancellation-signal",
 		Short: "Call ForgetCancellationSignal(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7318,11 +7316,11 @@ func newCmdComAndroidInternalInputmethodIRemoteInputConnection_ForgetCancellatio
 
 			err = svcProxy.ForgetCancellationSignal(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.inputmethod.IRemoteInputConnection.ForgetCancellationSignal: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

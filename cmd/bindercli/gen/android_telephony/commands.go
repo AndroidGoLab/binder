@@ -5,11 +5,9 @@
 package android_telephony
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdAndroidTelephonyIBooleanConsumer_Accept() *cobra.Command {
 		Use:   "accept",
 		Short: "Call Accept(result bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidTelephonyIBooleanConsumer_Accept() *cobra.Command {
 
 			err = svcProxy.Accept(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.IBooleanConsumer.Accept: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidTelephonyIBootstrapAuthenticationCallback_OnKeysAvailable() *c
 		Use:   "on-keys-available",
 		Short: "Call OnKeysAvailable(token int32, gbaKey []byte, btId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -153,11 +151,11 @@ func newCmdAndroidTelephonyIBootstrapAuthenticationCallback_OnKeysAvailable() *c
 
 			err = svcProxy.OnKeysAvailable(ctx, flagToken, flagGbaKey, flagBtId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.IBootstrapAuthenticationCallback.OnKeysAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidTelephonyIBootstrapAuthenticationCallback_OnAuthenticationFail
 		Use:   "on-authentication-failure",
 		Short: "Call OnAuthenticationFailure(token int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -212,11 +210,11 @@ func newCmdAndroidTelephonyIBootstrapAuthenticationCallback_OnAuthenticationFail
 
 			err = svcProxy.OnAuthenticationFailure(ctx, flagToken, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.IBootstrapAuthenticationCallback.OnAuthenticationFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -250,7 +248,7 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleGsmCellBroadcastSms() *co
 		Use:   "handle-gsm-cell-broadcast-sms",
 		Short: "Call HandleGsmCellBroadcastSms(slotId int32, message []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -287,11 +285,11 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleGsmCellBroadcastSms() *co
 
 			err = svcProxy.HandleGsmCellBroadcastSms(ctx, flagSlotId, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellBroadcastService.HandleGsmCellBroadcastSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -311,7 +309,7 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaCellBroadcastSms() *c
 		Use:   "handle-cdma-cell-broadcast-sms",
 		Short: "Call HandleCdmaCellBroadcastSms(slotId int32, bearerData []byte, serviceCategory int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -353,11 +351,11 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaCellBroadcastSms() *c
 
 			err = svcProxy.HandleCdmaCellBroadcastSms(ctx, flagSlotId, flagBearerData, flagServiceCategory)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellBroadcastService.HandleCdmaCellBroadcastSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -379,7 +377,7 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaScpMessage() *cobra.C
 		Use:   "handle-cdma-scp-message",
 		Short: "Call HandleCdmaScpMessage(slotId int32, programData []CdmaSmsCbProgramData, originatingAddress string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -425,11 +423,11 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaScpMessage() *cobra.C
 
 			err = svcProxy.HandleCdmaScpMessage(ctx, flagSlotId, flagProgramData, flagOriginatingAddress, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellBroadcastService.HandleCdmaScpMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -451,7 +449,7 @@ func newCmdAndroidTelephonyICellBroadcastService_GetCellBroadcastAreaInfo() *cob
 		Use:   "get-cell-broadcast-area-info",
 		Short: "Call GetCellBroadcastAreaInfo(slotIndex int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -479,11 +477,11 @@ func newCmdAndroidTelephonyICellBroadcastService_GetCellBroadcastAreaInfo() *cob
 
 			result, err := svcProxy.GetCellBroadcastAreaInfo(ctx, flagSlotIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellBroadcastService.GetCellBroadcastAreaInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -513,7 +511,7 @@ func newCmdAndroidTelephonyICellInfoCallback_OnCellInfo() *cobra.Command {
 		Use:   "on-cell-info",
 		Short: "Call OnCellInfo(state []CellInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -547,11 +545,11 @@ func newCmdAndroidTelephonyICellInfoCallback_OnCellInfo() *cobra.Command {
 
 			err = svcProxy.OnCellInfo(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellInfoCallback.OnCellInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -569,7 +567,7 @@ func newCmdAndroidTelephonyICellInfoCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32, exceptionName string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -607,11 +605,11 @@ func newCmdAndroidTelephonyICellInfoCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagErrorCode, flagExceptionName, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.ICellInfoCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -644,7 +642,7 @@ func newCmdAndroidTelephonyIIntegerConsumer_Accept() *cobra.Command {
 		Use:   "accept",
 		Short: "Call Accept(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -672,11 +670,11 @@ func newCmdAndroidTelephonyIIntegerConsumer_Accept() *cobra.Command {
 
 			err = svcProxy.Accept(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.IIntegerConsumer.Accept: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -709,7 +707,7 @@ func newCmdAndroidTelephonyINetworkService_CreateNetworkServiceProvider() *cobra
 		Use:   "create-network-service-provider",
 		Short: "Call CreateNetworkServiceProvider(slotId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -737,11 +735,11 @@ func newCmdAndroidTelephonyINetworkService_CreateNetworkServiceProvider() *cobra
 
 			err = svcProxy.CreateNetworkServiceProvider(ctx, flagSlotId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkService.CreateNetworkServiceProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -759,7 +757,7 @@ func newCmdAndroidTelephonyINetworkService_RemoveNetworkServiceProvider() *cobra
 		Use:   "remove-network-service-provider",
 		Short: "Call RemoveNetworkServiceProvider(slotId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdAndroidTelephonyINetworkService_RemoveNetworkServiceProvider() *cobra
 
 			err = svcProxy.RemoveNetworkServiceProvider(ctx, flagSlotId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkService.RemoveNetworkServiceProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -809,7 +807,7 @@ func newCmdAndroidTelephonyINetworkService_RequestNetworkRegistrationInfo() *cob
 		Use:   "request-network-registration-info",
 		Short: "Call RequestNetworkRegistrationInfo(slotId int32, domain int32, callback INetworkServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -852,11 +850,11 @@ func newCmdAndroidTelephonyINetworkService_RequestNetworkRegistrationInfo() *cob
 
 			err = svcProxy.RequestNetworkRegistrationInfo(ctx, flagSlotId, flagDomain, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkService.RequestNetworkRegistrationInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -878,7 +876,7 @@ func newCmdAndroidTelephonyINetworkService_RegisterForNetworkRegistrationInfoCha
 		Use:   "register-for-network-registration-info-changed",
 		Short: "Call RegisterForNetworkRegistrationInfoChanged(slotId int32, callback INetworkServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -916,11 +914,11 @@ func newCmdAndroidTelephonyINetworkService_RegisterForNetworkRegistrationInfoCha
 
 			err = svcProxy.RegisterForNetworkRegistrationInfoChanged(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkService.RegisterForNetworkRegistrationInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -940,7 +938,7 @@ func newCmdAndroidTelephonyINetworkService_UnregisterForNetworkRegistrationInfoC
 		Use:   "unregister-for-network-registration-info-changed",
 		Short: "Call UnregisterForNetworkRegistrationInfoChanged(slotId int32, callback INetworkServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -978,11 +976,11 @@ func newCmdAndroidTelephonyINetworkService_UnregisterForNetworkRegistrationInfoC
 
 			err = svcProxy.UnregisterForNetworkRegistrationInfoChanged(ctx, flagSlotId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkService.UnregisterForNetworkRegistrationInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1014,7 +1012,7 @@ func newCmdAndroidTelephonyINetworkServiceCallback_OnRequestNetworkRegistrationI
 		Use:   "on-request-network-registration-info-complete",
 		Short: "Call OnRequestNetworkRegistrationInfoComplete(result int32, state NetworkRegistrationInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1044,11 +1042,11 @@ func newCmdAndroidTelephonyINetworkServiceCallback_OnRequestNetworkRegistrationI
 
 			err = svcProxy.OnRequestNetworkRegistrationInfoComplete(ctx, flagResult, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkServiceCallback.OnRequestNetworkRegistrationInfoComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1066,7 +1064,7 @@ func newCmdAndroidTelephonyINetworkServiceCallback_OnNetworkStateChanged() *cobr
 		Use:   "on-network-state-changed",
 		Short: "Call OnNetworkStateChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1089,11 +1087,11 @@ func newCmdAndroidTelephonyINetworkServiceCallback_OnNetworkStateChanged() *cobr
 
 			err = svcProxy.OnNetworkStateChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.INetworkServiceCallback.OnNetworkStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

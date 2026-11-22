@@ -5,9 +5,7 @@
 package android_hardware_audio_core_sounddose
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_SetOutputRs2UpperBound() 
 		Use:   "set-output-rs2-upper-bound",
 		Short: "Call SetOutputRs2UpperBound(rs2ValueDbA float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_SetOutputRs2UpperBound() 
 
 			err = svcProxy.SetOutputRs2UpperBound(ctx, flagRs2ValueDbA)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.sounddose.ISoundDose.SetOutputRs2UpperBound: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_GetOutputRs2UpperBound() 
 		Use:   "get-output-rs2-upper-bound",
 		Short: "Call GetOutputRs2UpperBound() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_GetOutputRs2UpperBound() 
 
 			result, err := svcProxy.GetOutputRs2UpperBound(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.sounddose.ISoundDose.GetOutputRs2UpperBound: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -134,7 +132,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_RegisterSoundDoseCallback
 		Use:   "register-sound-dose-callback",
 		Short: "Call RegisterSoundDoseCallback(callback ISoundDoseIHalSoundDoseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -167,11 +165,11 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_RegisterSoundDoseCallback
 
 			err = svcProxy.RegisterSoundDoseCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.sounddose.ISoundDose.RegisterSoundDoseCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

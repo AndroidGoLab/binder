@@ -5,9 +5,7 @@
 package android_apphibernation
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -46,7 +44,7 @@ func newCmdAndroidApphibernationIAppHibernationService_IsHibernatingForUser() *c
 		Use:   "is-hibernating-for-user",
 		Short: "Call IsHibernatingForUser(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdAndroidApphibernationIAppHibernationService_IsHibernatingForUser() *c
 
 			result, err := svcProxy.IsHibernatingForUser(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.IsHibernatingForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -96,7 +94,7 @@ func newCmdAndroidApphibernationIAppHibernationService_SetHibernatingForUser() *
 		Use:   "set-hibernating-for-user",
 		Short: "Call SetHibernatingForUser(packageName string, isHibernating bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidApphibernationIAppHibernationService_SetHibernatingForUser() *
 
 			err = svcProxy.SetHibernatingForUser(ctx, flagPackageName, flagIsHibernating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.SetHibernatingForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidApphibernationIAppHibernationService_IsHibernatingGlobally() *
 		Use:   "is-hibernating-globally",
 		Short: "Call IsHibernatingGlobally(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -181,11 +179,11 @@ func newCmdAndroidApphibernationIAppHibernationService_IsHibernatingGlobally() *
 
 			result, err := svcProxy.IsHibernatingGlobally(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.IsHibernatingGlobally: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -203,7 +201,7 @@ func newCmdAndroidApphibernationIAppHibernationService_SetHibernatingGlobally() 
 		Use:   "set-hibernating-globally",
 		Short: "Call SetHibernatingGlobally(packageName string, isHibernating bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -236,11 +234,11 @@ func newCmdAndroidApphibernationIAppHibernationService_SetHibernatingGlobally() 
 
 			err = svcProxy.SetHibernatingGlobally(ctx, flagPackageName, flagIsHibernating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.SetHibernatingGlobally: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -260,7 +258,7 @@ func newCmdAndroidApphibernationIAppHibernationService_GetHibernatingPackagesFor
 		Use:   "get-hibernating-packages-for-user",
 		Short: "Call GetHibernatingPackagesForUser() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -283,11 +281,11 @@ func newCmdAndroidApphibernationIAppHibernationService_GetHibernatingPackagesFor
 
 			result, err := svcProxy.GetHibernatingPackagesForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.GetHibernatingPackagesForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdAndroidApphibernationIAppHibernationService_GetHibernationStatsForUse
 		Use:   "get-hibernation-stats-for-user",
 		Short: "Call GetHibernationStatsForUser(packageNames []string) -> map[string]HibernationStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -335,11 +333,11 @@ func newCmdAndroidApphibernationIAppHibernationService_GetHibernationStatsForUse
 
 			result, err := svcProxy.GetHibernationStatsForUser(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.GetHibernationStatsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -357,7 +355,7 @@ func newCmdAndroidApphibernationIAppHibernationService_IsOatArtifactDeletionEnab
 		Use:   "is-oat-artifact-deletion-enabled",
 		Short: "Call IsOatArtifactDeletionEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -380,11 +378,11 @@ func newCmdAndroidApphibernationIAppHibernationService_IsOatArtifactDeletionEnab
 
 			result, err := svcProxy.IsOatArtifactDeletionEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.apphibernation.IAppHibernationService.IsOatArtifactDeletionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

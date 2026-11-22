@@ -5,9 +5,7 @@
 package android_net_netstats_provider
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnRequestStatsUpdate(
 		Use:   "on-request-stats-update",
 		Short: "Call OnRequestStatsUpdate(token int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnRequestStatsUpdate(
 
 			err = svcProxy.OnRequestStatsUpdate(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProvider.OnRequestStatsUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -93,7 +91,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnSetAlert() *cobra.C
 		Use:   "on-set-alert",
 		Short: "Call OnSetAlert(quotaBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -121,11 +119,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnSetAlert() *cobra.C
 
 			err = svcProxy.OnSetAlert(ctx, flagQuotaBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProvider.OnSetAlert: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -143,7 +141,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnSetWarningAndLimit(
 		Use:   "on-set-warning-and-limit",
 		Short: "Call OnSetWarningAndLimit(iface string, warningBytes int64, limitBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -181,11 +179,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProvider_OnSetWarningAndLimit(
 
 			err = svcProxy.OnSetWarningAndLimit(ctx, flagIface, flagWarningBytes, flagLimitBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProvider.OnSetWarningAndLimit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -222,7 +220,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyStatsUp
 		Use:   "notify-stats-updated",
 		Short: "Call NotifyStatsUpdated(token int32, ifaceStats *NetworkStats, uidStats *NetworkStats)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -252,11 +250,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyStatsUp
 			var flagUidStats *types.NetworkStats
 			err = svcProxy.NotifyStatsUpdated(ctx, flagToken, flagIfaceStats, flagUidStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProviderCallback.NotifyStatsUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -274,7 +272,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyAlertRe
 		Use:   "notify-alert-reached",
 		Short: "Call NotifyAlertReached()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -297,11 +295,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyAlertRe
 
 			err = svcProxy.NotifyAlertReached(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProviderCallback.NotifyAlertReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -317,7 +315,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyWarning
 		Use:   "notify-warning-reached",
 		Short: "Call NotifyWarningReached()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -340,11 +338,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyWarning
 
 			err = svcProxy.NotifyWarningReached(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProviderCallback.NotifyWarningReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -360,7 +358,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyLimitRe
 		Use:   "notify-limit-reached",
 		Short: "Call NotifyLimitReached()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -383,11 +381,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_NotifyLimitRe
 
 			err = svcProxy.NotifyLimitReached(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProviderCallback.NotifyLimitReached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -403,7 +401,7 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_Unregister() 
 		Use:   "unregister",
 		Short: "Call Unregister()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -426,11 +424,11 @@ func newCmdAndroidNetNetstatsProviderINetworkStatsProviderCallback_Unregister() 
 
 			err = svcProxy.Unregister(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.netstats.provider.INetworkStatsProviderCallback.Unregister: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

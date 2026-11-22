@@ -5,9 +5,7 @@
 package android_companion_virtual_camera
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnStreamConfigure
 		Use:   "on-stream-configured",
 		Short: "Call OnStreamConfigured(streamId int32, surface Surface, width int32, height int32, format int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnStreamConfigure
 
 			err = svcProxy.OnStreamConfigured(ctx, flagStreamId, flagSurface, flagWidth, flagHeight, flagFormat)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.camera.IVirtualCameraCallback.OnStreamConfigured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -115,7 +113,7 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnProcessCaptureR
 		Use:   "on-process-capture-request",
 		Short: "Call OnProcessCaptureRequest(streamId int32, frameId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -148,11 +146,11 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnProcessCaptureR
 
 			err = svcProxy.OnProcessCaptureRequest(ctx, flagStreamId, flagFrameId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.camera.IVirtualCameraCallback.OnProcessCaptureRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -172,7 +170,7 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnStreamClosed() 
 		Use:   "on-stream-closed",
 		Short: "Call OnStreamClosed(streamId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -200,11 +198,11 @@ func newCmdAndroidCompanionVirtualCameraIVirtualCameraCallback_OnStreamClosed() 
 
 			err = svcProxy.OnStreamClosed(ctx, flagStreamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.camera.IVirtualCameraCallback.OnStreamClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

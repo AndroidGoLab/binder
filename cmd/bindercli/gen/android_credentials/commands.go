@@ -5,9 +5,7 @@
 package android_credentials
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -49,7 +47,7 @@ func newCmdAndroidCredentialsIClearCredentialStateCallback_OnSuccess() *cobra.Co
 		Use:   "on-success",
 		Short: "Call OnSuccess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidCredentialsIClearCredentialStateCallback_OnSuccess() *cobra.Co
 
 			err = svcProxy.OnSuccess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IClearCredentialStateCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidCredentialsIClearCredentialStateCallback_OnError() *cobra.Comm
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -125,11 +123,11 @@ func newCmdAndroidCredentialsIClearCredentialStateCallback_OnError() *cobra.Comm
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IClearCredentialStateCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnPendingIntent() *cobra.
 		Use:   "on-pending-intent",
 		Short: "Call OnPendingIntent(pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -187,11 +185,11 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnPendingIntent() *cobra.
 
 			err = svcProxy.OnPendingIntent(ctx, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICreateCredentialCallback.OnPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -207,7 +205,7 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnResponse() *cobra.Comma
 		Use:   "on-response",
 		Short: "Call OnResponse(response CreateCredentialResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -232,11 +230,11 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnResponse() *cobra.Comma
 
 			err = svcProxy.OnResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICreateCredentialCallback.OnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -252,7 +250,7 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnError() *cobra.Command 
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -285,11 +283,11 @@ func newCmdAndroidCredentialsICreateCredentialCallback_OnError() *cobra.Command 
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICreateCredentialCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -331,7 +329,7 @@ func newCmdAndroidCredentialsICredentialManager_ExecuteGetCredential() *cobra.Co
 		Use:   "execute-get-credential",
 		Short: "Call ExecuteGetCredential(request GetCredentialRequest, callback IGetCredentialCallback) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -366,11 +364,11 @@ func newCmdAndroidCredentialsICredentialManager_ExecuteGetCredential() *cobra.Co
 
 			result, err := svcProxy.ExecuteGetCredential(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.ExecuteGetCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -388,7 +386,7 @@ func newCmdAndroidCredentialsICredentialManager_ExecutePrepareGetCredential() *c
 		Use:   "execute-prepare-get-credential",
 		Short: "Call ExecutePrepareGetCredential(request GetCredentialRequest, prepareGetCredentialCallback IPrepareGetCredentialCallback, getCredentialCallback IGetCredentialCallback) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -433,11 +431,11 @@ func newCmdAndroidCredentialsICredentialManager_ExecutePrepareGetCredential() *c
 
 			result, err := svcProxy.ExecutePrepareGetCredential(ctx, flagRequest, flagPrepareGetCredentialCallback, flagGetCredentialCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.ExecutePrepareGetCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -457,7 +455,7 @@ func newCmdAndroidCredentialsICredentialManager_ExecuteCreateCredential() *cobra
 		Use:   "execute-create-credential",
 		Short: "Call ExecuteCreateCredential(request CreateCredentialRequest, callback ICreateCredentialCallback) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -492,11 +490,11 @@ func newCmdAndroidCredentialsICredentialManager_ExecuteCreateCredential() *cobra
 
 			result, err := svcProxy.ExecuteCreateCredential(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.ExecuteCreateCredential: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -514,7 +512,7 @@ func newCmdAndroidCredentialsICredentialManager_GetCandidateCredentials() *cobra
 		Use:   "get-candidate-credentials",
 		Short: "Call GetCandidateCredentials(request GetCredentialRequest, callback IGetCandidateCredentialsCallback, clientCallback binder.IBinder) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -558,11 +556,11 @@ func newCmdAndroidCredentialsICredentialManager_GetCandidateCredentials() *cobra
 
 			result, err := svcProxy.GetCandidateCredentials(ctx, flagRequest, flagCallback, flagClientCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.GetCandidateCredentials: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -582,7 +580,7 @@ func newCmdAndroidCredentialsICredentialManager_ClearCredentialState() *cobra.Co
 		Use:   "clear-credential-state",
 		Short: "Call ClearCredentialState(request ClearCredentialStateRequest, callback IClearCredentialStateCallback) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -617,11 +615,11 @@ func newCmdAndroidCredentialsICredentialManager_ClearCredentialState() *cobra.Co
 
 			result, err := svcProxy.ClearCredentialState(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.ClearCredentialState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -639,7 +637,7 @@ func newCmdAndroidCredentialsICredentialManager_SetEnabledProviders() *cobra.Com
 		Use:   "set-enabled-providers",
 		Short: "Call SetEnabledProviders(primaryProviders []string, providers []string, callback ISetEnabledProvidersCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -690,11 +688,11 @@ func newCmdAndroidCredentialsICredentialManager_SetEnabledProviders() *cobra.Com
 
 			err = svcProxy.SetEnabledProviders(ctx, flagPrimaryProviders, flagProviders, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.SetEnabledProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -716,7 +714,7 @@ func newCmdAndroidCredentialsICredentialManager_RegisterCredentialDescription() 
 		Use:   "register-credential-description",
 		Short: "Call RegisterCredentialDescription(request RegisterCredentialDescriptionRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -741,11 +739,11 @@ func newCmdAndroidCredentialsICredentialManager_RegisterCredentialDescription() 
 
 			err = svcProxy.RegisterCredentialDescription(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.RegisterCredentialDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -761,7 +759,7 @@ func newCmdAndroidCredentialsICredentialManager_UnregisterCredentialDescription(
 		Use:   "unregister-credential-description",
 		Short: "Call UnregisterCredentialDescription(request UnregisterCredentialDescriptionRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -786,11 +784,11 @@ func newCmdAndroidCredentialsICredentialManager_UnregisterCredentialDescription(
 
 			err = svcProxy.UnregisterCredentialDescription(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.UnregisterCredentialDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -806,7 +804,7 @@ func newCmdAndroidCredentialsICredentialManager_IsEnabledCredentialProviderServi
 		Use:   "is-enabled-credential-provider-service",
 		Short: "Call IsEnabledCredentialProviderService(componentName ComponentName) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -831,11 +829,11 @@ func newCmdAndroidCredentialsICredentialManager_IsEnabledCredentialProviderServi
 
 			result, err := svcProxy.IsEnabledCredentialProviderService(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.IsEnabledCredentialProviderService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -851,7 +849,7 @@ func newCmdAndroidCredentialsICredentialManager_GetCredentialProviderServices() 
 		Use:   "get-credential-provider-services",
 		Short: "Call GetCredentialProviderServices(providerFilter int32) -> []CredentialProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -879,11 +877,11 @@ func newCmdAndroidCredentialsICredentialManager_GetCredentialProviderServices() 
 
 			result, err := svcProxy.GetCredentialProviderServices(ctx, flagProviderFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.GetCredentialProviderServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -901,7 +899,7 @@ func newCmdAndroidCredentialsICredentialManager_GetCredentialProviderServicesFor
 		Use:   "get-credential-provider-services-for-testing",
 		Short: "Call GetCredentialProviderServicesForTesting(providerFilter int32) -> []CredentialProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -929,11 +927,11 @@ func newCmdAndroidCredentialsICredentialManager_GetCredentialProviderServicesFor
 
 			result, err := svcProxy.GetCredentialProviderServicesForTesting(ctx, flagProviderFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.GetCredentialProviderServicesForTesting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -951,7 +949,7 @@ func newCmdAndroidCredentialsICredentialManager_IsServiceEnabled() *cobra.Comman
 		Use:   "is-service-enabled",
 		Short: "Call IsServiceEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -974,11 +972,11 @@ func newCmdAndroidCredentialsICredentialManager_IsServiceEnabled() *cobra.Comman
 
 			result, err := svcProxy.IsServiceEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ICredentialManager.IsServiceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1006,7 +1004,7 @@ func newCmdAndroidCredentialsIGetCandidateCredentialsCallback_OnResponse() *cobr
 		Use:   "on-response",
 		Short: "Call OnResponse(response GetCandidateCredentialsResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1031,11 +1029,11 @@ func newCmdAndroidCredentialsIGetCandidateCredentialsCallback_OnResponse() *cobr
 
 			err = svcProxy.OnResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IGetCandidateCredentialsCallback.OnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1051,7 +1049,7 @@ func newCmdAndroidCredentialsIGetCandidateCredentialsCallback_OnError() *cobra.C
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1084,11 +1082,11 @@ func newCmdAndroidCredentialsIGetCandidateCredentialsCallback_OnError() *cobra.C
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IGetCandidateCredentialsCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1121,7 +1119,7 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnPendingIntent() *cobra.Com
 		Use:   "on-pending-intent",
 		Short: "Call OnPendingIntent(pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1146,11 +1144,11 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnPendingIntent() *cobra.Com
 
 			err = svcProxy.OnPendingIntent(ctx, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IGetCredentialCallback.OnPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1166,7 +1164,7 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnResponse() *cobra.Command 
 		Use:   "on-response",
 		Short: "Call OnResponse(response GetCredentialResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1191,11 +1189,11 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnResponse() *cobra.Command 
 
 			err = svcProxy.OnResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IGetCredentialCallback.OnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1211,7 +1209,7 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1244,11 +1242,11 @@ func newCmdAndroidCredentialsIGetCredentialCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IGetCredentialCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1280,7 +1278,7 @@ func newCmdAndroidCredentialsIPrepareGetCredentialCallback_OnResponse() *cobra.C
 		Use:   "on-response",
 		Short: "Call OnResponse(response PrepareGetCredentialResponseInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1305,11 +1303,11 @@ func newCmdAndroidCredentialsIPrepareGetCredentialCallback_OnResponse() *cobra.C
 
 			err = svcProxy.OnResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IPrepareGetCredentialCallback.OnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1325,7 +1323,7 @@ func newCmdAndroidCredentialsIPrepareGetCredentialCallback_OnError() *cobra.Comm
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1358,11 +1356,11 @@ func newCmdAndroidCredentialsIPrepareGetCredentialCallback_OnError() *cobra.Comm
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.IPrepareGetCredentialCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1394,7 +1392,7 @@ func newCmdAndroidCredentialsISetEnabledProvidersCallback_OnResponse() *cobra.Co
 		Use:   "on-response",
 		Short: "Call OnResponse()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1417,11 +1415,11 @@ func newCmdAndroidCredentialsISetEnabledProvidersCallback_OnResponse() *cobra.Co
 
 			err = svcProxy.OnResponse(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ISetEnabledProvidersCallback.OnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1437,7 +1435,7 @@ func newCmdAndroidCredentialsISetEnabledProvidersCallback_OnError() *cobra.Comma
 		Use:   "on-error",
 		Short: "Call OnError(errorType string, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1470,11 +1468,11 @@ func newCmdAndroidCredentialsISetEnabledProvidersCallback_OnError() *cobra.Comma
 
 			err = svcProxy.OnError(ctx, flagErrorType, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.credentials.ISetEnabledProvidersCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

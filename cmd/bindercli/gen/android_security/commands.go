@@ -5,10 +5,8 @@
 package android_security
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidSecurityIFileIntegrityService_IsApkVeritySupported() *cobra.Co
 		Use:   "is-apk-verity-supported",
 		Short: "Call IsApkVeritySupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidSecurityIFileIntegrityService_IsApkVeritySupported() *cobra.Co
 
 			result, err := svcProxy.IsApkVeritySupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IFileIntegrityService.IsApkVeritySupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidSecurityIFileIntegrityService_IsAppSourceCertificateTrusted() 
 		Use:   "is-app-source-certificate-trusted",
 		Short: "Call IsAppSourceCertificateTrusted(certificateBytes []byte, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -128,11 +126,11 @@ func newCmdAndroidSecurityIFileIntegrityService_IsAppSourceCertificateTrusted() 
 
 			result, err := svcProxy.IsAppSourceCertificateTrusted(ctx, flagCertificateBytes, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IFileIntegrityService.IsAppSourceCertificateTrusted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdAndroidSecurityIFileIntegrityService_CreateAuthToken() *cobra.Command
 		Use:   "create-auth-token",
 		Short: "Call CreateAuthToken(authFd int32) -> IInstalldIFsveritySetupAuthToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -180,11 +178,11 @@ func newCmdAndroidSecurityIFileIntegrityService_CreateAuthToken() *cobra.Command
 
 			result, err := svcProxy.CreateAuthToken(ctx, flagAuthFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IFileIntegrityService.CreateAuthToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -202,7 +200,7 @@ func newCmdAndroidSecurityIFileIntegrityService_SetupFsverity() *cobra.Command {
 		Use:   "setup-fsverity",
 		Short: "Call SetupFsverity(authToken IInstalldIFsveritySetupAuthToken, filePath string, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -245,11 +243,11 @@ func newCmdAndroidSecurityIFileIntegrityService_SetupFsverity() *cobra.Command {
 
 			result, err := svcProxy.SetupFsverity(ctx, flagAuthToken, flagFilePath, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IFileIntegrityService.SetupFsverity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -282,7 +280,7 @@ func newCmdAndroidSecurityIKeyChainAliasCallback_Alias() *cobra.Command {
 		Use:   "alias",
 		Short: "Call Alias(alias string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidSecurityIKeyChainAliasCallback_Alias() *cobra.Command {
 
 			err = svcProxy.Alias(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainAliasCallback.Alias: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidSecurityIKeyChainService_RequestPrivateKey() *cobra.Command {
 		Use:   "request-private-key",
 		Short: "Call RequestPrivateKey(alias string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -399,11 +397,11 @@ func newCmdAndroidSecurityIKeyChainService_RequestPrivateKey() *cobra.Command {
 
 			result, err := svcProxy.RequestPrivateKey(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.RequestPrivateKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -421,7 +419,7 @@ func newCmdAndroidSecurityIKeyChainService_GetCertificate() *cobra.Command {
 		Use:   "get-certificate",
 		Short: "Call GetCertificate(alias string) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -449,11 +447,11 @@ func newCmdAndroidSecurityIKeyChainService_GetCertificate() *cobra.Command {
 
 			result, err := svcProxy.GetCertificate(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -471,7 +469,7 @@ func newCmdAndroidSecurityIKeyChainService_GetCaCertificates() *cobra.Command {
 		Use:   "get-ca-certificates",
 		Short: "Call GetCaCertificates(alias string) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -499,11 +497,11 @@ func newCmdAndroidSecurityIKeyChainService_GetCaCertificates() *cobra.Command {
 
 			result, err := svcProxy.GetCaCertificates(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetCaCertificates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -521,7 +519,7 @@ func newCmdAndroidSecurityIKeyChainService_IsUserSelectable() *cobra.Command {
 		Use:   "is-user-selectable",
 		Short: "Call IsUserSelectable(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -549,11 +547,11 @@ func newCmdAndroidSecurityIKeyChainService_IsUserSelectable() *cobra.Command {
 
 			result, err := svcProxy.IsUserSelectable(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.IsUserSelectable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -571,7 +569,7 @@ func newCmdAndroidSecurityIKeyChainService_SetUserSelectable() *cobra.Command {
 		Use:   "set-user-selectable",
 		Short: "Call SetUserSelectable(alias string, isUserSelectable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -604,11 +602,11 @@ func newCmdAndroidSecurityIKeyChainService_SetUserSelectable() *cobra.Command {
 
 			err = svcProxy.SetUserSelectable(ctx, flagAlias, flagIsUserSelectable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.SetUserSelectable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -628,7 +626,7 @@ func newCmdAndroidSecurityIKeyChainService_GenerateKeyPair() *cobra.Command {
 		Use:   "generate-key-pair",
 		Short: "Call GenerateKeyPair(algorithm string, spec ParcelableKeyGenParameterSpec) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -658,11 +656,11 @@ func newCmdAndroidSecurityIKeyChainService_GenerateKeyPair() *cobra.Command {
 
 			result, err := svcProxy.GenerateKeyPair(ctx, flagAlgorithm, flagSpec)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GenerateKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -680,7 +678,7 @@ func newCmdAndroidSecurityIKeyChainService_SetKeyPairCertificate() *cobra.Comman
 		Use:   "set-key-pair-certificate",
 		Short: "Call SetKeyPairCertificate(alias string, userCert []byte, certChain []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -726,11 +724,11 @@ func newCmdAndroidSecurityIKeyChainService_SetKeyPairCertificate() *cobra.Comman
 
 			result, err := svcProxy.SetKeyPairCertificate(ctx, flagAlias, flagUserCert, flagCertChain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.SetKeyPairCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -752,7 +750,7 @@ func newCmdAndroidSecurityIKeyChainService_InstallCaCertificate() *cobra.Command
 		Use:   "install-ca-certificate",
 		Short: "Call InstallCaCertificate(caCertificate []byte) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -784,11 +782,11 @@ func newCmdAndroidSecurityIKeyChainService_InstallCaCertificate() *cobra.Command
 
 			result, err := svcProxy.InstallCaCertificate(ctx, flagCaCertificate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.InstallCaCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -806,7 +804,7 @@ func newCmdAndroidSecurityIKeyChainService_InstallKeyPair() *cobra.Command {
 		Use:   "install-key-pair",
 		Short: "Call InstallKeyPair(privateKey []byte, userCert []byte, certChain []byte, alias string, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -866,11 +864,11 @@ func newCmdAndroidSecurityIKeyChainService_InstallKeyPair() *cobra.Command {
 
 			result, err := svcProxy.InstallKeyPair(ctx, flagPrivateKey, flagUserCert, flagCertChain, flagAlias, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.InstallKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -896,7 +894,7 @@ func newCmdAndroidSecurityIKeyChainService_RemoveKeyPair() *cobra.Command {
 		Use:   "remove-key-pair",
 		Short: "Call RemoveKeyPair(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -924,11 +922,11 @@ func newCmdAndroidSecurityIKeyChainService_RemoveKeyPair() *cobra.Command {
 
 			result, err := svcProxy.RemoveKeyPair(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.RemoveKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -946,7 +944,7 @@ func newCmdAndroidSecurityIKeyChainService_ContainsKeyPair() *cobra.Command {
 		Use:   "contains-key-pair",
 		Short: "Call ContainsKeyPair(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -974,11 +972,11 @@ func newCmdAndroidSecurityIKeyChainService_ContainsKeyPair() *cobra.Command {
 
 			result, err := svcProxy.ContainsKeyPair(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.ContainsKeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -996,7 +994,7 @@ func newCmdAndroidSecurityIKeyChainService_GetGrants() *cobra.Command {
 		Use:   "get-grants",
 		Short: "Call GetGrants(alias string) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1024,11 +1022,11 @@ func newCmdAndroidSecurityIKeyChainService_GetGrants() *cobra.Command {
 
 			result, err := svcProxy.GetGrants(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetGrants: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1046,7 +1044,7 @@ func newCmdAndroidSecurityIKeyChainService_DeleteCaCertificate() *cobra.Command 
 		Use:   "delete-ca-certificate",
 		Short: "Call DeleteCaCertificate(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1074,11 +1072,11 @@ func newCmdAndroidSecurityIKeyChainService_DeleteCaCertificate() *cobra.Command 
 
 			result, err := svcProxy.DeleteCaCertificate(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.DeleteCaCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1096,7 +1094,7 @@ func newCmdAndroidSecurityIKeyChainService_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1119,11 +1117,11 @@ func newCmdAndroidSecurityIKeyChainService_Reset() *cobra.Command {
 
 			result, err := svcProxy.Reset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1139,7 +1137,7 @@ func newCmdAndroidSecurityIKeyChainService_GetUserCaAliases() *cobra.Command {
 		Use:   "get-user-ca-aliases",
 		Short: "Call GetUserCaAliases() -> StringParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1162,11 +1160,11 @@ func newCmdAndroidSecurityIKeyChainService_GetUserCaAliases() *cobra.Command {
 
 			result, err := svcProxy.GetUserCaAliases(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetUserCaAliases: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1182,7 +1180,7 @@ func newCmdAndroidSecurityIKeyChainService_GetSystemCaAliases() *cobra.Command {
 		Use:   "get-system-ca-aliases",
 		Short: "Call GetSystemCaAliases() -> StringParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1205,11 +1203,11 @@ func newCmdAndroidSecurityIKeyChainService_GetSystemCaAliases() *cobra.Command {
 
 			result, err := svcProxy.GetSystemCaAliases(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetSystemCaAliases: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1225,7 +1223,7 @@ func newCmdAndroidSecurityIKeyChainService_ContainsCaAlias() *cobra.Command {
 		Use:   "contains-ca-alias",
 		Short: "Call ContainsCaAlias(alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1253,11 +1251,11 @@ func newCmdAndroidSecurityIKeyChainService_ContainsCaAlias() *cobra.Command {
 
 			result, err := svcProxy.ContainsCaAlias(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.ContainsCaAlias: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1275,7 +1273,7 @@ func newCmdAndroidSecurityIKeyChainService_GetEncodedCaCertificate() *cobra.Comm
 		Use:   "get-encoded-ca-certificate",
 		Short: "Call GetEncodedCaCertificate(alias string, includeDeletedSystem bool) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1308,11 +1306,11 @@ func newCmdAndroidSecurityIKeyChainService_GetEncodedCaCertificate() *cobra.Comm
 
 			result, err := svcProxy.GetEncodedCaCertificate(ctx, flagAlias, flagIncludeDeletedSystem)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetEncodedCaCertificate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1332,7 +1330,7 @@ func newCmdAndroidSecurityIKeyChainService_GetCaCertificateChainAliases() *cobra
 		Use:   "get-ca-certificate-chain-aliases",
 		Short: "Call GetCaCertificateChainAliases(rootAlias string, includeDeletedSystem bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1365,11 +1363,11 @@ func newCmdAndroidSecurityIKeyChainService_GetCaCertificateChainAliases() *cobra
 
 			result, err := svcProxy.GetCaCertificateChainAliases(ctx, flagRootAlias, flagIncludeDeletedSystem)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetCaCertificateChainAliases: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1389,7 +1387,7 @@ func newCmdAndroidSecurityIKeyChainService_SetCredentialManagementApp() *cobra.C
 		Use:   "set-credential-management-app",
 		Short: "Call SetCredentialManagementApp(packageName string, policy AppUriAuthenticationPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1419,11 +1417,11 @@ func newCmdAndroidSecurityIKeyChainService_SetCredentialManagementApp() *cobra.C
 
 			err = svcProxy.SetCredentialManagementApp(ctx, flagPackageName, flagPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.SetCredentialManagementApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1441,7 +1439,7 @@ func newCmdAndroidSecurityIKeyChainService_HasCredentialManagementApp() *cobra.C
 		Use:   "has-credential-management-app",
 		Short: "Call HasCredentialManagementApp() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1464,11 +1462,11 @@ func newCmdAndroidSecurityIKeyChainService_HasCredentialManagementApp() *cobra.C
 
 			result, err := svcProxy.HasCredentialManagementApp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.HasCredentialManagementApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1484,7 +1482,7 @@ func newCmdAndroidSecurityIKeyChainService_GetCredentialManagementAppPackageName
 		Use:   "get-credential-management-app-package-name",
 		Short: "Call GetCredentialManagementAppPackageName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1507,11 +1505,11 @@ func newCmdAndroidSecurityIKeyChainService_GetCredentialManagementAppPackageName
 
 			result, err := svcProxy.GetCredentialManagementAppPackageName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetCredentialManagementAppPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1527,7 +1525,7 @@ func newCmdAndroidSecurityIKeyChainService_GetCredentialManagementAppPolicy() *c
 		Use:   "get-credential-management-app-policy",
 		Short: "Call GetCredentialManagementAppPolicy() -> AppUriAuthenticationPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1550,11 +1548,11 @@ func newCmdAndroidSecurityIKeyChainService_GetCredentialManagementAppPolicy() *c
 
 			result, err := svcProxy.GetCredentialManagementAppPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetCredentialManagementAppPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1570,7 +1568,7 @@ func newCmdAndroidSecurityIKeyChainService_GetPredefinedAliasForPackageAndUri() 
 		Use:   "get-predefined-alias-for-package-and-uri",
 		Short: "Call GetPredefinedAliasForPackageAndUri(packageName string, uri Uri) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1600,11 +1598,11 @@ func newCmdAndroidSecurityIKeyChainService_GetPredefinedAliasForPackageAndUri() 
 
 			result, err := svcProxy.GetPredefinedAliasForPackageAndUri(ctx, flagPackageName, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetPredefinedAliasForPackageAndUri: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1622,7 +1620,7 @@ func newCmdAndroidSecurityIKeyChainService_RemoveCredentialManagementApp() *cobr
 		Use:   "remove-credential-management-app",
 		Short: "Call RemoveCredentialManagementApp()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1645,11 +1643,11 @@ func newCmdAndroidSecurityIKeyChainService_RemoveCredentialManagementApp() *cobr
 
 			err = svcProxy.RemoveCredentialManagementApp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.RemoveCredentialManagementApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1665,7 +1663,7 @@ func newCmdAndroidSecurityIKeyChainService_IsCredentialManagementApp() *cobra.Co
 		Use:   "is-credential-management-app",
 		Short: "Call IsCredentialManagementApp(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1693,11 +1691,11 @@ func newCmdAndroidSecurityIKeyChainService_IsCredentialManagementApp() *cobra.Co
 
 			result, err := svcProxy.IsCredentialManagementApp(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.IsCredentialManagementApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1715,7 +1713,7 @@ func newCmdAndroidSecurityIKeyChainService_SetGrant() *cobra.Command {
 		Use:   "set-grant",
 		Short: "Call SetGrant(uid int32, alias string, value bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1753,11 +1751,11 @@ func newCmdAndroidSecurityIKeyChainService_SetGrant() *cobra.Command {
 
 			result, err := svcProxy.SetGrant(ctx, flagUid, flagAlias, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.SetGrant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1779,7 +1777,7 @@ func newCmdAndroidSecurityIKeyChainService_HasGrant() *cobra.Command {
 		Use:   "has-grant",
 		Short: "Call HasGrant(uid int32, alias string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1812,11 +1810,11 @@ func newCmdAndroidSecurityIKeyChainService_HasGrant() *cobra.Command {
 
 			result, err := svcProxy.HasGrant(ctx, flagUid, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.HasGrant: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1836,7 +1834,7 @@ func newCmdAndroidSecurityIKeyChainService_GetWifiKeyGrantAsUser() *cobra.Comman
 		Use:   "get-wifi-key-grant-as-user",
 		Short: "Call GetWifiKeyGrantAsUser(alias string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1864,11 +1862,11 @@ func newCmdAndroidSecurityIKeyChainService_GetWifiKeyGrantAsUser() *cobra.Comman
 
 			result, err := svcProxy.GetWifiKeyGrantAsUser(ctx, flagAlias)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.IKeyChainService.GetWifiKeyGrantAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

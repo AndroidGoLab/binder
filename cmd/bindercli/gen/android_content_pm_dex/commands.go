@@ -5,9 +5,7 @@
 package android_content_pm_dex
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidContentPmDexIArtManager_SnapshotRuntimeProfile() *cobra.Comman
 		Use:   "snapshot-runtime-profile",
 		Short: "Call SnapshotRuntimeProfile(profileType int32, packageName string, codePath string, callback ISnapshotRuntimeProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -89,11 +87,11 @@ func newCmdAndroidContentPmDexIArtManager_SnapshotRuntimeProfile() *cobra.Comman
 
 			err = svcProxy.SnapshotRuntimeProfile(ctx, flagProfileType, flagPackageName, flagCodePath, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.dex.IArtManager.SnapshotRuntimeProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -117,7 +115,7 @@ func newCmdAndroidContentPmDexIArtManager_IsRuntimeProfilingEnabled() *cobra.Com
 		Use:   "is-runtime-profiling-enabled",
 		Short: "Call IsRuntimeProfilingEnabled(profileType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -145,11 +143,11 @@ func newCmdAndroidContentPmDexIArtManager_IsRuntimeProfilingEnabled() *cobra.Com
 
 			result, err := svcProxy.IsRuntimeProfilingEnabled(ctx, flagProfileType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.dex.IArtManager.IsRuntimeProfilingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidContentPmDexISnapshotRuntimeProfileCallback_OnSuccess() *cobra
 		Use:   "on-success",
 		Short: "Call OnSuccess(profileReadFd int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -207,11 +205,11 @@ func newCmdAndroidContentPmDexISnapshotRuntimeProfileCallback_OnSuccess() *cobra
 
 			err = svcProxy.OnSuccess(ctx, flagProfileReadFd)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.dex.ISnapshotRuntimeProfileCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -229,7 +227,7 @@ func newCmdAndroidContentPmDexISnapshotRuntimeProfileCallback_OnError() *cobra.C
 		Use:   "on-error",
 		Short: "Call OnError(errCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -257,11 +255,11 @@ func newCmdAndroidContentPmDexISnapshotRuntimeProfileCallback_OnError() *cobra.C
 
 			err = svcProxy.OnError(ctx, flagErrCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.pm.dex.ISnapshotRuntimeProfileCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

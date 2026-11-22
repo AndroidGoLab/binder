@@ -5,10 +5,8 @@
 package android_hardware_radio_sap
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdAndroidHardwareRadioSapISap_ApduReq() *cobra.Command {
 		Use:   "apdu-req",
 		Short: "Call ApduReq(serial int32, type_ SapApduType, command []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -92,11 +90,11 @@ func newCmdAndroidHardwareRadioSapISap_ApduReq() *cobra.Command {
 
 			err = svcProxy.ApduReq(ctx, flagSerial, flagType_, flagCommand)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.ApduReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidHardwareRadioSapISap_ConnectReq() *cobra.Command {
 		Use:   "connect-req",
 		Short: "Call ConnectReq(serial int32, maxMsgSizeBytes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -151,11 +149,11 @@ func newCmdAndroidHardwareRadioSapISap_ConnectReq() *cobra.Command {
 
 			err = svcProxy.ConnectReq(ctx, flagSerial, flagMaxMsgSizeBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.ConnectReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -175,7 +173,7 @@ func newCmdAndroidHardwareRadioSapISap_DisconnectReq() *cobra.Command {
 		Use:   "disconnect-req",
 		Short: "Call DisconnectReq(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -203,11 +201,11 @@ func newCmdAndroidHardwareRadioSapISap_DisconnectReq() *cobra.Command {
 
 			err = svcProxy.DisconnectReq(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.DisconnectReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -225,7 +223,7 @@ func newCmdAndroidHardwareRadioSapISap_PowerReq() *cobra.Command {
 		Use:   "power-req",
 		Short: "Call PowerReq(serial int32, powerOn bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidHardwareRadioSapISap_PowerReq() *cobra.Command {
 
 			err = svcProxy.PowerReq(ctx, flagSerial, flagPowerOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.PowerReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -282,7 +280,7 @@ func newCmdAndroidHardwareRadioSapISap_ResetSimReq() *cobra.Command {
 		Use:   "reset-sim-req",
 		Short: "Call ResetSimReq(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidHardwareRadioSapISap_ResetSimReq() *cobra.Command {
 
 			err = svcProxy.ResetSimReq(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.ResetSimReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidHardwareRadioSapISap_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(sapCallback ISapCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdAndroidHardwareRadioSapISap_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagSapCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -387,7 +385,7 @@ func newCmdAndroidHardwareRadioSapISap_SetTransferProtocolReq() *cobra.Command {
 		Use:   "set-transfer-protocol-req",
 		Short: "Call SetTransferProtocolReq(serial int32, transferProtocol SapTransferProtocol)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -421,11 +419,11 @@ func newCmdAndroidHardwareRadioSapISap_SetTransferProtocolReq() *cobra.Command {
 
 			err = svcProxy.SetTransferProtocolReq(ctx, flagSerial, flagTransferProtocol)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.SetTransferProtocolReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -445,7 +443,7 @@ func newCmdAndroidHardwareRadioSapISap_TransferAtrReq() *cobra.Command {
 		Use:   "transfer-atr-req",
 		Short: "Call TransferAtrReq(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -473,11 +471,11 @@ func newCmdAndroidHardwareRadioSapISap_TransferAtrReq() *cobra.Command {
 
 			err = svcProxy.TransferAtrReq(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.TransferAtrReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -495,7 +493,7 @@ func newCmdAndroidHardwareRadioSapISap_TransferCardReaderStatusReq() *cobra.Comm
 		Use:   "transfer-card-reader-status-req",
 		Short: "Call TransferCardReaderStatusReq(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdAndroidHardwareRadioSapISap_TransferCardReaderStatusReq() *cobra.Comm
 
 			err = svcProxy.TransferCardReaderStatusReq(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISap.TransferCardReaderStatusReq: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -566,7 +564,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_ApduResponse() *cobra.Command {
 		Use:   "apdu-response",
 		Short: "Call ApduResponse(serial int32, resultCode SapResultCode, apduRsp []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -609,11 +607,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_ApduResponse() *cobra.Command {
 
 			err = svcProxy.ApduResponse(ctx, flagSerial, flagResultCode, flagApduRsp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.ApduResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -635,7 +633,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_ConnectResponse() *cobra.Command 
 		Use:   "connect-response",
 		Short: "Call ConnectResponse(serial int32, sapConnectRsp SapConnectRsp, maxMsgSizeBytes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -674,11 +672,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_ConnectResponse() *cobra.Command 
 
 			err = svcProxy.ConnectResponse(ctx, flagSerial, flagSapConnectRsp, flagMaxMsgSizeBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.ConnectResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -700,7 +698,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_DisconnectIndication() *cobra.Com
 		Use:   "disconnect-indication",
 		Short: "Call DisconnectIndication(serial int32, disconnectType SapDisconnectType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -734,11 +732,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_DisconnectIndication() *cobra.Com
 
 			err = svcProxy.DisconnectIndication(ctx, flagSerial, flagDisconnectType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.DisconnectIndication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -758,7 +756,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_DisconnectResponse() *cobra.Comma
 		Use:   "disconnect-response",
 		Short: "Call DisconnectResponse(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -786,11 +784,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_DisconnectResponse() *cobra.Comma
 
 			err = svcProxy.DisconnectResponse(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.DisconnectResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -808,7 +806,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_ErrorResponse() *cobra.Command {
 		Use:   "error-response",
 		Short: "Call ErrorResponse(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -836,11 +834,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_ErrorResponse() *cobra.Command {
 
 			err = svcProxy.ErrorResponse(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.ErrorResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -858,7 +856,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_PowerResponse() *cobra.Command {
 		Use:   "power-response",
 		Short: "Call PowerResponse(serial int32, resultCode SapResultCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -892,11 +890,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_PowerResponse() *cobra.Command {
 
 			err = svcProxy.PowerResponse(ctx, flagSerial, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.PowerResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -916,7 +914,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_ResetSimResponse() *cobra.Command
 		Use:   "reset-sim-response",
 		Short: "Call ResetSimResponse(serial int32, resultCode SapResultCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -950,11 +948,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_ResetSimResponse() *cobra.Command
 
 			err = svcProxy.ResetSimResponse(ctx, flagSerial, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.ResetSimResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -974,7 +972,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_StatusIndication() *cobra.Command
 		Use:   "status-indication",
 		Short: "Call StatusIndication(serial int32, status SapStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1008,11 +1006,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_StatusIndication() *cobra.Command
 
 			err = svcProxy.StatusIndication(ctx, flagSerial, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.StatusIndication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1032,7 +1030,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferAtrResponse() *cobra.Comm
 		Use:   "transfer-atr-response",
 		Short: "Call TransferAtrResponse(serial int32, resultCode SapResultCode, atr []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1075,11 +1073,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferAtrResponse() *cobra.Comm
 
 			err = svcProxy.TransferAtrResponse(ctx, flagSerial, flagResultCode, flagAtr)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.TransferAtrResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1101,7 +1099,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferCardReaderStatusResponse(
 		Use:   "transfer-card-reader-status-response",
 		Short: "Call TransferCardReaderStatusResponse(serial int32, resultCode SapResultCode, cardReaderStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1140,11 +1138,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferCardReaderStatusResponse(
 
 			err = svcProxy.TransferCardReaderStatusResponse(ctx, flagSerial, flagResultCode, flagCardReaderStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.TransferCardReaderStatusResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1166,7 +1164,7 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferProtocolResponse() *cobra
 		Use:   "transfer-protocol-response",
 		Short: "Call TransferProtocolResponse(serial int32, resultCode SapResultCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1200,11 +1198,11 @@ func newCmdAndroidHardwareRadioSapISapCallback_TransferProtocolResponse() *cobra
 
 			err = svcProxy.TransferProtocolResponse(ctx, flagSerial, flagResultCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.sap.ISapCallback.TransferProtocolResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

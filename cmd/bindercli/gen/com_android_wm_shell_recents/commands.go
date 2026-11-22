@@ -5,9 +5,7 @@
 package com_android_wm_shell_recents
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_RegisterRecentTasksListener() *c
 		Use:   "register-recent-tasks-listener",
 		Short: "Call RegisterRecentTasksListener(listener IRecentTasksListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_RegisterRecentTasksListener() *c
 
 			err = svcProxy.RegisterRecentTasksListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasks.RegisterRecentTasksListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_UnregisterRecentTasksListener() 
 		Use:   "unregister-recent-tasks-listener",
 		Short: "Call UnregisterRecentTasksListener(listener IRecentTasksListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -136,11 +134,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_UnregisterRecentTasksListener() 
 
 			err = svcProxy.UnregisterRecentTasksListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasks.UnregisterRecentTasksListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -158,7 +156,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_GetRecentTasks() *cobra.Command 
 		Use:   "get-recent-tasks",
 		Short: "Call GetRecentTasks(maxNum int32, flags int32) -> []GroupedRecentTaskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -191,11 +189,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_GetRecentTasks() *cobra.Command 
 
 			result, err := svcProxy.GetRecentTasks(ctx, flagMaxNum, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasks.GetRecentTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_GetRunningTasks() *cobra.Command
 		Use:   "get-running-tasks",
 		Short: "Call GetRunningTasks(maxNum int32) -> []ActivityManagerRunningTaskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_GetRunningTasks() *cobra.Command
 
 			result, err := svcProxy.GetRunningTasks(ctx, flagMaxNum)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasks.GetRunningTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -265,7 +263,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_StartRecentsTransition() *cobra.
 		Use:   "start-recents-transition",
 		Short: "Call StartRecentsTransition(intent PendingIntent, fillIn Intent, options Bundle, appThread IApplicationThread, listener IRecentsAnimationRunner)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -314,11 +312,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_StartRecentsTransition() *cobra.
 
 			err = svcProxy.StartRecentsTransition(ctx, flagIntent, flagFillIn, flagOptions, flagAppThread, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasks.StartRecentsTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -351,7 +349,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRecentTasksChanged() *
 		Use:   "on-recent-tasks-changed",
 		Short: "Call OnRecentTasksChanged()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -374,11 +372,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRecentTasksChanged() *
 
 			err = svcProxy.OnRecentTasksChanged(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasksListener.OnRecentTasksChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -394,7 +392,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskAppeared() 
 		Use:   "on-running-task-appeared",
 		Short: "Call OnRunningTaskAppeared(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -419,11 +417,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskAppeared() 
 
 			err = svcProxy.OnRunningTaskAppeared(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasksListener.OnRunningTaskAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -439,7 +437,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskVanished() 
 		Use:   "on-running-task-vanished",
 		Short: "Call OnRunningTaskVanished(taskInfo ActivityManagerRunningTaskInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -464,11 +462,11 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskVanished() 
 
 			err = svcProxy.OnRunningTaskVanished(ctx, flagTaskInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.recents.IRecentTasksListener.OnRunningTaskVanished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

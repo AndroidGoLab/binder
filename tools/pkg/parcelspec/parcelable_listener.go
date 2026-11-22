@@ -13,8 +13,9 @@ import (
 type parcelableListener struct {
 	javaparser.BaseJavaParserListener
 
-	packageName string
-	layouts     []JavaLayout
+	packageName       string
+	layouts           []JavaLayout
+	parcelDestination string
 	javaClassFrame
 	parents []javaClassFrame
 }
@@ -188,6 +189,15 @@ func (l *parcelableListener) processWriteToParcel(
 	}
 
 	l.notes = nil
+	l.parcelDestination = ""
+	if params := ctx.FormalParameters(); params != nil {
+		if first := params.FormalParameter(); first != nil && first.TypeType() != nil && first.VariableDeclaratorId() != nil {
+			switch first.TypeType().GetText() {
+			case "Parcel", "android.os.Parcel":
+				l.parcelDestination = first.VariableDeclaratorId().GetText()
+			}
+		}
+	}
 	fields := l.extractFieldsFromBlock(block, "")
 
 	if len(fields) == 0 {
@@ -234,6 +244,9 @@ func (l *parcelableListener) extractFieldsFromBlock(
 		if lvd := blockStmt.LocalVariableDeclaration(); lvd != nil {
 			if info, ok := extractSizeVarDecl(lvd); ok {
 				sizeVars[info.varName] = info
+			}
+			if strings.Contains(lvd.GetText(), "=") {
+				l.notes = append(l.notes, "unproved initializer "+lvd.GetText())
 			}
 			continue
 		}
@@ -551,7 +564,17 @@ func (l *parcelableListener) extractFieldFromExpression(
 			argCount = len(args.ExpressionList().AllExpression())
 		}
 
-		if argCount >= 3 && len(receiverText) > 0 && unicode.IsUpper(rune(receiverText[0])) {
+		destinationIndex := 0
+		staticHelper := argCount >= 3 && len(receiverText) > 0 && unicode.IsUpper(rune(receiverText[0]))
+		if staticHelper {
+			destinationIndex = 1
+		}
+		if l.parcelDestination == "" || argCount <= destinationIndex ||
+			args.ExpressionList().Expression(destinationIndex).GetText() != l.parcelDestination {
+			l.notes = append(l.notes, "unproved Parcel destination "+expr.GetText())
+		}
+
+		if staticHelper {
 			// Static helper: first argument is the field being serialized.
 			fieldName := deriveFieldName(args.ExpressionList().AllExpression()[0].GetText())
 			// TextUtils.writeToParcel writes a CharSequence -- use a
@@ -592,6 +615,9 @@ func (l *parcelableListener) extractFieldFromExpression(
 
 	if methodName == "writeParcelable" || specType == "opaque" {
 		l.notes = append(l.notes, "uncertain "+expr.GetText())
+	}
+	if l.parcelDestination == "" || memberRef.Expression().GetText() != l.parcelDestination {
+		l.notes = append(l.notes, "unproved Parcel destination "+expr.GetText())
 	}
 	// Extract the first argument text to derive the field name.
 	args := mc.Arguments()

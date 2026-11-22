@@ -5,9 +5,7 @@
 package android
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -51,7 +49,7 @@ func newCmdAndroidIGraphicBufferSource_Configure() *cobra.Command {
 		Use:   "configure",
 		Short: "Call Configure(omxNode IOMXNode, dataSpace int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -89,11 +87,11 @@ func newCmdAndroidIGraphicBufferSource_Configure() *cobra.Command {
 
 			err = svcProxy.Configure(ctx, flagOmxNode, flagDataSpace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.Configure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -113,7 +111,7 @@ func newCmdAndroidIGraphicBufferSource_SetSuspend() *cobra.Command {
 		Use:   "set-suspend",
 		Short: "Call SetSuspend(suspend bool, suspendTimeUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidIGraphicBufferSource_SetSuspend() *cobra.Command {
 
 			err = svcProxy.SetSuspend(ctx, flagSuspend, flagSuspendTimeUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetSuspend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -170,7 +168,7 @@ func newCmdAndroidIGraphicBufferSource_SetRepeatPreviousFrameDelayUs() *cobra.Co
 		Use:   "set-repeat-previous-frame-delay-us",
 		Short: "Call SetRepeatPreviousFrameDelayUs(repeatAfterUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidIGraphicBufferSource_SetRepeatPreviousFrameDelayUs() *cobra.Co
 
 			err = svcProxy.SetRepeatPreviousFrameDelayUs(ctx, flagRepeatAfterUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetRepeatPreviousFrameDelayUs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -220,7 +218,7 @@ func newCmdAndroidIGraphicBufferSource_SetMaxFps() *cobra.Command {
 		Use:   "set-max-fps",
 		Short: "Call SetMaxFps(maxFps float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -248,11 +246,11 @@ func newCmdAndroidIGraphicBufferSource_SetMaxFps() *cobra.Command {
 
 			err = svcProxy.SetMaxFps(ctx, flagMaxFps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetMaxFps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -270,7 +268,7 @@ func newCmdAndroidIGraphicBufferSource_SetTimeLapseConfig() *cobra.Command {
 		Use:   "set-time-lapse-config",
 		Short: "Call SetTimeLapseConfig(fps float64, captureFps float64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -303,11 +301,11 @@ func newCmdAndroidIGraphicBufferSource_SetTimeLapseConfig() *cobra.Command {
 
 			err = svcProxy.SetTimeLapseConfig(ctx, flagFps, flagCaptureFps)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetTimeLapseConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -327,7 +325,7 @@ func newCmdAndroidIGraphicBufferSource_SetStartTimeUs() *cobra.Command {
 		Use:   "set-start-time-us",
 		Short: "Call SetStartTimeUs(startTimeUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdAndroidIGraphicBufferSource_SetStartTimeUs() *cobra.Command {
 
 			err = svcProxy.SetStartTimeUs(ctx, flagStartTimeUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetStartTimeUs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -377,7 +375,7 @@ func newCmdAndroidIGraphicBufferSource_SetStopTimeUs() *cobra.Command {
 		Use:   "set-stop-time-us",
 		Short: "Call SetStopTimeUs(stopTimeUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidIGraphicBufferSource_SetStopTimeUs() *cobra.Command {
 
 			err = svcProxy.SetStopTimeUs(ctx, flagStopTimeUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetStopTimeUs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -427,7 +425,7 @@ func newCmdAndroidIGraphicBufferSource_GetStopTimeOffsetUs() *cobra.Command {
 		Use:   "get-stop-time-offset-us",
 		Short: "Call GetStopTimeOffsetUs() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -450,11 +448,11 @@ func newCmdAndroidIGraphicBufferSource_GetStopTimeOffsetUs() *cobra.Command {
 
 			result, err := svcProxy.GetStopTimeOffsetUs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.GetStopTimeOffsetUs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -470,7 +468,7 @@ func newCmdAndroidIGraphicBufferSource_SetColorAspects() *cobra.Command {
 		Use:   "set-color-aspects",
 		Short: "Call SetColorAspects(aspects int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidIGraphicBufferSource_SetColorAspects() *cobra.Command {
 
 			err = svcProxy.SetColorAspects(ctx, flagAspects)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetColorAspects: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -520,7 +518,7 @@ func newCmdAndroidIGraphicBufferSource_SetTimeOffsetUs() *cobra.Command {
 		Use:   "set-time-offset-us",
 		Short: "Call SetTimeOffsetUs(timeOffsetsUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -548,11 +546,11 @@ func newCmdAndroidIGraphicBufferSource_SetTimeOffsetUs() *cobra.Command {
 
 			err = svcProxy.SetTimeOffsetUs(ctx, flagTimeOffsetsUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SetTimeOffsetUs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -570,7 +568,7 @@ func newCmdAndroidIGraphicBufferSource_SignalEndOfInputStream() *cobra.Command {
 		Use:   "signal-end-of-input-stream",
 		Short: "Call SignalEndOfInputStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -593,11 +591,11 @@ func newCmdAndroidIGraphicBufferSource_SignalEndOfInputStream() *cobra.Command {
 
 			err = svcProxy.SignalEndOfInputStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IGraphicBufferSource.SignalEndOfInputStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -626,7 +624,7 @@ func newCmdAndroidIMediaExtractorService_MakeExtractor() *cobra.Command {
 		Use:   "make-extractor",
 		Short: "Call MakeExtractor(source IDataSource, mime string) -> IMediaExtractor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -664,11 +662,11 @@ func newCmdAndroidIMediaExtractorService_MakeExtractor() *cobra.Command {
 
 			result, err := svcProxy.MakeExtractor(ctx, flagSource, flagMime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IMediaExtractorService.MakeExtractor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -688,7 +686,7 @@ func newCmdAndroidIMediaExtractorService_MakeIDataSource() *cobra.Command {
 		Use:   "make-i-data-source",
 		Short: "Call MakeIDataSource(fd int32, offset int64, length int64) -> IDataSource",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -726,11 +724,11 @@ func newCmdAndroidIMediaExtractorService_MakeIDataSource() *cobra.Command {
 
 			result, err := svcProxy.MakeIDataSource(ctx, flagFd, flagOffset, flagLength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IMediaExtractorService.MakeIDataSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -752,7 +750,7 @@ func newCmdAndroidIMediaExtractorService_GetSupportedTypes() *cobra.Command {
 		Use:   "get-supported-types",
 		Short: "Call GetSupportedTypes() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -775,11 +773,11 @@ func newCmdAndroidIMediaExtractorService_GetSupportedTypes() *cobra.Command {
 
 			result, err := svcProxy.GetSupportedTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IMediaExtractorService.GetSupportedTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -810,7 +808,7 @@ func newCmdAndroidIOMXBufferSource_OnOmxExecuting() *cobra.Command {
 		Use:   "on-omx-executing",
 		Short: "Call OnOmxExecuting()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -833,11 +831,11 @@ func newCmdAndroidIOMXBufferSource_OnOmxExecuting() *cobra.Command {
 
 			err = svcProxy.OnOmxExecuting(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IOMXBufferSource.OnOmxExecuting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -853,7 +851,7 @@ func newCmdAndroidIOMXBufferSource_OnOmxIdle() *cobra.Command {
 		Use:   "on-omx-idle",
 		Short: "Call OnOmxIdle()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -876,11 +874,11 @@ func newCmdAndroidIOMXBufferSource_OnOmxIdle() *cobra.Command {
 
 			err = svcProxy.OnOmxIdle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IOMXBufferSource.OnOmxIdle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -896,7 +894,7 @@ func newCmdAndroidIOMXBufferSource_OnOmxLoaded() *cobra.Command {
 		Use:   "on-omx-loaded",
 		Short: "Call OnOmxLoaded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -919,11 +917,11 @@ func newCmdAndroidIOMXBufferSource_OnOmxLoaded() *cobra.Command {
 
 			err = svcProxy.OnOmxLoaded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IOMXBufferSource.OnOmxLoaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -939,7 +937,7 @@ func newCmdAndroidIOMXBufferSource_OnInputBufferAdded() *cobra.Command {
 		Use:   "on-input-buffer-added",
 		Short: "Call OnInputBufferAdded(bufferID int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -967,11 +965,11 @@ func newCmdAndroidIOMXBufferSource_OnInputBufferAdded() *cobra.Command {
 
 			err = svcProxy.OnInputBufferAdded(ctx, flagBufferID)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IOMXBufferSource.OnInputBufferAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -989,7 +987,7 @@ func newCmdAndroidIOMXBufferSource_OnInputBufferEmptied() *cobra.Command {
 		Use:   "on-input-buffer-emptied",
 		Short: "Call OnInputBufferEmptied(bufferID int32, fenceParcel OMXFenceParcelable)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1019,11 +1017,11 @@ func newCmdAndroidIOMXBufferSource_OnInputBufferEmptied() *cobra.Command {
 
 			err = svcProxy.OnInputBufferEmptied(ctx, flagBufferID, flagFenceParcel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.IOMXBufferSource.OnInputBufferEmptied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

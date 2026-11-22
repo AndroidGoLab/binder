@@ -5,10 +5,8 @@
 package android_app_blob
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidAppBlobIBlobCommitCallback_OnResult() *cobra.Command {
 		Use:   "on-result",
 		Short: "Call OnResult(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidAppBlobIBlobCommitCallback_OnResult() *cobra.Command {
 
 			err = svcProxy.OnResult(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobCommitCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -116,7 +114,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(handle BlobHandle, packageName string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_CreateSession() *cobra.Command {
 
 			result, err := svcProxy.CreateSession(ctx, flagHandle, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(sessionId int64, packageName string) -> IBlobStoreSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx, flagSessionId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -225,7 +223,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_OpenBlob() *cobra.Command {
 		Use:   "open-blob",
 		Short: "Call OpenBlob(handle BlobHandle, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -255,11 +253,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_OpenBlob() *cobra.Command {
 
 			result, err := svcProxy.OpenBlob(ctx, flagHandle, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.OpenBlob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -277,7 +275,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_AbandonSession() *cobra.Command {
 		Use:   "abandon-session",
 		Short: "Call AbandonSession(sessionId int64, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_AbandonSession() *cobra.Command {
 
 			err = svcProxy.AbandonSession(ctx, flagSessionId, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.AbandonSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_AcquireLease() *cobra.Command {
 		Use:   "acquire-lease",
 		Short: "Call AcquireLease(handle BlobHandle, descriptionResId int32, description string, leaseTimeoutMillis int64, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -379,11 +377,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_AcquireLease() *cobra.Command {
 
 			err = svcProxy.AcquireLease(ctx, flagHandle, flagDescriptionResId, flagDescription, flagLeaseTimeoutMillis, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.AcquireLease: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -407,7 +405,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_ReleaseLease() *cobra.Command {
 		Use:   "release-lease",
 		Short: "Call ReleaseLease(handle BlobHandle, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -437,11 +435,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_ReleaseLease() *cobra.Command {
 
 			err = svcProxy.ReleaseLease(ctx, flagHandle, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.ReleaseLease: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -459,7 +457,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_ReleaseAllLeases() *cobra.Command {
 		Use:   "release-all-leases",
 		Short: "Call ReleaseAllLeases(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -487,11 +485,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_ReleaseAllLeases() *cobra.Command {
 
 			err = svcProxy.ReleaseAllLeases(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.ReleaseAllLeases: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -509,7 +507,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetRemainingLeaseQuotaBytes() *cobra.
 		Use:   "get-remaining-lease-quota-bytes",
 		Short: "Call GetRemainingLeaseQuotaBytes(packageName string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -537,11 +535,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetRemainingLeaseQuotaBytes() *cobra.
 
 			result, err := svcProxy.GetRemainingLeaseQuotaBytes(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.GetRemainingLeaseQuotaBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -559,7 +557,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_WaitForIdle() *cobra.Command {
 		Use:   "wait-for-idle",
 		Short: "Call WaitForIdle(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -584,11 +582,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_WaitForIdle() *cobra.Command {
 
 			err = svcProxy.WaitForIdle(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.WaitForIdle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -604,7 +602,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_QueryBlobsForUser() *cobra.Command {
 		Use:   "query-blobs-for-user",
 		Short: "Call QueryBlobsForUser() -> []BlobInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -627,11 +625,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_QueryBlobsForUser() *cobra.Command {
 
 			result, err := svcProxy.QueryBlobsForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.QueryBlobsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -647,7 +645,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_DeleteBlob() *cobra.Command {
 		Use:   "delete-blob",
 		Short: "Call DeleteBlob(blobId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -675,11 +673,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_DeleteBlob() *cobra.Command {
 
 			err = svcProxy.DeleteBlob(ctx, flagBlobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.DeleteBlob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -697,7 +695,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetLeasedBlobs() *cobra.Command {
 		Use:   "get-leased-blobs",
 		Short: "Call GetLeasedBlobs(packageName string) -> []BlobHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -725,11 +723,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetLeasedBlobs() *cobra.Command {
 
 			result, err := svcProxy.GetLeasedBlobs(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.GetLeasedBlobs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -747,7 +745,7 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetLeaseInfo() *cobra.Command {
 		Use:   "get-lease-info",
 		Short: "Call GetLeaseInfo(blobHandle BlobHandle, packageName string) -> LeaseInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -777,11 +775,11 @@ func newCmdAndroidAppBlobIBlobStoreManager_GetLeaseInfo() *cobra.Command {
 
 			result, err := svcProxy.GetLeaseInfo(ctx, flagBlobHandle, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreManager.GetLeaseInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -821,7 +819,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_OpenWrite() *cobra.Command {
 		Use:   "open-write",
 		Short: "Call OpenWrite(offsetBytes int64, lengthBytes int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -854,11 +852,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_OpenWrite() *cobra.Command {
 
 			result, err := svcProxy.OpenWrite(ctx, flagOffsetBytes, flagLengthBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.OpenWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -878,7 +876,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_OpenRead() *cobra.Command {
 		Use:   "open-read",
 		Short: "Call OpenRead() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -901,11 +899,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_OpenRead() *cobra.Command {
 
 			result, err := svcProxy.OpenRead(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.OpenRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -921,7 +919,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowPackageAccess() *cobra.Command {
 		Use:   "allow-package-access",
 		Short: "Call AllowPackageAccess(packageName string, certificate []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -958,11 +956,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowPackageAccess() *cobra.Command {
 
 			err = svcProxy.AllowPackageAccess(ctx, flagPackageName, flagCertificate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.AllowPackageAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -982,7 +980,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowSameSignatureAccess() *cobra.Com
 		Use:   "allow-same-signature-access",
 		Short: "Call AllowSameSignatureAccess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1005,11 +1003,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowSameSignatureAccess() *cobra.Com
 
 			err = svcProxy.AllowSameSignatureAccess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.AllowSameSignatureAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1025,7 +1023,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowPublicAccess() *cobra.Command {
 		Use:   "allow-public-access",
 		Short: "Call AllowPublicAccess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1048,11 +1046,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_AllowPublicAccess() *cobra.Command {
 
 			err = svcProxy.AllowPublicAccess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.AllowPublicAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1068,7 +1066,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsPackageAccessAllowed() *cobra.Comma
 		Use:   "is-package-access-allowed",
 		Short: "Call IsPackageAccessAllowed(packageName string, certificate []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1105,11 +1103,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsPackageAccessAllowed() *cobra.Comma
 
 			result, err := svcProxy.IsPackageAccessAllowed(ctx, flagPackageName, flagCertificate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.IsPackageAccessAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1129,7 +1127,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsSameSignatureAccessAllowed() *cobra
 		Use:   "is-same-signature-access-allowed",
 		Short: "Call IsSameSignatureAccessAllowed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1152,11 +1150,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsSameSignatureAccessAllowed() *cobra
 
 			result, err := svcProxy.IsSameSignatureAccessAllowed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.IsSameSignatureAccessAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1172,7 +1170,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsPublicAccessAllowed() *cobra.Comman
 		Use:   "is-public-access-allowed",
 		Short: "Call IsPublicAccessAllowed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1195,11 +1193,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_IsPublicAccessAllowed() *cobra.Comman
 
 			result, err := svcProxy.IsPublicAccessAllowed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.IsPublicAccessAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1215,7 +1213,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_GetSize() *cobra.Command {
 		Use:   "get-size",
 		Short: "Call GetSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1238,11 +1236,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_GetSize() *cobra.Command {
 
 			result, err := svcProxy.GetSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.GetSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1258,7 +1256,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1281,11 +1279,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1301,7 +1299,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_Abandon() *cobra.Command {
 		Use:   "abandon",
 		Short: "Call Abandon()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1324,11 +1322,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_Abandon() *cobra.Command {
 
 			err = svcProxy.Abandon(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.Abandon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1344,7 +1342,7 @@ func newCmdAndroidAppBlobIBlobStoreSession_Commit() *cobra.Command {
 		Use:   "commit",
 		Short: "Call Commit(callback IBlobCommitCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1377,11 +1375,11 @@ func newCmdAndroidAppBlobIBlobStoreSession_Commit() *cobra.Command {
 
 			err = svcProxy.Commit(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.blob.IBlobStoreSession.Commit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

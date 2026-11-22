@@ -5,9 +5,7 @@
 package android_gsi
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -67,7 +65,7 @@ func newCmdAndroidGsiIGsiService_CommitGsiChunkFromStream() *cobra.Command {
 		Use:   "commit-gsi-chunk-from-stream",
 		Short: "Call CommitGsiChunkFromStream(stream int32, bytes int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -100,11 +98,11 @@ func newCmdAndroidGsiIGsiService_CommitGsiChunkFromStream() *cobra.Command {
 
 			result, err := svcProxy.CommitGsiChunkFromStream(ctx, flagStream, flagBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.CommitGsiChunkFromStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -124,7 +122,7 @@ func newCmdAndroidGsiIGsiService_GetInstallProgress() *cobra.Command {
 		Use:   "get-install-progress",
 		Short: "Call GetInstallProgress() -> GsiProgress",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -147,11 +145,11 @@ func newCmdAndroidGsiIGsiService_GetInstallProgress() *cobra.Command {
 
 			result, err := svcProxy.GetInstallProgress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.GetInstallProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -167,7 +165,7 @@ func newCmdAndroidGsiIGsiService_SetGsiAshmem() *cobra.Command {
 		Use:   "set-gsi-ashmem",
 		Short: "Call SetGsiAshmem(stream int32, size int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -200,11 +198,11 @@ func newCmdAndroidGsiIGsiService_SetGsiAshmem() *cobra.Command {
 
 			result, err := svcProxy.SetGsiAshmem(ctx, flagStream, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.SetGsiAshmem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -224,7 +222,7 @@ func newCmdAndroidGsiIGsiService_CommitGsiChunkFromAshmem() *cobra.Command {
 		Use:   "commit-gsi-chunk-from-ashmem",
 		Short: "Call CommitGsiChunkFromAshmem(bytes int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -252,11 +250,11 @@ func newCmdAndroidGsiIGsiService_CommitGsiChunkFromAshmem() *cobra.Command {
 
 			result, err := svcProxy.CommitGsiChunkFromAshmem(ctx, flagBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.CommitGsiChunkFromAshmem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -274,7 +272,7 @@ func newCmdAndroidGsiIGsiService_EnableGsi() *cobra.Command {
 		Use:   "enable-gsi",
 		Short: "Call EnableGsi(oneShot bool, dsuSlot string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -307,11 +305,11 @@ func newCmdAndroidGsiIGsiService_EnableGsi() *cobra.Command {
 
 			result, err := svcProxy.EnableGsi(ctx, flagOneShot, flagDsuSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.EnableGsi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -331,7 +329,7 @@ func newCmdAndroidGsiIGsiService_EnableGsiAsync() *cobra.Command {
 		Use:   "enable-gsi-async",
 		Short: "Call EnableGsiAsync(oneShot bool, dsuSlot string, result IGsiServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -374,11 +372,11 @@ func newCmdAndroidGsiIGsiService_EnableGsiAsync() *cobra.Command {
 
 			err = svcProxy.EnableGsiAsync(ctx, flagOneShot, flagDsuSlot, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.EnableGsiAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -400,7 +398,7 @@ func newCmdAndroidGsiIGsiService_IsGsiEnabled() *cobra.Command {
 		Use:   "is-gsi-enabled",
 		Short: "Call IsGsiEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -423,11 +421,11 @@ func newCmdAndroidGsiIGsiService_IsGsiEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsGsiEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.IsGsiEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -443,7 +441,7 @@ func newCmdAndroidGsiIGsiService_CancelGsiInstall() *cobra.Command {
 		Use:   "cancel-gsi-install",
 		Short: "Call CancelGsiInstall() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -466,11 +464,11 @@ func newCmdAndroidGsiIGsiService_CancelGsiInstall() *cobra.Command {
 
 			result, err := svcProxy.CancelGsiInstall(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.CancelGsiInstall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -486,7 +484,7 @@ func newCmdAndroidGsiIGsiService_IsGsiInstallInProgress() *cobra.Command {
 		Use:   "is-gsi-install-in-progress",
 		Short: "Call IsGsiInstallInProgress() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -509,11 +507,11 @@ func newCmdAndroidGsiIGsiService_IsGsiInstallInProgress() *cobra.Command {
 
 			result, err := svcProxy.IsGsiInstallInProgress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.IsGsiInstallInProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdAndroidGsiIGsiService_RemoveGsi() *cobra.Command {
 		Use:   "remove-gsi",
 		Short: "Call RemoveGsi() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -552,11 +550,11 @@ func newCmdAndroidGsiIGsiService_RemoveGsi() *cobra.Command {
 
 			result, err := svcProxy.RemoveGsi(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.RemoveGsi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -572,7 +570,7 @@ func newCmdAndroidGsiIGsiService_RemoveGsiAsync() *cobra.Command {
 		Use:   "remove-gsi-async",
 		Short: "Call RemoveGsiAsync(result IGsiServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -605,11 +603,11 @@ func newCmdAndroidGsiIGsiService_RemoveGsiAsync() *cobra.Command {
 
 			err = svcProxy.RemoveGsiAsync(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.RemoveGsiAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -627,7 +625,7 @@ func newCmdAndroidGsiIGsiService_DisableGsi() *cobra.Command {
 		Use:   "disable-gsi",
 		Short: "Call DisableGsi() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -650,11 +648,11 @@ func newCmdAndroidGsiIGsiService_DisableGsi() *cobra.Command {
 
 			result, err := svcProxy.DisableGsi(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.DisableGsi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -670,7 +668,7 @@ func newCmdAndroidGsiIGsiService_IsGsiInstalled() *cobra.Command {
 		Use:   "is-gsi-installed",
 		Short: "Call IsGsiInstalled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -693,11 +691,11 @@ func newCmdAndroidGsiIGsiService_IsGsiInstalled() *cobra.Command {
 
 			result, err := svcProxy.IsGsiInstalled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.IsGsiInstalled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -713,7 +711,7 @@ func newCmdAndroidGsiIGsiService_IsGsiRunning() *cobra.Command {
 		Use:   "is-gsi-running",
 		Short: "Call IsGsiRunning() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -736,11 +734,11 @@ func newCmdAndroidGsiIGsiService_IsGsiRunning() *cobra.Command {
 
 			result, err := svcProxy.IsGsiRunning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.IsGsiRunning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -756,7 +754,7 @@ func newCmdAndroidGsiIGsiService_GetActiveDsuSlot() *cobra.Command {
 		Use:   "get-active-dsu-slot",
 		Short: "Call GetActiveDsuSlot() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -779,11 +777,11 @@ func newCmdAndroidGsiIGsiService_GetActiveDsuSlot() *cobra.Command {
 
 			result, err := svcProxy.GetActiveDsuSlot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.GetActiveDsuSlot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -799,7 +797,7 @@ func newCmdAndroidGsiIGsiService_GetInstalledGsiImageDir() *cobra.Command {
 		Use:   "get-installed-gsi-image-dir",
 		Short: "Call GetInstalledGsiImageDir() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -822,11 +820,11 @@ func newCmdAndroidGsiIGsiService_GetInstalledGsiImageDir() *cobra.Command {
 
 			result, err := svcProxy.GetInstalledGsiImageDir(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.GetInstalledGsiImageDir: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -842,7 +840,7 @@ func newCmdAndroidGsiIGsiService_GetInstalledDsuSlots() *cobra.Command {
 		Use:   "get-installed-dsu-slots",
 		Short: "Call GetInstalledDsuSlots() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -865,11 +863,11 @@ func newCmdAndroidGsiIGsiService_GetInstalledDsuSlots() *cobra.Command {
 
 			result, err := svcProxy.GetInstalledDsuSlots(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.GetInstalledDsuSlots: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -885,7 +883,7 @@ func newCmdAndroidGsiIGsiService_OpenInstall() *cobra.Command {
 		Use:   "open-install",
 		Short: "Call OpenInstall(installDir string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -913,11 +911,11 @@ func newCmdAndroidGsiIGsiService_OpenInstall() *cobra.Command {
 
 			result, err := svcProxy.OpenInstall(ctx, flagInstallDir)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.OpenInstall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -935,7 +933,7 @@ func newCmdAndroidGsiIGsiService_CloseInstall() *cobra.Command {
 		Use:   "close-install",
 		Short: "Call CloseInstall() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -958,11 +956,11 @@ func newCmdAndroidGsiIGsiService_CloseInstall() *cobra.Command {
 
 			result, err := svcProxy.CloseInstall(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.CloseInstall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -978,7 +976,7 @@ func newCmdAndroidGsiIGsiService_CreatePartition() *cobra.Command {
 		Use:   "create-partition",
 		Short: "Call CreatePartition(name string, size int64, readOnly bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1016,11 +1014,11 @@ func newCmdAndroidGsiIGsiService_CreatePartition() *cobra.Command {
 
 			result, err := svcProxy.CreatePartition(ctx, flagName, flagSize, flagReadOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.CreatePartition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1042,7 +1040,7 @@ func newCmdAndroidGsiIGsiService_ClosePartition() *cobra.Command {
 		Use:   "close-partition",
 		Short: "Call ClosePartition() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1065,11 +1063,11 @@ func newCmdAndroidGsiIGsiService_ClosePartition() *cobra.Command {
 
 			result, err := svcProxy.ClosePartition(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.ClosePartition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1085,7 +1083,7 @@ func newCmdAndroidGsiIGsiService_ZeroPartition() *cobra.Command {
 		Use:   "zero-partition",
 		Short: "Call ZeroPartition(name string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1113,11 +1111,11 @@ func newCmdAndroidGsiIGsiService_ZeroPartition() *cobra.Command {
 
 			result, err := svcProxy.ZeroPartition(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.ZeroPartition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1135,7 +1133,7 @@ func newCmdAndroidGsiIGsiService_OpenImageService() *cobra.Command {
 		Use:   "open-image-service",
 		Short: "Call OpenImageService(prefix string) -> IImageService",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1163,11 +1161,11 @@ func newCmdAndroidGsiIGsiService_OpenImageService() *cobra.Command {
 
 			result, err := svcProxy.OpenImageService(ctx, flagPrefix)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.OpenImageService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1185,7 +1183,7 @@ func newCmdAndroidGsiIGsiService_DumpDeviceMapperDevices() *cobra.Command {
 		Use:   "dump-device-mapper-devices",
 		Short: "Call DumpDeviceMapperDevices() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1208,11 +1206,11 @@ func newCmdAndroidGsiIGsiService_DumpDeviceMapperDevices() *cobra.Command {
 
 			result, err := svcProxy.DumpDeviceMapperDevices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.DumpDeviceMapperDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1228,7 +1226,7 @@ func newCmdAndroidGsiIGsiService_GetAvbPublicKey() *cobra.Command {
 		Use:   "get-avb-public-key",
 		Short: "Call GetAvbPublicKey(dst AvbPublicKey) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1252,11 +1250,11 @@ func newCmdAndroidGsiIGsiService_GetAvbPublicKey() *cobra.Command {
 			var flagDst gsi.AvbPublicKey
 			result, err := svcProxy.GetAvbPublicKey(ctx, flagDst)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1272,7 +1270,7 @@ func newCmdAndroidGsiIGsiService_SuggestScratchSize() *cobra.Command {
 		Use:   "suggest-scratch-size",
 		Short: "Call SuggestScratchSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1295,11 +1293,11 @@ func newCmdAndroidGsiIGsiService_SuggestScratchSize() *cobra.Command {
 
 			result, err := svcProxy.SuggestScratchSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiService.SuggestScratchSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1326,7 +1324,7 @@ func newCmdAndroidGsiIGsiServiceCallback_OnResult() *cobra.Command {
 		Use:   "on-result",
 		Short: "Call OnResult(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1354,11 +1352,11 @@ func newCmdAndroidGsiIGsiServiceCallback_OnResult() *cobra.Command {
 
 			err = svcProxy.OnResult(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IGsiServiceCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1400,7 +1398,7 @@ func newCmdAndroidGsiIImageService_CreateBackingImage() *cobra.Command {
 		Use:   "create-backing-image",
 		Short: "Call CreateBackingImage(name string, size int64, flags int32, on_progress IProgressCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1448,11 +1446,11 @@ func newCmdAndroidGsiIImageService_CreateBackingImage() *cobra.Command {
 
 			err = svcProxy.CreateBackingImage(ctx, flagName, flagSize, flagFlags, flagOn_progress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.CreateBackingImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1476,7 +1474,7 @@ func newCmdAndroidGsiIImageService_DeleteBackingImage() *cobra.Command {
 		Use:   "delete-backing-image",
 		Short: "Call DeleteBackingImage(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1504,11 +1502,11 @@ func newCmdAndroidGsiIImageService_DeleteBackingImage() *cobra.Command {
 
 			err = svcProxy.DeleteBackingImage(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.DeleteBackingImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1526,7 +1524,7 @@ func newCmdAndroidGsiIImageService_MapImageDevice() *cobra.Command {
 		Use:   "map-image-device",
 		Short: "Call MapImageDevice(name string, timeout_ms int32, mapping MappedImage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1560,11 +1558,11 @@ func newCmdAndroidGsiIImageService_MapImageDevice() *cobra.Command {
 			var flagMapping gsi.MappedImage
 			err = svcProxy.MapImageDevice(ctx, flagName, flagTimeout_ms, flagMapping)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.MapImageDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1584,7 +1582,7 @@ func newCmdAndroidGsiIImageService_UnmapImageDevice() *cobra.Command {
 		Use:   "unmap-image-device",
 		Short: "Call UnmapImageDevice(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1612,11 +1610,11 @@ func newCmdAndroidGsiIImageService_UnmapImageDevice() *cobra.Command {
 
 			err = svcProxy.UnmapImageDevice(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.UnmapImageDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1634,7 +1632,7 @@ func newCmdAndroidGsiIImageService_BackingImageExists() *cobra.Command {
 		Use:   "backing-image-exists",
 		Short: "Call BackingImageExists(name string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1662,11 +1660,11 @@ func newCmdAndroidGsiIImageService_BackingImageExists() *cobra.Command {
 
 			result, err := svcProxy.BackingImageExists(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.BackingImageExists: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1684,7 +1682,7 @@ func newCmdAndroidGsiIImageService_IsImageMapped() *cobra.Command {
 		Use:   "is-image-mapped",
 		Short: "Call IsImageMapped(name string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1712,11 +1710,11 @@ func newCmdAndroidGsiIImageService_IsImageMapped() *cobra.Command {
 
 			result, err := svcProxy.IsImageMapped(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.IsImageMapped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1734,7 +1732,7 @@ func newCmdAndroidGsiIImageService_GetAvbPublicKey() *cobra.Command {
 		Use:   "get-avb-public-key",
 		Short: "Call GetAvbPublicKey(name string, dst AvbPublicKey) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1763,11 +1761,11 @@ func newCmdAndroidGsiIImageService_GetAvbPublicKey() *cobra.Command {
 			var flagDst gsi.AvbPublicKey
 			result, err := svcProxy.GetAvbPublicKey(ctx, flagName, flagDst)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1785,7 +1783,7 @@ func newCmdAndroidGsiIImageService_GetAllBackingImages() *cobra.Command {
 		Use:   "get-all-backing-images",
 		Short: "Call GetAllBackingImages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1808,11 +1806,11 @@ func newCmdAndroidGsiIImageService_GetAllBackingImages() *cobra.Command {
 
 			result, err := svcProxy.GetAllBackingImages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.GetAllBackingImages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1828,7 +1826,7 @@ func newCmdAndroidGsiIImageService_ZeroFillNewImage() *cobra.Command {
 		Use:   "zero-fill-new-image",
 		Short: "Call ZeroFillNewImage(name string, bytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1861,11 +1859,11 @@ func newCmdAndroidGsiIImageService_ZeroFillNewImage() *cobra.Command {
 
 			err = svcProxy.ZeroFillNewImage(ctx, flagName, flagBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.ZeroFillNewImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1885,7 +1883,7 @@ func newCmdAndroidGsiIImageService_RemoveAllImages() *cobra.Command {
 		Use:   "remove-all-images",
 		Short: "Call RemoveAllImages()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1908,11 +1906,11 @@ func newCmdAndroidGsiIImageService_RemoveAllImages() *cobra.Command {
 
 			err = svcProxy.RemoveAllImages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.RemoveAllImages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1928,7 +1926,7 @@ func newCmdAndroidGsiIImageService_DisableImage() *cobra.Command {
 		Use:   "disable-image",
 		Short: "Call DisableImage(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1956,11 +1954,11 @@ func newCmdAndroidGsiIImageService_DisableImage() *cobra.Command {
 
 			err = svcProxy.DisableImage(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.DisableImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1978,7 +1976,7 @@ func newCmdAndroidGsiIImageService_RemoveDisabledImages() *cobra.Command {
 		Use:   "remove-disabled-images",
 		Short: "Call RemoveDisabledImages()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2001,11 +1999,11 @@ func newCmdAndroidGsiIImageService_RemoveDisabledImages() *cobra.Command {
 
 			err = svcProxy.RemoveDisabledImages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.RemoveDisabledImages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2021,7 +2019,7 @@ func newCmdAndroidGsiIImageService_IsImageDisabled() *cobra.Command {
 		Use:   "is-image-disabled",
 		Short: "Call IsImageDisabled(name string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2049,11 +2047,11 @@ func newCmdAndroidGsiIImageService_IsImageDisabled() *cobra.Command {
 
 			result, err := svcProxy.IsImageDisabled(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.IsImageDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2071,7 +2069,7 @@ func newCmdAndroidGsiIImageService_GetMappedImageDevice() *cobra.Command {
 		Use:   "get-mapped-image-device",
 		Short: "Call GetMappedImageDevice(name string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2099,11 +2097,11 @@ func newCmdAndroidGsiIImageService_GetMappedImageDevice() *cobra.Command {
 
 			result, err := svcProxy.GetMappedImageDevice(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IImageService.GetMappedImageDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2132,7 +2130,7 @@ func newCmdAndroidGsiIProgressCallback_OnProgress() *cobra.Command {
 		Use:   "on-progress",
 		Short: "Call OnProgress(current int64, total int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2165,11 +2163,11 @@ func newCmdAndroidGsiIProgressCallback_OnProgress() *cobra.Command {
 
 			err = svcProxy.OnProgress(ctx, flagCurrent, flagTotal)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.gsi.IProgressCallback.OnProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

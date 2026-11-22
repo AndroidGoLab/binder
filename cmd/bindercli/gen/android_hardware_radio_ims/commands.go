@@ -5,10 +5,8 @@
 package android_hardware_radio_ims
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SetSrvccCallInfo() *cobra.Command {
 		Use:   "set-srvcc-call-info",
 		Short: "Call SetSrvccCallInfo(serial int32, srvccCalls []SrvccCall)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -89,11 +87,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SetSrvccCallInfo() *cobra.Command {
 
 			err = svcProxy.SetSrvccCallInfo(ctx, flagSerial, flagSrvccCalls)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.SetSrvccCallInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -113,7 +111,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_UpdateImsRegistrationInfo() *cobra.C
 		Use:   "update-ims-registration-info",
 		Short: "Call UpdateImsRegistrationInfo(serial int32, imsRegistration ImsRegistration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_UpdateImsRegistrationInfo() *cobra.C
 
 			err = svcProxy.UpdateImsRegistrationInfo(ctx, flagSerial, flagImsRegistration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.UpdateImsRegistrationInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -176,7 +174,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_StartImsTraffic() *cobra.Command {
 		Use:   "start-ims-traffic",
 		Short: "Call StartImsTraffic(serial int32, token int32, imsTrafficType ImsTrafficType, accessNetworkType AccessNetwork, trafficDirection ImsCallDirection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -227,11 +225,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_StartImsTraffic() *cobra.Command {
 
 			err = svcProxy.StartImsTraffic(ctx, flagSerial, flagToken, flagImsTrafficType, flagAccessNetworkType, flagTrafficDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.StartImsTraffic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_StopImsTraffic() *cobra.Command {
 		Use:   "stop-ims-traffic",
 		Short: "Call StopImsTraffic(serial int32, token int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -290,11 +288,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_StopImsTraffic() *cobra.Command {
 
 			err = svcProxy.StopImsTraffic(ctx, flagSerial, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.StopImsTraffic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -314,7 +312,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_TriggerEpsFallback() *cobra.Command 
 		Use:   "trigger-eps-fallback",
 		Short: "Call TriggerEpsFallback(serial int32, reason EpsFallbackReason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -348,11 +346,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_TriggerEpsFallback() *cobra.Command 
 
 			err = svcProxy.TriggerEpsFallback(ctx, flagSerial, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.TriggerEpsFallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -372,7 +370,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SetResponseFunctions() *cobra.Comman
 		Use:   "set-response-functions",
 		Short: "Call SetResponseFunctions(radioImsResponse IRadioImsResponse, radioImsIndication IRadioImsIndication)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -415,11 +413,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SetResponseFunctions() *cobra.Comman
 
 			err = svcProxy.SetResponseFunctions(ctx, flagRadioImsResponse, flagRadioImsIndication)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.SetResponseFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -439,7 +437,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SendAnbrQuery() *cobra.Command {
 		Use:   "send-anbr-query",
 		Short: "Call SendAnbrQuery(serial int32, mediaType ImsStreamType, direction ImsStreamDirection, bitsPerSecond int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -484,11 +482,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_SendAnbrQuery() *cobra.Command {
 
 			err = svcProxy.SendAnbrQuery(ctx, flagSerial, flagMediaType, flagDirection, flagBitsPerSecond)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.SendAnbrQuery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -512,7 +510,7 @@ func newCmdAndroidHardwareRadioImsIRadioIms_UpdateImsCallStatus() *cobra.Command
 		Use:   "update-ims-call-status",
 		Short: "Call UpdateImsCallStatus(serial int32, imsCalls []ImsCall)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -551,11 +549,11 @@ func newCmdAndroidHardwareRadioImsIRadioIms_UpdateImsCallStatus() *cobra.Command
 
 			err = svcProxy.UpdateImsCallStatus(ctx, flagSerial, flagImsCalls)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioIms.UpdateImsCallStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_OnConnectionSetupFailure()
 		Use:   "on-connection-setup-failure",
 		Short: "Call OnConnectionSetupFailure(type_ RadioIndicationType, token int32, info ConnectionFailureInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -628,11 +626,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_OnConnectionSetupFailure()
 
 			err = svcProxy.OnConnectionSetupFailure(ctx, flagType_, flagToken, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsIndication.OnConnectionSetupFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -655,7 +653,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_NotifyAnbr() *cobra.Comman
 		Use:   "notify-anbr",
 		Short: "Call NotifyAnbr(type_ RadioIndicationType, mediaType ImsStreamType, direction ImsStreamDirection, bitsPerSecond int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -701,11 +699,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_NotifyAnbr() *cobra.Comman
 
 			err = svcProxy.NotifyAnbr(ctx, flagType_, flagMediaType, flagDirection, flagBitsPerSecond)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsIndication.NotifyAnbr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -729,7 +727,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_TriggerImsDeregistration()
 		Use:   "trigger-ims-deregistration",
 		Short: "Call TriggerImsDeregistration(type_ RadioIndicationType, reason ImsDeregistrationReason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -764,11 +762,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_TriggerImsDeregistration()
 
 			err = svcProxy.TriggerImsDeregistration(ctx, flagType_, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsIndication.TriggerImsDeregistration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -805,7 +803,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_SetSrvccCallInfoResponse() *
 		Use:   "set-srvcc-call-info-response",
 		Short: "Call SetSrvccCallInfoResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -835,11 +833,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_SetSrvccCallInfoResponse() *
 
 			err = svcProxy.SetSrvccCallInfoResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.SetSrvccCallInfoResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -858,7 +856,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_UpdateImsRegistrationInfoRes
 		Use:   "update-ims-registration-info-response",
 		Short: "Call UpdateImsRegistrationInfoResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -888,11 +886,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_UpdateImsRegistrationInfoRes
 
 			err = svcProxy.UpdateImsRegistrationInfoResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.UpdateImsRegistrationInfoResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -911,7 +909,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StartImsTrafficResponse() *c
 		Use:   "start-ims-traffic-response",
 		Short: "Call StartImsTrafficResponse(info RadioResponseInfo, failureInfo *ConnectionFailureInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -948,11 +946,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StartImsTrafficResponse() *c
 
 			err = svcProxy.StartImsTrafficResponse(ctx, flagInfo, flagFailureInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.StartImsTrafficResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -974,7 +972,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StopImsTrafficResponse() *co
 		Use:   "stop-ims-traffic-response",
 		Short: "Call StopImsTrafficResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1004,11 +1002,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StopImsTrafficResponse() *co
 
 			err = svcProxy.StopImsTrafficResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.StopImsTrafficResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1027,7 +1025,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_TriggerEpsFallbackResponse()
 		Use:   "trigger-eps-fallback-response",
 		Short: "Call TriggerEpsFallbackResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1057,11 +1055,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_TriggerEpsFallbackResponse()
 
 			err = svcProxy.TriggerEpsFallbackResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.TriggerEpsFallbackResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1080,7 +1078,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_SendAnbrQueryResponse() *cob
 		Use:   "send-anbr-query-response",
 		Short: "Call SendAnbrQueryResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1110,11 +1108,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_SendAnbrQueryResponse() *cob
 
 			err = svcProxy.SendAnbrQueryResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.SendAnbrQueryResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1133,7 +1131,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_UpdateImsCallStatusResponse(
 		Use:   "update-ims-call-status-response",
 		Short: "Call UpdateImsCallStatusResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1163,11 +1161,11 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_UpdateImsCallStatusResponse(
 
 			err = svcProxy.UpdateImsCallStatusResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.IRadioImsResponse.UpdateImsCallStatusResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

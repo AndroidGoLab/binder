@@ -5,8 +5,7 @@
 package com_android_server_inputflinger_IInputThread
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdComAndroidServerInputflingerIInputThreadIInputThreadCallback_LoopOnce
 		Use:   "loop-once",
 		Short: "Call LoopOnce()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdComAndroidServerInputflingerIInputThreadIInputThreadCallback_LoopOnce
 
 			err = svcProxy.LoopOnce(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputThread.IInputThreadCallback.LoopOnce: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

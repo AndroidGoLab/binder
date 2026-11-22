@@ -5,9 +5,7 @@
 package com_android_systemui_unfold_progress
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldAnimation_SetListener() *cobra
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IUnfoldTransitionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldAnimation_SetListener() *cobra
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.unfold.progress.IUnfoldAnimation.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -108,7 +106,7 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 		Use:   "on-transition-started",
 		Short: "Call OnTransitionStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -131,11 +129,11 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 
 			err = svcProxy.OnTransitionStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.unfold.progress.IUnfoldTransitionListener.OnTransitionStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 		Use:   "on-transition-progress",
 		Short: "Call OnTransitionProgress(progress float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 
 			err = svcProxy.OnTransitionProgress(ctx, flagProgress)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.unfold.progress.IUnfoldTransitionListener.OnTransitionProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -201,7 +199,7 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 		Use:   "on-transition-finished",
 		Short: "Call OnTransitionFinished()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -224,11 +222,11 @@ func newCmdComAndroidSystemuiUnfoldProgressIUnfoldTransitionListener_OnTransitio
 
 			err = svcProxy.OnTransitionFinished(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.unfold.progress.IUnfoldTransitionListener.OnTransitionFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

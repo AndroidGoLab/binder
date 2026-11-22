@@ -5,11 +5,9 @@
 package android_hardware_soundtrigger3
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -55,7 +53,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_GetProperties() *cobra.Co
 		Use:   "get-properties",
 		Short: "Call GetProperties() -> Properties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_GetProperties() *cobra.Co
 
 			result, err := svcProxy.GetProperties(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.GetProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_RegisterGlobalCallback() 
 		Use:   "register-global-callback",
 		Short: "Call RegisterGlobalCallback(callback ISoundTriggerHwGlobalCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -131,11 +129,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_RegisterGlobalCallback() 
 
 			err = svcProxy.RegisterGlobalCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.RegisterGlobalCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadSoundModel() *cobra.C
 		Use:   "load-sound-model",
 		Short: "Call LoadSoundModel(soundModel SoundModel, callback ISoundTriggerHwCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -194,11 +192,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadSoundModel() *cobra.C
 
 			result, err := svcProxy.LoadSoundModel(ctx, flagSoundModel, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.LoadSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadPhraseSoundModel() *c
 		Use:   "load-phrase-sound-model",
 		Short: "Call LoadPhraseSoundModel(soundModel PhraseSoundModel, callback ISoundTriggerHwCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -267,11 +265,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadPhraseSoundModel() *c
 
 			result, err := svcProxy.LoadPhraseSoundModel(ctx, flagSoundModel, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.LoadPhraseSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -295,7 +293,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_UnloadSoundModel() *cobra
 		Use:   "unload-sound-model",
 		Short: "Call UnloadSoundModel(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -323,11 +321,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_UnloadSoundModel() *cobra
 
 			err = svcProxy.UnloadSoundModel(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.UnloadSoundModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -345,7 +343,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StartRecognition() *cobra
 		Use:   "start-recognition",
 		Short: "Call StartRecognition(modelHandle int32, deviceHandle int32, ioHandle int32, config RecognitionConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -399,11 +397,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StartRecognition() *cobra
 
 			err = svcProxy.StartRecognition(ctx, flagModelHandle, flagDeviceHandle, flagIoHandle, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.StartRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StopRecognition() *cobra.
 		Use:   "stop-recognition",
 		Short: "Call StopRecognition(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -457,11 +455,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StopRecognition() *cobra.
 
 			err = svcProxy.StopRecognition(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.StopRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -479,7 +477,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_ForceRecognitionEvent() *
 		Use:   "force-recognition-event",
 		Short: "Call ForceRecognitionEvent(modelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -507,11 +505,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_ForceRecognitionEvent() *
 
 			err = svcProxy.ForceRecognitionEvent(ctx, flagModelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.ForceRecognitionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_QueryParameter() *cobra.C
 		Use:   "query-parameter",
 		Short: "Call QueryParameter(modelHandle int32, modelParam ModelParameter) -> ModelParameterRange",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -563,11 +561,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_QueryParameter() *cobra.C
 
 			result, err := svcProxy.QueryParameter(ctx, flagModelHandle, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.QueryParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -587,7 +585,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_GetParameter() *cobra.Com
 		Use:   "get-parameter",
 		Short: "Call GetParameter(modelHandle int32, modelParam ModelParameter) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -621,11 +619,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_GetParameter() *cobra.Com
 
 			result, err := svcProxy.GetParameter(ctx, flagModelHandle, flagModelParam)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.GetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_SetParameter() *cobra.Com
 		Use:   "set-parameter",
 		Short: "Call SetParameter(modelHandle int32, modelParam ModelParameter, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_SetParameter() *cobra.Com
 
 			err = svcProxy.SetParameter(ctx, flagModelHandle, flagModelParam, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHw.SetParameter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -723,7 +721,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_ModelUnloaded() *
 		Use:   "model-unloaded",
 		Short: "Call ModelUnloaded(model int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -751,11 +749,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_ModelUnloaded() *
 
 			err = svcProxy.ModelUnloaded(ctx, flagModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHwCallback.ModelUnloaded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -773,7 +771,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_PhraseRecognition
 		Use:   "phrase-recognition-callback",
 		Short: "Call PhraseRecognitionCallback(model int32, event PhraseRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -855,11 +853,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_PhraseRecognition
 
 			err = svcProxy.PhraseRecognitionCallback(ctx, flagModel, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHwCallback.PhraseRecognitionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -902,7 +900,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_RecognitionCallba
 		Use:   "recognition-callback",
 		Short: "Call RecognitionCallback(model int32, event RecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -987,11 +985,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_RecognitionCallba
 
 			err = svcProxy.RecognitionCallback(ctx, flagModel, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHwCallback.RecognitionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1053,7 +1051,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwGlobalCallback_OnResources
 		Use:   "on-resources-available",
 		Short: "Call OnResourcesAvailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1076,11 +1074,11 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwGlobalCallback_OnResources
 
 			err = svcProxy.OnResourcesAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.soundtrigger3.ISoundTriggerHwGlobalCallback.OnResourcesAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

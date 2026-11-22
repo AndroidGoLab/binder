@@ -5,10 +5,8 @@
 package android_hardware_tv_hdmi_earc
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_SetEArcEnabled() *cobra.Command {
 		Use:   "set-e-arc-enabled",
 		Short: "Call SetEArcEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_SetEArcEnabled() *cobra.Command {
 
 			err = svcProxy.SetEArcEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArc.SetEArcEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -95,7 +93,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_IsEArcEnabled() *cobra.Command {
 		Use:   "is-e-arc-enabled",
 		Short: "Call IsEArcEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_IsEArcEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsEArcEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArc.IsEArcEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -138,7 +136,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IEArcCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArc.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -193,7 +191,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState(portId int32) -> IEArcStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArc.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_GetLastReportedAudioCapabilities() *co
 		Use:   "get-last-reported-audio-capabilities",
 		Short: "Call GetLastReportedAudioCapabilities(portId int32) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArc_GetLastReportedAudioCapabilities() *co
 
 			result, err := svcProxy.GetLastReportedAudioCapabilities(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArc.GetLastReportedAudioCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -305,7 +303,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArcCallback_OnStateChange() *cobra.Command
 		Use:   "on-state-change",
 		Short: "Call OnStateChange(status IEArcStatus, portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArcCallback_OnStateChange() *cobra.Command
 
 			err = svcProxy.OnStateChange(ctx, flagStatus, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArcCallback.OnStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -363,7 +361,7 @@ func newCmdAndroidHardwareTvHdmiEarcIEArcCallback_OnCapabilitiesReported() *cobr
 		Use:   "on-capabilities-reported",
 		Short: "Call OnCapabilitiesReported(rawCapabilities []byte, portId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -400,11 +398,11 @@ func newCmdAndroidHardwareTvHdmiEarcIEArcCallback_OnCapabilitiesReported() *cobr
 
 			err = svcProxy.OnCapabilitiesReported(ctx, flagRawCapabilities, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.hdmi.earc.IEArcCallback.OnCapabilitiesReported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

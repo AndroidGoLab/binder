@@ -5,10 +5,8 @@
 package android_hardware_usb
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -49,7 +47,7 @@ func newCmdAndroidHardwareUsbIDisplayPortAltModeInfoListener_OnDisplayPortAltMod
 		Use:   "on-display-port-alt-mode-info-changed",
 		Short: "Call OnDisplayPortAltModeInfoChanged(portId string, DisplayPortAltModeInfo DisplayPortAltModeInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidHardwareUsbIDisplayPortAltModeInfoListener_OnDisplayPortAltMod
 
 			err = svcProxy.OnDisplayPortAltModeInfoChanged(ctx, flagPortId, flagDisplayPortAltModeInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IDisplayPortAltModeInfoListener.OnDisplayPortAltModeInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -119,7 +117,7 @@ func newCmdAndroidHardwareUsbIUsb_EnableContaminantPresenceDetection() *cobra.Co
 		Use:   "enable-contaminant-presence-detection",
 		Short: "Call EnableContaminantPresenceDetection(portName string, enable bool, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidHardwareUsbIUsb_EnableContaminantPresenceDetection() *cobra.Co
 
 			err = svcProxy.EnableContaminantPresenceDetection(ctx, flagPortName, flagEnable, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.EnableContaminantPresenceDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidHardwareUsbIUsb_EnableUsbData() *cobra.Command {
 		Use:   "enable-usb-data",
 		Short: "Call EnableUsbData(portName string, enable bool, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdAndroidHardwareUsbIUsb_EnableUsbData() *cobra.Command {
 
 			err = svcProxy.EnableUsbData(ctx, flagPortName, flagEnable, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.EnableUsbData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -247,7 +245,7 @@ func newCmdAndroidHardwareUsbIUsb_EnableUsbDataWhileDocked() *cobra.Command {
 		Use:   "enable-usb-data-while-docked",
 		Short: "Call EnableUsbDataWhileDocked(portName string, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdAndroidHardwareUsbIUsb_EnableUsbDataWhileDocked() *cobra.Command {
 
 			err = svcProxy.EnableUsbDataWhileDocked(ctx, flagPortName, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.EnableUsbDataWhileDocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -304,7 +302,7 @@ func newCmdAndroidHardwareUsbIUsb_QueryPortStatus() *cobra.Command {
 		Use:   "query-port-status",
 		Short: "Call QueryPortStatus(transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdAndroidHardwareUsbIUsb_QueryPortStatus() *cobra.Command {
 
 			err = svcProxy.QueryPortStatus(ctx, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.QueryPortStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -354,7 +352,7 @@ func newCmdAndroidHardwareUsbIUsb_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IUsbCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -387,11 +385,11 @@ func newCmdAndroidHardwareUsbIUsb_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -409,7 +407,7 @@ func newCmdAndroidHardwareUsbIUsb_SwitchRole() *cobra.Command {
 		Use:   "switch-role",
 		Short: "Call SwitchRole(portName string, role PortRole, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -452,11 +450,11 @@ func newCmdAndroidHardwareUsbIUsb_SwitchRole() *cobra.Command {
 
 			err = svcProxy.SwitchRole(ctx, flagPortName, flagRole, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.SwitchRole: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -480,7 +478,7 @@ func newCmdAndroidHardwareUsbIUsb_LimitPowerTransfer() *cobra.Command {
 		Use:   "limit-power-transfer",
 		Short: "Call LimitPowerTransfer(portName string, limit bool, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -518,11 +516,11 @@ func newCmdAndroidHardwareUsbIUsb_LimitPowerTransfer() *cobra.Command {
 
 			err = svcProxy.LimitPowerTransfer(ctx, flagPortName, flagLimit, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.LimitPowerTransfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -544,7 +542,7 @@ func newCmdAndroidHardwareUsbIUsb_ResetUsbPort() *cobra.Command {
 		Use:   "reset-usb-port",
 		Short: "Call ResetUsbPort(portName string, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -577,11 +575,11 @@ func newCmdAndroidHardwareUsbIUsb_ResetUsbPort() *cobra.Command {
 
 			err = svcProxy.ResetUsbPort(ctx, flagPortName, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsb.ResetUsbPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -619,7 +617,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyPortStatusChange() *cobra.Comman
 		Use:   "notify-port-status-change",
 		Short: "Call NotifyPortStatusChange(currentPortStatus []PortStatus, retval Status)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -659,11 +657,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyPortStatusChange() *cobra.Comman
 
 			err = svcProxy.NotifyPortStatusChange(ctx, flagCurrentPortStatus, flagRetval)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyPortStatusChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -683,7 +681,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyRoleSwitchStatus() *cobra.Comman
 		Use:   "notify-role-switch-status",
 		Short: "Call NotifyRoleSwitchStatus(portName string, newRole PortRole, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +730,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyRoleSwitchStatus() *cobra.Comman
 
 			err = svcProxy.NotifyRoleSwitchStatus(ctx, flagPortName, flagNewRole, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyRoleSwitchStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyEnableUsbDataStatus() *cobra.Com
 		Use:   "notify-enable-usb-data-status",
 		Short: "Call NotifyEnableUsbDataStatus(portName string, enable bool, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -806,11 +804,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyEnableUsbDataStatus() *cobra.Com
 
 			err = svcProxy.NotifyEnableUsbDataStatus(ctx, flagPortName, flagEnable, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyEnableUsbDataStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -834,7 +832,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyEnableUsbDataWhileDockedStatus()
 		Use:   "notify-enable-usb-data-while-docked-status",
 		Short: "Call NotifyEnableUsbDataWhileDockedStatus(portName string, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -873,11 +871,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyEnableUsbDataWhileDockedStatus()
 
 			err = svcProxy.NotifyEnableUsbDataWhileDockedStatus(ctx, flagPortName, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyEnableUsbDataWhileDockedStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -899,7 +897,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyContaminantEnabledStatus() *cobr
 		Use:   "notify-contaminant-enabled-status",
 		Short: "Call NotifyContaminantEnabledStatus(portName string, enable bool, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -943,11 +941,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyContaminantEnabledStatus() *cobr
 
 			err = svcProxy.NotifyContaminantEnabledStatus(ctx, flagPortName, flagEnable, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyContaminantEnabledStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -971,7 +969,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyQueryPortStatus() *cobra.Command
 		Use:   "notify-query-port-status",
 		Short: "Call NotifyQueryPortStatus(portName string, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1010,11 +1008,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyQueryPortStatus() *cobra.Command
 
 			err = svcProxy.NotifyQueryPortStatus(ctx, flagPortName, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyQueryPortStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1036,7 +1034,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyLimitPowerTransferStatus() *cobr
 		Use:   "notify-limit-power-transfer-status",
 		Short: "Call NotifyLimitPowerTransferStatus(portName string, limit bool, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1080,11 +1078,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyLimitPowerTransferStatus() *cobr
 
 			err = svcProxy.NotifyLimitPowerTransferStatus(ctx, flagPortName, flagLimit, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyLimitPowerTransferStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1108,7 +1106,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyResetUsbPortStatus() *cobra.Comm
 		Use:   "notify-reset-usb-port-status",
 		Short: "Call NotifyResetUsbPortStatus(portName string, retval Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1147,11 +1145,11 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyResetUsbPortStatus() *cobra.Comm
 
 			err = svcProxy.NotifyResetUsbPortStatus(ctx, flagPortName, flagRetval, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbCallback.NotifyResetUsbPortStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1228,7 +1226,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetDeviceList() *cobra.Command {
 		Use:   "get-device-list",
 		Short: "Call GetDeviceList(devices Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1252,11 +1250,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetDeviceList() *cobra.Command {
 			var flagDevices os2.Bundle
 			err = svcProxy.GetDeviceList(ctx, flagDevices)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetDeviceList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1272,7 +1270,7 @@ func newCmdAndroidHardwareUsbIUsbManager_OpenDevice() *cobra.Command {
 		Use:   "open-device",
 		Short: "Call OpenDevice(deviceName string, packageName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1305,11 +1303,11 @@ func newCmdAndroidHardwareUsbIUsbManager_OpenDevice() *cobra.Command {
 
 			result, err := svcProxy.OpenDevice(ctx, flagDeviceName, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.OpenDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1329,7 +1327,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentAccessory() *cobra.Command {
 		Use:   "get-current-accessory",
 		Short: "Call GetCurrentAccessory() -> UsbAccessory",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1352,11 +1350,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentAccessory() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentAccessory(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetCurrentAccessory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1372,7 +1370,7 @@ func newCmdAndroidHardwareUsbIUsbManager_OpenAccessory() *cobra.Command {
 		Use:   "open-accessory",
 		Short: "Call OpenAccessory(accessory UsbAccessory) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1397,11 +1395,11 @@ func newCmdAndroidHardwareUsbIUsbManager_OpenAccessory() *cobra.Command {
 
 			result, err := svcProxy.OpenAccessory(ctx, flagAccessory)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.OpenAccessory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1417,7 +1415,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetDevicePackage() *cobra.Command {
 		Use:   "set-device-package",
 		Short: "Call SetDevicePackage(device UsbDevice, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1447,11 +1445,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetDevicePackage() *cobra.Command {
 
 			err = svcProxy.SetDevicePackage(ctx, flagDevice, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetDevicePackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1469,7 +1467,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetAccessoryPackage() *cobra.Command {
 		Use:   "set-accessory-package",
 		Short: "Call SetAccessoryPackage(accessory UsbAccessory, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1499,11 +1497,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetAccessoryPackage() *cobra.Command {
 
 			err = svcProxy.SetAccessoryPackage(ctx, flagAccessory, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetAccessoryPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1521,7 +1519,7 @@ func newCmdAndroidHardwareUsbIUsbManager_AddDevicePackagesToPreferenceDenied() *
 		Use:   "add-device-packages-to-preference-denied",
 		Short: "Call AddDevicePackagesToPreferenceDenied(device UsbDevice, packageNames []string, user UserHandle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1557,11 +1555,11 @@ func newCmdAndroidHardwareUsbIUsbManager_AddDevicePackagesToPreferenceDenied() *
 
 			err = svcProxy.AddDevicePackagesToPreferenceDenied(ctx, flagDevice, flagPackageNames, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.AddDevicePackagesToPreferenceDenied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1579,7 +1577,7 @@ func newCmdAndroidHardwareUsbIUsbManager_AddAccessoryPackagesToPreferenceDenied(
 		Use:   "add-accessory-packages-to-preference-denied",
 		Short: "Call AddAccessoryPackagesToPreferenceDenied(accessory UsbAccessory, packageNames []string, user UserHandle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1615,11 +1613,11 @@ func newCmdAndroidHardwareUsbIUsbManager_AddAccessoryPackagesToPreferenceDenied(
 
 			err = svcProxy.AddAccessoryPackagesToPreferenceDenied(ctx, flagAccessory, flagPackageNames, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.AddAccessoryPackagesToPreferenceDenied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1637,7 +1635,7 @@ func newCmdAndroidHardwareUsbIUsbManager_RemoveDevicePackagesFromPreferenceDenie
 		Use:   "remove-device-packages-from-preference-denied",
 		Short: "Call RemoveDevicePackagesFromPreferenceDenied(device UsbDevice, packageNames []string, user UserHandle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1673,11 +1671,11 @@ func newCmdAndroidHardwareUsbIUsbManager_RemoveDevicePackagesFromPreferenceDenie
 
 			err = svcProxy.RemoveDevicePackagesFromPreferenceDenied(ctx, flagDevice, flagPackageNames, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.RemoveDevicePackagesFromPreferenceDenied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1695,7 +1693,7 @@ func newCmdAndroidHardwareUsbIUsbManager_RemoveAccessoryPackagesFromPreferenceDe
 		Use:   "remove-accessory-packages-from-preference-denied",
 		Short: "Call RemoveAccessoryPackagesFromPreferenceDenied(device UsbAccessory, packageNames []string, user UserHandle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1731,11 +1729,11 @@ func newCmdAndroidHardwareUsbIUsbManager_RemoveAccessoryPackagesFromPreferenceDe
 
 			err = svcProxy.RemoveAccessoryPackagesFromPreferenceDenied(ctx, flagDevice, flagPackageNames, flagUser)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.RemoveAccessoryPackagesFromPreferenceDenied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1753,7 +1751,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetDevicePersistentPermission() *cobra.
 		Use:   "set-device-persistent-permission",
 		Short: "Call SetDevicePersistentPermission(device UsbDevice, uid int32, user UserHandle, shouldBeGranted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1790,11 +1788,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetDevicePersistentPermission() *cobra.
 
 			err = svcProxy.SetDevicePersistentPermission(ctx, flagDevice, flagUid, flagUser, flagShouldBeGranted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetDevicePersistentPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1814,7 +1812,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetAccessoryPersistentPermission() *cob
 		Use:   "set-accessory-persistent-permission",
 		Short: "Call SetAccessoryPersistentPermission(accessory UsbAccessory, uid int32, user UserHandle, shouldBeGranted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1851,11 +1849,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetAccessoryPersistentPermission() *cob
 
 			err = svcProxy.SetAccessoryPersistentPermission(ctx, flagAccessory, flagUid, flagUser, flagShouldBeGranted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetAccessoryPersistentPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1875,7 +1873,7 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDevicePermission() *cobra.Command {
 		Use:   "has-device-permission",
 		Short: "Call HasDevicePermission(device UsbDevice, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1905,11 +1903,11 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDevicePermission() *cobra.Command {
 
 			result, err := svcProxy.HasDevicePermission(ctx, flagDevice, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.HasDevicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1927,7 +1925,7 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDevicePermissionWithIdentity() *cobr
 		Use:   "has-device-permission-with-identity",
 		Short: "Call HasDevicePermissionWithIdentity(device UsbDevice, packageName string, pid int32, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1967,11 +1965,11 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDevicePermissionWithIdentity() *cobr
 
 			result, err := svcProxy.HasDevicePermissionWithIdentity(ctx, flagDevice, flagPackageName, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.HasDevicePermissionWithIdentity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1993,7 +1991,7 @@ func newCmdAndroidHardwareUsbIUsbManager_HasAccessoryPermission() *cobra.Command
 		Use:   "has-accessory-permission",
 		Short: "Call HasAccessoryPermission(accessory UsbAccessory) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2018,11 +2016,11 @@ func newCmdAndroidHardwareUsbIUsbManager_HasAccessoryPermission() *cobra.Command
 
 			result, err := svcProxy.HasAccessoryPermission(ctx, flagAccessory)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.HasAccessoryPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2038,7 +2036,7 @@ func newCmdAndroidHardwareUsbIUsbManager_HasAccessoryPermissionWithIdentity() *c
 		Use:   "has-accessory-permission-with-identity",
 		Short: "Call HasAccessoryPermissionWithIdentity(accessory UsbAccessory, pid int32, uid int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2073,11 +2071,11 @@ func newCmdAndroidHardwareUsbIUsbManager_HasAccessoryPermissionWithIdentity() *c
 
 			result, err := svcProxy.HasAccessoryPermissionWithIdentity(ctx, flagAccessory, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.HasAccessoryPermissionWithIdentity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2097,7 +2095,7 @@ func newCmdAndroidHardwareUsbIUsbManager_RequestDevicePermission() *cobra.Comman
 		Use:   "request-device-permission",
 		Short: "Call RequestDevicePermission(device UsbDevice, packageName string, pi PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2129,11 +2127,11 @@ func newCmdAndroidHardwareUsbIUsbManager_RequestDevicePermission() *cobra.Comman
 
 			err = svcProxy.RequestDevicePermission(ctx, flagDevice, flagPackageName, flagPi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.RequestDevicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2151,7 +2149,7 @@ func newCmdAndroidHardwareUsbIUsbManager_RequestAccessoryPermission() *cobra.Com
 		Use:   "request-accessory-permission",
 		Short: "Call RequestAccessoryPermission(accessory UsbAccessory, packageName string, pi PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2183,11 +2181,11 @@ func newCmdAndroidHardwareUsbIUsbManager_RequestAccessoryPermission() *cobra.Com
 
 			err = svcProxy.RequestAccessoryPermission(ctx, flagAccessory, flagPackageName, flagPi)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.RequestAccessoryPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2205,7 +2203,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GrantDevicePermission() *cobra.Command 
 		Use:   "grant-device-permission",
 		Short: "Call GrantDevicePermission(device UsbDevice, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2235,11 +2233,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GrantDevicePermission() *cobra.Command 
 
 			err = svcProxy.GrantDevicePermission(ctx, flagDevice, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GrantDevicePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2257,7 +2255,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GrantAccessoryPermission() *cobra.Comma
 		Use:   "grant-accessory-permission",
 		Short: "Call GrantAccessoryPermission(accessory UsbAccessory, uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2287,11 +2285,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GrantAccessoryPermission() *cobra.Comma
 
 			err = svcProxy.GrantAccessoryPermission(ctx, flagAccessory, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GrantAccessoryPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2309,7 +2307,7 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDefaults() *cobra.Command {
 		Use:   "has-defaults",
 		Short: "Call HasDefaults(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2337,11 +2335,11 @@ func newCmdAndroidHardwareUsbIUsbManager_HasDefaults() *cobra.Command {
 
 			result, err := svcProxy.HasDefaults(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.HasDefaults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2359,7 +2357,7 @@ func newCmdAndroidHardwareUsbIUsbManager_ClearDefaults() *cobra.Command {
 		Use:   "clear-defaults",
 		Short: "Call ClearDefaults(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2387,11 +2385,11 @@ func newCmdAndroidHardwareUsbIUsbManager_ClearDefaults() *cobra.Command {
 
 			err = svcProxy.ClearDefaults(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.ClearDefaults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2409,7 +2407,7 @@ func newCmdAndroidHardwareUsbIUsbManager_IsFunctionEnabled() *cobra.Command {
 		Use:   "is-function-enabled",
 		Short: "Call IsFunctionEnabled(function string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2437,11 +2435,11 @@ func newCmdAndroidHardwareUsbIUsbManager_IsFunctionEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsFunctionEnabled(ctx, flagFunction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.IsFunctionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2459,7 +2457,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetCurrentFunctions() *cobra.Command {
 		Use:   "set-current-functions",
 		Short: "Call SetCurrentFunctions(functions int64, operationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2492,11 +2490,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetCurrentFunctions() *cobra.Command {
 
 			err = svcProxy.SetCurrentFunctions(ctx, flagFunctions, flagOperationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetCurrentFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2516,7 +2514,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetCurrentFunction() *cobra.Command {
 		Use:   "set-current-function",
 		Short: "Call SetCurrentFunction(function string, usbDataUnlocked bool, operationId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2554,11 +2552,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetCurrentFunction() *cobra.Command {
 
 			err = svcProxy.SetCurrentFunction(ctx, flagFunction, flagUsbDataUnlocked, flagOperationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetCurrentFunction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2580,7 +2578,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentFunctions() *cobra.Command {
 		Use:   "get-current-functions",
 		Short: "Call GetCurrentFunctions() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2603,11 +2601,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentFunctions() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentFunctions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetCurrentFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2623,7 +2621,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentUsbSpeed() *cobra.Command {
 		Use:   "get-current-usb-speed",
 		Short: "Call GetCurrentUsbSpeed() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2646,11 +2644,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetCurrentUsbSpeed() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentUsbSpeed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetCurrentUsbSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2666,7 +2664,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetGadgetHalVersion() *cobra.Command {
 		Use:   "get-gadget-hal-version",
 		Short: "Call GetGadgetHalVersion() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2689,11 +2687,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetGadgetHalVersion() *cobra.Command {
 
 			result, err := svcProxy.GetGadgetHalVersion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetGadgetHalVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2709,7 +2707,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetScreenUnlockedFunctions() *cobra.Com
 		Use:   "set-screen-unlocked-functions",
 		Short: "Call SetScreenUnlockedFunctions(functions int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2737,11 +2735,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetScreenUnlockedFunctions() *cobra.Com
 
 			err = svcProxy.SetScreenUnlockedFunctions(ctx, flagFunctions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetScreenUnlockedFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2759,7 +2757,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetScreenUnlockedFunctions() *cobra.Com
 		Use:   "get-screen-unlocked-functions",
 		Short: "Call GetScreenUnlockedFunctions() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2782,11 +2780,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetScreenUnlockedFunctions() *cobra.Com
 
 			result, err := svcProxy.GetScreenUnlockedFunctions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetScreenUnlockedFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2802,7 +2800,7 @@ func newCmdAndroidHardwareUsbIUsbManager_ResetUsbGadget() *cobra.Command {
 		Use:   "reset-usb-gadget",
 		Short: "Call ResetUsbGadget()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2825,11 +2823,11 @@ func newCmdAndroidHardwareUsbIUsbManager_ResetUsbGadget() *cobra.Command {
 
 			err = svcProxy.ResetUsbGadget(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.ResetUsbGadget: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2845,7 +2843,7 @@ func newCmdAndroidHardwareUsbIUsbManager_ResetUsbPort() *cobra.Command {
 		Use:   "reset-usb-port",
 		Short: "Call ResetUsbPort(portId string, operationId int32, callback IUsbOperationInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2888,11 +2886,11 @@ func newCmdAndroidHardwareUsbIUsbManager_ResetUsbPort() *cobra.Command {
 
 			err = svcProxy.ResetUsbPort(ctx, flagPortId, flagOperationId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.ResetUsbPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2914,7 +2912,7 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableUsbData() *cobra.Command {
 		Use:   "enable-usb-data",
 		Short: "Call EnableUsbData(portId string, enable bool, operationId int32, callback IUsbOperationInternal) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2962,11 +2960,11 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableUsbData() *cobra.Command {
 
 			result, err := svcProxy.EnableUsbData(ctx, flagPortId, flagEnable, flagOperationId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.EnableUsbData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2990,7 +2988,7 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableUsbDataWhileDocked() *cobra.Comma
 		Use:   "enable-usb-data-while-docked",
 		Short: "Call EnableUsbDataWhileDocked(portId string, operationId int32, callback IUsbOperationInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3033,11 +3031,11 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableUsbDataWhileDocked() *cobra.Comma
 
 			err = svcProxy.EnableUsbDataWhileDocked(ctx, flagPortId, flagOperationId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.EnableUsbDataWhileDocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3059,7 +3057,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetUsbHalVersion() *cobra.Command {
 		Use:   "get-usb-hal-version",
 		Short: "Call GetUsbHalVersion() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3082,11 +3080,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetUsbHalVersion() *cobra.Command {
 
 			result, err := svcProxy.GetUsbHalVersion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetUsbHalVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3102,7 +3100,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetControlFd() *cobra.Command {
 		Use:   "get-control-fd",
 		Short: "Call GetControlFd(function int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3130,11 +3128,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetControlFd() *cobra.Command {
 
 			result, err := svcProxy.GetControlFd(ctx, flagFunction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetControlFd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3152,7 +3150,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetPorts() *cobra.Command {
 		Use:   "get-ports",
 		Short: "Call GetPorts() -> []ParcelableUsbPort",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3175,11 +3173,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetPorts() *cobra.Command {
 
 			result, err := svcProxy.GetPorts(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetPorts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3195,7 +3193,7 @@ func newCmdAndroidHardwareUsbIUsbManager_GetPortStatus() *cobra.Command {
 		Use:   "get-port-status",
 		Short: "Call GetPortStatus(portId string) -> UsbPortStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3223,11 +3221,11 @@ func newCmdAndroidHardwareUsbIUsbManager_GetPortStatus() *cobra.Command {
 
 			result, err := svcProxy.GetPortStatus(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.GetPortStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3245,7 +3243,7 @@ func newCmdAndroidHardwareUsbIUsbManager_IsModeChangeSupported() *cobra.Command 
 		Use:   "is-mode-change-supported",
 		Short: "Call IsModeChangeSupported(portId string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3273,11 +3271,11 @@ func newCmdAndroidHardwareUsbIUsbManager_IsModeChangeSupported() *cobra.Command 
 
 			result, err := svcProxy.IsModeChangeSupported(ctx, flagPortId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.IsModeChangeSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3295,7 +3293,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetPortRoles() *cobra.Command {
 		Use:   "set-port-roles",
 		Short: "Call SetPortRoles(portId string, powerRole int32, dataRole int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3333,11 +3331,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetPortRoles() *cobra.Command {
 
 			err = svcProxy.SetPortRoles(ctx, flagPortId, flagPowerRole, flagDataRole)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetPortRoles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3359,7 +3357,7 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableLimitPowerTransfer() *cobra.Comma
 		Use:   "enable-limit-power-transfer",
 		Short: "Call EnableLimitPowerTransfer(portId string, limit bool, operationId int32, callback IUsbOperationInternal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3407,11 +3405,11 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableLimitPowerTransfer() *cobra.Comma
 
 			err = svcProxy.EnableLimitPowerTransfer(ctx, flagPortId, flagLimit, flagOperationId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.EnableLimitPowerTransfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3435,7 +3433,7 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableContaminantDetection() *cobra.Com
 		Use:   "enable-contaminant-detection",
 		Short: "Call EnableContaminantDetection(portId string, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3468,11 +3466,11 @@ func newCmdAndroidHardwareUsbIUsbManager_EnableContaminantDetection() *cobra.Com
 
 			err = svcProxy.EnableContaminantDetection(ctx, flagPortId, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.EnableContaminantDetection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3492,7 +3490,7 @@ func newCmdAndroidHardwareUsbIUsbManager_SetUsbDeviceConnectionHandler() *cobra.
 		Use:   "set-usb-device-connection-handler",
 		Short: "Call SetUsbDeviceConnectionHandler(usbDeviceConnectionHandler ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3517,11 +3515,11 @@ func newCmdAndroidHardwareUsbIUsbManager_SetUsbDeviceConnectionHandler() *cobra.
 
 			err = svcProxy.SetUsbDeviceConnectionHandler(ctx, flagUsbDeviceConnectionHandler)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.SetUsbDeviceConnectionHandler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3537,7 +3535,7 @@ func newCmdAndroidHardwareUsbIUsbManager_RegisterForDisplayPortEvents() *cobra.C
 		Use:   "register-for-display-port-events",
 		Short: "Call RegisterForDisplayPortEvents(listener IDisplayPortAltModeInfoListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3570,11 +3568,11 @@ func newCmdAndroidHardwareUsbIUsbManager_RegisterForDisplayPortEvents() *cobra.C
 
 			result, err := svcProxy.RegisterForDisplayPortEvents(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.RegisterForDisplayPortEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3592,7 +3590,7 @@ func newCmdAndroidHardwareUsbIUsbManager_UnregisterForDisplayPortEvents() *cobra
 		Use:   "unregister-for-display-port-events",
 		Short: "Call UnregisterForDisplayPortEvents(listener IDisplayPortAltModeInfoListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3625,11 +3623,11 @@ func newCmdAndroidHardwareUsbIUsbManager_UnregisterForDisplayPortEvents() *cobra
 
 			err = svcProxy.UnregisterForDisplayPortEvents(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbManager.UnregisterForDisplayPortEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3658,7 +3656,7 @@ func newCmdAndroidHardwareUsbIUsbOperationInternal_OnOperationComplete() *cobra.
 		Use:   "on-operation-complete",
 		Short: "Call OnOperationComplete(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3686,11 +3684,11 @@ func newCmdAndroidHardwareUsbIUsbOperationInternal_OnOperationComplete() *cobra.
 
 			err = svcProxy.OnOperationComplete(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbOperationInternal.OnOperationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3719,7 +3717,7 @@ func newCmdAndroidHardwareUsbIUsbSerialReader_GetSerial() *cobra.Command {
 		Use:   "get-serial",
 		Short: "Call GetSerial(packageName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3747,11 +3745,11 @@ func newCmdAndroidHardwareUsbIUsbSerialReader_GetSerial() *cobra.Command {
 
 			result, err := svcProxy.GetSerial(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.IUsbSerialReader.GetSerial: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

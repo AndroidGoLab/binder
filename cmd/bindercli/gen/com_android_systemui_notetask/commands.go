@@ -5,8 +5,7 @@
 package com_android_systemui_notetask
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +41,7 @@ func newCmdComAndroidSystemuiNotetaskINoteTaskBubblesService_AreBubblesAvailable
 		Use:   "are-bubbles-available",
 		Short: "Call AreBubblesAvailable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +64,11 @@ func newCmdComAndroidSystemuiNotetaskINoteTaskBubblesService_AreBubblesAvailable
 
 			result, err := svcProxy.AreBubblesAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.notetask.INoteTaskBubblesService.AreBubblesAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -85,7 +84,7 @@ func newCmdComAndroidSystemuiNotetaskINoteTaskBubblesService_ShowOrHideAppBubble
 		Use:   "show-or-hide-app-bubble",
 		Short: "Call ShowOrHideAppBubble(intent Intent, userHandle UserHandle, icon Icon)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +113,11 @@ func newCmdComAndroidSystemuiNotetaskINoteTaskBubblesService_ShowOrHideAppBubble
 
 			err = svcProxy.ShowOrHideAppBubble(ctx, flagIntent, flagUserHandle, flagIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.notetask.INoteTaskBubblesService.ShowOrHideAppBubble: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

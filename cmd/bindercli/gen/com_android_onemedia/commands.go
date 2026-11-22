@@ -5,9 +5,7 @@
 package com_android_onemedia
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdComAndroidOnemediaIPlayerCallback_OnSessionChanged() *cobra.Command {
 		Use:   "on-session-changed",
 		Short: "Call OnSessionChanged(session MediaSessionToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdComAndroidOnemediaIPlayerCallback_OnSessionChanged() *cobra.Command {
 
 			err = svcProxy.OnSessionChanged(ctx, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerCallback.OnSessionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdComAndroidOnemediaIPlayerService_GetSessionToken() *cobra.Command {
 		Use:   "get-session-token",
 		Short: "Call GetSessionToken() -> MediaSessionToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdComAndroidOnemediaIPlayerService_GetSessionToken() *cobra.Command {
 
 			result, err := svcProxy.GetSessionToken(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerService.GetSessionToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -147,7 +145,7 @@ func newCmdComAndroidOnemediaIPlayerService_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(cb IPlayerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -180,11 +178,11 @@ func newCmdComAndroidOnemediaIPlayerService_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerService.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -202,7 +200,7 @@ func newCmdComAndroidOnemediaIPlayerService_UnregisterCallback() *cobra.Command 
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(cb IPlayerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdComAndroidOnemediaIPlayerService_UnregisterCallback() *cobra.Command 
 
 			err = svcProxy.UnregisterCallback(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerService.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdComAndroidOnemediaIPlayerService_SendRequest() *cobra.Command {
 		Use:   "send-request",
 		Short: "Call SendRequest(action string, params Bundle, cb IRequestCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -297,11 +295,11 @@ func newCmdComAndroidOnemediaIPlayerService_SendRequest() *cobra.Command {
 
 			err = svcProxy.SendRequest(ctx, flagAction, flagParams, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerService.SendRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -321,7 +319,7 @@ func newCmdComAndroidOnemediaIPlayerService_SetIcon() *cobra.Command {
 		Use:   "set-icon",
 		Short: "Call SetIcon(icon Bitmap)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -346,11 +344,11 @@ func newCmdComAndroidOnemediaIPlayerService_SetIcon() *cobra.Command {
 
 			err = svcProxy.SetIcon(ctx, flagIcon)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.onemedia.IPlayerService.SetIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

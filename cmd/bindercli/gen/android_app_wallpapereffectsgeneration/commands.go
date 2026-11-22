@@ -5,9 +5,7 @@
 package android_app_wallpapereffectsgeneration
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidAppWallpapereffectsgenerationICinematicEffectListener_OnCinema
 		Use:   "on-cinematic-effect-generated",
 		Short: "Call OnCinematicEffectGenerated(response CinematicEffectResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidAppWallpapereffectsgenerationICinematicEffectListener_OnCinema
 
 			err = svcProxy.OnCinematicEffectGenerated(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wallpapereffectsgeneration.ICinematicEffectListener.OnCinematicEffectGenerated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -97,7 +95,7 @@ func newCmdAndroidAppWallpapereffectsgenerationIWallpaperEffectsGenerationManage
 		Use:   "generate-cinematic-effect",
 		Short: "Call GenerateCinematicEffect(request CinematicEffectRequest, listener ICinematicEffectListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -132,11 +130,11 @@ func newCmdAndroidAppWallpapereffectsgenerationIWallpaperEffectsGenerationManage
 
 			err = svcProxy.GenerateCinematicEffect(ctx, flagRequest, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager.GenerateCinematicEffect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -154,7 +152,7 @@ func newCmdAndroidAppWallpapereffectsgenerationIWallpaperEffectsGenerationManage
 		Use:   "return-cinematic-effect-response",
 		Short: "Call ReturnCinematicEffectResponse(response CinematicEffectResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidAppWallpapereffectsgenerationIWallpaperEffectsGenerationManage
 
 			err = svcProxy.ReturnCinematicEffectResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager.ReturnCinematicEffectResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

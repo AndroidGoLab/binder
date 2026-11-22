@@ -5,10 +5,8 @@
 package android_hardware_nfc
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidHardwareNfcINfc_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(clientCallback INfcClientCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidHardwareNfcINfc_Open() *cobra.Command {
 
 			err = svcProxy.Open(ctx, flagClientCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidHardwareNfcINfc_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close(type_ NfcCloseType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdAndroidHardwareNfcINfc_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -156,7 +154,7 @@ func newCmdAndroidHardwareNfcINfc_CoreInitialized() *cobra.Command {
 		Use:   "core-initialized",
 		Short: "Call CoreInitialized()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidHardwareNfcINfc_CoreInitialized() *cobra.Command {
 
 			err = svcProxy.CoreInitialized(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.CoreInitialized: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidHardwareNfcINfc_FactoryReset() *cobra.Command {
 		Use:   "factory-reset",
 		Short: "Call FactoryReset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -222,11 +220,11 @@ func newCmdAndroidHardwareNfcINfc_FactoryReset() *cobra.Command {
 
 			err = svcProxy.FactoryReset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.FactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -242,7 +240,7 @@ func newCmdAndroidHardwareNfcINfc_GetConfig() *cobra.Command {
 		Use:   "get-config",
 		Short: "Call GetConfig() -> NfcConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -265,11 +263,11 @@ func newCmdAndroidHardwareNfcINfc_GetConfig() *cobra.Command {
 
 			result, err := svcProxy.GetConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.GetConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -285,7 +283,7 @@ func newCmdAndroidHardwareNfcINfc_PowerCycle() *cobra.Command {
 		Use:   "power-cycle",
 		Short: "Call PowerCycle()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -308,11 +306,11 @@ func newCmdAndroidHardwareNfcINfc_PowerCycle() *cobra.Command {
 
 			err = svcProxy.PowerCycle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.PowerCycle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -328,7 +326,7 @@ func newCmdAndroidHardwareNfcINfc_PreDiscover() *cobra.Command {
 		Use:   "pre-discover",
 		Short: "Call PreDiscover()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -351,11 +349,11 @@ func newCmdAndroidHardwareNfcINfc_PreDiscover() *cobra.Command {
 
 			err = svcProxy.PreDiscover(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.PreDiscover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidHardwareNfcINfc_Write() *cobra.Command {
 		Use:   "write",
 		Short: "Call Write(data []byte) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -403,11 +401,11 @@ func newCmdAndroidHardwareNfcINfc_Write() *cobra.Command {
 
 			result, err := svcProxy.Write(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -425,7 +423,7 @@ func newCmdAndroidHardwareNfcINfc_SetEnableVerboseLogging() *cobra.Command {
 		Use:   "set-enable-verbose-logging",
 		Short: "Call SetEnableVerboseLogging(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -453,11 +451,11 @@ func newCmdAndroidHardwareNfcINfc_SetEnableVerboseLogging() *cobra.Command {
 
 			err = svcProxy.SetEnableVerboseLogging(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.SetEnableVerboseLogging: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -475,7 +473,7 @@ func newCmdAndroidHardwareNfcINfc_IsVerboseLoggingEnabled() *cobra.Command {
 		Use:   "is-verbose-logging-enabled",
 		Short: "Call IsVerboseLoggingEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidHardwareNfcINfc_IsVerboseLoggingEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsVerboseLoggingEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfc.IsVerboseLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -530,7 +528,7 @@ func newCmdAndroidHardwareNfcINfcClientCallback_SendData() *cobra.Command {
 		Use:   "send-data",
 		Short: "Call SendData(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -562,11 +560,11 @@ func newCmdAndroidHardwareNfcINfcClientCallback_SendData() *cobra.Command {
 
 			err = svcProxy.SendData(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfcClientCallback.SendData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -584,7 +582,7 @@ func newCmdAndroidHardwareNfcINfcClientCallback_SendEvent() *cobra.Command {
 		Use:   "send-event",
 		Short: "Call SendEvent(event NfcEvent, status NfcStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -619,11 +617,11 @@ func newCmdAndroidHardwareNfcINfcClientCallback_SendEvent() *cobra.Command {
 
 			err = svcProxy.SendEvent(ctx, flagEvent, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.nfc.INfcClientCallback.SendEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

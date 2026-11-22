@@ -5,10 +5,8 @@
 package android_permission
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -57,7 +55,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_CheckDeviceIdentifierAccess
 		Use:   "check-device-identifier-access",
 		Short: "Call CheckDeviceIdentifierAccess(packageName string, message string, pid int32, uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -100,11 +98,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_CheckDeviceIdentifierAccess
 
 			result, err := svcProxy.CheckDeviceIdentifierAccess(ctx, flagPackageName, flagMessage, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.CheckDeviceIdentifierAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -128,7 +126,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_CheckPhoneNumberAccess() *c
 		Use:   "check-phone-number-access",
 		Short: "Call CheckPhoneNumberAccess(packageName string, message string, pid int32, uid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_CheckPhoneNumberAccess() *c
 
 			result, err := svcProxy.CheckPhoneNumberAccess(ctx, flagPackageName, flagMessage, flagPid, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.CheckPhoneNumberAccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 		Use:   "grant-default-permissions-to-enabled-carrier-apps",
 		Short: "Call GrantDefaultPermissionsToEnabledCarrierApps(packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -231,11 +229,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 
 			err = svcProxy.GrantDefaultPermissionsToEnabledCarrierApps(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.GrantDefaultPermissionsToEnabledCarrierApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -253,7 +251,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 		Use:   "grant-default-permissions-to-enabled-ims-services",
 		Short: "Call GrantDefaultPermissionsToEnabledImsServices(packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -285,11 +283,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 
 			err = svcProxy.GrantDefaultPermissionsToEnabledImsServices(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.GrantDefaultPermissionsToEnabledImsServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -307,7 +305,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 		Use:   "grant-default-permissions-to-enabled-telephony-data-services",
 		Short: "Call GrantDefaultPermissionsToEnabledTelephonyDataServices(packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToEn
 
 			err = svcProxy.GrantDefaultPermissionsToEnabledTelephonyDataServices(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.GrantDefaultPermissionsToEnabledTelephonyDataServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -361,7 +359,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_RevokeDefaultPermissionsFro
 		Use:   "revoke-default-permissions-from-disabled-telephony-data-services",
 		Short: "Call RevokeDefaultPermissionsFromDisabledTelephonyDataServices(packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -393,11 +391,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_RevokeDefaultPermissionsFro
 
 			err = svcProxy.RevokeDefaultPermissionsFromDisabledTelephonyDataServices(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.RevokeDefaultPermissionsFromDisabledTelephonyDataServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -415,7 +413,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToAc
 		Use:   "grant-default-permissions-to-active-lui-app",
 		Short: "Call GrantDefaultPermissionsToActiveLuiApp(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -443,11 +441,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToAc
 
 			err = svcProxy.GrantDefaultPermissionsToActiveLuiApp(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.GrantDefaultPermissionsToActiveLuiApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -465,7 +463,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_RevokeDefaultPermissionsFro
 		Use:   "revoke-default-permissions-from-lui-apps",
 		Short: "Call RevokeDefaultPermissionsFromLuiApps(packageNames []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -497,11 +495,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_RevokeDefaultPermissionsFro
 
 			err = svcProxy.RevokeDefaultPermissionsFromLuiApps(ctx, flagPackageNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.RevokeDefaultPermissionsFromLuiApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -519,7 +517,7 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToCa
 		Use:   "grant-default-permissions-to-carrier-service-app",
 		Short: "Call GrantDefaultPermissionsToCarrierServiceApp(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -547,11 +545,11 @@ func newCmdAndroidPermissionILegacyPermissionManager_GrantDefaultPermissionsToCa
 
 			err = svcProxy.GrantDefaultPermissionsToCarrierServiceApp(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.ILegacyPermissionManager.GrantDefaultPermissionsToCarrierServiceApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -580,7 +578,7 @@ func newCmdAndroidPermissionIOnPermissionsChangeListener_OnPermissionsChanged() 
 		Use:   "on-permissions-changed",
 		Short: "Call OnPermissionsChanged(uid int32, persistentDeviceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -613,11 +611,11 @@ func newCmdAndroidPermissionIOnPermissionsChangeListener_OnPermissionsChanged() 
 
 			err = svcProxy.OnPermissionsChanged(ctx, flagUid, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IOnPermissionsChangeListener.OnPermissionsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -650,7 +648,7 @@ func newCmdAndroidPermissionIPermissionChecker_CheckPermission() *cobra.Command 
 		Use:   "check-permission",
 		Short: "Call CheckPermission(permission string, attributionSource AttributionSourceState, message string, forDataDelivery bool, startDataDelivery bool, fromDatasource bool, attributedOp int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -723,11 +721,11 @@ func newCmdAndroidPermissionIPermissionChecker_CheckPermission() *cobra.Command 
 
 			result, err := svcProxy.CheckPermission(ctx, flagPermission, flagAttributionSource, flagMessage, flagForDataDelivery, flagStartDataDelivery, flagFromDatasource, flagAttributedOp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionChecker.CheckPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -763,7 +761,7 @@ func newCmdAndroidPermissionIPermissionChecker_FinishDataDelivery() *cobra.Comma
 		Use:   "finish-data-delivery",
 		Short: "Call FinishDataDelivery(op int32, attributionSource AttributionSourceState, fromDatasource bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -816,11 +814,11 @@ func newCmdAndroidPermissionIPermissionChecker_FinishDataDelivery() *cobra.Comma
 
 			err = svcProxy.FinishDataDelivery(ctx, flagOp, flagAttributionSource, flagFromDatasource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionChecker.FinishDataDelivery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -848,7 +846,7 @@ func newCmdAndroidPermissionIPermissionChecker_CheckOp() *cobra.Command {
 		Use:   "check-op",
 		Short: "Call CheckOp(op int32, attributionSource AttributionSourceState, message string, forDataDelivery bool, startDataDelivery bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -911,11 +909,11 @@ func newCmdAndroidPermissionIPermissionChecker_CheckOp() *cobra.Command {
 
 			result, err := svcProxy.CheckOp(ctx, flagOp, flagAttributionSource, flagMessage, flagForDataDelivery, flagStartDataDelivery)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionChecker.CheckOp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -975,7 +973,7 @@ func newCmdAndroidPermissionIPermissionController_RevokeRuntimePermissions() *co
 		Use:   "revoke-runtime-permissions",
 		Short: "Call RevokeRuntimePermissions(request Bundle, doDryRun bool, reason int32, callerPackageName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1017,11 +1015,11 @@ func newCmdAndroidPermissionIPermissionController_RevokeRuntimePermissions() *co
 
 			err = svcProxy.RevokeRuntimePermissions(ctx, flagRequest, flagDoDryRun, flagReason, flagCallerPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.RevokeRuntimePermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1043,7 +1041,7 @@ func newCmdAndroidPermissionIPermissionController_GetRuntimePermissionBackup() *
 		Use:   "get-runtime-permission-backup",
 		Short: "Call GetRuntimePermissionBackup(user UserHandle, pipe int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1073,11 +1071,11 @@ func newCmdAndroidPermissionIPermissionController_GetRuntimePermissionBackup() *
 
 			err = svcProxy.GetRuntimePermissionBackup(ctx, flagUser, flagPipe)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetRuntimePermissionBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1095,7 +1093,7 @@ func newCmdAndroidPermissionIPermissionController_StageAndApplyRuntimePermission
 		Use:   "stage-and-apply-runtime-permissions-backup",
 		Short: "Call StageAndApplyRuntimePermissionsBackup(user UserHandle, pipe int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1125,11 +1123,11 @@ func newCmdAndroidPermissionIPermissionController_StageAndApplyRuntimePermission
 
 			err = svcProxy.StageAndApplyRuntimePermissionsBackup(ctx, flagUser, flagPipe)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.StageAndApplyRuntimePermissionsBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1147,7 +1145,7 @@ func newCmdAndroidPermissionIPermissionController_ApplyStagedRuntimePermissionBa
 		Use:   "apply-staged-runtime-permission-backup",
 		Short: "Call ApplyStagedRuntimePermissionBackup(packageName string, user UserHandle, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1179,11 +1177,11 @@ func newCmdAndroidPermissionIPermissionController_ApplyStagedRuntimePermissionBa
 
 			err = svcProxy.ApplyStagedRuntimePermissionBackup(ctx, flagPackageName, flagUser, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.ApplyStagedRuntimePermissionBackup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1201,7 +1199,7 @@ func newCmdAndroidPermissionIPermissionController_GetAppPermissions() *cobra.Com
 		Use:   "get-app-permissions",
 		Short: "Call GetAppPermissions(packageName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1231,11 +1229,11 @@ func newCmdAndroidPermissionIPermissionController_GetAppPermissions() *cobra.Com
 
 			err = svcProxy.GetAppPermissions(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetAppPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1253,7 +1251,7 @@ func newCmdAndroidPermissionIPermissionController_RevokeRuntimePermission() *cob
 		Use:   "revoke-runtime-permission",
 		Short: "Call RevokeRuntimePermission(packageName string, permissionName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1286,11 +1284,11 @@ func newCmdAndroidPermissionIPermissionController_RevokeRuntimePermission() *cob
 
 			err = svcProxy.RevokeRuntimePermission(ctx, flagPackageName, flagPermissionName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.RevokeRuntimePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1310,7 +1308,7 @@ func newCmdAndroidPermissionIPermissionController_CountPermissionApps() *cobra.C
 		Use:   "count-permission-apps",
 		Short: "Call CountPermissionApps(permissionNames []string, flags int32, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1349,11 +1347,11 @@ func newCmdAndroidPermissionIPermissionController_CountPermissionApps() *cobra.C
 
 			err = svcProxy.CountPermissionApps(ctx, flagPermissionNames, flagFlags, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.CountPermissionApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1373,7 +1371,7 @@ func newCmdAndroidPermissionIPermissionController_GetPermissionUsages() *cobra.C
 		Use:   "get-permission-usages",
 		Short: "Call GetPermissionUsages(countSystem bool, numMillis int64, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1408,11 +1406,11 @@ func newCmdAndroidPermissionIPermissionController_GetPermissionUsages() *cobra.C
 
 			err = svcProxy.GetPermissionUsages(ctx, flagCountSystem, flagNumMillis, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetPermissionUsages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1432,7 +1430,7 @@ func newCmdAndroidPermissionIPermissionController_SetRuntimePermissionGrantState
 		Use:   "set-runtime-permission-grant-state-by-device-admin-from-params",
 		Short: "Call SetRuntimePermissionGrantStateByDeviceAdminFromParams(callerPackageName string, params AdminPermissionControlParams, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1464,11 +1462,11 @@ func newCmdAndroidPermissionIPermissionController_SetRuntimePermissionGrantState
 
 			err = svcProxy.SetRuntimePermissionGrantStateByDeviceAdminFromParams(ctx, flagCallerPackageName, flagParams, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.SetRuntimePermissionGrantStateByDeviceAdminFromParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1486,7 +1484,7 @@ func newCmdAndroidPermissionIPermissionController_GrantOrUpgradeDefaultRuntimePe
 		Use:   "grant-or-upgrade-default-runtime-permissions",
 		Short: "Call GrantOrUpgradeDefaultRuntimePermissions(callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1511,11 +1509,11 @@ func newCmdAndroidPermissionIPermissionController_GrantOrUpgradeDefaultRuntimePe
 
 			err = svcProxy.GrantOrUpgradeDefaultRuntimePermissions(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GrantOrUpgradeDefaultRuntimePermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1531,7 +1529,7 @@ func newCmdAndroidPermissionIPermissionController_NotifyOneTimePermissionSession
 		Use:   "notify-one-time-permission-session-timeout",
 		Short: "Call NotifyOneTimePermissionSessionTimeout(packageName string, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1564,11 +1562,11 @@ func newCmdAndroidPermissionIPermissionController_NotifyOneTimePermissionSession
 
 			err = svcProxy.NotifyOneTimePermissionSessionTimeout(ctx, flagPackageName, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.NotifyOneTimePermissionSessionTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1588,7 +1586,7 @@ func newCmdAndroidPermissionIPermissionController_UpdateUserSensitiveForApp() *c
 		Use:   "update-user-sensitive-for-app",
 		Short: "Call UpdateUserSensitiveForApp(uid int32, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1618,11 +1616,11 @@ func newCmdAndroidPermissionIPermissionController_UpdateUserSensitiveForApp() *c
 
 			err = svcProxy.UpdateUserSensitiveForApp(ctx, flagUid, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.UpdateUserSensitiveForApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1640,7 +1638,7 @@ func newCmdAndroidPermissionIPermissionController_GetPrivilegesDescriptionString
 		Use:   "get-privileges-description-string-for-profile",
 		Short: "Call GetPrivilegesDescriptionStringForProfile(deviceProfileName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1670,11 +1668,11 @@ func newCmdAndroidPermissionIPermissionController_GetPrivilegesDescriptionString
 
 			err = svcProxy.GetPrivilegesDescriptionStringForProfile(ctx, flagDeviceProfileName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetPrivilegesDescriptionStringForProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1692,7 +1690,7 @@ func newCmdAndroidPermissionIPermissionController_GetPlatformPermissionsForGroup
 		Use:   "get-platform-permissions-for-group",
 		Short: "Call GetPlatformPermissionsForGroup(permissionGroupName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1722,11 +1720,11 @@ func newCmdAndroidPermissionIPermissionController_GetPlatformPermissionsForGroup
 
 			err = svcProxy.GetPlatformPermissionsForGroup(ctx, flagPermissionGroupName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetPlatformPermissionsForGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1744,7 +1742,7 @@ func newCmdAndroidPermissionIPermissionController_GetGroupOfPlatformPermission()
 		Use:   "get-group-of-platform-permission",
 		Short: "Call GetGroupOfPlatformPermission(permissionName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1774,11 +1772,11 @@ func newCmdAndroidPermissionIPermissionController_GetGroupOfPlatformPermission()
 
 			err = svcProxy.GetGroupOfPlatformPermission(ctx, flagPermissionName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetGroupOfPlatformPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1796,7 +1794,7 @@ func newCmdAndroidPermissionIPermissionController_GetUnusedAppCount() *cobra.Com
 		Use:   "get-unused-app-count",
 		Short: "Call GetUnusedAppCount(callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1821,11 +1819,11 @@ func newCmdAndroidPermissionIPermissionController_GetUnusedAppCount() *cobra.Com
 
 			err = svcProxy.GetUnusedAppCount(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetUnusedAppCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1841,7 +1839,7 @@ func newCmdAndroidPermissionIPermissionController_GetHibernationEligibility() *c
 		Use:   "get-hibernation-eligibility",
 		Short: "Call GetHibernationEligibility(packageName string, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1871,11 +1869,11 @@ func newCmdAndroidPermissionIPermissionController_GetHibernationEligibility() *c
 
 			err = svcProxy.GetHibernationEligibility(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.GetHibernationEligibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1893,7 +1891,7 @@ func newCmdAndroidPermissionIPermissionController_RevokeSelfPermissionsOnKill() 
 		Use:   "revoke-self-permissions-on-kill",
 		Short: "Call RevokeSelfPermissionsOnKill(packageName string, permissions []string, deviceId int32, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1937,11 +1935,11 @@ func newCmdAndroidPermissionIPermissionController_RevokeSelfPermissionsOnKill() 
 
 			err = svcProxy.RevokeSelfPermissionsOnKill(ctx, flagPackageName, flagPermissions, flagDeviceId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionController.RevokeSelfPermissionsOnKill: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2004,7 +2002,7 @@ func newCmdAndroidPermissionIPermissionManager_GetAllPermissionGroups() *cobra.C
 		Use:   "get-all-permission-groups",
 		Short: "Call GetAllPermissionGroups(flags int32) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2032,11 +2030,11 @@ func newCmdAndroidPermissionIPermissionManager_GetAllPermissionGroups() *cobra.C
 
 			result, err := svcProxy.GetAllPermissionGroups(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetAllPermissionGroups: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2054,7 +2052,7 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionGroupInfo() *cobra.C
 		Use:   "get-permission-group-info",
 		Short: "Call GetPermissionGroupInfo(groupName string, flags int32) -> PermissionGroupInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2087,11 +2085,11 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionGroupInfo() *cobra.C
 
 			result, err := svcProxy.GetPermissionGroupInfo(ctx, flagGroupName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetPermissionGroupInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2111,7 +2109,7 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionInfo() *cobra.Comman
 		Use:   "get-permission-info",
 		Short: "Call GetPermissionInfo(permissionName string, packageName string, flags int32) -> PermissionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2149,11 +2147,11 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionInfo() *cobra.Comman
 
 			result, err := svcProxy.GetPermissionInfo(ctx, flagPermissionName, flagPackageName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetPermissionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2175,7 +2173,7 @@ func newCmdAndroidPermissionIPermissionManager_QueryPermissionsByGroup() *cobra.
 		Use:   "query-permissions-by-group",
 		Short: "Call QueryPermissionsByGroup(groupName string, flags int32) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2208,11 +2206,11 @@ func newCmdAndroidPermissionIPermissionManager_QueryPermissionsByGroup() *cobra.
 
 			result, err := svcProxy.QueryPermissionsByGroup(ctx, flagGroupName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.QueryPermissionsByGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2232,7 +2230,7 @@ func newCmdAndroidPermissionIPermissionManager_AddPermission() *cobra.Command {
 		Use:   "add-permission",
 		Short: "Call AddPermission(permissionInfo PermissionInfo, async bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2262,11 +2260,11 @@ func newCmdAndroidPermissionIPermissionManager_AddPermission() *cobra.Command {
 
 			result, err := svcProxy.AddPermission(ctx, flagPermissionInfo, flagAsync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.AddPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2284,7 +2282,7 @@ func newCmdAndroidPermissionIPermissionManager_RemovePermission() *cobra.Command
 		Use:   "remove-permission",
 		Short: "Call RemovePermission(permissionName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2312,11 +2310,11 @@ func newCmdAndroidPermissionIPermissionManager_RemovePermission() *cobra.Command
 
 			err = svcProxy.RemovePermission(ctx, flagPermissionName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RemovePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2334,7 +2332,7 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionFlags() *cobra.Comma
 		Use:   "get-permission-flags",
 		Short: "Call GetPermissionFlags(packageName string, permissionName string, persistentDeviceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2372,11 +2370,11 @@ func newCmdAndroidPermissionIPermissionManager_GetPermissionFlags() *cobra.Comma
 
 			result, err := svcProxy.GetPermissionFlags(ctx, flagPackageName, flagPermissionName, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetPermissionFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2398,7 +2396,7 @@ func newCmdAndroidPermissionIPermissionManager_UpdatePermissionFlags() *cobra.Co
 		Use:   "update-permission-flags",
 		Short: "Call UpdatePermissionFlags(packageName string, permissionName string, flagMask int32, flagValues int32, checkAdjustPolicyFlagPermission bool, persistentDeviceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2451,11 +2449,11 @@ func newCmdAndroidPermissionIPermissionManager_UpdatePermissionFlags() *cobra.Co
 
 			err = svcProxy.UpdatePermissionFlags(ctx, flagPackageName, flagPermissionName, flagFlagMask, flagFlagValues, flagCheckAdjustPolicyFlagPermission, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.UpdatePermissionFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2483,7 +2481,7 @@ func newCmdAndroidPermissionIPermissionManager_UpdatePermissionFlagsForAllApps()
 		Use:   "update-permission-flags-for-all-apps",
 		Short: "Call UpdatePermissionFlagsForAllApps(flagMask int32, flagValues int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2516,11 +2514,11 @@ func newCmdAndroidPermissionIPermissionManager_UpdatePermissionFlagsForAllApps()
 
 			err = svcProxy.UpdatePermissionFlagsForAllApps(ctx, flagFlagMask, flagFlagValues)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.UpdatePermissionFlagsForAllApps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2540,7 +2538,7 @@ func newCmdAndroidPermissionIPermissionManager_AddOnPermissionsChangeListener() 
 		Use:   "add-on-permissions-change-listener",
 		Short: "Call AddOnPermissionsChangeListener(listener IOnPermissionsChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2573,11 +2571,11 @@ func newCmdAndroidPermissionIPermissionManager_AddOnPermissionsChangeListener() 
 
 			err = svcProxy.AddOnPermissionsChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.AddOnPermissionsChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2595,7 +2593,7 @@ func newCmdAndroidPermissionIPermissionManager_RemoveOnPermissionsChangeListener
 		Use:   "remove-on-permissions-change-listener",
 		Short: "Call RemoveOnPermissionsChangeListener(listener IOnPermissionsChangeListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2628,11 +2626,11 @@ func newCmdAndroidPermissionIPermissionManager_RemoveOnPermissionsChangeListener
 
 			err = svcProxy.RemoveOnPermissionsChangeListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RemoveOnPermissionsChangeListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2650,7 +2648,7 @@ func newCmdAndroidPermissionIPermissionManager_GetAllowlistedRestrictedPermissio
 		Use:   "get-allowlisted-restricted-permissions",
 		Short: "Call GetAllowlistedRestrictedPermissions(packageName string, flags int32) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2683,11 +2681,11 @@ func newCmdAndroidPermissionIPermissionManager_GetAllowlistedRestrictedPermissio
 
 			result, err := svcProxy.GetAllowlistedRestrictedPermissions(ctx, flagPackageName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetAllowlistedRestrictedPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2707,7 +2705,7 @@ func newCmdAndroidPermissionIPermissionManager_AddAllowlistedRestrictedPermissio
 		Use:   "add-allowlisted-restricted-permission",
 		Short: "Call AddAllowlistedRestrictedPermission(packageName string, permissionName string, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2745,11 +2743,11 @@ func newCmdAndroidPermissionIPermissionManager_AddAllowlistedRestrictedPermissio
 
 			result, err := svcProxy.AddAllowlistedRestrictedPermission(ctx, flagPackageName, flagPermissionName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.AddAllowlistedRestrictedPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2771,7 +2769,7 @@ func newCmdAndroidPermissionIPermissionManager_RemoveAllowlistedRestrictedPermis
 		Use:   "remove-allowlisted-restricted-permission",
 		Short: "Call RemoveAllowlistedRestrictedPermission(packageName string, permissionName string, flags int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2809,11 +2807,11 @@ func newCmdAndroidPermissionIPermissionManager_RemoveAllowlistedRestrictedPermis
 
 			result, err := svcProxy.RemoveAllowlistedRestrictedPermission(ctx, flagPackageName, flagPermissionName, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RemoveAllowlistedRestrictedPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2835,7 +2833,7 @@ func newCmdAndroidPermissionIPermissionManager_GrantRuntimePermission() *cobra.C
 		Use:   "grant-runtime-permission",
 		Short: "Call GrantRuntimePermission(packageName string, permissionName string, persistentDeviceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2873,11 +2871,11 @@ func newCmdAndroidPermissionIPermissionManager_GrantRuntimePermission() *cobra.C
 
 			err = svcProxy.GrantRuntimePermission(ctx, flagPackageName, flagPermissionName, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GrantRuntimePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2899,7 +2897,7 @@ func newCmdAndroidPermissionIPermissionManager_RevokeRuntimePermission() *cobra.
 		Use:   "revoke-runtime-permission",
 		Short: "Call RevokeRuntimePermission(packageName string, permissionName string, persistentDeviceId string, reason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2942,11 +2940,11 @@ func newCmdAndroidPermissionIPermissionManager_RevokeRuntimePermission() *cobra.
 
 			err = svcProxy.RevokeRuntimePermission(ctx, flagPackageName, flagPermissionName, flagPersistentDeviceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RevokeRuntimePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2970,7 +2968,7 @@ func newCmdAndroidPermissionIPermissionManager_RevokePostNotificationPermissionW
 		Use:   "revoke-post-notification-permission-without-kill-for-test",
 		Short: "Call RevokePostNotificationPermissionWithoutKillForTest(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2998,11 +2996,11 @@ func newCmdAndroidPermissionIPermissionManager_RevokePostNotificationPermissionW
 
 			err = svcProxy.RevokePostNotificationPermissionWithoutKillForTest(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RevokePostNotificationPermissionWithoutKillForTest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3020,7 +3018,7 @@ func newCmdAndroidPermissionIPermissionManager_ShouldShowRequestPermissionRation
 		Use:   "should-show-request-permission-rationale",
 		Short: "Call ShouldShowRequestPermissionRationale(packageName string, permissionName string, deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3058,11 +3056,11 @@ func newCmdAndroidPermissionIPermissionManager_ShouldShowRequestPermissionRation
 
 			result, err := svcProxy.ShouldShowRequestPermissionRationale(ctx, flagPackageName, flagPermissionName, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.ShouldShowRequestPermissionRationale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3084,7 +3082,7 @@ func newCmdAndroidPermissionIPermissionManager_IsPermissionRevokedByPolicy() *co
 		Use:   "is-permission-revoked-by-policy",
 		Short: "Call IsPermissionRevokedByPolicy(packageName string, permissionName string, deviceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3122,11 +3120,11 @@ func newCmdAndroidPermissionIPermissionManager_IsPermissionRevokedByPolicy() *co
 
 			result, err := svcProxy.IsPermissionRevokedByPolicy(ctx, flagPackageName, flagPermissionName, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.IsPermissionRevokedByPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3148,7 +3146,7 @@ func newCmdAndroidPermissionIPermissionManager_GetSplitPermissions() *cobra.Comm
 		Use:   "get-split-permissions",
 		Short: "Call GetSplitPermissions() -> []SplitPermissionInfoParcelable",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3171,11 +3169,11 @@ func newCmdAndroidPermissionIPermissionManager_GetSplitPermissions() *cobra.Comm
 
 			result, err := svcProxy.GetSplitPermissions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetSplitPermissions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3191,7 +3189,7 @@ func newCmdAndroidPermissionIPermissionManager_StartOneTimePermissionSession() *
 		Use:   "start-one-time-permission-session",
 		Short: "Call StartOneTimePermissionSession(packageName string, deviceId int32, timeout int64, revokeAfterKilledDelay int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3234,11 +3232,11 @@ func newCmdAndroidPermissionIPermissionManager_StartOneTimePermissionSession() *
 
 			err = svcProxy.StartOneTimePermissionSession(ctx, flagPackageName, flagDeviceId, flagTimeout, flagRevokeAfterKilledDelay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.StartOneTimePermissionSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3262,7 +3260,7 @@ func newCmdAndroidPermissionIPermissionManager_StopOneTimePermissionSession() *c
 		Use:   "stop-one-time-permission-session",
 		Short: "Call StopOneTimePermissionSession(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3290,11 +3288,11 @@ func newCmdAndroidPermissionIPermissionManager_StopOneTimePermissionSession() *c
 
 			err = svcProxy.StopOneTimePermissionSession(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.StopOneTimePermissionSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3312,7 +3310,7 @@ func newCmdAndroidPermissionIPermissionManager_GetAutoRevokeExemptionRequestedPa
 		Use:   "get-auto-revoke-exemption-requested-packages",
 		Short: "Call GetAutoRevokeExemptionRequestedPackages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3335,11 +3333,11 @@ func newCmdAndroidPermissionIPermissionManager_GetAutoRevokeExemptionRequestedPa
 
 			result, err := svcProxy.GetAutoRevokeExemptionRequestedPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetAutoRevokeExemptionRequestedPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3355,7 +3353,7 @@ func newCmdAndroidPermissionIPermissionManager_GetAutoRevokeExemptionGrantedPack
 		Use:   "get-auto-revoke-exemption-granted-packages",
 		Short: "Call GetAutoRevokeExemptionGrantedPackages() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3378,11 +3376,11 @@ func newCmdAndroidPermissionIPermissionManager_GetAutoRevokeExemptionGrantedPack
 
 			result, err := svcProxy.GetAutoRevokeExemptionGrantedPackages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetAutoRevokeExemptionGrantedPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3398,7 +3396,7 @@ func newCmdAndroidPermissionIPermissionManager_SetAutoRevokeExempted() *cobra.Co
 		Use:   "set-auto-revoke-exempted",
 		Short: "Call SetAutoRevokeExempted(packageName string, exempted bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3431,11 +3429,11 @@ func newCmdAndroidPermissionIPermissionManager_SetAutoRevokeExempted() *cobra.Co
 
 			result, err := svcProxy.SetAutoRevokeExempted(ctx, flagPackageName, flagExempted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.SetAutoRevokeExempted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3455,7 +3453,7 @@ func newCmdAndroidPermissionIPermissionManager_IsAutoRevokeExempted() *cobra.Com
 		Use:   "is-auto-revoke-exempted",
 		Short: "Call IsAutoRevokeExempted(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3483,11 +3481,11 @@ func newCmdAndroidPermissionIPermissionManager_IsAutoRevokeExempted() *cobra.Com
 
 			result, err := svcProxy.IsAutoRevokeExempted(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.IsAutoRevokeExempted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3505,7 +3503,7 @@ func newCmdAndroidPermissionIPermissionManager_RegisterAttributionSource() *cobr
 		Use:   "register-attribution-source",
 		Short: "Call RegisterAttributionSource(source AttributionSourceState) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3548,11 +3546,11 @@ func newCmdAndroidPermissionIPermissionManager_RegisterAttributionSource() *cobr
 
 			result, err := svcProxy.RegisterAttributionSource(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.RegisterAttributionSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3576,7 +3574,7 @@ func newCmdAndroidPermissionIPermissionManager_IsRegisteredAttributionSource() *
 		Use:   "is-registered-attribution-source",
 		Short: "Call IsRegisteredAttributionSource(source AttributionSourceState) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3619,11 +3617,11 @@ func newCmdAndroidPermissionIPermissionManager_IsRegisteredAttributionSource() *
 
 			result, err := svcProxy.IsRegisteredAttributionSource(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.IsRegisteredAttributionSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3647,7 +3645,7 @@ func newCmdAndroidPermissionIPermissionManager_CheckPermission() *cobra.Command 
 		Use:   "check-permission",
 		Short: "Call CheckPermission(packageName string, permissionName string, persistentDeviceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3685,11 +3683,11 @@ func newCmdAndroidPermissionIPermissionManager_CheckPermission() *cobra.Command 
 
 			result, err := svcProxy.CheckPermission(ctx, flagPackageName, flagPermissionName, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.CheckPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3711,7 +3709,7 @@ func newCmdAndroidPermissionIPermissionManager_CheckUidPermission() *cobra.Comma
 		Use:   "check-uid-permission",
 		Short: "Call CheckUidPermission(uid int32, permissionName string, deviceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3749,11 +3747,11 @@ func newCmdAndroidPermissionIPermissionManager_CheckUidPermission() *cobra.Comma
 
 			result, err := svcProxy.CheckUidPermission(ctx, flagUid, flagPermissionName, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.CheckUidPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3775,7 +3773,7 @@ func newCmdAndroidPermissionIPermissionManager_GetAllPermissionStates() *cobra.C
 		Use:   "get-all-permission-states",
 		Short: "Call GetAllPermissionStates(packageName string, persistentDeviceId string) -> map[string]PermissionManagerPermissionState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3808,11 +3806,11 @@ func newCmdAndroidPermissionIPermissionManager_GetAllPermissionStates() *cobra.C
 
 			result, err := svcProxy.GetAllPermissionStates(ctx, flagPackageName, flagPersistentDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.permission.IPermissionManager.GetAllPermissionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

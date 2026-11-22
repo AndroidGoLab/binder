@@ -5,8 +5,7 @@
 package com_android_internal_infra
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdComAndroidInternalInfraIAndroidFuture_Complete() *cobra.Command {
 		Use:   "complete",
 		Short: "Call Complete(resultContainer AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +62,11 @@ func newCmdComAndroidInternalInfraIAndroidFuture_Complete() *cobra.Command {
 
 			err = svcProxy.Complete(ctx, flagResultContainer)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.infra.IAndroidFuture.Complete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

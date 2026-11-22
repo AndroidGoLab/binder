@@ -5,9 +5,7 @@
 package android_telephony_satellite
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidTelephonySatelliteINtnSignalStrengthCallback_OnNtnSignalStreng
 		Use:   "on-ntn-signal-strength-changed",
 		Short: "Call OnNtnSignalStrengthChanged(ntnSignalStrength NtnSignalStrength)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidTelephonySatelliteINtnSignalStrengthCallback_OnNtnSignalStreng
 
 			err = svcProxy.OnNtnSignalStrengthChanged(ctx, flagNtnSignalStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.INtnSignalStrengthCallback.OnNtnSignalStrengthChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidTelephonySatelliteISatelliteCapabilitiesCallback_OnSatelliteCa
 		Use:   "on-satellite-capabilities-changed",
 		Short: "Call OnSatelliteCapabilitiesChanged(capabilities SatelliteCapabilities)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidTelephonySatelliteISatelliteCapabilitiesCallback_OnSatelliteCa
 
 			err = svcProxy.OnSatelliteCapabilitiesChanged(ctx, flagCapabilities)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteCapabilitiesCallback.OnSatelliteCapabilitiesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -160,7 +158,7 @@ func newCmdAndroidTelephonySatelliteISatelliteCommunicationAllowedStateCallback_
 		Use:   "on-satellite-communication-allowed-state-changed",
 		Short: "Call OnSatelliteCommunicationAllowedStateChanged(isAllowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -188,11 +186,11 @@ func newCmdAndroidTelephonySatelliteISatelliteCommunicationAllowedStateCallback_
 
 			err = svcProxy.OnSatelliteCommunicationAllowedStateChanged(ctx, flagIsAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteCommunicationAllowedStateCallback.OnSatelliteCommunicationAllowedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -221,7 +219,7 @@ func newCmdAndroidTelephonySatelliteISatelliteDatagramCallback_OnSatelliteDatagr
 		Use:   "on-satellite-datagram-received",
 		Short: "Call OnSatelliteDatagramReceived(datagramId int64, datagram SatelliteDatagram, pendingCount int32, callback IVoidConsumer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -266,11 +264,11 @@ func newCmdAndroidTelephonySatelliteISatelliteDatagramCallback_OnSatelliteDatagr
 
 			err = svcProxy.OnSatelliteDatagramReceived(ctx, flagDatagramId, flagDatagram, flagPendingCount, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteDatagramCallback.OnSatelliteDatagramReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdAndroidTelephonySatelliteISatelliteModemStateCallback_OnSatelliteMode
 		Use:   "on-satellite-modem-state-changed",
 		Short: "Call OnSatelliteModemStateChanged(state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdAndroidTelephonySatelliteISatelliteModemStateCallback_OnSatelliteMode
 
 			err = svcProxy.OnSatelliteModemStateChanged(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteModemStateCallback.OnSatelliteModemStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -364,7 +362,7 @@ func newCmdAndroidTelephonySatelliteISatelliteProvisionStateCallback_OnSatellite
 		Use:   "on-satellite-provision-state-changed",
 		Short: "Call OnSatelliteProvisionStateChanged(provisioned bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -392,11 +390,11 @@ func newCmdAndroidTelephonySatelliteISatelliteProvisionStateCallback_OnSatellite
 
 			err = svcProxy.OnSatelliteProvisionStateChanged(ctx, flagProvisioned)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteProvisionStateCallback.OnSatelliteProvisionStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -425,7 +423,7 @@ func newCmdAndroidTelephonySatelliteISatelliteSupportedStateCallback_OnSatellite
 		Use:   "on-satellite-supported-state-changed",
 		Short: "Call OnSatelliteSupportedStateChanged(supported bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -453,11 +451,11 @@ func newCmdAndroidTelephonySatelliteISatelliteSupportedStateCallback_OnSatellite
 
 			err = svcProxy.OnSatelliteSupportedStateChanged(ctx, flagSupported)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteSupportedStateCallback.OnSatelliteSupportedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -488,7 +486,7 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnSendD
 		Use:   "on-send-datagram-state-changed",
 		Short: "Call OnSendDatagramStateChanged(datagramType int32, state int32, sendPendingCount int32, errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -531,11 +529,11 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnSendD
 
 			err = svcProxy.OnSendDatagramStateChanged(ctx, flagDatagramType, flagState, flagSendPendingCount, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteTransmissionUpdateCallback.OnSendDatagramStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -559,7 +557,7 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnRecei
 		Use:   "on-receive-datagram-state-changed",
 		Short: "Call OnReceiveDatagramStateChanged(state int32, receivePendingCount int32, errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -597,11 +595,11 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnRecei
 
 			err = svcProxy.OnReceiveDatagramStateChanged(ctx, flagState, flagReceivePendingCount, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteTransmissionUpdateCallback.OnReceiveDatagramStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -623,7 +621,7 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnSatel
 		Use:   "on-satellite-position-changed",
 		Short: "Call OnSatellitePositionChanged(pointingInfo PointingInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -648,11 +646,11 @@ func newCmdAndroidTelephonySatelliteISatelliteTransmissionUpdateCallback_OnSatel
 
 			err = svcProxy.OnSatellitePositionChanged(ctx, flagPointingInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.telephony.satellite.ISatelliteTransmissionUpdateCallback.OnSatellitePositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

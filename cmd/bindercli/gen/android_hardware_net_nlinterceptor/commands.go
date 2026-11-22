@@ -5,9 +5,7 @@
 package android_hardware_net_nlinterceptor
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_CreateSocket() *cobra.Com
 		Use:   "create-socket",
 		Short: "Call CreateSocket(nlFamily int32, clientNlPid int32, clientName string) -> InterceptedSocket",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_CreateSocket() *cobra.Com
 
 			result, err := svcProxy.CreateSocket(ctx, flagNlFamily, flagClientNlPid, flagClientName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.net.nlinterceptor.IInterceptor.CreateSocket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_CloseSocket() *cobra.Comm
 		Use:   "close-socket",
 		Short: "Call CloseSocket(handle InterceptedSocket)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_CloseSocket() *cobra.Comm
 
 			err = svcProxy.CloseSocket(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.net.nlinterceptor.IInterceptor.CloseSocket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -155,7 +153,7 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_SubscribeGroup() *cobra.C
 		Use:   "subscribe-group",
 		Short: "Call SubscribeGroup(handle InterceptedSocket, nlGroup int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -187,11 +185,11 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_SubscribeGroup() *cobra.C
 
 			err = svcProxy.SubscribeGroup(ctx, flagHandle, flagNlGroup)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.net.nlinterceptor.IInterceptor.SubscribeGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -211,7 +209,7 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_UnsubscribeGroup() *cobra
 		Use:   "unsubscribe-group",
 		Short: "Call UnsubscribeGroup(handle InterceptedSocket, nlGroup int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidHardwareNetNlinterceptorIInterceptor_UnsubscribeGroup() *cobra
 
 			err = svcProxy.UnsubscribeGroup(ctx, flagHandle, flagNlGroup)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.net.nlinterceptor.IInterceptor.UnsubscribeGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

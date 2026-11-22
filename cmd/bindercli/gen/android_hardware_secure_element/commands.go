@@ -5,10 +5,8 @@
 package android_hardware_secure_element
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_CloseChannel() *cobra.Com
 		Use:   "close-channel",
 		Short: "Call CloseChannel(channelNumber byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_CloseChannel() *cobra.Com
 
 			err = svcProxy.CloseChannel(ctx, flagChannelNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.CloseChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_GetAtr() *cobra.Command {
 		Use:   "get-atr",
 		Short: "Call GetAtr() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -121,11 +119,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_GetAtr() *cobra.Command {
 
 			result, err := svcProxy.GetAtr(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.GetAtr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -141,7 +139,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Init() *cobra.Command {
 		Use:   "init",
 		Short: "Call Init(clientCallback ISecureElementCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -174,11 +172,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Init() *cobra.Command {
 
 			err = svcProxy.Init(ctx, flagClientCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.Init: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -196,7 +194,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_IsCardPresent() *cobra.Co
 		Use:   "is-card-present",
 		Short: "Call IsCardPresent() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_IsCardPresent() *cobra.Co
 
 			result, err := svcProxy.IsCardPresent(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.IsCardPresent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -239,7 +237,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_OpenBasicChannel() *cobra
 		Use:   "open-basic-channel",
 		Short: "Call OpenBasicChannel(aid []byte, p2 byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -276,11 +274,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_OpenBasicChannel() *cobra
 
 			result, err := svcProxy.OpenBasicChannel(ctx, flagAid, flagP2)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.OpenBasicChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -300,7 +298,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_OpenLogicalChannel() *cob
 		Use:   "open-logical-channel",
 		Short: "Call OpenLogicalChannel(aid []byte, p2 byte) -> LogicalChannelResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -337,11 +335,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_OpenLogicalChannel() *cob
 
 			result, err := svcProxy.OpenLogicalChannel(ctx, flagAid, flagP2)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.OpenLogicalChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -361,7 +359,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -384,11 +382,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Reset() *cobra.Command {
 
 			err = svcProxy.Reset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -404,7 +402,7 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Transmit() *cobra.Command
 		Use:   "transmit",
 		Short: "Call Transmit(data []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -436,11 +434,11 @@ func newCmdAndroidHardwareSecure_elementISecureElement_Transmit() *cobra.Command
 
 			result, err := svcProxy.Transmit(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElement.Transmit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -469,7 +467,7 @@ func newCmdAndroidHardwareSecure_elementISecureElementCallback_OnStateChange() *
 		Use:   "on-state-change",
 		Short: "Call OnStateChange(connected bool, debugReason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -502,11 +500,11 @@ func newCmdAndroidHardwareSecure_elementISecureElementCallback_OnStateChange() *
 
 			err = svcProxy.OnStateChange(ctx, flagConnected, flagDebugReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.secure_element.ISecureElementCallback.OnStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

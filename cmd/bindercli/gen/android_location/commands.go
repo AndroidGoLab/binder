@@ -5,10 +5,8 @@
 package android_location
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -62,7 +60,7 @@ func newCmdAndroidLocationICountryDetector_DetectCountry() *cobra.Command {
 		Use:   "detect-country",
 		Short: "Call DetectCountry() -> Country",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -85,11 +83,11 @@ func newCmdAndroidLocationICountryDetector_DetectCountry() *cobra.Command {
 
 			result, err := svcProxy.DetectCountry(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ICountryDetector.DetectCountry: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidLocationICountryDetector_AddCountryListener() *cobra.Command {
 		Use:   "add-country-listener",
 		Short: "Call AddCountryListener(listener ICountryListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -138,11 +136,11 @@ func newCmdAndroidLocationICountryDetector_AddCountryListener() *cobra.Command {
 
 			err = svcProxy.AddCountryListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ICountryDetector.AddCountryListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -160,7 +158,7 @@ func newCmdAndroidLocationICountryDetector_RemoveCountryListener() *cobra.Comman
 		Use:   "remove-country-listener",
 		Short: "Call RemoveCountryListener(listener ICountryListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -193,11 +191,11 @@ func newCmdAndroidLocationICountryDetector_RemoveCountryListener() *cobra.Comman
 
 			err = svcProxy.RemoveCountryListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ICountryDetector.RemoveCountryListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -226,7 +224,7 @@ func newCmdAndroidLocationICountryListener_OnCountryDetected() *cobra.Command {
 		Use:   "on-country-detected",
 		Short: "Call OnCountryDetected(country Country)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdAndroidLocationICountryListener_OnCountryDetected() *cobra.Command {
 
 			err = svcProxy.OnCountryDetected(ctx, flagCountry)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ICountryListener.OnCountryDetected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -287,7 +285,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_IsSupported() *cobra.Command {
 		Use:   "is-supported",
 		Short: "Call IsSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_IsSupported() *cobra.Command {
 
 			result, err := svcProxy.IsSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.IsSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -330,7 +328,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_AddGeofences() *cobra.Command {
 		Use:   "add-geofences",
 		Short: "Call AddGeofences(geofenceRequestsArray []GeofenceHardwareRequestParcelable)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -364,11 +362,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_AddGeofences() *cobra.Command {
 
 			err = svcProxy.AddGeofences(ctx, flagGeofenceRequestsArray)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.AddGeofences: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -386,7 +384,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_RemoveGeofences() *cobra.Comman
 		Use:   "remove-geofences",
 		Short: "Call RemoveGeofences(geofenceIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -424,11 +422,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_RemoveGeofences() *cobra.Comman
 
 			err = svcProxy.RemoveGeofences(ctx, flagGeofenceIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.RemoveGeofences: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_PauseMonitoringGeofence() *cobr
 		Use:   "pause-monitoring-geofence",
 		Short: "Call PauseMonitoringGeofence(geofenceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -474,11 +472,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_PauseMonitoringGeofence() *cobr
 
 			err = svcProxy.PauseMonitoringGeofence(ctx, flagGeofenceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.PauseMonitoringGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -496,7 +494,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_ResumeMonitoringGeofence() *cob
 		Use:   "resume-monitoring-geofence",
 		Short: "Call ResumeMonitoringGeofence(geofenceId int32, monitorTransitions int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -529,11 +527,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_ResumeMonitoringGeofence() *cob
 
 			err = svcProxy.ResumeMonitoringGeofence(ctx, flagGeofenceId, flagMonitorTransitions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.ResumeMonitoringGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -553,7 +551,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware_ModifyGeofenceOptions() *cobra.
 		Use:   "modify-geofence-options",
 		Short: "Call ModifyGeofenceOptions(geofenceId int32, lastTransition int32, monitorTransitions int32, notificationResponsiveness int32, unknownTimer int32, sourcesToUse int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -606,11 +604,11 @@ func newCmdAndroidLocationIFusedGeofenceHardware_ModifyGeofenceOptions() *cobra.
 
 			err = svcProxy.ModifyGeofenceOptions(ctx, flagGeofenceId, flagLastTransition, flagMonitorTransitions, flagNotificationResponsiveness, flagUnknownTimer, flagSourcesToUse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IFusedGeofenceHardware.ModifyGeofenceOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -649,7 +647,7 @@ func newCmdAndroidLocationIGeofenceProvider_SetGeofenceHardware() *cobra.Command
 		Use:   "set-geofence-hardware",
 		Short: "Call SetGeofenceHardware(proxy IGeofenceHardware)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -682,11 +680,11 @@ func newCmdAndroidLocationIGeofenceProvider_SetGeofenceHardware() *cobra.Command
 
 			err = svcProxy.SetGeofenceHardware(ctx, flagProxy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGeofenceProvider.SetGeofenceHardware: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -715,7 +713,7 @@ func newCmdAndroidLocationIGnssAntennaInfoListener_OnGnssAntennaInfoChanged() *c
 		Use:   "on-gnss-antenna-info-changed",
 		Short: "Call OnGnssAntennaInfoChanged(antennaInfos []GnssAntennaInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -749,11 +747,11 @@ func newCmdAndroidLocationIGnssAntennaInfoListener_OnGnssAntennaInfoChanged() *c
 
 			err = svcProxy.OnGnssAntennaInfoChanged(ctx, flagAntennaInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssAntennaInfoListener.OnGnssAntennaInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -783,7 +781,7 @@ func newCmdAndroidLocationIGnssMeasurementsListener_OnGnssMeasurementsReceived()
 		Use:   "on-gnss-measurements-received",
 		Short: "Call OnGnssMeasurementsReceived(event GnssMeasurementsEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -808,11 +806,11 @@ func newCmdAndroidLocationIGnssMeasurementsListener_OnGnssMeasurementsReceived()
 
 			err = svcProxy.OnGnssMeasurementsReceived(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssMeasurementsListener.OnGnssMeasurementsReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -828,7 +826,7 @@ func newCmdAndroidLocationIGnssMeasurementsListener_OnStatusChanged() *cobra.Com
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -856,11 +854,11 @@ func newCmdAndroidLocationIGnssMeasurementsListener_OnStatusChanged() *cobra.Com
 
 			err = svcProxy.OnStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssMeasurementsListener.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -890,7 +888,7 @@ func newCmdAndroidLocationIGnssNavigationMessageListener_OnGnssNavigationMessage
 		Use:   "on-gnss-navigation-message-received",
 		Short: "Call OnGnssNavigationMessageReceived(event GnssNavigationMessage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -915,11 +913,11 @@ func newCmdAndroidLocationIGnssNavigationMessageListener_OnGnssNavigationMessage
 
 			err = svcProxy.OnGnssNavigationMessageReceived(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssNavigationMessageListener.OnGnssNavigationMessageReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -935,7 +933,7 @@ func newCmdAndroidLocationIGnssNavigationMessageListener_OnStatusChanged() *cobr
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -963,11 +961,11 @@ func newCmdAndroidLocationIGnssNavigationMessageListener_OnStatusChanged() *cobr
 
 			err = svcProxy.OnStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssNavigationMessageListener.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -996,7 +994,7 @@ func newCmdAndroidLocationIGnssNmeaListener_OnNmeaReceived() *cobra.Command {
 		Use:   "on-nmea-received",
 		Short: "Call OnNmeaReceived(timestamp int64, nmea string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1029,11 +1027,11 @@ func newCmdAndroidLocationIGnssNmeaListener_OnNmeaReceived() *cobra.Command {
 
 			err = svcProxy.OnNmeaReceived(ctx, flagTimestamp, flagNmea)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssNmeaListener.OnNmeaReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1067,7 +1065,7 @@ func newCmdAndroidLocationIGnssStatusListener_OnGnssStarted() *cobra.Command {
 		Use:   "on-gnss-started",
 		Short: "Call OnGnssStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1090,11 +1088,11 @@ func newCmdAndroidLocationIGnssStatusListener_OnGnssStarted() *cobra.Command {
 
 			err = svcProxy.OnGnssStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssStatusListener.OnGnssStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1110,7 +1108,7 @@ func newCmdAndroidLocationIGnssStatusListener_OnGnssStopped() *cobra.Command {
 		Use:   "on-gnss-stopped",
 		Short: "Call OnGnssStopped()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1133,11 +1131,11 @@ func newCmdAndroidLocationIGnssStatusListener_OnGnssStopped() *cobra.Command {
 
 			err = svcProxy.OnGnssStopped(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssStatusListener.OnGnssStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1153,7 +1151,7 @@ func newCmdAndroidLocationIGnssStatusListener_OnFirstFix() *cobra.Command {
 		Use:   "on-first-fix",
 		Short: "Call OnFirstFix(ttff int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1181,11 +1179,11 @@ func newCmdAndroidLocationIGnssStatusListener_OnFirstFix() *cobra.Command {
 
 			err = svcProxy.OnFirstFix(ctx, flagTtff)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssStatusListener.OnFirstFix: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1203,7 +1201,7 @@ func newCmdAndroidLocationIGnssStatusListener_OnSvStatusChanged() *cobra.Command
 		Use:   "on-sv-status-changed",
 		Short: "Call OnSvStatusChanged(gnssStatus GnssStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1228,11 +1226,11 @@ func newCmdAndroidLocationIGnssStatusListener_OnSvStatusChanged() *cobra.Command
 
 			err = svcProxy.OnSvStatusChanged(ctx, flagGnssStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGnssStatusListener.OnSvStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1263,7 +1261,7 @@ func newCmdAndroidLocationIGpsGeofenceHardware_IsHardwareGeofenceSupported() *co
 		Use:   "is-hardware-geofence-supported",
 		Short: "Call IsHardwareGeofenceSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1286,11 +1284,11 @@ func newCmdAndroidLocationIGpsGeofenceHardware_IsHardwareGeofenceSupported() *co
 
 			result, err := svcProxy.IsHardwareGeofenceSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGpsGeofenceHardware.IsHardwareGeofenceSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1306,7 +1304,7 @@ func newCmdAndroidLocationIGpsGeofenceHardware_AddCircularHardwareGeofence() *co
 		Use:   "add-circular-hardware-geofence",
 		Short: "Call AddCircularHardwareGeofence(geofenceId int32, latitude float64, longitude float64, radius float64, lastTransition int32, monitorTransition int32, notificationResponsiveness int32, unknownTimer int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1369,11 +1367,11 @@ func newCmdAndroidLocationIGpsGeofenceHardware_AddCircularHardwareGeofence() *co
 
 			result, err := svcProxy.AddCircularHardwareGeofence(ctx, flagGeofenceId, flagLatitude, flagLongitude, flagRadius, flagLastTransition, flagMonitorTransition, flagNotificationResponsiveness, flagUnknownTimer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGpsGeofenceHardware.AddCircularHardwareGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1405,7 +1403,7 @@ func newCmdAndroidLocationIGpsGeofenceHardware_RemoveHardwareGeofence() *cobra.C
 		Use:   "remove-hardware-geofence",
 		Short: "Call RemoveHardwareGeofence(geofenceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1433,11 +1431,11 @@ func newCmdAndroidLocationIGpsGeofenceHardware_RemoveHardwareGeofence() *cobra.C
 
 			result, err := svcProxy.RemoveHardwareGeofence(ctx, flagGeofenceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGpsGeofenceHardware.RemoveHardwareGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1455,7 +1453,7 @@ func newCmdAndroidLocationIGpsGeofenceHardware_PauseHardwareGeofence() *cobra.Co
 		Use:   "pause-hardware-geofence",
 		Short: "Call PauseHardwareGeofence(geofenceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1483,11 +1481,11 @@ func newCmdAndroidLocationIGpsGeofenceHardware_PauseHardwareGeofence() *cobra.Co
 
 			result, err := svcProxy.PauseHardwareGeofence(ctx, flagGeofenceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGpsGeofenceHardware.PauseHardwareGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1505,7 +1503,7 @@ func newCmdAndroidLocationIGpsGeofenceHardware_ResumeHardwareGeofence() *cobra.C
 		Use:   "resume-hardware-geofence",
 		Short: "Call ResumeHardwareGeofence(geofenceId int32, monitorTransition int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1538,11 +1536,11 @@ func newCmdAndroidLocationIGpsGeofenceHardware_ResumeHardwareGeofence() *cobra.C
 
 			result, err := svcProxy.ResumeHardwareGeofence(ctx, flagGeofenceId, flagMonitorTransition)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.IGpsGeofenceHardware.ResumeHardwareGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1573,7 +1571,7 @@ func newCmdAndroidLocationILocationCallback_OnLocation() *cobra.Command {
 		Use:   "on-location",
 		Short: "Call OnLocation(location *Location)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1599,11 +1597,11 @@ func newCmdAndroidLocationILocationCallback_OnLocation() *cobra.Command {
 
 			err = svcProxy.OnLocation(ctx, flagLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationCallback.OnLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1632,7 +1630,7 @@ func newCmdAndroidLocationILocationListener_OnLocationChanged() *cobra.Command {
 		Use:   "on-location-changed",
 		Short: "Call OnLocationChanged(locations []Location, onCompleteCallback *IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1676,11 +1674,11 @@ func newCmdAndroidLocationILocationListener_OnLocationChanged() *cobra.Command {
 
 			err = svcProxy.OnLocationChanged(ctx, flagLocations, flagOnCompleteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationListener.OnLocationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1700,7 +1698,7 @@ func newCmdAndroidLocationILocationListener_OnProviderEnabledChanged() *cobra.Co
 		Use:   "on-provider-enabled-changed",
 		Short: "Call OnProviderEnabledChanged(provider string, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1733,11 +1731,11 @@ func newCmdAndroidLocationILocationListener_OnProviderEnabledChanged() *cobra.Co
 
 			err = svcProxy.OnProviderEnabledChanged(ctx, flagProvider, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationListener.OnProviderEnabledChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1757,7 +1755,7 @@ func newCmdAndroidLocationILocationListener_OnFlushComplete() *cobra.Command {
 		Use:   "on-flush-complete",
 		Short: "Call OnFlushComplete(requestCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1785,11 +1783,11 @@ func newCmdAndroidLocationILocationListener_OnFlushComplete() *cobra.Command {
 
 			err = svcProxy.OnFlushComplete(ctx, flagRequestCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationListener.OnFlushComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1879,7 +1877,7 @@ func newCmdAndroidLocationILocationManager_GetLastLocation() *cobra.Command {
 		Use:   "get-last-location",
 		Short: "Call GetLastLocation(provider string, request LastLocationRequest, packageName string) -> Location",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1914,11 +1912,11 @@ func newCmdAndroidLocationILocationManager_GetLastLocation() *cobra.Command {
 
 			result, err := svcProxy.GetLastLocation(ctx, flagProvider, flagRequest, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetLastLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1938,7 +1936,7 @@ func newCmdAndroidLocationILocationManager_GetCurrentLocation() *cobra.Command {
 		Use:   "get-current-location",
 		Short: "Call GetCurrentLocation(provider string, request LocationRequest, callback ILocationCallback, packageName string, listenerId string) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1988,11 +1986,11 @@ func newCmdAndroidLocationILocationManager_GetCurrentLocation() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentLocation(ctx, flagProvider, flagRequest, flagCallback, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetCurrentLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2016,7 +2014,7 @@ func newCmdAndroidLocationILocationManager_RegisterLocationListener() *cobra.Com
 		Use:   "register-location-listener",
 		Short: "Call RegisterLocationListener(provider string, request LocationRequest, listener ILocationListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2066,11 +2064,11 @@ func newCmdAndroidLocationILocationManager_RegisterLocationListener() *cobra.Com
 
 			err = svcProxy.RegisterLocationListener(ctx, flagProvider, flagRequest, flagListener, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RegisterLocationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2094,7 +2092,7 @@ func newCmdAndroidLocationILocationManager_UnregisterLocationListener() *cobra.C
 		Use:   "unregister-location-listener",
 		Short: "Call UnregisterLocationListener(listener ILocationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2127,11 +2125,11 @@ func newCmdAndroidLocationILocationManager_UnregisterLocationListener() *cobra.C
 
 			err = svcProxy.UnregisterLocationListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.UnregisterLocationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2149,7 +2147,7 @@ func newCmdAndroidLocationILocationManager_RegisterLocationPendingIntent() *cobr
 		Use:   "register-location-pending-intent",
 		Short: "Call RegisterLocationPendingIntent(provider string, request LocationRequest, pendingIntent PendingIntent, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2186,11 +2184,11 @@ func newCmdAndroidLocationILocationManager_RegisterLocationPendingIntent() *cobr
 
 			err = svcProxy.RegisterLocationPendingIntent(ctx, flagProvider, flagRequest, flagPendingIntent, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RegisterLocationPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2210,7 +2208,7 @@ func newCmdAndroidLocationILocationManager_UnregisterLocationPendingIntent() *co
 		Use:   "unregister-location-pending-intent",
 		Short: "Call UnregisterLocationPendingIntent(pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2235,11 +2233,11 @@ func newCmdAndroidLocationILocationManager_UnregisterLocationPendingIntent() *co
 
 			err = svcProxy.UnregisterLocationPendingIntent(ctx, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.UnregisterLocationPendingIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2255,7 +2253,7 @@ func newCmdAndroidLocationILocationManager_InjectLocation() *cobra.Command {
 		Use:   "inject-location",
 		Short: "Call InjectLocation(location Location)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2280,11 +2278,11 @@ func newCmdAndroidLocationILocationManager_InjectLocation() *cobra.Command {
 
 			err = svcProxy.InjectLocation(ctx, flagLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.InjectLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2300,7 +2298,7 @@ func newCmdAndroidLocationILocationManager_RequestListenerFlush() *cobra.Command
 		Use:   "request-listener-flush",
 		Short: "Call RequestListenerFlush(provider string, listener ILocationListener, requestCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2343,11 +2341,11 @@ func newCmdAndroidLocationILocationManager_RequestListenerFlush() *cobra.Command
 
 			err = svcProxy.RequestListenerFlush(ctx, flagProvider, flagListener, flagRequestCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RequestListenerFlush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2369,7 +2367,7 @@ func newCmdAndroidLocationILocationManager_RequestPendingIntentFlush() *cobra.Co
 		Use:   "request-pending-intent-flush",
 		Short: "Call RequestPendingIntentFlush(provider string, pendingIntent PendingIntent, requestCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2404,11 +2402,11 @@ func newCmdAndroidLocationILocationManager_RequestPendingIntentFlush() *cobra.Co
 
 			err = svcProxy.RequestPendingIntentFlush(ctx, flagProvider, flagPendingIntent, flagRequestCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RequestPendingIntentFlush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2428,7 +2426,7 @@ func newCmdAndroidLocationILocationManager_RequestGeofence() *cobra.Command {
 		Use:   "request-geofence",
 		Short: "Call RequestGeofence(geofence Geofence, intent PendingIntent, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2460,11 +2458,11 @@ func newCmdAndroidLocationILocationManager_RequestGeofence() *cobra.Command {
 
 			err = svcProxy.RequestGeofence(ctx, flagGeofence, flagIntent, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RequestGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2482,7 +2480,7 @@ func newCmdAndroidLocationILocationManager_RemoveGeofence() *cobra.Command {
 		Use:   "remove-geofence",
 		Short: "Call RemoveGeofence(intent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2507,11 +2505,11 @@ func newCmdAndroidLocationILocationManager_RemoveGeofence() *cobra.Command {
 
 			err = svcProxy.RemoveGeofence(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveGeofence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2527,7 +2525,7 @@ func newCmdAndroidLocationILocationManager_IsGeocodeAvailable() *cobra.Command {
 		Use:   "is-geocode-available",
 		Short: "Call IsGeocodeAvailable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2550,11 +2548,11 @@ func newCmdAndroidLocationILocationManager_IsGeocodeAvailable() *cobra.Command {
 
 			result, err := svcProxy.IsGeocodeAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsGeocodeAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2570,7 +2568,7 @@ func newCmdAndroidLocationILocationManager_ReverseGeocode() *cobra.Command {
 		Use:   "reverse-geocode",
 		Short: "Call ReverseGeocode(request ReverseGeocodeRequest, callback IGeocodeCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2605,11 +2603,11 @@ func newCmdAndroidLocationILocationManager_ReverseGeocode() *cobra.Command {
 
 			err = svcProxy.ReverseGeocode(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.ReverseGeocode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2627,7 +2625,7 @@ func newCmdAndroidLocationILocationManager_ForwardGeocode() *cobra.Command {
 		Use:   "forward-geocode",
 		Short: "Call ForwardGeocode(request ForwardGeocodeRequest, callback IGeocodeCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2662,11 +2660,11 @@ func newCmdAndroidLocationILocationManager_ForwardGeocode() *cobra.Command {
 
 			err = svcProxy.ForwardGeocode(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.ForwardGeocode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2684,7 +2682,7 @@ func newCmdAndroidLocationILocationManager_GetGnssCapabilities() *cobra.Command 
 		Use:   "get-gnss-capabilities",
 		Short: "Call GetGnssCapabilities() -> GnssCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2707,11 +2705,11 @@ func newCmdAndroidLocationILocationManager_GetGnssCapabilities() *cobra.Command 
 
 			result, err := svcProxy.GetGnssCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2727,7 +2725,7 @@ func newCmdAndroidLocationILocationManager_GetGnssYearOfHardware() *cobra.Comman
 		Use:   "get-gnss-year-of-hardware",
 		Short: "Call GetGnssYearOfHardware() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2750,11 +2748,11 @@ func newCmdAndroidLocationILocationManager_GetGnssYearOfHardware() *cobra.Comman
 
 			result, err := svcProxy.GetGnssYearOfHardware(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssYearOfHardware: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2770,7 +2768,7 @@ func newCmdAndroidLocationILocationManager_GetGnssHardwareModelName() *cobra.Com
 		Use:   "get-gnss-hardware-model-name",
 		Short: "Call GetGnssHardwareModelName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2793,11 +2791,11 @@ func newCmdAndroidLocationILocationManager_GetGnssHardwareModelName() *cobra.Com
 
 			result, err := svcProxy.GetGnssHardwareModelName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssHardwareModelName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2813,7 +2811,7 @@ func newCmdAndroidLocationILocationManager_GetGnssAntennaInfos() *cobra.Command 
 		Use:   "get-gnss-antenna-infos",
 		Short: "Call GetGnssAntennaInfos() -> []GnssAntennaInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2836,11 +2834,11 @@ func newCmdAndroidLocationILocationManager_GetGnssAntennaInfos() *cobra.Command 
 
 			result, err := svcProxy.GetGnssAntennaInfos(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssAntennaInfos: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2856,7 +2854,7 @@ func newCmdAndroidLocationILocationManager_RegisterGnssStatusCallback() *cobra.C
 		Use:   "register-gnss-status-callback",
 		Short: "Call RegisterGnssStatusCallback(callback IGnssStatusListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2899,11 +2897,11 @@ func newCmdAndroidLocationILocationManager_RegisterGnssStatusCallback() *cobra.C
 
 			err = svcProxy.RegisterGnssStatusCallback(ctx, flagCallback, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RegisterGnssStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2925,7 +2923,7 @@ func newCmdAndroidLocationILocationManager_UnregisterGnssStatusCallback() *cobra
 		Use:   "unregister-gnss-status-callback",
 		Short: "Call UnregisterGnssStatusCallback(callback IGnssStatusListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2958,11 +2956,11 @@ func newCmdAndroidLocationILocationManager_UnregisterGnssStatusCallback() *cobra
 
 			err = svcProxy.UnregisterGnssStatusCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.UnregisterGnssStatusCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2980,7 +2978,7 @@ func newCmdAndroidLocationILocationManager_RegisterGnssNmeaCallback() *cobra.Com
 		Use:   "register-gnss-nmea-callback",
 		Short: "Call RegisterGnssNmeaCallback(callback IGnssNmeaListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3023,11 +3021,11 @@ func newCmdAndroidLocationILocationManager_RegisterGnssNmeaCallback() *cobra.Com
 
 			err = svcProxy.RegisterGnssNmeaCallback(ctx, flagCallback, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RegisterGnssNmeaCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3049,7 +3047,7 @@ func newCmdAndroidLocationILocationManager_UnregisterGnssNmeaCallback() *cobra.C
 		Use:   "unregister-gnss-nmea-callback",
 		Short: "Call UnregisterGnssNmeaCallback(callback IGnssNmeaListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3082,11 +3080,11 @@ func newCmdAndroidLocationILocationManager_UnregisterGnssNmeaCallback() *cobra.C
 
 			err = svcProxy.UnregisterGnssNmeaCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.UnregisterGnssNmeaCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3104,7 +3102,7 @@ func newCmdAndroidLocationILocationManager_AddGnssMeasurementsListener() *cobra.
 		Use:   "add-gnss-measurements-listener",
 		Short: "Call AddGnssMeasurementsListener(request GnssMeasurementRequest, listener IGnssMeasurementsListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3149,11 +3147,11 @@ func newCmdAndroidLocationILocationManager_AddGnssMeasurementsListener() *cobra.
 
 			err = svcProxy.AddGnssMeasurementsListener(ctx, flagRequest, flagListener, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.AddGnssMeasurementsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3175,7 +3173,7 @@ func newCmdAndroidLocationILocationManager_RemoveGnssMeasurementsListener() *cob
 		Use:   "remove-gnss-measurements-listener",
 		Short: "Call RemoveGnssMeasurementsListener(listener IGnssMeasurementsListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3208,11 +3206,11 @@ func newCmdAndroidLocationILocationManager_RemoveGnssMeasurementsListener() *cob
 
 			err = svcProxy.RemoveGnssMeasurementsListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveGnssMeasurementsListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3230,7 +3228,7 @@ func newCmdAndroidLocationILocationManager_InjectGnssMeasurementCorrections() *c
 		Use:   "inject-gnss-measurement-corrections",
 		Short: "Call InjectGnssMeasurementCorrections(corrections GnssMeasurementCorrections)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3255,11 +3253,11 @@ func newCmdAndroidLocationILocationManager_InjectGnssMeasurementCorrections() *c
 
 			err = svcProxy.InjectGnssMeasurementCorrections(ctx, flagCorrections)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.InjectGnssMeasurementCorrections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3275,7 +3273,7 @@ func newCmdAndroidLocationILocationManager_AddGnssNavigationMessageListener() *c
 		Use:   "add-gnss-navigation-message-listener",
 		Short: "Call AddGnssNavigationMessageListener(listener IGnssNavigationMessageListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3318,11 +3316,11 @@ func newCmdAndroidLocationILocationManager_AddGnssNavigationMessageListener() *c
 
 			err = svcProxy.AddGnssNavigationMessageListener(ctx, flagListener, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.AddGnssNavigationMessageListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3344,7 +3342,7 @@ func newCmdAndroidLocationILocationManager_RemoveGnssNavigationMessageListener()
 		Use:   "remove-gnss-navigation-message-listener",
 		Short: "Call RemoveGnssNavigationMessageListener(listener IGnssNavigationMessageListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3377,11 +3375,11 @@ func newCmdAndroidLocationILocationManager_RemoveGnssNavigationMessageListener()
 
 			err = svcProxy.RemoveGnssNavigationMessageListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveGnssNavigationMessageListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3399,7 +3397,7 @@ func newCmdAndroidLocationILocationManager_AddGnssAntennaInfoListener() *cobra.C
 		Use:   "add-gnss-antenna-info-listener",
 		Short: "Call AddGnssAntennaInfoListener(listener IGnssAntennaInfoListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3442,11 +3440,11 @@ func newCmdAndroidLocationILocationManager_AddGnssAntennaInfoListener() *cobra.C
 
 			err = svcProxy.AddGnssAntennaInfoListener(ctx, flagListener, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.AddGnssAntennaInfoListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3468,7 +3466,7 @@ func newCmdAndroidLocationILocationManager_RemoveGnssAntennaInfoListener() *cobr
 		Use:   "remove-gnss-antenna-info-listener",
 		Short: "Call RemoveGnssAntennaInfoListener(listener IGnssAntennaInfoListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3501,11 +3499,11 @@ func newCmdAndroidLocationILocationManager_RemoveGnssAntennaInfoListener() *cobr
 
 			err = svcProxy.RemoveGnssAntennaInfoListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveGnssAntennaInfoListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3523,7 +3521,7 @@ func newCmdAndroidLocationILocationManager_AddProviderRequestListener() *cobra.C
 		Use:   "add-provider-request-listener",
 		Short: "Call AddProviderRequestListener(listener IProviderRequestListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3556,11 +3554,11 @@ func newCmdAndroidLocationILocationManager_AddProviderRequestListener() *cobra.C
 
 			err = svcProxy.AddProviderRequestListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.AddProviderRequestListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3578,7 +3576,7 @@ func newCmdAndroidLocationILocationManager_RemoveProviderRequestListener() *cobr
 		Use:   "remove-provider-request-listener",
 		Short: "Call RemoveProviderRequestListener(listener IProviderRequestListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3611,11 +3609,11 @@ func newCmdAndroidLocationILocationManager_RemoveProviderRequestListener() *cobr
 
 			err = svcProxy.RemoveProviderRequestListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveProviderRequestListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3633,7 +3631,7 @@ func newCmdAndroidLocationILocationManager_GetGnssBatchSize() *cobra.Command {
 		Use:   "get-gnss-batch-size",
 		Short: "Call GetGnssBatchSize() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3656,11 +3654,11 @@ func newCmdAndroidLocationILocationManager_GetGnssBatchSize() *cobra.Command {
 
 			result, err := svcProxy.GetGnssBatchSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssBatchSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3676,7 +3674,7 @@ func newCmdAndroidLocationILocationManager_StartGnssBatch() *cobra.Command {
 		Use:   "start-gnss-batch",
 		Short: "Call StartGnssBatch(periodNanos int64, listener ILocationListener, packageName string, listenerId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3724,11 +3722,11 @@ func newCmdAndroidLocationILocationManager_StartGnssBatch() *cobra.Command {
 
 			err = svcProxy.StartGnssBatch(ctx, flagPeriodNanos, flagListener, flagPackageName, flagListenerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.StartGnssBatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3752,7 +3750,7 @@ func newCmdAndroidLocationILocationManager_FlushGnssBatch() *cobra.Command {
 		Use:   "flush-gnss-batch",
 		Short: "Call FlushGnssBatch()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3775,11 +3773,11 @@ func newCmdAndroidLocationILocationManager_FlushGnssBatch() *cobra.Command {
 
 			err = svcProxy.FlushGnssBatch(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.FlushGnssBatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3795,7 +3793,7 @@ func newCmdAndroidLocationILocationManager_StopGnssBatch() *cobra.Command {
 		Use:   "stop-gnss-batch",
 		Short: "Call StopGnssBatch()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3818,11 +3816,11 @@ func newCmdAndroidLocationILocationManager_StopGnssBatch() *cobra.Command {
 
 			err = svcProxy.StopGnssBatch(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.StopGnssBatch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3838,7 +3836,7 @@ func newCmdAndroidLocationILocationManager_HasProvider() *cobra.Command {
 		Use:   "has-provider",
 		Short: "Call HasProvider(provider string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3866,11 +3864,11 @@ func newCmdAndroidLocationILocationManager_HasProvider() *cobra.Command {
 
 			result, err := svcProxy.HasProvider(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.HasProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3888,7 +3886,7 @@ func newCmdAndroidLocationILocationManager_GetAllProviders() *cobra.Command {
 		Use:   "get-all-providers",
 		Short: "Call GetAllProviders() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3911,11 +3909,11 @@ func newCmdAndroidLocationILocationManager_GetAllProviders() *cobra.Command {
 
 			result, err := svcProxy.GetAllProviders(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetAllProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3931,7 +3929,7 @@ func newCmdAndroidLocationILocationManager_GetProviders() *cobra.Command {
 		Use:   "get-providers",
 		Short: "Call GetProviders(criteria Criteria, enabledOnly bool) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3961,11 +3959,11 @@ func newCmdAndroidLocationILocationManager_GetProviders() *cobra.Command {
 
 			result, err := svcProxy.GetProviders(ctx, flagCriteria, flagEnabledOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3983,7 +3981,7 @@ func newCmdAndroidLocationILocationManager_GetBestProvider() *cobra.Command {
 		Use:   "get-best-provider",
 		Short: "Call GetBestProvider(criteria Criteria, enabledOnly bool) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4013,11 +4011,11 @@ func newCmdAndroidLocationILocationManager_GetBestProvider() *cobra.Command {
 
 			result, err := svcProxy.GetBestProvider(ctx, flagCriteria, flagEnabledOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetBestProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4035,7 +4033,7 @@ func newCmdAndroidLocationILocationManager_GetProviderProperties() *cobra.Comman
 		Use:   "get-provider-properties",
 		Short: "Call GetProviderProperties(provider string) -> ProviderProperties",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4063,11 +4061,11 @@ func newCmdAndroidLocationILocationManager_GetProviderProperties() *cobra.Comman
 
 			result, err := svcProxy.GetProviderProperties(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetProviderProperties: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4085,7 +4083,7 @@ func newCmdAndroidLocationILocationManager_IsProviderPackage() *cobra.Command {
 		Use:   "is-provider-package",
 		Short: "Call IsProviderPackage(provider string, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4118,11 +4116,11 @@ func newCmdAndroidLocationILocationManager_IsProviderPackage() *cobra.Command {
 
 			result, err := svcProxy.IsProviderPackage(ctx, flagProvider, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsProviderPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4142,7 +4140,7 @@ func newCmdAndroidLocationILocationManager_GetProviderPackages() *cobra.Command 
 		Use:   "get-provider-packages",
 		Short: "Call GetProviderPackages(provider string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4170,11 +4168,11 @@ func newCmdAndroidLocationILocationManager_GetProviderPackages() *cobra.Command 
 
 			result, err := svcProxy.GetProviderPackages(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetProviderPackages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4192,7 +4190,7 @@ func newCmdAndroidLocationILocationManager_SetExtraLocationControllerPackage() *
 		Use:   "set-extra-location-controller-package",
 		Short: "Call SetExtraLocationControllerPackage(packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4220,11 +4218,11 @@ func newCmdAndroidLocationILocationManager_SetExtraLocationControllerPackage() *
 
 			err = svcProxy.SetExtraLocationControllerPackage(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetExtraLocationControllerPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4242,7 +4240,7 @@ func newCmdAndroidLocationILocationManager_GetExtraLocationControllerPackage() *
 		Use:   "get-extra-location-controller-package",
 		Short: "Call GetExtraLocationControllerPackage() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4265,11 +4263,11 @@ func newCmdAndroidLocationILocationManager_GetExtraLocationControllerPackage() *
 
 			result, err := svcProxy.GetExtraLocationControllerPackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetExtraLocationControllerPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4285,7 +4283,7 @@ func newCmdAndroidLocationILocationManager_SetExtraLocationControllerPackageEnab
 		Use:   "set-extra-location-controller-package-enabled",
 		Short: "Call SetExtraLocationControllerPackageEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4313,11 +4311,11 @@ func newCmdAndroidLocationILocationManager_SetExtraLocationControllerPackageEnab
 
 			err = svcProxy.SetExtraLocationControllerPackageEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetExtraLocationControllerPackageEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4335,7 +4333,7 @@ func newCmdAndroidLocationILocationManager_IsExtraLocationControllerPackageEnabl
 		Use:   "is-extra-location-controller-package-enabled",
 		Short: "Call IsExtraLocationControllerPackageEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4358,11 +4356,11 @@ func newCmdAndroidLocationILocationManager_IsExtraLocationControllerPackageEnabl
 
 			result, err := svcProxy.IsExtraLocationControllerPackageEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsExtraLocationControllerPackageEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4378,7 +4376,7 @@ func newCmdAndroidLocationILocationManager_IsProviderEnabledForUser() *cobra.Com
 		Use:   "is-provider-enabled-for-user",
 		Short: "Call IsProviderEnabledForUser(provider string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4406,11 +4404,11 @@ func newCmdAndroidLocationILocationManager_IsProviderEnabledForUser() *cobra.Com
 
 			result, err := svcProxy.IsProviderEnabledForUser(ctx, flagProvider)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsProviderEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4428,7 +4426,7 @@ func newCmdAndroidLocationILocationManager_IsLocationEnabledForUser() *cobra.Com
 		Use:   "is-location-enabled-for-user",
 		Short: "Call IsLocationEnabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4451,11 +4449,11 @@ func newCmdAndroidLocationILocationManager_IsLocationEnabledForUser() *cobra.Com
 
 			result, err := svcProxy.IsLocationEnabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsLocationEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4471,7 +4469,7 @@ func newCmdAndroidLocationILocationManager_SetLocationEnabledForUser() *cobra.Co
 		Use:   "set-location-enabled-for-user",
 		Short: "Call SetLocationEnabledForUser(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4499,11 +4497,11 @@ func newCmdAndroidLocationILocationManager_SetLocationEnabledForUser() *cobra.Co
 
 			err = svcProxy.SetLocationEnabledForUser(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetLocationEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4521,7 +4519,7 @@ func newCmdAndroidLocationILocationManager_IsAdasGnssLocationEnabledForUser() *c
 		Use:   "is-adas-gnss-location-enabled-for-user",
 		Short: "Call IsAdasGnssLocationEnabledForUser() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4544,11 +4542,11 @@ func newCmdAndroidLocationILocationManager_IsAdasGnssLocationEnabledForUser() *c
 
 			result, err := svcProxy.IsAdasGnssLocationEnabledForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsAdasGnssLocationEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4564,7 +4562,7 @@ func newCmdAndroidLocationILocationManager_SetAdasGnssLocationEnabledForUser() *
 		Use:   "set-adas-gnss-location-enabled-for-user",
 		Short: "Call SetAdasGnssLocationEnabledForUser(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4592,11 +4590,11 @@ func newCmdAndroidLocationILocationManager_SetAdasGnssLocationEnabledForUser() *
 
 			err = svcProxy.SetAdasGnssLocationEnabledForUser(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetAdasGnssLocationEnabledForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4614,7 +4612,7 @@ func newCmdAndroidLocationILocationManager_IsAutomotiveGnssSuspended() *cobra.Co
 		Use:   "is-automotive-gnss-suspended",
 		Short: "Call IsAutomotiveGnssSuspended() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4637,11 +4635,11 @@ func newCmdAndroidLocationILocationManager_IsAutomotiveGnssSuspended() *cobra.Co
 
 			result, err := svcProxy.IsAutomotiveGnssSuspended(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.IsAutomotiveGnssSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4657,7 +4655,7 @@ func newCmdAndroidLocationILocationManager_SetAutomotiveGnssSuspended() *cobra.C
 		Use:   "set-automotive-gnss-suspended",
 		Short: "Call SetAutomotiveGnssSuspended(suspended bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4685,11 +4683,11 @@ func newCmdAndroidLocationILocationManager_SetAutomotiveGnssSuspended() *cobra.C
 
 			err = svcProxy.SetAutomotiveGnssSuspended(ctx, flagSuspended)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetAutomotiveGnssSuspended: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4707,7 +4705,7 @@ func newCmdAndroidLocationILocationManager_AddTestProvider() *cobra.Command {
 		Use:   "add-test-provider",
 		Short: "Call AddTestProvider(name string, properties ProviderProperties, locationTags []string, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4751,11 +4749,11 @@ func newCmdAndroidLocationILocationManager_AddTestProvider() *cobra.Command {
 
 			err = svcProxy.AddTestProvider(ctx, flagName, flagProperties, flagLocationTags, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.AddTestProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4777,7 +4775,7 @@ func newCmdAndroidLocationILocationManager_RemoveTestProvider() *cobra.Command {
 		Use:   "remove-test-provider",
 		Short: "Call RemoveTestProvider(provider string, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4810,11 +4808,11 @@ func newCmdAndroidLocationILocationManager_RemoveTestProvider() *cobra.Command {
 
 			err = svcProxy.RemoveTestProvider(ctx, flagProvider, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.RemoveTestProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4834,7 +4832,7 @@ func newCmdAndroidLocationILocationManager_SetTestProviderLocation() *cobra.Comm
 		Use:   "set-test-provider-location",
 		Short: "Call SetTestProviderLocation(provider string, location Location, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4869,11 +4867,11 @@ func newCmdAndroidLocationILocationManager_SetTestProviderLocation() *cobra.Comm
 
 			err = svcProxy.SetTestProviderLocation(ctx, flagProvider, flagLocation, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetTestProviderLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4893,7 +4891,7 @@ func newCmdAndroidLocationILocationManager_SetTestProviderEnabled() *cobra.Comma
 		Use:   "set-test-provider-enabled",
 		Short: "Call SetTestProviderEnabled(provider string, enabled bool, packageName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4931,11 +4929,11 @@ func newCmdAndroidLocationILocationManager_SetTestProviderEnabled() *cobra.Comma
 
 			err = svcProxy.SetTestProviderEnabled(ctx, flagProvider, flagEnabled, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SetTestProviderEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4957,7 +4955,7 @@ func newCmdAndroidLocationILocationManager_GetGnssTimeMillis() *cobra.Command {
 		Use:   "get-gnss-time-millis",
 		Short: "Call GetGnssTimeMillis() -> LocationTime",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4980,11 +4978,11 @@ func newCmdAndroidLocationILocationManager_GetGnssTimeMillis() *cobra.Command {
 
 			result, err := svcProxy.GetGnssTimeMillis(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetGnssTimeMillis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5000,7 +4998,7 @@ func newCmdAndroidLocationILocationManager_SendExtraCommand() *cobra.Command {
 		Use:   "send-extra-command",
 		Short: "Call SendExtraCommand(provider string, command string, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5035,11 +5033,11 @@ func newCmdAndroidLocationILocationManager_SendExtraCommand() *cobra.Command {
 
 			err = svcProxy.SendExtraCommand(ctx, flagProvider, flagCommand, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.SendExtraCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5059,7 +5057,7 @@ func newCmdAndroidLocationILocationManager_GetBackgroundThrottlingWhitelist() *c
 		Use:   "get-background-throttling-whitelist",
 		Short: "Call GetBackgroundThrottlingWhitelist() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5082,11 +5080,11 @@ func newCmdAndroidLocationILocationManager_GetBackgroundThrottlingWhitelist() *c
 
 			result, err := svcProxy.GetBackgroundThrottlingWhitelist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetBackgroundThrottlingWhitelist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5102,7 +5100,7 @@ func newCmdAndroidLocationILocationManager_GetIgnoreSettingsAllowlist() *cobra.C
 		Use:   "get-ignore-settings-allowlist",
 		Short: "Call GetIgnoreSettingsAllowlist() -> PackageTagsList",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5125,11 +5123,11 @@ func newCmdAndroidLocationILocationManager_GetIgnoreSettingsAllowlist() *cobra.C
 
 			result, err := svcProxy.GetIgnoreSettingsAllowlist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetIgnoreSettingsAllowlist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5145,7 +5143,7 @@ func newCmdAndroidLocationILocationManager_GetAdasAllowlist() *cobra.Command {
 		Use:   "get-adas-allowlist",
 		Short: "Call GetAdasAllowlist() -> PackageTagsList",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5168,11 +5166,11 @@ func newCmdAndroidLocationILocationManager_GetAdasAllowlist() *cobra.Command {
 
 			result, err := svcProxy.GetAdasAllowlist(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.ILocationManager.GetAdasAllowlist: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5199,7 +5197,7 @@ func newCmdAndroidLocationINetInitiatedListener_SendNiResponse() *cobra.Command 
 		Use:   "send-ni-response",
 		Short: "Call SendNiResponse(notifId int32, userResponse int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5232,11 +5230,11 @@ func newCmdAndroidLocationINetInitiatedListener_SendNiResponse() *cobra.Command 
 
 			result, err := svcProxy.SendNiResponse(ctx, flagNotifId, flagUserResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.location.INetInitiatedListener.SendNiResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

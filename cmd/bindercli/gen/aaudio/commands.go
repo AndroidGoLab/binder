@@ -5,10 +5,8 @@
 package aaudio
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -43,7 +41,7 @@ func newCmdAaudioIAAudioClient_OnStreamChange() *cobra.Command {
 		Use:   "on-stream-change",
 		Short: "Call OnStreamChange(handle int32, opcode int32, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAaudioIAAudioClient_OnStreamChange() *cobra.Command {
 
 			err = svcProxy.OnStreamChange(ctx, flagHandle, flagOpcode, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioClient.OnStreamChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -128,7 +126,7 @@ func newCmdAaudioIAAudioService_RegisterClient() *cobra.Command {
 		Use:   "register-client",
 		Short: "Call RegisterClient(client IAAudioClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdAaudioIAAudioService_RegisterClient() *cobra.Command {
 
 			err = svcProxy.RegisterClient(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.RegisterClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAaudioIAAudioService_OpenStream() *cobra.Command {
 		Use:   "open-stream",
 		Short: "Call OpenStream(request StreamRequest, paramsOut StreamParameters) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -255,11 +253,11 @@ func newCmdAaudioIAAudioService_OpenStream() *cobra.Command {
 			var flagParamsOut aaudio2.StreamParameters
 			result, err := svcProxy.OpenStream(ctx, flagRequest, flagParamsOut)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.OpenStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -307,7 +305,7 @@ func newCmdAaudioIAAudioService_CloseStream() *cobra.Command {
 		Use:   "close-stream",
 		Short: "Call CloseStream(streamHandle int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -335,11 +333,11 @@ func newCmdAaudioIAAudioService_CloseStream() *cobra.Command {
 
 			result, err := svcProxy.CloseStream(ctx, flagStreamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.CloseStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -357,7 +355,7 @@ func newCmdAaudioIAAudioService_GetStreamDescription() *cobra.Command {
 		Use:   "get-stream-description",
 		Short: "Call GetStreamDescription(streamHandle int32, endpoint Endpoint) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -386,11 +384,11 @@ func newCmdAaudioIAAudioService_GetStreamDescription() *cobra.Command {
 			var flagEndpoint aaudio2.Endpoint
 			result, err := svcProxy.GetStreamDescription(ctx, flagStreamHandle, flagEndpoint)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.GetStreamDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -408,7 +406,7 @@ func newCmdAaudioIAAudioService_StartStream() *cobra.Command {
 		Use:   "start-stream",
 		Short: "Call StartStream(streamHandle int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -436,11 +434,11 @@ func newCmdAaudioIAAudioService_StartStream() *cobra.Command {
 
 			result, err := svcProxy.StartStream(ctx, flagStreamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.StartStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -458,7 +456,7 @@ func newCmdAaudioIAAudioService_PauseStream() *cobra.Command {
 		Use:   "pause-stream",
 		Short: "Call PauseStream(streamHandle int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -486,11 +484,11 @@ func newCmdAaudioIAAudioService_PauseStream() *cobra.Command {
 
 			result, err := svcProxy.PauseStream(ctx, flagStreamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.PauseStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdAaudioIAAudioService_StopStream() *cobra.Command {
 		Use:   "stop-stream",
 		Short: "Call StopStream(streamHandle int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -536,11 +534,11 @@ func newCmdAaudioIAAudioService_StopStream() *cobra.Command {
 
 			result, err := svcProxy.StopStream(ctx, flagStreamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.StopStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -558,7 +556,7 @@ func newCmdAaudioIAAudioService_FlushStream() *cobra.Command {
 		Use:   "flush-stream",
 		Short: "Call FlushStream(streamHandle int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -586,11 +584,11 @@ func newCmdAaudioIAAudioService_FlushStream() *cobra.Command {
 
 			result, err := svcProxy.FlushStream(ctx, flagStreamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.FlushStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -608,7 +606,7 @@ func newCmdAaudioIAAudioService_RegisterAudioThread() *cobra.Command {
 		Use:   "register-audio-thread",
 		Short: "Call RegisterAudioThread(streamHandle int32, clientThreadId int32, periodNanoseconds int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -646,11 +644,11 @@ func newCmdAaudioIAAudioService_RegisterAudioThread() *cobra.Command {
 
 			result, err := svcProxy.RegisterAudioThread(ctx, flagStreamHandle, flagClientThreadId, flagPeriodNanoseconds)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.RegisterAudioThread: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -672,7 +670,7 @@ func newCmdAaudioIAAudioService_UnregisterAudioThread() *cobra.Command {
 		Use:   "unregister-audio-thread",
 		Short: "Call UnregisterAudioThread(streamHandle int32, clientThreadId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdAaudioIAAudioService_UnregisterAudioThread() *cobra.Command {
 
 			result, err := svcProxy.UnregisterAudioThread(ctx, flagStreamHandle, flagClientThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.UnregisterAudioThread: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -729,7 +727,7 @@ func newCmdAaudioIAAudioService_ExitStandby() *cobra.Command {
 		Use:   "exit-standby",
 		Short: "Call ExitStandby(streamHandle int32, endpoint Endpoint) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -758,11 +756,11 @@ func newCmdAaudioIAAudioService_ExitStandby() *cobra.Command {
 			var flagEndpoint aaudio2.Endpoint
 			result, err := svcProxy.ExitStandby(ctx, flagStreamHandle, flagEndpoint)
 			if err != nil {
-				return err
+				return fmt.Errorf("aaudio.IAAudioService.ExitStandby: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

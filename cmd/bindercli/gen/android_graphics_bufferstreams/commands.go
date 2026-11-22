@@ -5,10 +5,8 @@
 package android_graphics_bufferstreams
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -44,7 +42,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferOwner_OnBufferReleased() *cobra.Co
 		Use:   "on-buffer-released",
 		Short: "Call OnBufferReleased(bufferId int64, releaseFence *int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferOwner_OnBufferReleased() *cobra.Co
 
 			err = svcProxy.OnBufferReleased(ctx, flagBufferId, flagReleaseFence)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferOwner.OnBufferReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -121,7 +119,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnSubscribe() *cobra.Co
 		Use:   "on-subscribe",
 		Short: "Call OnSubscribe(subscription IBufferSubscription)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -154,11 +152,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnSubscribe() *cobra.Co
 
 			err = svcProxy.OnSubscribe(ctx, flagSubscription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscriber.OnSubscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -176,7 +174,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnBufferCacheUpdate() *
 		Use:   "on-buffer-cache-update",
 		Short: "Call OnBufferCacheUpdate(update BufferCacheUpdate)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnBufferCacheUpdate() *
 
 			err = svcProxy.OnBufferCacheUpdate(ctx, flagUpdate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscriber.OnBufferCacheUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnNext() *cobra.Command
 		Use:   "on-next",
 		Short: "Call OnNext(frame Frame)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnNext() *cobra.Command
 
 			err = svcProxy.OnNext(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscriber.OnNext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -291,7 +289,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnError() *cobra.Comman
 		Use:   "on-error",
 		Short: "Call OnError()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -314,11 +312,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnError() *cobra.Comman
 
 			err = svcProxy.OnError(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscriber.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -334,7 +332,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnComplete() *cobra.Com
 		Use:   "on-complete",
 		Short: "Call OnComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -357,11 +355,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnComplete() *cobra.Com
 
 			err = svcProxy.OnComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscriber.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscription_Request() *cobra.Comm
 		Use:   "request",
 		Short: "Call Request(n int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -417,11 +415,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscription_Request() *cobra.Comm
 
 			err = svcProxy.Request(ctx, flagN)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscription.Request: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -439,7 +437,7 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscription_Cancel() *cobra.Comma
 		Use:   "cancel",
 		Short: "Call Cancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -462,11 +460,11 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscription_Cancel() *cobra.Comma
 
 			err = svcProxy.Cancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.graphics.bufferstreams.IBufferSubscription.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

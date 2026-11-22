@@ -5,10 +5,8 @@
 package android_hardware_security_sharedsecret
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdAndroidHardwareSecuritySharedsecretISharedSecret_GetSharedSecretParam
 		Use:   "get-shared-secret-parameters",
 		Short: "Call GetSharedSecretParameters() -> SharedSecretParameters",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -64,11 +62,11 @@ func newCmdAndroidHardwareSecuritySharedsecretISharedSecret_GetSharedSecretParam
 
 			result, err := svcProxy.GetSharedSecretParameters(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.sharedsecret.ISharedSecret.GetSharedSecretParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -84,7 +82,7 @@ func newCmdAndroidHardwareSecuritySharedsecretISharedSecret_ComputeSharedSecret(
 		Use:   "compute-shared-secret",
 		Short: "Call ComputeSharedSecret(params []SharedSecretParameters) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidHardwareSecuritySharedsecretISharedSecret_ComputeSharedSecret(
 
 			result, err := svcProxy.ComputeSharedSecret(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.sharedsecret.ISharedSecret.ComputeSharedSecret: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

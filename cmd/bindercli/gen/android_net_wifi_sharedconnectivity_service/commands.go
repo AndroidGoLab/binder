@@ -5,10 +5,8 @@
 package android_net_wifi_sharedconnectivity_service
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -16,10 +14,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"errors"
 	"github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app"
 	"github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/service"
-	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -49,7 +45,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-hotspot-networks-updated",
 		Short: "Call OnHotspotNetworksUpdated(networks []HotspotNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +79,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			err = svcProxy.OnHotspotNetworksUpdated(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnHotspotNetworksUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +101,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-hotspot-network-connection-status-changed",
 		Short: "Call OnHotspotNetworkConnectionStatusChanged(status *HotspotNetworkConnectionStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +125,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 			var flagStatus *app.HotspotNetworkConnectionStatus
 			err = svcProxy.OnHotspotNetworkConnectionStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnHotspotNetworkConnectionStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -149,7 +145,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-known-networks-updated",
 		Short: "Call OnKnownNetworksUpdated(networks []KnownNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -183,11 +179,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			err = svcProxy.OnKnownNetworksUpdated(ctx, flagNetworks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnKnownNetworksUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -205,7 +201,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-known-network-connection-status-changed",
 		Short: "Call OnKnownNetworkConnectionStatusChanged(status *KnownNetworkConnectionStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -229,11 +225,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 			var flagStatus *app.KnownNetworkConnectionStatus
 			err = svcProxy.OnKnownNetworkConnectionStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnKnownNetworkConnectionStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -249,7 +245,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-shared-connectivity-settings-changed",
 		Short: "Call OnSharedConnectivitySettingsChanged(state *SharedConnectivitySettingsState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -273,11 +269,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 			var flagState *app.SharedConnectivitySettingsState
 			err = svcProxy.OnSharedConnectivitySettingsChanged(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnSharedConnectivitySettingsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -293,7 +289,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 		Use:   "on-service-connected",
 		Short: "Call OnServiceConnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -316,11 +312,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			err = svcProxy.OnServiceConnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback.OnServiceConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -357,7 +353,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Reg
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback ISharedConnectivityCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -390,11 +386,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Reg
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -412,7 +408,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Unr
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback ISharedConnectivityCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -445,11 +441,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Unr
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -467,7 +463,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 		Use:   "connect-hotspot-network",
 		Short: "Call ConnectHotspotNetwork(network *HotspotNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -491,11 +487,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 			var flagNetwork *app.HotspotNetwork
 			err = svcProxy.ConnectHotspotNetwork(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.ConnectHotspotNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -511,7 +507,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Dis
 		Use:   "disconnect-hotspot-network",
 		Short: "Call DisconnectHotspotNetwork(network *HotspotNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -535,11 +531,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Dis
 			var flagNetwork *app.HotspotNetwork
 			err = svcProxy.DisconnectHotspotNetwork(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.DisconnectHotspotNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -555,7 +551,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 		Use:   "connect-known-network",
 		Short: "Call ConnectKnownNetwork(network *KnownNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -579,11 +575,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 			var flagNetwork *app.KnownNetwork
 			err = svcProxy.ConnectKnownNetwork(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.ConnectKnownNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -599,7 +595,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_For
 		Use:   "forget-known-network",
 		Short: "Call ForgetKnownNetwork(network *KnownNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -623,11 +619,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_For
 			var flagNetwork *app.KnownNetwork
 			err = svcProxy.ForgetKnownNetwork(ctx, flagNetwork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.ForgetKnownNetwork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -643,7 +639,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 		Use:   "get-hotspot-networks",
 		Short: "Call GetHotspotNetworks() -> []*HotspotNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -666,11 +662,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			result, err := svcProxy.GetHotspotNetworks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.GetHotspotNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -686,7 +682,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 		Use:   "get-known-networks",
 		Short: "Call GetKnownNetworks() -> []*KnownNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -709,11 +705,11 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			result, err := svcProxy.GetKnownNetworks(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.GetKnownNetworks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -729,7 +725,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 		Use:   "get-settings-state",
 		Short: "Call GetSettingsState() -> *SharedConnectivitySettingsState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,15 +746,14 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			_, err = svcProxy.GetSettingsState(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetSettingsState(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.GetSettingsState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -773,7 +768,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 		Use:   "get-hotspot-network-connection-status",
 		Short: "Call GetHotspotNetworkConnectionStatus() -> *HotspotNetworkConnectionStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -794,15 +789,14 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			_, err = svcProxy.GetHotspotNetworkConnectionStatus(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetHotspotNetworkConnectionStatus(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.GetHotspotNetworkConnectionStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}
@@ -817,7 +811,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 		Use:   "get-known-network-connection-status",
 		Short: "Call GetKnownNetworkConnectionStatus() -> *KnownNetworkConnectionStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -838,15 +832,14 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			_, err = svcProxy.GetKnownNetworkConnectionStatus(ctx)
-			present := errors.Is(err, parcel.ErrIncompleteResult)
-			if err != nil && !present {
-				return err
+			result, err := svcProxy.GetKnownNetworkConnectionStatus(ctx)
+			if err != nil {
+				return fmt.Errorf("android.net.wifi.sharedconnectivity.service.ISharedConnectivityService.GetKnownNetworkConnectionStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("present", present)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
+			f.Value("result", result)
 			return nil
 		},
 	}

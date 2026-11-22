@@ -5,10 +5,8 @@
 package android_frameworks_vibrator
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_RegisterVibratorCont
 		Use:   "register-vibrator-controller",
 		Short: "Call RegisterVibratorController(controller IVibratorController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_RegisterVibratorCont
 
 			err = svcProxy.RegisterVibratorController(ctx, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorControlService.RegisterVibratorController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_UnregisterVibratorCo
 		Use:   "unregister-vibrator-controller",
 		Short: "Call UnregisterVibratorController(controller IVibratorController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_UnregisterVibratorCo
 
 			err = svcProxy.UnregisterVibratorController(ctx, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorControlService.UnregisterVibratorController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -155,7 +153,7 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_SetVibrationParams()
 		Use:   "set-vibration-params",
 		Short: "Call SetVibrationParams(params []VibrationParam, token IVibratorController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -199,11 +197,11 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_SetVibrationParams()
 
 			err = svcProxy.SetVibrationParams(ctx, flagParams, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorControlService.SetVibrationParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -223,7 +221,7 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_ClearVibrationParams
 		Use:   "clear-vibration-params",
 		Short: "Call ClearVibrationParams(typesMask int32, token IVibratorController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -261,11 +259,11 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_ClearVibrationParams
 
 			err = svcProxy.ClearVibrationParams(ctx, flagTypesMask, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorControlService.ClearVibrationParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -285,7 +283,7 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_OnRequestVibrationPa
 		Use:   "on-request-vibration-params-complete",
 		Short: "Call OnRequestVibrationParamsComplete(requestToken binder.IBinder, result []VibrationParam)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -328,11 +326,11 @@ func newCmdAndroidFrameworksVibratorIVibratorControlService_OnRequestVibrationPa
 
 			err = svcProxy.OnRequestVibrationParamsComplete(ctx, flagRequestToken, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorControlService.OnRequestVibrationParamsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -363,7 +361,7 @@ func newCmdAndroidFrameworksVibratorIVibratorController_RequestVibrationParams()
 		Use:   "request-vibration-params",
 		Short: "Call RequestVibrationParams(typesMask int32, deadlineElapsedRealtimeMillis int64, requestToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidFrameworksVibratorIVibratorController_RequestVibrationParams()
 
 			err = svcProxy.RequestVibrationParams(ctx, flagTypesMask, flagDeadlineElapsedRealtimeMillis, flagRequestToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.vibrator.IVibratorController.RequestVibrationParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,9 +5,7 @@
 package android_util
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -47,7 +45,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_PeekInstance() *cobra.Command {
 		Use:   "peek-instance",
 		Short: "Call PeekInstance() -> MemoryIntArray",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -70,11 +68,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_PeekInstance() *cobra.Command {
 
 			result, err := svcProxy.PeekInstance(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.PeekInstance: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -90,7 +88,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Create() *cobra.Command {
 		Use:   "create",
 		Short: "Call Create(size int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -118,11 +116,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Create() *cobra.Command {
 
 			err = svcProxy.Create(ctx, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.Create: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -140,7 +138,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_IsWritable() *cobra.Command {
 		Use:   "is-writable",
 		Short: "Call IsWritable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -163,11 +161,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_IsWritable() *cobra.Command {
 
 			result, err := svcProxy.IsWritable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.IsWritable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Get() *cobra.Command {
 		Use:   "get",
 		Short: "Call Get(index int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -211,11 +209,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Get() *cobra.Command {
 
 			result, err := svcProxy.Get(ctx, flagIndex)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.Get: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -233,7 +231,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Set() *cobra.Command {
 		Use:   "set",
 		Short: "Call Set(index int32, value int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -266,11 +264,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Set() *cobra.Command {
 
 			err = svcProxy.Set(ctx, flagIndex, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.Set: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Size() *cobra.Command {
 		Use:   "size",
 		Short: "Call Size() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -313,11 +311,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Size() *cobra.Command {
 
 			result, err := svcProxy.Size(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.Size: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -333,7 +331,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -356,11 +354,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -376,7 +374,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_IsClosed() *cobra.Command {
 		Use:   "is-closed",
 		Short: "Call IsClosed() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -399,11 +397,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_IsClosed() *cobra.Command {
 
 			result, err := svcProxy.IsClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.IsClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -419,7 +417,7 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_AccessLastElementInRemoteProcess() *
 		Use:   "access-last-element-in-remote-process",
 		Short: "Call AccessLastElementInRemoteProcess(array MemoryIntArray)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -444,11 +442,11 @@ func newCmdAndroidUtilIRemoteMemoryIntArray_AccessLastElementInRemoteProcess() *
 
 			err = svcProxy.AccessLastElementInRemoteProcess(ctx, flagArray)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.util.IRemoteMemoryIntArray.AccessLastElementInRemoteProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

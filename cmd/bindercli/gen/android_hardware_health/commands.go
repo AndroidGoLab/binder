@@ -5,10 +5,8 @@
 package android_hardware_health
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -55,7 +53,7 @@ func newCmdAndroidHardwareHealthIHealth_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IHealthInfoCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidHardwareHealthIHealth_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidHardwareHealthIHealth_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IHealthInfoCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +141,11 @@ func newCmdAndroidHardwareHealthIHealth_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -165,7 +163,7 @@ func newCmdAndroidHardwareHealthIHealth_Update() *cobra.Command {
 		Use:   "update",
 		Short: "Call Update()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -188,11 +186,11 @@ func newCmdAndroidHardwareHealthIHealth_Update() *cobra.Command {
 
 			err = svcProxy.Update(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.Update: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -208,7 +206,7 @@ func newCmdAndroidHardwareHealthIHealth_GetChargeCounterUah() *cobra.Command {
 		Use:   "get-charge-counter-uah",
 		Short: "Call GetChargeCounterUah() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -231,11 +229,11 @@ func newCmdAndroidHardwareHealthIHealth_GetChargeCounterUah() *cobra.Command {
 
 			result, err := svcProxy.GetChargeCounterUah(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetChargeCounterUah: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -251,7 +249,7 @@ func newCmdAndroidHardwareHealthIHealth_GetCurrentNowMicroamps() *cobra.Command 
 		Use:   "get-current-now-microamps",
 		Short: "Call GetCurrentNowMicroamps() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdAndroidHardwareHealthIHealth_GetCurrentNowMicroamps() *cobra.Command 
 
 			result, err := svcProxy.GetCurrentNowMicroamps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetCurrentNowMicroamps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -294,7 +292,7 @@ func newCmdAndroidHardwareHealthIHealth_GetCurrentAverageMicroamps() *cobra.Comm
 		Use:   "get-current-average-microamps",
 		Short: "Call GetCurrentAverageMicroamps() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidHardwareHealthIHealth_GetCurrentAverageMicroamps() *cobra.Comm
 
 			result, err := svcProxy.GetCurrentAverageMicroamps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetCurrentAverageMicroamps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -337,7 +335,7 @@ func newCmdAndroidHardwareHealthIHealth_GetCapacity() *cobra.Command {
 		Use:   "get-capacity",
 		Short: "Call GetCapacity() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -360,11 +358,11 @@ func newCmdAndroidHardwareHealthIHealth_GetCapacity() *cobra.Command {
 
 			result, err := svcProxy.GetCapacity(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetCapacity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -380,7 +378,7 @@ func newCmdAndroidHardwareHealthIHealth_GetEnergyCounterNwh() *cobra.Command {
 		Use:   "get-energy-counter-nwh",
 		Short: "Call GetEnergyCounterNwh() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -403,11 +401,11 @@ func newCmdAndroidHardwareHealthIHealth_GetEnergyCounterNwh() *cobra.Command {
 
 			result, err := svcProxy.GetEnergyCounterNwh(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetEnergyCounterNwh: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -423,7 +421,7 @@ func newCmdAndroidHardwareHealthIHealth_GetChargeStatus() *cobra.Command {
 		Use:   "get-charge-status",
 		Short: "Call GetChargeStatus() -> BatteryStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -446,11 +444,11 @@ func newCmdAndroidHardwareHealthIHealth_GetChargeStatus() *cobra.Command {
 
 			result, err := svcProxy.GetChargeStatus(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetChargeStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -466,7 +464,7 @@ func newCmdAndroidHardwareHealthIHealth_GetStorageInfo() *cobra.Command {
 		Use:   "get-storage-info",
 		Short: "Call GetStorageInfo() -> []StorageInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -489,11 +487,11 @@ func newCmdAndroidHardwareHealthIHealth_GetStorageInfo() *cobra.Command {
 
 			result, err := svcProxy.GetStorageInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetStorageInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -509,7 +507,7 @@ func newCmdAndroidHardwareHealthIHealth_GetDiskStats() *cobra.Command {
 		Use:   "get-disk-stats",
 		Short: "Call GetDiskStats() -> []DiskStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -532,11 +530,11 @@ func newCmdAndroidHardwareHealthIHealth_GetDiskStats() *cobra.Command {
 
 			result, err := svcProxy.GetDiskStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetDiskStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidHardwareHealthIHealth_GetHealthInfo() *cobra.Command {
 		Use:   "get-health-info",
 		Short: "Call GetHealthInfo() -> HealthInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -575,11 +573,11 @@ func newCmdAndroidHardwareHealthIHealth_GetHealthInfo() *cobra.Command {
 
 			result, err := svcProxy.GetHealthInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetHealthInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -595,7 +593,7 @@ func newCmdAndroidHardwareHealthIHealth_SetChargingPolicy() *cobra.Command {
 		Use:   "set-charging-policy",
 		Short: "Call SetChargingPolicy(in_value BatteryChargingPolicy)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -624,11 +622,11 @@ func newCmdAndroidHardwareHealthIHealth_SetChargingPolicy() *cobra.Command {
 
 			err = svcProxy.SetChargingPolicy(ctx, flagIn_value)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.SetChargingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -646,7 +644,7 @@ func newCmdAndroidHardwareHealthIHealth_GetChargingPolicy() *cobra.Command {
 		Use:   "get-charging-policy",
 		Short: "Call GetChargingPolicy() -> BatteryChargingPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -669,11 +667,11 @@ func newCmdAndroidHardwareHealthIHealth_GetChargingPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetChargingPolicy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetChargingPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -689,7 +687,7 @@ func newCmdAndroidHardwareHealthIHealth_GetBatteryHealthData() *cobra.Command {
 		Use:   "get-battery-health-data",
 		Short: "Call GetBatteryHealthData() -> BatteryHealthData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidHardwareHealthIHealth_GetBatteryHealthData() *cobra.Command {
 
 			result, err := svcProxy.GetBatteryHealthData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealth.GetBatteryHealthData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -743,7 +741,7 @@ func newCmdAndroidHardwareHealthIHealthInfoCallback_HealthInfoChanged() *cobra.C
 		Use:   "health-info-changed",
 		Short: "Call HealthInfoChanged(info HealthInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -812,11 +810,11 @@ func newCmdAndroidHardwareHealthIHealthInfoCallback_HealthInfoChanged() *cobra.C
 
 			err = svcProxy.HealthInfoChanged(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.IHealthInfoCallback.HealthInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

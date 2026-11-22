@@ -5,9 +5,7 @@
 package com_android_systemui_screenshot
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdComAndroidSystemuiScreenshotICrossProfileService_LaunchIntent() *cobr
 		Use:   "launch-intent",
 		Short: "Call LaunchIntent(intent Intent, bundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -70,11 +68,11 @@ func newCmdComAndroidSystemuiScreenshotICrossProfileService_LaunchIntent() *cobr
 
 			err = svcProxy.LaunchIntent(ctx, flagIntent, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.screenshot.ICrossProfileService.LaunchIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdComAndroidSystemuiScreenshotIOnDoneCallback_OnDone() *cobra.Command {
 		Use:   "on-done",
 		Short: "Call OnDone(success bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdComAndroidSystemuiScreenshotIOnDoneCallback_OnDone() *cobra.Command {
 
 			err = svcProxy.OnDone(ctx, flagSuccess)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.screenshot.IOnDoneCallback.OnDone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdComAndroidSystemuiScreenshotIScreenshotProxy_IsNotificationShadeExpan
 		Use:   "is-notification-shade-expanded",
 		Short: "Call IsNotificationShadeExpanded() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -186,11 +184,11 @@ func newCmdComAndroidSystemuiScreenshotIScreenshotProxy_IsNotificationShadeExpan
 
 			result, err := svcProxy.IsNotificationShadeExpanded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.screenshot.IScreenshotProxy.IsNotificationShadeExpanded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -206,7 +204,7 @@ func newCmdComAndroidSystemuiScreenshotIScreenshotProxy_DismissKeyguard() *cobra
 		Use:   "dismiss-keyguard",
 		Short: "Call DismissKeyguard(callback IOnDoneCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdComAndroidSystemuiScreenshotIScreenshotProxy_DismissKeyguard() *cobra
 
 			err = svcProxy.DismissKeyguard(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.screenshot.IScreenshotProxy.DismissKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

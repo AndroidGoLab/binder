@@ -5,10 +5,8 @@
 package android_security_attestationverification
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationManager
 		Use:   "verify-attestation",
 		Short: "Call VerifyAttestation(profile AttestationProfile, localBindingType int32, requirements Bundle, attestation []byte, resultCallback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationManager
 
 			err = svcProxy.VerifyAttestation(ctx, flagProfile, flagLocalBindingType, flagRequirements, flagAttestation, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.attestationverification.IAttestationVerificationManagerService.VerifyAttestation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationManager
 		Use:   "verify-token",
 		Short: "Call VerifyToken(token VerificationToken, maximumTokenAge ParcelDuration, resultCallback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationManager
 
 			err = svcProxy.VerifyToken(ctx, flagToken, flagMaximumTokenAge, flagResultCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.attestationverification.IAttestationVerificationManagerService.VerifyToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -171,7 +169,7 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationService
 		Use:   "on-verify-attestation",
 		Short: "Call OnVerifyAttestation(requirements Bundle, attestation []byte, callback AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -207,11 +205,11 @@ func newCmdAndroidSecurityAttestationverificationIAttestationVerificationService
 
 			err = svcProxy.OnVerifyAttestation(ctx, flagRequirements, flagAttestation, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.security.attestationverification.IAttestationVerificationService.OnVerifyAttestation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

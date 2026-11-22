@@ -5,10 +5,8 @@
 package android_hardware_audio_core_sounddose_ISoundDose
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnMo
 		Use:   "on-momentary-exposure-warning",
 		Short: "Call OnMomentaryExposureWarning(currentDbA float32, audioDevice AudioDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -112,11 +110,11 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnMo
 
 			err = svcProxy.OnMomentaryExposureWarning(ctx, flagCurrentDbA, flagAudioDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback.OnMomentaryExposureWarning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnNe
 		Use:   "on-new-mel-values",
 		Short: "Call OnNewMelValues(melRecord ISoundDoseIHalSoundDoseCallbackMelRecord, audioDevice AudioDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -217,11 +215,11 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnNe
 
 			err = svcProxy.OnNewMelValues(ctx, flagMelRecord, flagAudioDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback.OnNewMelValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

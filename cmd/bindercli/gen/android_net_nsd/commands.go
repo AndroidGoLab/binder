@@ -5,9 +5,7 @@
 package android_net_nsd
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidNetNsdINsdManager_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(cb INsdManagerCallback, useJavaBackend bool) -> INsdServiceConnector",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidNetNsdINsdManager_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagCb, flagUseJavaBackend)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManager.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -132,7 +130,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnDiscoverServicesStarted() *cobra.C
 		Use:   "on-discover-services-started",
 		Short: "Call OnDiscoverServicesStarted(listenerKey int32, discoveryRequest *DiscoveryRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -161,11 +159,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnDiscoverServicesStarted() *cobra.C
 			var flagDiscoveryRequest *nsd.DiscoveryRequest
 			err = svcProxy.OnDiscoverServicesStarted(ctx, flagListenerKey, flagDiscoveryRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnDiscoverServicesStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -183,7 +181,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnDiscoverServicesFailed() *cobra.Co
 		Use:   "on-discover-services-failed",
 		Short: "Call OnDiscoverServicesFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -216,11 +214,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnDiscoverServicesFailed() *cobra.Co
 
 			err = svcProxy.OnDiscoverServicesFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnDiscoverServicesFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceFound() *cobra.Command {
 		Use:   "on-service-found",
 		Short: "Call OnServiceFound(listenerKey int32, info *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -269,11 +267,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceFound() *cobra.Command {
 			var flagInfo *nsd.NsdServiceInfo
 			err = svcProxy.OnServiceFound(ctx, flagListenerKey, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceFound: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -291,7 +289,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceLost() *cobra.Command {
 		Use:   "on-service-lost",
 		Short: "Call OnServiceLost(listenerKey int32, info *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -320,11 +318,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceLost() *cobra.Command {
 			var flagInfo *nsd.NsdServiceInfo
 			err = svcProxy.OnServiceLost(ctx, flagListenerKey, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -342,7 +340,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopDiscoveryFailed() *cobra.Comma
 		Use:   "on-stop-discovery-failed",
 		Short: "Call OnStopDiscoveryFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -375,11 +373,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopDiscoveryFailed() *cobra.Comma
 
 			err = svcProxy.OnStopDiscoveryFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnStopDiscoveryFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -399,7 +397,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopDiscoverySucceeded() *cobra.Co
 		Use:   "on-stop-discovery-succeeded",
 		Short: "Call OnStopDiscoverySucceeded(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -427,11 +425,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopDiscoverySucceeded() *cobra.Co
 
 			err = svcProxy.OnStopDiscoverySucceeded(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnStopDiscoverySucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -449,7 +447,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnRegisterServiceFailed() *cobra.Com
 		Use:   "on-register-service-failed",
 		Short: "Call OnRegisterServiceFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -482,11 +480,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnRegisterServiceFailed() *cobra.Com
 
 			err = svcProxy.OnRegisterServiceFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnRegisterServiceFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -506,7 +504,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnRegisterServiceSucceeded() *cobra.
 		Use:   "on-register-service-succeeded",
 		Short: "Call OnRegisterServiceSucceeded(listenerKey int32, info *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -535,11 +533,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnRegisterServiceSucceeded() *cobra.
 			var flagInfo *nsd.NsdServiceInfo
 			err = svcProxy.OnRegisterServiceSucceeded(ctx, flagListenerKey, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnRegisterServiceSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -557,7 +555,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnUnregisterServiceFailed() *cobra.C
 		Use:   "on-unregister-service-failed",
 		Short: "Call OnUnregisterServiceFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -590,11 +588,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnUnregisterServiceFailed() *cobra.C
 
 			err = svcProxy.OnUnregisterServiceFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnUnregisterServiceFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -614,7 +612,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnUnregisterServiceSucceeded() *cobr
 		Use:   "on-unregister-service-succeeded",
 		Short: "Call OnUnregisterServiceSucceeded(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -642,11 +640,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnUnregisterServiceSucceeded() *cobr
 
 			err = svcProxy.OnUnregisterServiceSucceeded(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnUnregisterServiceSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -664,7 +662,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnResolveServiceFailed() *cobra.Comm
 		Use:   "on-resolve-service-failed",
 		Short: "Call OnResolveServiceFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -697,11 +695,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnResolveServiceFailed() *cobra.Comm
 
 			err = svcProxy.OnResolveServiceFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnResolveServiceFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnResolveServiceSucceeded() *cobra.C
 		Use:   "on-resolve-service-succeeded",
 		Short: "Call OnResolveServiceSucceeded(listenerKey int32, info *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnResolveServiceSucceeded() *cobra.C
 			var flagInfo *nsd.NsdServiceInfo
 			err = svcProxy.OnResolveServiceSucceeded(ctx, flagListenerKey, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnResolveServiceSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -772,7 +770,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopResolutionFailed() *cobra.Comm
 		Use:   "on-stop-resolution-failed",
 		Short: "Call OnStopResolutionFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -805,11 +803,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopResolutionFailed() *cobra.Comm
 
 			err = svcProxy.OnStopResolutionFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnStopResolutionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -829,7 +827,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopResolutionSucceeded() *cobra.C
 		Use:   "on-stop-resolution-succeeded",
 		Short: "Call OnStopResolutionSucceeded(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -857,11 +855,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnStopResolutionSucceeded() *cobra.C
 
 			err = svcProxy.OnStopResolutionSucceeded(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnStopResolutionSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -879,7 +877,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceInfoCallbackRegistrationFai
 		Use:   "on-service-info-callback-registration-failed",
 		Short: "Call OnServiceInfoCallbackRegistrationFailed(listenerKey int32, error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -912,11 +910,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceInfoCallbackRegistrationFai
 
 			err = svcProxy.OnServiceInfoCallbackRegistrationFailed(ctx, flagListenerKey, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceInfoCallbackRegistrationFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -936,7 +934,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceUpdated() *cobra.Command {
 		Use:   "on-service-updated",
 		Short: "Call OnServiceUpdated(listenerKey int32, info *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -965,11 +963,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceUpdated() *cobra.Command {
 			var flagInfo *nsd.NsdServiceInfo
 			err = svcProxy.OnServiceUpdated(ctx, flagListenerKey, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -987,7 +985,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceUpdatedLost() *cobra.Comman
 		Use:   "on-service-updated-lost",
 		Short: "Call OnServiceUpdatedLost(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1015,11 +1013,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceUpdatedLost() *cobra.Comman
 
 			err = svcProxy.OnServiceUpdatedLost(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceUpdatedLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1037,7 +1035,7 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceInfoCallbackUnregistered() 
 		Use:   "on-service-info-callback-unregistered",
 		Short: "Call OnServiceInfoCallbackUnregistered(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1065,11 +1063,11 @@ func newCmdAndroidNetNsdINsdManagerCallback_OnServiceInfoCallbackUnregistered() 
 
 			err = svcProxy.OnServiceInfoCallbackUnregistered(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdManagerCallback.OnServiceInfoCallbackUnregistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1108,7 +1106,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterService() *cobra.Command {
 		Use:   "register-service",
 		Short: "Call RegisterService(listenerKey int32, advertisingRequest *AdvertisingRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1137,11 +1135,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterService() *cobra.Command {
 			var flagAdvertisingRequest *nsd.AdvertisingRequest
 			err = svcProxy.RegisterService(ctx, flagListenerKey, flagAdvertisingRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.RegisterService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1159,7 +1157,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterService() *cobra.Command 
 		Use:   "unregister-service",
 		Short: "Call UnregisterService(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1187,11 +1185,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterService() *cobra.Command 
 
 			err = svcProxy.UnregisterService(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.UnregisterService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1209,7 +1207,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_DiscoverServices() *cobra.Command {
 		Use:   "discover-services",
 		Short: "Call DiscoverServices(listenerKey int32, discoveryRequest *DiscoveryRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1238,11 +1236,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_DiscoverServices() *cobra.Command {
 			var flagDiscoveryRequest *nsd.DiscoveryRequest
 			err = svcProxy.DiscoverServices(ctx, flagListenerKey, flagDiscoveryRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.DiscoverServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1260,7 +1258,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_StopDiscovery() *cobra.Command {
 		Use:   "stop-discovery",
 		Short: "Call StopDiscovery(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1288,11 +1286,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_StopDiscovery() *cobra.Command {
 
 			err = svcProxy.StopDiscovery(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.StopDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1310,7 +1308,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_ResolveService() *cobra.Command {
 		Use:   "resolve-service",
 		Short: "Call ResolveService(listenerKey int32, serviceInfo *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1339,11 +1337,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_ResolveService() *cobra.Command {
 			var flagServiceInfo *nsd.NsdServiceInfo
 			err = svcProxy.ResolveService(ctx, flagListenerKey, flagServiceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.ResolveService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1361,7 +1359,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_StartDaemon() *cobra.Command {
 		Use:   "start-daemon",
 		Short: "Call StartDaemon()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1384,11 +1382,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_StartDaemon() *cobra.Command {
 
 			err = svcProxy.StartDaemon(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.StartDaemon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1404,7 +1402,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_StopResolution() *cobra.Command {
 		Use:   "stop-resolution",
 		Short: "Call StopResolution(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1432,11 +1430,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_StopResolution() *cobra.Command {
 
 			err = svcProxy.StopResolution(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.StopResolution: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1454,7 +1452,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterServiceInfoCallback() *cobr
 		Use:   "register-service-info-callback",
 		Short: "Call RegisterServiceInfoCallback(listenerKey int32, serviceInfo *NsdServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1483,11 +1481,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterServiceInfoCallback() *cobr
 			var flagServiceInfo *nsd.NsdServiceInfo
 			err = svcProxy.RegisterServiceInfoCallback(ctx, flagListenerKey, flagServiceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.RegisterServiceInfoCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1505,7 +1503,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterServiceInfoCallback() *co
 		Use:   "unregister-service-info-callback",
 		Short: "Call UnregisterServiceInfoCallback(listenerKey int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1533,11 +1531,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterServiceInfoCallback() *co
 
 			err = svcProxy.UnregisterServiceInfoCallback(ctx, flagListenerKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.UnregisterServiceInfoCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1555,7 +1553,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterOffloadEngine() *cobra.Comm
 		Use:   "register-offload-engine",
 		Short: "Call RegisterOffloadEngine(ifaceName string, cb IOffloadEngine, offloadCapabilities int64, offloadType int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1603,11 +1601,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_RegisterOffloadEngine() *cobra.Comm
 
 			err = svcProxy.RegisterOffloadEngine(ctx, flagIfaceName, flagCb, flagOffloadCapabilities, flagOffloadType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.RegisterOffloadEngine: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1631,7 +1629,7 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterOffloadEngine() *cobra.Co
 		Use:   "unregister-offload-engine",
 		Short: "Call UnregisterOffloadEngine(cb IOffloadEngine)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1664,11 +1662,11 @@ func newCmdAndroidNetNsdINsdServiceConnector_UnregisterOffloadEngine() *cobra.Co
 
 			err = svcProxy.UnregisterOffloadEngine(ctx, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.INsdServiceConnector.UnregisterOffloadEngine: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1698,7 +1696,7 @@ func newCmdAndroidNetNsdIOffloadEngine_OnOffloadServiceUpdated() *cobra.Command 
 		Use:   "on-offload-service-updated",
 		Short: "Call OnOffloadServiceUpdated(info *OffloadServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1722,11 +1720,11 @@ func newCmdAndroidNetNsdIOffloadEngine_OnOffloadServiceUpdated() *cobra.Command 
 			var flagInfo *nsd.OffloadServiceInfo
 			err = svcProxy.OnOffloadServiceUpdated(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.IOffloadEngine.OnOffloadServiceUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1742,7 +1740,7 @@ func newCmdAndroidNetNsdIOffloadEngine_OnOffloadServiceRemoved() *cobra.Command 
 		Use:   "on-offload-service-removed",
 		Short: "Call OnOffloadServiceRemoved(info *OffloadServiceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1766,11 +1764,11 @@ func newCmdAndroidNetNsdIOffloadEngine_OnOffloadServiceRemoved() *cobra.Command 
 			var flagInfo *nsd.OffloadServiceInfo
 			err = svcProxy.OnOffloadServiceRemoved(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.net.nsd.IOffloadEngine.OnOffloadServiceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

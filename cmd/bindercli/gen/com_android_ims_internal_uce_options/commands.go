@@ -5,9 +5,7 @@
 package com_android_ims_internal_uce_options
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -47,7 +45,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_GetVersionCb() *cobra
 		Use:   "get-version-cb",
 		Short: "Call GetVersionCb(version string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_GetVersionCb() *cobra
 
 			err = svcProxy.GetVersionCb(ctx, flagVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.GetVersionCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -97,7 +95,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_ServiceAvailable() *c
 		Use:   "service-available",
 		Short: "Call ServiceAvailable(statusCode StatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_ServiceAvailable() *c
 
 			err = svcProxy.ServiceAvailable(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.ServiceAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_ServiceUnavailable() 
 		Use:   "service-unavailable",
 		Short: "Call ServiceUnavailable(statusCode StatusCode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -167,11 +165,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_ServiceUnavailable() 
 
 			err = svcProxy.ServiceUnavailable(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.ServiceUnavailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -187,7 +185,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_SipResponseReceived()
 		Use:   "sip-response-received",
 		Short: "Call SipResponseReceived(uri string, sipResponse OptionsSipResponse, capInfo OptionsCapInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_SipResponseReceived()
 
 			err = svcProxy.SipResponseReceived(ctx, flagUri, flagSipResponse, flagCapInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.SipResponseReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_CmdStatus() *cobra.Co
 		Use:   "cmd-status",
 		Short: "Call CmdStatus(cmdStatus OptionsCmdStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -266,11 +264,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_CmdStatus() *cobra.Co
 
 			err = svcProxy.CmdStatus(ctx, flagCmdStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.CmdStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -286,7 +284,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_IncomingOptions() *co
 		Use:   "incoming-options",
 		Short: "Call IncomingOptions(uri string, capInfo OptionsCapInfo, tID int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -321,11 +319,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsListener_IncomingOptions() *co
 
 			err = svcProxy.IncomingOptions(ctx, flagUri, flagCapInfo, flagTID)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsListener.IncomingOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -363,7 +361,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetVersion() *cobra.Co
 		Use:   "get-version",
 		Short: "Call GetVersion(optionsServiceHandle int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -391,11 +389,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetVersion() *cobra.Co
 
 			result, err := svcProxy.GetVersion(ctx, flagOptionsServiceHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.GetVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -413,7 +411,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_AddListener() *cobra.C
 		Use:   "add-listener",
 		Short: "Call AddListener(optionsServiceHandle int32, optionsListener IOptionsListener, optionsServiceListenerHdl UceLong) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -453,11 +451,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_AddListener() *cobra.C
 
 			result, err := svcProxy.AddListener(ctx, flagOptionsServiceHandle, flagOptionsListener, flagOptionsServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -477,7 +475,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_RemoveListener() *cobr
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(optionsServiceHandle int32, optionsServiceListenerHdl UceLong) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -507,11 +505,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_RemoveListener() *cobr
 
 			result, err := svcProxy.RemoveListener(ctx, flagOptionsServiceHandle, flagOptionsServiceListenerHdl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_SetMyInfo() *cobra.Com
 		Use:   "set-my-info",
 		Short: "Call SetMyInfo(optionsServiceHandle int32, capInfo CapInfo, reqUserData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -564,11 +562,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_SetMyInfo() *cobra.Com
 
 			result, err := svcProxy.SetMyInfo(ctx, flagOptionsServiceHandle, flagCapInfo, flagReqUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.SetMyInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetMyInfo() *cobra.Com
 		Use:   "get-my-info",
 		Short: "Call GetMyInfo(optionsServiceHandle int32, reqUserdata int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -621,11 +619,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetMyInfo() *cobra.Com
 
 			result, err := svcProxy.GetMyInfo(ctx, flagOptionsServiceHandle, flagReqUserdata)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.GetMyInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetContactCap() *cobra
 		Use:   "get-contact-cap",
 		Short: "Call GetContactCap(optionsServiceHandle int32, remoteURI string, reqUserData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -683,11 +681,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetContactCap() *cobra
 
 			result, err := svcProxy.GetContactCap(ctx, flagOptionsServiceHandle, flagRemoteURI, flagReqUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.GetContactCap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -709,7 +707,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetContactListCap() *c
 		Use:   "get-contact-list-cap",
 		Short: "Call GetContactListCap(optionsServiceHandle int32, remoteURIList []string, reqUserData int32) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -751,11 +749,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_GetContactListCap() *c
 
 			result, err := svcProxy.GetContactListCap(ctx, flagOptionsServiceHandle, flagRemoteURIList, flagReqUserData)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.GetContactListCap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -777,7 +775,7 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_ResponseIncomingOption
 		Use:   "response-incoming-options",
 		Short: "Call ResponseIncomingOptions(optionsServiceHandle int32, tId int32, sipResponseCode int32, reasonPhrase string, capInfo OptionsCapInfo, bContactInBL bool) -> StatusCode",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -827,11 +825,11 @@ func newCmdComAndroidImsInternalUceOptionsIOptionsService_ResponseIncomingOption
 
 			result, err := svcProxy.ResponseIncomingOptions(ctx, flagOptionsServiceHandle, flagTId, flagSipResponseCode, flagReasonPhrase, flagCapInfo, flagBContactInBL)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.ims.internal.uce.options.IOptionsService.ResponseIncomingOptions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

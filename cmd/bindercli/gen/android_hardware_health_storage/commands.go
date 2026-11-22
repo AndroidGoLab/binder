@@ -5,9 +5,7 @@
 package android_hardware_health_storage
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidHardwareHealthStorageIGarbageCollectCallback_OnFinish() *cobra
 		Use:   "on-finish",
 		Short: "Call OnFinish(result Result)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwareHealthStorageIGarbageCollectCallback_OnFinish() *cobra
 
 			err = svcProxy.OnFinish(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.storage.IGarbageCollectCallback.OnFinish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdAndroidHardwareHealthStorageIStorage_GarbageCollect() *cobra.Command 
 		Use:   "garbage-collect",
 		Short: "Call GarbageCollect(timeoutSeconds int64, callback IGarbageCollectCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidHardwareHealthStorageIStorage_GarbageCollect() *cobra.Command 
 
 			err = svcProxy.GarbageCollect(ctx, flagTimeoutSeconds, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.health.storage.IStorage.GarbageCollect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

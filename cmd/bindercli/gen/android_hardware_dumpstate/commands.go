@@ -5,9 +5,7 @@
 package android_hardware_dumpstate
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_DumpstateBoard() *cobra.Comm
 		Use:   "dumpstate-board",
 		Short: "Call DumpstateBoard(fd []int32, mode IDumpstateDeviceDumpstateMode, timeoutMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -92,11 +90,11 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_DumpstateBoard() *cobra.Comm
 
 			err = svcProxy.DumpstateBoard(ctx, flagFd, flagMode, flagTimeoutMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.dumpstate.IDumpstateDevice.DumpstateBoard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_GetVerboseLoggingEnabled() *
 		Use:   "get-verbose-logging-enabled",
 		Short: "Call GetVerboseLoggingEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -141,11 +139,11 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_GetVerboseLoggingEnabled() *
 
 			result, err := svcProxy.GetVerboseLoggingEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.dumpstate.IDumpstateDevice.GetVerboseLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -161,7 +159,7 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_SetVerboseLoggingEnabled() *
 		Use:   "set-verbose-logging-enabled",
 		Short: "Call SetVerboseLoggingEnabled(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice_SetVerboseLoggingEnabled() *
 
 			err = svcProxy.SetVerboseLoggingEnabled(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.dumpstate.IDumpstateDevice.SetVerboseLoggingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

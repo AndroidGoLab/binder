@@ -5,9 +5,7 @@
 package android_content_res
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidContentResIResourcesManager_DumpResources() *cobra.Command {
 		Use:   "dump-resources",
 		Short: "Call DumpResources(process string, fd int32, finishCallback RemoteCallback) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidContentResIResourcesManager_DumpResources() *cobra.Command {
 
 			result, err := svcProxy.DumpResources(ctx, flagProcess, flagFd, flagFinishCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.res.IResourcesManager.DumpResources: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_service_persistentdata
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Write() *cobr
 		Use:   "write",
 		Short: "Call Write(data []byte) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Write() *cobr
 
 			result, err := svcProxy.Write(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Read() *cobra
 		Use:   "read",
 		Short: "Call Read() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Read() *cobra
 
 			result, err := svcProxy.Read(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.Read: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Wipe() *cobra
 		Use:   "wipe",
 		Short: "Call Wipe()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -172,11 +170,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_Wipe() *cobra
 
 			err = svcProxy.Wipe(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.Wipe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetDataBlockS
 		Use:   "get-data-block-size",
 		Short: "Call GetDataBlockSize() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetDataBlockS
 
 			result, err := svcProxy.GetDataBlockSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.GetDataBlockSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -235,7 +233,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetMaximumDat
 		Use:   "get-maximum-data-block-size",
 		Short: "Call GetMaximumDataBlockSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetMaximumDat
 
 			result, err := svcProxy.GetMaximumDataBlockSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.GetMaximumDataBlockSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -278,7 +276,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_SetOemUnlockE
 		Use:   "set-oem-unlock-enabled",
 		Short: "Call SetOemUnlockEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_SetOemUnlockE
 
 			err = svcProxy.SetOemUnlockEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.SetOemUnlockEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -328,7 +326,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetOemUnlockE
 		Use:   "get-oem-unlock-enabled",
 		Short: "Call GetOemUnlockEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -351,11 +349,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetOemUnlockE
 
 			result, err := svcProxy.GetOemUnlockEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.GetOemUnlockEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetFlashLockS
 		Use:   "get-flash-lock-state",
 		Short: "Call GetFlashLockState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -394,11 +392,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetFlashLockS
 
 			result, err := svcProxy.GetFlashLockState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.GetFlashLockState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -414,7 +412,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_HasFrpCredent
 		Use:   "has-frp-credential-handle",
 		Short: "Call HasFrpCredentialHandle() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -437,11 +435,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_HasFrpCredent
 
 			result, err := svcProxy.HasFrpCredentialHandle(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.HasFrpCredentialHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -457,7 +455,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetPersistent
 		Use:   "get-persistent-data-package-name",
 		Short: "Call GetPersistentDataPackageName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -480,11 +478,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_GetPersistent
 
 			result, err := svcProxy.GetPersistentDataPackageName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.GetPersistentDataPackageName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -500,7 +498,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_IsFactoryRese
 		Use:   "is-factory-reset-protection-active",
 		Short: "Call IsFactoryResetProtectionActive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_IsFactoryRese
 
 			result, err := svcProxy.IsFactoryResetProtectionActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.IsFactoryResetProtectionActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -543,7 +541,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_DeactivateFac
 		Use:   "deactivate-factory-reset-protection",
 		Short: "Call DeactivateFactoryResetProtection(secret []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -575,11 +573,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_DeactivateFac
 
 			result, err := svcProxy.DeactivateFactoryResetProtection(ctx, flagSecret)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.DeactivateFactoryResetProtection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -597,7 +595,7 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_SetFactoryRes
 		Use:   "set-factory-reset-protection-secret",
 		Short: "Call SetFactoryResetProtectionSecret(secret []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -629,11 +627,11 @@ func newCmdAndroidServicePersistentdataIPersistentDataBlockService_SetFactoryRes
 
 			result, err := svcProxy.SetFactoryResetProtectionSecret(ctx, flagSecret)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.persistentdata.IPersistentDataBlockService.SetFactoryResetProtectionSecret: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

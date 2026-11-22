@@ -122,6 +122,78 @@ func (p *Parcel) ReadFloat64() (float64, error) {
 	return math.Float64frombits(v), nil
 }
 
+// WriteRequiredIntArray writes an Android int array with no null representation.
+//
+// Example: a nil Go slice is encoded as a non-null empty Display.Mode HDR list.
+func (p *Parcel) WriteRequiredIntArray(values []int32) error {
+	if len(values) > math.MaxInt32 {
+		return fmt.Errorf("parcel: int array length %d exceeds int32", len(values))
+	}
+	p.WriteInt32(int32(len(values)))
+	for _, value := range values {
+		p.WriteInt32(value)
+	}
+	return nil
+}
+
+// WriteRequiredFloatArray writes an Android float array with no null representation.
+//
+// Example: one alternative refresh rate follows the element count.
+func (p *Parcel) WriteRequiredFloatArray(values []float32) error {
+	if len(values) > math.MaxInt32 {
+		return fmt.Errorf("parcel: float array length %d exceeds int32", len(values))
+	}
+	p.WriteInt32(int32(len(values)))
+	for _, value := range values {
+		p.WriteFloat32(value)
+	}
+	return nil
+}
+
+// readRequiredWordArray reads a count and its complete four-byte elements.
+//
+// Example: a truncated array fails before allocating a result slice.
+func (p *Parcel) readRequiredWordArray() ([]byte, error) {
+	count, err := p.ReadInt32()
+	if err != nil {
+		return nil, err
+	}
+	if count < 0 || int64(count)*4 > int64(p.Len()-p.Position()) {
+		return nil, fmt.Errorf("parcel: invalid required array length %d", count)
+	}
+	return p.read(int(count) * 4)
+}
+
+// ReadRequiredIntArray reads a complete, non-null Android int array.
+//
+// Example: an encoded zero count produces an empty slice.
+func (p *Parcel) ReadRequiredIntArray() ([]int32, error) {
+	data, err := p.readRequiredWordArray()
+	if err != nil {
+		return nil, err
+	}
+	values := make([]int32, len(data)/4)
+	for i := range values {
+		values[i] = int32(binary.LittleEndian.Uint32(data[i*4:]))
+	}
+	return values, nil
+}
+
+// ReadRequiredFloatArray reads a complete, non-null Android float array.
+//
+// Example: a negative count fails instead of supplying an absent refresh-rate list.
+func (p *Parcel) ReadRequiredFloatArray() ([]float32, error) {
+	data, err := p.readRequiredWordArray()
+	if err != nil {
+		return nil, err
+	}
+	values := make([]float32, len(data)/4)
+	for i := range values {
+		values[i] = math.Float32frombits(binary.LittleEndian.Uint32(data[i*4:]))
+	}
+	return values, nil
+}
+
 // WritePaddedByte writes a single byte as a sign-extended int32
 // (4 bytes, little-endian), matching AOSP's wire format.
 func (p *Parcel) WritePaddedByte(

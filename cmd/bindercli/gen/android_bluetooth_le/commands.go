@@ -5,10 +5,8 @@
 package android_bluetooth_le
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -53,7 +51,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingSetStarted() *
 		Use:   "on-advertising-set-started",
 		Short: "Call OnAdvertisingSetStarted(advertiseBinder binder.IBinder, advertiserId int32, tx_power int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -100,11 +98,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingSetStarted() *
 
 			err = svcProxy.OnAdvertisingSetStarted(ctx, flagAdvertiseBinder, flagAdvertiserId, flagTx_power, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnAdvertisingSetStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -128,7 +126,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnOwnAddressRead() *cobra.C
 		Use:   "on-own-address-read",
 		Short: "Call OnOwnAddressRead(advertiserId int32, addressType int32, address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -166,11 +164,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnOwnAddressRead() *cobra.C
 
 			err = svcProxy.OnOwnAddressRead(ctx, flagAdvertiserId, flagAddressType, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnOwnAddressRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingSetStopped() *
 		Use:   "on-advertising-set-stopped",
 		Short: "Call OnAdvertisingSetStopped(advertiserId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingSetStopped() *
 
 			err = svcProxy.OnAdvertisingSetStopped(ctx, flagAdvertiserId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnAdvertisingSetStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -242,7 +240,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingEnabled() *cob
 		Use:   "on-advertising-enabled",
 		Short: "Call OnAdvertisingEnabled(advertiserId int32, enable bool, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingEnabled() *cob
 
 			err = svcProxy.OnAdvertisingEnabled(ctx, flagAdvertiserId, flagEnable, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnAdvertisingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -306,7 +304,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingDataSet() *cob
 		Use:   "on-advertising-data-set",
 		Short: "Call OnAdvertisingDataSet(advertiserId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingDataSet() *cob
 
 			err = svcProxy.OnAdvertisingDataSet(ctx, flagAdvertiserId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnAdvertisingDataSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -363,7 +361,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnScanResponseDataSet() *co
 		Use:   "on-scan-response-data-set",
 		Short: "Call OnScanResponseDataSet(advertiserId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -396,11 +394,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnScanResponseDataSet() *co
 
 			err = svcProxy.OnScanResponseDataSet(ctx, flagAdvertiserId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnScanResponseDataSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -420,7 +418,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingParametersUpda
 		Use:   "on-advertising-parameters-updated",
 		Short: "Call OnAdvertisingParametersUpdated(advertiserId int32, tx_power int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -458,11 +456,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnAdvertisingParametersUpda
 
 			err = svcProxy.OnAdvertisingParametersUpdated(ctx, flagAdvertiserId, flagTx_power, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnAdvertisingParametersUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -484,7 +482,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingParame
 		Use:   "on-periodic-advertising-parameters-updated",
 		Short: "Call OnPeriodicAdvertisingParametersUpdated(advertiserId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -517,11 +515,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingParame
 
 			err = svcProxy.OnPeriodicAdvertisingParametersUpdated(ctx, flagAdvertiserId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnPeriodicAdvertisingParametersUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -541,7 +539,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingDataSe
 		Use:   "on-periodic-advertising-data-set",
 		Short: "Call OnPeriodicAdvertisingDataSet(advertiserId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -574,11 +572,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingDataSe
 
 			err = svcProxy.OnPeriodicAdvertisingDataSet(ctx, flagAdvertiserId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnPeriodicAdvertisingDataSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -598,7 +596,7 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingEnable
 		Use:   "on-periodic-advertising-enabled",
 		Short: "Call OnPeriodicAdvertisingEnabled(advertiserId int32, enable bool, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -636,11 +634,11 @@ func newCmdAndroidBluetoothLeIAdvertisingSetCallback_OnPeriodicAdvertisingEnable
 
 			err = svcProxy.OnPeriodicAdvertisingEnabled(ctx, flagAdvertiserId, flagEnable, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IAdvertisingSetCallback.OnPeriodicAdvertisingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -676,7 +674,7 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStarted() *cobra.Com
 		Use:   "on-started",
 		Short: "Call OnStarted(device BluetoothDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -701,11 +699,11 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStarted() *cobra.Com
 
 			err = svcProxy.OnStarted(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IDistanceMeasurementCallback.OnStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStartFail() *cobra.C
 		Use:   "on-start-fail",
 		Short: "Call OnStartFail(device BluetoothDevice, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -751,11 +749,11 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStartFail() *cobra.C
 
 			err = svcProxy.OnStartFail(ctx, flagDevice, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IDistanceMeasurementCallback.OnStartFail: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -773,7 +771,7 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStopped() *cobra.Com
 		Use:   "on-stopped",
 		Short: "Call OnStopped(device BluetoothDevice, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -803,11 +801,11 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnStopped() *cobra.Com
 
 			err = svcProxy.OnStopped(ctx, flagDevice, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IDistanceMeasurementCallback.OnStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -825,7 +823,7 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnResult() *cobra.Comm
 		Use:   "on-result",
 		Short: "Call OnResult(device BluetoothDevice, result DistanceMeasurementResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -852,11 +850,11 @@ func newCmdAndroidBluetoothLeIDistanceMeasurementCallback_OnResult() *cobra.Comm
 
 			err = svcProxy.OnResult(ctx, flagDevice, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IDistanceMeasurementCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -887,7 +885,7 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncEstablished() *c
 		Use:   "on-sync-established",
 		Short: "Call OnSyncEstablished(syncHandle int32, device BluetoothDevice, advertisingSid int32, skip int32, timeout int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -937,11 +935,11 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncEstablished() *c
 
 			err = svcProxy.OnSyncEstablished(ctx, flagSyncHandle, flagDevice, flagAdvertisingSid, flagSkip, flagTimeout, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IPeriodicAdvertisingCallback.OnSyncEstablished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -967,7 +965,7 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnPeriodicAdvertisingR
 		Use:   "on-periodic-advertising-report",
 		Short: "Call OnPeriodicAdvertisingReport(report PeriodicAdvertisingReport)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -992,11 +990,11 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnPeriodicAdvertisingR
 
 			err = svcProxy.OnPeriodicAdvertisingReport(ctx, flagReport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IPeriodicAdvertisingCallback.OnPeriodicAdvertisingReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1012,7 +1010,7 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncLost() *cobra.Co
 		Use:   "on-sync-lost",
 		Short: "Call OnSyncLost(syncHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1040,11 +1038,11 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncLost() *cobra.Co
 
 			err = svcProxy.OnSyncLost(ctx, flagSyncHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IPeriodicAdvertisingCallback.OnSyncLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1062,7 +1060,7 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncTransferred() *c
 		Use:   "on-sync-transferred",
 		Short: "Call OnSyncTransferred(device BluetoothDevice, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1092,11 +1090,11 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnSyncTransferred() *c
 
 			err = svcProxy.OnSyncTransferred(ctx, flagDevice, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IPeriodicAdvertisingCallback.OnSyncTransferred: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1114,7 +1112,7 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnBigInfoAdvertisingRe
 		Use:   "on-big-info-advertising-report",
 		Short: "Call OnBigInfoAdvertisingReport(syncHandle int32, encrypted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1147,11 +1145,11 @@ func newCmdAndroidBluetoothLeIPeriodicAdvertisingCallback_OnBigInfoAdvertisingRe
 
 			err = svcProxy.OnBigInfoAdvertisingReport(ctx, flagSyncHandle, flagEncrypted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IPeriodicAdvertisingCallback.OnBigInfoAdvertisingReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1186,7 +1184,7 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScannerRegistered() *cobra.Comma
 		Use:   "on-scanner-registered",
 		Short: "Call OnScannerRegistered(status int32, scannerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1219,11 +1217,11 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScannerRegistered() *cobra.Comma
 
 			err = svcProxy.OnScannerRegistered(ctx, flagStatus, flagScannerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IScannerCallback.OnScannerRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1243,7 +1241,7 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScanResult() *cobra.Command {
 		Use:   "on-scan-result",
 		Short: "Call OnScanResult(scanResult ScanResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1268,11 +1266,11 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScanResult() *cobra.Command {
 
 			err = svcProxy.OnScanResult(ctx, flagScanResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IScannerCallback.OnScanResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1288,7 +1286,7 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnBatchScanResults() *cobra.Comman
 		Use:   "on-batch-scan-results",
 		Short: "Call OnBatchScanResults(batchResults []ScanResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1322,11 +1320,11 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnBatchScanResults() *cobra.Comman
 
 			err = svcProxy.OnBatchScanResults(ctx, flagBatchResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IScannerCallback.OnBatchScanResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1344,7 +1342,7 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnFoundOrLost() *cobra.Command {
 		Use:   "on-found-or-lost",
 		Short: "Call OnFoundOrLost(onFound bool, scanResult ScanResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1374,11 +1372,11 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnFoundOrLost() *cobra.Command {
 
 			err = svcProxy.OnFoundOrLost(ctx, flagOnFound, flagScanResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IScannerCallback.OnFoundOrLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1396,7 +1394,7 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScanManagerErrorCallback() *cobr
 		Use:   "on-scan-manager-error-callback",
 		Short: "Call OnScanManagerErrorCallback(errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1424,11 +1422,11 @@ func newCmdAndroidBluetoothLeIScannerCallback_OnScanManagerErrorCallback() *cobr
 
 			err = svcProxy.OnScanManagerErrorCallback(ctx, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.le.IScannerCallback.OnScanManagerErrorCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

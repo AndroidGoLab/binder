@@ -5,11 +5,9 @@
 package android_hardware_neuralnetworks
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -51,7 +49,7 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyFrom() *cobra.Command {
 		Use:   "copy-from",
 		Short: "Call CopyFrom(src Memory, dimensions []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -125,11 +123,11 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyFrom() *cobra.Command {
 
 			err = svcProxy.CopyFrom(ctx, flagSrc, flagDimensions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IBuffer.CopyFrom: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyTo() *cobra.Command {
 		Use:   "copy-to",
 		Short: "Call CopyTo(dst Memory)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -221,11 +219,11 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyTo() *cobra.Command {
 
 			err = svcProxy.CopyTo(ctx, flagDst)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IBuffer.CopyTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ExecuteSynchronously() *cobra.Com
 		Use:   "execute-synchronously",
 		Short: "Call ExecuteSynchronously(request Request, memoryIdentifierTokens []int64, measureTiming bool, deadlineNs int64, loopTimeoutDurationNs int64) -> ExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ExecuteSynchronously() *cobra.Com
 
 			result, err := svcProxy.ExecuteSynchronously(ctx, flagRequest, flagMemoryIdentifierTokens, flagMeasureTiming, flagDeadlineNs, flagLoopTimeoutDurationNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IBurst.ExecuteSynchronously: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -370,7 +368,7 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ReleaseMemoryResource() *cobra.Co
 		Use:   "release-memory-resource",
 		Short: "Call ReleaseMemoryResource(memoryIdentifierToken int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -398,11 +396,11 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ReleaseMemoryResource() *cobra.Co
 
 			err = svcProxy.ReleaseMemoryResource(ctx, flagMemoryIdentifierToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IBurst.ReleaseMemoryResource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -420,7 +418,7 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ExecuteSynchronouslyWithConfig() 
 		Use:   "execute-synchronously-with-config",
 		Short: "Call ExecuteSynchronouslyWithConfig(request Request, memoryIdentifierTokens []int64, config ExecutionConfig, deadlineNs int64) -> ExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -494,11 +492,11 @@ func newCmdAndroidHardwareNeuralnetworksIBurst_ExecuteSynchronouslyWithConfig() 
 
 			result, err := svcProxy.ExecuteSynchronouslyWithConfig(ctx, flagRequest, flagMemoryIdentifierTokens, flagConfig, flagDeadlineNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IBurst.ExecuteSynchronouslyWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -545,7 +543,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_Allocate() *cobra.Command {
 		Use:   "allocate",
 		Short: "Call Allocate(desc BufferDesc, preparedModels []IPreparedModelParcel, inputRoles []BufferRole, outputRoles []BufferRole) -> DeviceBuffer",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -612,11 +610,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_Allocate() *cobra.Command {
 
 			result, err := svcProxy.Allocate(ctx, flagDesc, flagPreparedModels, flagInputRoles, flagOutputRoles)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.Allocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -639,7 +637,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetCapabilities() *cobra.Command
 		Use:   "get-capabilities",
 		Short: "Call GetCapabilities() -> Capabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -662,11 +660,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetCapabilities() *cobra.Command
 
 			result, err := svcProxy.GetCapabilities(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetCapabilities: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -682,7 +680,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetNumberOfCacheFilesNeeded() *c
 		Use:   "get-number-of-cache-files-needed",
 		Short: "Call GetNumberOfCacheFilesNeeded() -> NumberOfCacheFiles",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -705,11 +703,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetNumberOfCacheFilesNeeded() *c
 
 			result, err := svcProxy.GetNumberOfCacheFilesNeeded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetNumberOfCacheFilesNeeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -725,7 +723,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetSupportedExtensions() *cobra.
 		Use:   "get-supported-extensions",
 		Short: "Call GetSupportedExtensions() -> []Extension",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -748,11 +746,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetSupportedExtensions() *cobra.
 
 			result, err := svcProxy.GetSupportedExtensions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetSupportedExtensions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -768,7 +766,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetSupportedOperations() *cobra.
 		Use:   "get-supported-operations",
 		Short: "Call GetSupportedOperations(model Model) -> []bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -844,11 +842,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetSupportedOperations() *cobra.
 
 			result, err := svcProxy.GetSupportedOperations(ctx, flagModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetSupportedOperations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -873,7 +871,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetType() *cobra.Command {
 		Use:   "get-type",
 		Short: "Call GetType() -> DeviceType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -896,11 +894,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetType() *cobra.Command {
 
 			result, err := svcProxy.GetType(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -916,7 +914,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetVersionString() *cobra.Comman
 		Use:   "get-version-string",
 		Short: "Call GetVersionString() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -939,11 +937,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_GetVersionString() *cobra.Comman
 
 			result, err := svcProxy.GetVersionString(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.GetVersionString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -959,7 +957,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModel() *cobra.Command {
 		Use:   "prepare-model",
 		Short: "Call PrepareModel(model Model, preference ExecutionPreference, priority Priority, deadlineNs int64, modelCache []int32, dataCache []int32, token []byte, callback IPreparedModelCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1101,11 +1099,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModel() *cobra.Command {
 
 			err = svcProxy.PrepareModel(ctx, flagModel, flagPreference, flagPriority, flagDeadlineNs, flagModelCache, flagDataCache, flagToken, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.PrepareModel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1144,7 +1142,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModelFromCache() *cobra.C
 		Use:   "prepare-model-from-cache",
 		Short: "Call PrepareModelFromCache(deadlineNs int64, modelCache []int32, dataCache []int32, token []byte, callback IPreparedModelCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1221,11 +1219,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModelFromCache() *cobra.C
 
 			err = svcProxy.PrepareModelFromCache(ctx, flagDeadlineNs, flagModelCache, flagDataCache, flagToken, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.PrepareModelFromCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1251,7 +1249,7 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModelWithConfig() *cobra.
 		Use:   "prepare-model-with-config",
 		Short: "Call PrepareModelWithConfig(model Model, config PrepareModelConfig, callback IPreparedModelCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1379,11 +1377,11 @@ func newCmdAndroidHardwareNeuralnetworksIDevice_PrepareModelWithConfig() *cobra.
 
 			err = svcProxy.PrepareModelWithConfig(ctx, flagModel, flagConfig, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IDevice.PrepareModelWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1430,7 +1428,7 @@ func newCmdAndroidHardwareNeuralnetworksIExecution_ExecuteSynchronously() *cobra
 		Use:   "execute-synchronously",
 		Short: "Call ExecuteSynchronously(deadlineNs int64) -> ExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1458,11 +1456,11 @@ func newCmdAndroidHardwareNeuralnetworksIExecution_ExecuteSynchronously() *cobra
 
 			result, err := svcProxy.ExecuteSynchronously(ctx, flagDeadlineNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IExecution.ExecuteSynchronously: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1480,7 +1478,7 @@ func newCmdAndroidHardwareNeuralnetworksIExecution_ExecuteFenced() *cobra.Comman
 		Use:   "execute-fenced",
 		Short: "Call ExecuteFenced(waitFor []int32, deadlineNs int64, durationNs int64) -> FencedExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1528,11 +1526,11 @@ func newCmdAndroidHardwareNeuralnetworksIExecution_ExecuteFenced() *cobra.Comman
 
 			result, err := svcProxy.ExecuteFenced(ctx, flagWaitFor, flagDeadlineNs, flagDurationNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IExecution.ExecuteFenced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1565,7 +1563,7 @@ func newCmdAndroidHardwareNeuralnetworksIFencedExecutionCallback_GetExecutionInf
 		Use:   "get-execution-info",
 		Short: "Call GetExecutionInfo(timingLaunched Timing, timingFenced Timing) -> ErrorStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1590,11 +1588,11 @@ func newCmdAndroidHardwareNeuralnetworksIFencedExecutionCallback_GetExecutionInf
 			var flagTimingFenced neuralnetworks.Timing
 			result, err := svcProxy.GetExecutionInfo(ctx, flagTimingLaunched, flagTimingFenced)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IFencedExecutionCallback.GetExecutionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1626,7 +1624,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteSynchronously() *c
 		Use:   "execute-synchronously",
 		Short: "Call ExecuteSynchronously(request Request, measureTiming bool, deadlineNs int64, loopTimeoutDurationNs int64) -> ExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1681,11 +1679,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteSynchronously() *c
 
 			result, err := svcProxy.ExecuteSynchronously(ctx, flagRequest, flagMeasureTiming, flagDeadlineNs, flagLoopTimeoutDurationNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.ExecuteSynchronously: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1710,7 +1708,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteFenced() *cobra.Co
 		Use:   "execute-fenced",
 		Short: "Call ExecuteFenced(request Request, waitFor []int32, measureTiming bool, deadlineNs int64, loopTimeoutDurationNs int64, durationNs int64) -> FencedExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1785,11 +1783,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteFenced() *cobra.Co
 
 			result, err := svcProxy.ExecuteFenced(ctx, flagRequest, flagWaitFor, flagMeasureTiming, flagDeadlineNs, flagLoopTimeoutDurationNs, flagDurationNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.ExecuteFenced: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1818,7 +1816,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ConfigureExecutionBurst()
 		Use:   "configure-execution-burst",
 		Short: "Call ConfigureExecutionBurst() -> IBurst",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1841,11 +1839,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ConfigureExecutionBurst()
 
 			result, err := svcProxy.ConfigureExecutionBurst(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.ConfigureExecutionBurst: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1861,7 +1859,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_CreateReusableExecution()
 		Use:   "create-reusable-execution",
 		Short: "Call CreateReusableExecution(request Request, config ExecutionConfig) -> IExecution",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1915,11 +1913,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_CreateReusableExecution()
 
 			result, err := svcProxy.CreateReusableExecution(ctx, flagRequest, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.CreateReusableExecution: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1942,7 +1940,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteSynchronouslyWithC
 		Use:   "execute-synchronously-with-config",
 		Short: "Call ExecuteSynchronouslyWithConfig(request Request, config ExecutionConfig, deadlineNs int64) -> ExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2001,11 +1999,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteSynchronouslyWithC
 
 			result, err := svcProxy.ExecuteSynchronouslyWithConfig(ctx, flagRequest, flagConfig, flagDeadlineNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.ExecuteSynchronouslyWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2030,7 +2028,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteFencedWithConfig()
 		Use:   "execute-fenced-with-config",
 		Short: "Call ExecuteFencedWithConfig(request Request, waitFor []int32, config ExecutionConfig, deadlineNs int64, durationNs int64) -> FencedExecutionResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2109,11 +2107,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModel_ExecuteFencedWithConfig()
 
 			result, err := svcProxy.ExecuteFencedWithConfig(ctx, flagRequest, flagWaitFor, flagConfig, flagDeadlineNs, flagDurationNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModel.ExecuteFencedWithConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2153,7 +2151,7 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModelCallback_Notify() *cobra.C
 		Use:   "notify",
 		Short: "Call Notify(status ErrorStatus, preparedModel IPreparedModel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2192,11 +2190,11 @@ func newCmdAndroidHardwareNeuralnetworksIPreparedModelCallback_Notify() *cobra.C
 
 			err = svcProxy.Notify(ctx, flagStatus, flagPreparedModel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.neuralnetworks.IPreparedModelCallback.Notify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

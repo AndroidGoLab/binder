@@ -5,11 +5,9 @@
 package android_hardware_sensors
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -54,7 +52,7 @@ func newCmdAndroidHardwareSensorsISensors_Activate() *cobra.Command {
 		Use:   "activate",
 		Short: "Call Activate(sensorHandle int32, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdAndroidHardwareSensorsISensors_Activate() *cobra.Command {
 
 			err = svcProxy.Activate(ctx, flagSensorHandle, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.Activate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidHardwareSensorsISensors_Batch() *cobra.Command {
 		Use:   "batch",
 		Short: "Call Batch(sensorHandle int32, samplingPeriodNs int64, maxReportLatencyNs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -149,11 +147,11 @@ func newCmdAndroidHardwareSensorsISensors_Batch() *cobra.Command {
 
 			err = svcProxy.Batch(ctx, flagSensorHandle, flagSamplingPeriodNs, flagMaxReportLatencyNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.Batch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -175,7 +173,7 @@ func newCmdAndroidHardwareSensorsISensors_ConfigDirectReport() *cobra.Command {
 		Use:   "config-direct-report",
 		Short: "Call ConfigDirectReport(sensorHandle int32, channelHandle int32, rate ISensorsRateLevel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -214,11 +212,11 @@ func newCmdAndroidHardwareSensorsISensors_ConfigDirectReport() *cobra.Command {
 
 			result, err := svcProxy.ConfigDirectReport(ctx, flagSensorHandle, flagChannelHandle, flagRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.ConfigDirectReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidHardwareSensorsISensors_Flush() *cobra.Command {
 		Use:   "flush",
 		Short: "Call Flush(sensorHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidHardwareSensorsISensors_Flush() *cobra.Command {
 
 			err = svcProxy.Flush(ctx, flagSensorHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdAndroidHardwareSensorsISensors_GetSensorsList() *cobra.Command {
 		Use:   "get-sensors-list",
 		Short: "Call GetSensorsList() -> []SensorInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -313,11 +311,11 @@ func newCmdAndroidHardwareSensorsISensors_GetSensorsList() *cobra.Command {
 
 			result, err := svcProxy.GetSensorsList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.GetSensorsList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -333,7 +331,7 @@ func newCmdAndroidHardwareSensorsISensors_Initialize() *cobra.Command {
 		Use:   "initialize",
 		Short: "Call Initialize(eventQueueDescriptor MQDescriptor, wakeLockDescriptor MQDescriptor, sensorsCallback ISensorsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdAndroidHardwareSensorsISensors_Initialize() *cobra.Command {
 
 			err = svcProxy.Initialize(ctx, flagEventQueueDescriptor, flagWakeLockDescriptor, flagSensorsCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.Initialize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -452,7 +450,7 @@ func newCmdAndroidHardwareSensorsISensors_InjectSensorData() *cobra.Command {
 		Use:   "inject-sensor-data",
 		Short: "Call InjectSensorData(event Event)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -571,11 +569,11 @@ func newCmdAndroidHardwareSensorsISensors_InjectSensorData() *cobra.Command {
 
 			err = svcProxy.InjectSensorData(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.InjectSensorData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -648,7 +646,7 @@ func newCmdAndroidHardwareSensorsISensors_RegisterDirectChannel() *cobra.Command
 		Use:   "register-direct-channel",
 		Short: "Call RegisterDirectChannel(mem ISensorsSharedMemInfo) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -696,11 +694,11 @@ func newCmdAndroidHardwareSensorsISensors_RegisterDirectChannel() *cobra.Command
 
 			result, err := svcProxy.RegisterDirectChannel(ctx, flagMem)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.RegisterDirectChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidHardwareSensorsISensors_SetOperationMode() *cobra.Command {
 		Use:   "set-operation-mode",
 		Short: "Call SetOperationMode(mode ISensorsOperationMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -750,11 +748,11 @@ func newCmdAndroidHardwareSensorsISensors_SetOperationMode() *cobra.Command {
 
 			err = svcProxy.SetOperationMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.SetOperationMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -772,7 +770,7 @@ func newCmdAndroidHardwareSensorsISensors_UnregisterDirectChannel() *cobra.Comma
 		Use:   "unregister-direct-channel",
 		Short: "Call UnregisterDirectChannel(channelHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -800,11 +798,11 @@ func newCmdAndroidHardwareSensorsISensors_UnregisterDirectChannel() *cobra.Comma
 
 			err = svcProxy.UnregisterDirectChannel(ctx, flagChannelHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensors.UnregisterDirectChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -834,7 +832,7 @@ func newCmdAndroidHardwareSensorsISensorsCallback_OnDynamicSensorsConnected() *c
 		Use:   "on-dynamic-sensors-connected",
 		Short: "Call OnDynamicSensorsConnected(sensorInfos []SensorInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -868,11 +866,11 @@ func newCmdAndroidHardwareSensorsISensorsCallback_OnDynamicSensorsConnected() *c
 
 			err = svcProxy.OnDynamicSensorsConnected(ctx, flagSensorInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensorsCallback.OnDynamicSensorsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -890,7 +888,7 @@ func newCmdAndroidHardwareSensorsISensorsCallback_OnDynamicSensorsDisconnected()
 		Use:   "on-dynamic-sensors-disconnected",
 		Short: "Call OnDynamicSensorsDisconnected(sensorHandles []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -928,11 +926,11 @@ func newCmdAndroidHardwareSensorsISensorsCallback_OnDynamicSensorsDisconnected()
 
 			err = svcProxy.OnDynamicSensorsDisconnected(ctx, flagSensorHandles)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.sensors.ISensorsCallback.OnDynamicSensorsDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

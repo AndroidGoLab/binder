@@ -5,10 +5,8 @@
 package android_hardware_radio_ims_media
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -48,7 +46,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(mediaListener IImsMediaListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -81,11 +79,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagMediaListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMedia.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(sessionId int32, localEndPoint LocalEndPoint, config RtpConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -185,11 +183,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession() *cobra.Command {
 
 			err = svcProxy.OpenSession(ctx, flagSessionId, flagLocalEndPoint, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMedia.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_CloseSession() *cobra.Command {
 		Use:   "close-session",
 		Short: "Call CloseSession(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_CloseSession() *cobra.Command {
 
 			err = svcProxy.CloseSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMedia.CloseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnOpenSessionSuccess() 
 		Use:   "on-open-session-success",
 		Short: "Call OnOpenSessionSuccess(sessionId int32, session IImsMediaSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -341,11 +339,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnOpenSessionSuccess() 
 
 			err = svcProxy.OnOpenSessionSuccess(ctx, flagSessionId, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaListener.OnOpenSessionSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -365,7 +363,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnOpenSessionFailure() 
 		Use:   "on-open-session-failure",
 		Short: "Call OnOpenSessionFailure(sessionId int32, error_ RtpError)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -399,11 +397,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnOpenSessionFailure() 
 
 			err = svcProxy.OnOpenSessionFailure(ctx, flagSessionId, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaListener.OnOpenSessionFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -423,7 +421,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnSessionClosed() *cobr
 		Use:   "on-session-closed",
 		Short: "Call OnSessionClosed(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -451,11 +449,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaListener_OnSessionClosed() *cobr
 
 			err = svcProxy.OnSessionClosed(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaListener.OnSessionClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -492,7 +490,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SetListener() *cobra.Com
 		Use:   "set-listener",
 		Short: "Call SetListener(sessionListener IImsMediaSessionListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -525,11 +523,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SetListener() *cobra.Com
 
 			err = svcProxy.SetListener(ctx, flagSessionListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -547,7 +545,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_ModifySession() *cobra.C
 		Use:   "modify-session",
 		Short: "Call ModifySession(config RtpConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -619,11 +617,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_ModifySession() *cobra.C
 
 			err = svcProxy.ModifySession(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.ModifySession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SendDtmf() *cobra.Comman
 		Use:   "send-dtmf",
 		Short: "Call SendDtmf(dtmfDigit uint16, duration int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -702,11 +700,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SendDtmf() *cobra.Comman
 
 			err = svcProxy.SendDtmf(ctx, flagDtmfDigit, flagDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.SendDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -726,7 +724,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_StartDtmf() *cobra.Comma
 		Use:   "start-dtmf",
 		Short: "Call StartDtmf(dtmfDigit uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -754,11 +752,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_StartDtmf() *cobra.Comma
 
 			err = svcProxy.StartDtmf(ctx, flagDtmfDigit)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.StartDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -776,7 +774,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_StopDtmf() *cobra.Comman
 		Use:   "stop-dtmf",
 		Short: "Call StopDtmf()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -799,11 +797,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_StopDtmf() *cobra.Comman
 
 			err = svcProxy.StopDtmf(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.StopDtmf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -819,7 +817,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SendHeaderExtension() *c
 		Use:   "send-header-extension",
 		Short: "Call SendHeaderExtension(extensions []RtpHeaderExtension)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -853,11 +851,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SendHeaderExtension() *c
 
 			err = svcProxy.SendHeaderExtension(ctx, flagExtensions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.SendHeaderExtension: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -875,7 +873,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SetMediaQualityThreshold
 		Use:   "set-media-quality-threshold",
 		Short: "Call SetMediaQualityThreshold(threshold MediaQualityThreshold)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -931,11 +929,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_SetMediaQualityThreshold
 
 			err = svcProxy.SetMediaQualityThreshold(ctx, flagThreshold)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.SetMediaQualityThreshold: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -958,7 +956,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_RequestRtpReceptionStats
 		Use:   "request-rtp-reception-stats",
 		Short: "Call RequestRtpReceptionStats(intervalMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -986,11 +984,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_RequestRtpReceptionStats
 
 			err = svcProxy.RequestRtpReceptionStats(ctx, flagIntervalMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.RequestRtpReceptionStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1008,7 +1006,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_AdjustDelay() *cobra.Com
 		Use:   "adjust-delay",
 		Short: "Call AdjustDelay(delayMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1036,11 +1034,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_AdjustDelay() *cobra.Com
 
 			err = svcProxy.AdjustDelay(ctx, flagDelayMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSession.AdjustDelay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1076,7 +1074,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnModifySessionR
 		Use:   "on-modify-session-response",
 		Short: "Call OnModifySessionResponse(config RtpConfig, error_ RtpError)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1154,11 +1152,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnModifySessionR
 
 			err = svcProxy.OnModifySessionResponse(ctx, flagConfig, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.OnModifySessionResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1206,7 +1204,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnFirstMediaPack
 		Use:   "on-first-media-packet-received",
 		Short: "Call OnFirstMediaPacketReceived(config RtpConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1278,11 +1276,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnFirstMediaPack
 
 			err = svcProxy.OnFirstMediaPacketReceived(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.OnFirstMediaPacketReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1328,7 +1326,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnHeaderExtensio
 		Use:   "on-header-extension-received",
 		Short: "Call OnHeaderExtensionReceived(extensions []RtpHeaderExtension)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1362,11 +1360,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnHeaderExtensio
 
 			err = svcProxy.OnHeaderExtensionReceived(ctx, flagExtensions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.OnHeaderExtensionReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1384,7 +1382,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_NotifyMediaQuali
 		Use:   "notify-media-quality-status",
 		Short: "Call NotifyMediaQualityStatus(quality MediaQualityStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1413,11 +1411,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_NotifyMediaQuali
 
 			err = svcProxy.NotifyMediaQualityStatus(ctx, flagQuality)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.NotifyMediaQualityStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1437,7 +1435,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_TriggerAnbrQuery
 		Use:   "trigger-anbr-query",
 		Short: "Call TriggerAnbrQuery(config RtpConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1509,11 +1507,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_TriggerAnbrQuery
 
 			err = svcProxy.TriggerAnbrQuery(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.TriggerAnbrQuery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1559,7 +1557,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnDtmfReceived()
 		Use:   "on-dtmf-received",
 		Short: "Call OnDtmfReceived(dtmfDigit uint16, durationMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1592,11 +1590,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnDtmfReceived()
 
 			err = svcProxy.OnDtmfReceived(ctx, flagDtmfDigit, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.OnDtmfReceived: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1616,7 +1614,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnCallQualityCha
 		Use:   "on-call-quality-changed",
 		Short: "Call OnCallQualityChanged(callQuality CallQuality)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1662,11 +1660,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnCallQualityCha
 
 			err = svcProxy.OnCallQualityChanged(ctx, flagCallQuality)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.OnCallQualityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1703,7 +1701,7 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_NotifyRtpRecepti
 		Use:   "notify-rtp-reception-stats",
 		Short: "Call NotifyRtpReceptionStats(stats RtpReceptionStats)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1733,11 +1731,11 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_NotifyRtpRecepti
 
 			err = svcProxy.NotifyRtpReceptionStats(ctx, flagStats)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.ims.media.IImsMediaSessionListener.NotifyRtpReceptionStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

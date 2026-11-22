@@ -5,9 +5,7 @@
 package android_media_soundtrigger
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_SetClient() *co
 		Use:   "set-client",
 		Short: "Call SetClient(uuid ParcelUuid, params Bundle, client ISoundTriggerDetectionServiceClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_SetClient() *co
 
 			err = svcProxy.SetClient(ctx, flagUuid, flagParams, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionService.SetClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_RemoveClient() 
 		Use:   "remove-client",
 		Short: "Call RemoveClient(uuid ParcelUuid)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_RemoveClient() 
 
 			err = svcProxy.RemoveClient(ctx, flagUuid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionService.RemoveClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnGenericRecogn
 		Use:   "on-generic-recognition-event",
 		Short: "Call OnGenericRecognitionEvent(uuid ParcelUuid, opId int32, event SoundTriggerGenericRecognitionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -182,11 +180,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnGenericRecogn
 
 			err = svcProxy.OnGenericRecognitionEvent(ctx, flagUuid, flagOpId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionService.OnGenericRecognitionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnError() *cobr
 		Use:   "on-error",
 		Short: "Call OnError(uuid ParcelUuid, opId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -239,11 +237,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnError() *cobr
 
 			err = svcProxy.OnError(ctx, flagUuid, flagOpId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionService.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -263,7 +261,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnStopOperation
 		Use:   "on-stop-operation",
 		Short: "Call OnStopOperation(uuid ParcelUuid, opId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnStopOperation
 
 			err = svcProxy.OnStopOperation(ctx, flagUuid, flagOpId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionService.OnStopOperation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -326,7 +324,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionServiceClient_OnOpFinis
 		Use:   "on-op-finished",
 		Short: "Call OnOpFinished(opId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -354,11 +352,11 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionServiceClient_OnOpFinis
 
 			err = svcProxy.OnOpFinished(ctx, flagOpId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.soundtrigger.ISoundTriggerDetectionServiceClient.OnOpFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

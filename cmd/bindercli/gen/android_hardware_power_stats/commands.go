@@ -5,9 +5,7 @@
 package android_hardware_power_stats
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -46,7 +44,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetPowerEntityInfo() *cobra.Comm
 		Use:   "get-power-entity-info",
 		Short: "Call GetPowerEntityInfo() -> []PowerEntity",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetPowerEntityInfo() *cobra.Comm
 
 			result, err := svcProxy.GetPowerEntityInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.GetPowerEntityInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetStateResidency() *cobra.Comma
 		Use:   "get-state-residency",
 		Short: "Call GetStateResidency(powerEntityIds []int32) -> []StateResidencyResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetStateResidency() *cobra.Comma
 
 			result, err := svcProxy.GetStateResidency(ctx, flagPowerEntityIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.GetStateResidency: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyConsumerInfo() *cobra.C
 		Use:   "get-energy-consumer-info",
 		Short: "Call GetEnergyConsumerInfo() -> []EnergyConsumer",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -172,11 +170,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyConsumerInfo() *cobra.C
 
 			result, err := svcProxy.GetEnergyConsumerInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.GetEnergyConsumerInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -192,7 +190,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyConsumed() *cobra.Comma
 		Use:   "get-energy-consumed",
 		Short: "Call GetEnergyConsumed(energyConsumerIds []int32) -> []EnergyConsumerResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -230,11 +228,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyConsumed() *cobra.Comma
 
 			result, err := svcProxy.GetEnergyConsumed(ctx, flagEnergyConsumerIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.GetEnergyConsumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -252,7 +250,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyMeterInfo() *cobra.Comm
 		Use:   "get-energy-meter-info",
 		Short: "Call GetEnergyMeterInfo() -> []Channel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -275,11 +273,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_GetEnergyMeterInfo() *cobra.Comm
 
 			result, err := svcProxy.GetEnergyMeterInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.GetEnergyMeterInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -295,7 +293,7 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_ReadEnergyMeter() *cobra.Command
 		Use:   "read-energy-meter",
 		Short: "Call ReadEnergyMeter(channelIds []int32) -> []EnergyMeasurement",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -333,11 +331,11 @@ func newCmdAndroidHardwarePowerStatsIPowerStats_ReadEnergyMeter() *cobra.Command
 
 			result, err := svcProxy.ReadEnergyMeter(ctx, flagChannelIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.power.stats.IPowerStats.ReadEnergyMeter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

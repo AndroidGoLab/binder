@@ -5,9 +5,7 @@
 package android_service_media
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -49,7 +47,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(pkg string, rootHints Bundle, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -89,11 +87,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_Connect() *cobra.Command {
 
 			err = svcProxy.Connect(ctx, flagPkg, flagRootHints, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -113,7 +111,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_Disconnect() *cobra.Command {
 
 			err = svcProxy.Disconnect(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_AddSubscriptionDeprecated() *
 		Use:   "add-subscription-deprecated",
 		Short: "Call AddSubscriptionDeprecated(uri string, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_AddSubscriptionDeprecated() *
 
 			err = svcProxy.AddSubscriptionDeprecated(ctx, flagUri, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.AddSubscriptionDeprecated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -230,7 +228,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_RemoveSubscriptionDeprecated(
 		Use:   "remove-subscription-deprecated",
 		Short: "Call RemoveSubscriptionDeprecated(uri string, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_RemoveSubscriptionDeprecated(
 
 			err = svcProxy.RemoveSubscriptionDeprecated(ctx, flagUri, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.RemoveSubscriptionDeprecated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -292,7 +290,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_GetMediaItem() *cobra.Command
 		Use:   "get-media-item",
 		Short: "Call GetMediaItem(uri string, cb ResultReceiver, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_GetMediaItem() *cobra.Command
 
 			err = svcProxy.GetMediaItem(ctx, flagUri, flagCb, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.GetMediaItem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -356,7 +354,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_AddSubscription() *cobra.Comm
 		Use:   "add-subscription",
 		Short: "Call AddSubscription(uri string, token binder.IBinder, options Bundle, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -405,11 +403,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_AddSubscription() *cobra.Comm
 
 			err = svcProxy.AddSubscription(ctx, flagUri, flagToken, flagOptions, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.AddSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -431,7 +429,7 @@ func newCmdAndroidServiceMediaIMediaBrowserService_RemoveSubscription() *cobra.C
 		Use:   "remove-subscription",
 		Short: "Call RemoveSubscription(uri string, token binder.IBinder, callbacks IMediaBrowserServiceCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -478,11 +476,11 @@ func newCmdAndroidServiceMediaIMediaBrowserService_RemoveSubscription() *cobra.C
 
 			err = svcProxy.RemoveSubscription(ctx, flagUri, flagToken, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserService.RemoveSubscription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -518,7 +516,7 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnect() *cobra.C
 		Use:   "on-connect",
 		Short: "Call OnConnect(root string, session MediaSessionToken, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -550,11 +548,11 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnect() *cobra.C
 
 			err = svcProxy.OnConnect(ctx, flagRoot, flagSession, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserServiceCallbacks.OnConnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -572,7 +570,7 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnectFailed() *c
 		Use:   "on-connect-failed",
 		Short: "Call OnConnectFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -595,11 +593,11 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnectFailed() *c
 
 			err = svcProxy.OnConnectFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserServiceCallbacks.OnConnectFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -615,7 +613,7 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnLoadChildren() *co
 		Use:   "on-load-children",
 		Short: "Call OnLoadChildren(mediaId string, list ParceledListSlice, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -647,11 +645,11 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnLoadChildren() *co
 
 			err = svcProxy.OnLoadChildren(ctx, flagMediaId, flagList, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserServiceCallbacks.OnLoadChildren: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -669,7 +667,7 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnDisconnect() *cobr
 		Use:   "on-disconnect",
 		Short: "Call OnDisconnect()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -692,11 +690,11 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnDisconnect() *cobr
 
 			err = svcProxy.OnDisconnect(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.media.IMediaBrowserServiceCallbacks.OnDisconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

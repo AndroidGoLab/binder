@@ -5,11 +5,9 @@
 package android_hardware_security_authgraph
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Create() *cobra
 		Use:   "create",
 		Short: "Call Create() -> SessionInitiationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Create() *cobra
 
 			result, err := svcProxy.Create(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.authgraph.IAuthGraphKeyExchange.Create: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Init() *cobra.C
 		Use:   "init",
 		Short: "Call Init(peerPubKey PubKey, peerId Identity, peerNonce []byte, peerVersion int32) -> KeInitResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -151,11 +149,11 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Init() *cobra.C
 
 			result, err := svcProxy.Init(ctx, flagPeerPubKey, flagPeerId, flagPeerNonce, flagPeerVersion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.authgraph.IAuthGraphKeyExchange.Init: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -179,7 +177,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 		Use:   "finish",
 		Short: "Call Finish(peerPubKey PubKey, peerId Identity, peerSignature SessionIdSignature, peerNonce []byte, peerVersion int32, ownKey Key) -> SessionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -277,11 +275,11 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 
 			result, err := svcProxy.Finish(ctx, flagPeerPubKey, flagPeerId, flagPeerSignature, flagPeerNonce, flagPeerVersion, flagOwnKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.authgraph.IAuthGraphKeyExchange.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -310,7 +308,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_AuthenticationC
 		Use:   "authentication-complete",
 		Short: "Call AuthenticationComplete(peerSignature SessionIdSignature, sharedKeys []Arc) -> []Arc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -353,11 +351,11 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_AuthenticationC
 
 			result, err := svcProxy.AuthenticationComplete(ctx, flagPeerSignature, flagSharedKeys)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.authgraph.IAuthGraphKeyExchange.AuthenticationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

@@ -5,8 +5,7 @@
 package android_service_settings_suggestions
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +39,7 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_GetSuggestions() 
 		Use:   "get-suggestions",
 		Short: "Call GetSuggestions() -> []Suggestion",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -63,11 +62,11 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_GetSuggestions() 
 
 			result, err := svcProxy.GetSuggestions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.settings.suggestions.ISuggestionService.GetSuggestions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -83,7 +82,7 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_DismissSuggestion
 		Use:   "dismiss-suggestion",
 		Short: "Call DismissSuggestion(suggestion Suggestion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -108,11 +107,11 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_DismissSuggestion
 
 			err = svcProxy.DismissSuggestion(ctx, flagSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.settings.suggestions.ISuggestionService.DismissSuggestion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -128,7 +127,7 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_LaunchSuggestion(
 		Use:   "launch-suggestion",
 		Short: "Call LaunchSuggestion(suggestion Suggestion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -153,11 +152,11 @@ func newCmdAndroidServiceSettingsSuggestionsISuggestionService_LaunchSuggestion(
 
 			err = svcProxy.LaunchSuggestion(ctx, flagSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.settings.suggestions.ISuggestionService.LaunchSuggestion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

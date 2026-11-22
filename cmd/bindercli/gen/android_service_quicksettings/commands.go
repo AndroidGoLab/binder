@@ -5,9 +5,7 @@
 package android_service_quicksettings
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_GetTile() *cobra.Command {
 		Use:   "get-tile",
 		Short: "Call GetTile(tile binder.IBinder) -> Tile",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -84,11 +82,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_GetTile() *cobra.Command {
 
 			result, err := svcProxy.GetTile(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.GetTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_UpdateQsTile() *cobra.Command {
 		Use:   "update-qs-tile",
 		Short: "Call UpdateQsTile(tile Tile, service binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_UpdateQsTile() *cobra.Command {
 
 			err = svcProxy.UpdateQsTile(ctx, flagTile, flagService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.UpdateQsTile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_UpdateStatusIcon() *cobra.Comma
 		Use:   "update-status-icon",
 		Short: "Call UpdateStatusIcon(tile binder.IBinder, icon Icon, contentDescription string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_UpdateStatusIcon() *cobra.Comma
 
 			err = svcProxy.UpdateStatusIcon(ctx, flagTile, flagIcon, flagContentDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.UpdateStatusIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -225,7 +223,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnShowDialog() *cobra.Command {
 		Use:   "on-show-dialog",
 		Short: "Call OnShowDialog(tile binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -257,11 +255,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnShowDialog() *cobra.Command {
 
 			err = svcProxy.OnShowDialog(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.OnShowDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -279,7 +277,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnStartActivity() *cobra.Comman
 		Use:   "on-start-activity",
 		Short: "Call OnStartActivity(tile binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -311,11 +309,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnStartActivity() *cobra.Comman
 
 			err = svcProxy.OnStartActivity(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.OnStartActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -333,7 +331,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_StartActivity() *cobra.Command 
 		Use:   "start-activity",
 		Short: "Call StartActivity(tile binder.IBinder, pendingIntent PendingIntent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -367,11 +365,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_StartActivity() *cobra.Command 
 
 			err = svcProxy.StartActivity(ctx, flagTile, flagPendingIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.StartActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_IsLocked() *cobra.Command {
 		Use:   "is-locked",
 		Short: "Call IsLocked() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -412,11 +410,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_IsLocked() *cobra.Command {
 
 			result, err := svcProxy.IsLocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.IsLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -432,7 +430,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_IsSecure() *cobra.Command {
 		Use:   "is-secure",
 		Short: "Call IsSecure() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -455,11 +453,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_IsSecure() *cobra.Command {
 
 			result, err := svcProxy.IsSecure(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.IsSecure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -475,7 +473,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_StartUnlockAndRun() *cobra.Comm
 		Use:   "start-unlock-and-run",
 		Short: "Call StartUnlockAndRun(tile binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -507,11 +505,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_StartUnlockAndRun() *cobra.Comm
 
 			err = svcProxy.StartUnlockAndRun(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.StartUnlockAndRun: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -529,7 +527,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnDialogHidden() *cobra.Command
 		Use:   "on-dialog-hidden",
 		Short: "Call OnDialogHidden(tile binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -561,11 +559,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnDialogHidden() *cobra.Command
 
 			err = svcProxy.OnDialogHidden(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.OnDialogHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -583,7 +581,7 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnStartSuccessful() *cobra.Comm
 		Use:   "on-start-successful",
 		Short: "Call OnStartSuccessful(tile binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -615,11 +613,11 @@ func newCmdAndroidServiceQuicksettingsIQSService_OnStartSuccessful() *cobra.Comm
 
 			err = svcProxy.OnStartSuccessful(ctx, flagTile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSService.OnStartSuccessful: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -653,7 +651,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnTileAdded() *cobra.Comman
 		Use:   "on-tile-added",
 		Short: "Call OnTileAdded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -676,11 +674,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnTileAdded() *cobra.Comman
 
 			err = svcProxy.OnTileAdded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnTileAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -696,7 +694,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnTileRemoved() *cobra.Comm
 		Use:   "on-tile-removed",
 		Short: "Call OnTileRemoved()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -719,11 +717,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnTileRemoved() *cobra.Comm
 
 			err = svcProxy.OnTileRemoved(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnTileRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -739,7 +737,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnStartListening() *cobra.C
 		Use:   "on-start-listening",
 		Short: "Call OnStartListening()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -762,11 +760,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnStartListening() *cobra.C
 
 			err = svcProxy.OnStartListening(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnStartListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -782,7 +780,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnStopListening() *cobra.Co
 		Use:   "on-stop-listening",
 		Short: "Call OnStopListening()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -805,11 +803,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnStopListening() *cobra.Co
 
 			err = svcProxy.OnStopListening(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnStopListening: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -825,7 +823,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnClick() *cobra.Command {
 		Use:   "on-click",
 		Short: "Call OnClick(wtoken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -857,11 +855,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnClick() *cobra.Command {
 
 			err = svcProxy.OnClick(ctx, flagWtoken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -879,7 +877,7 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnUnlockComplete() *cobra.C
 		Use:   "on-unlock-complete",
 		Short: "Call OnUnlockComplete()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -902,11 +900,11 @@ func newCmdAndroidServiceQuicksettingsIQSTileService_OnUnlockComplete() *cobra.C
 
 			err = svcProxy.OnUnlockComplete(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.quicksettings.IQSTileService.OnUnlockComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

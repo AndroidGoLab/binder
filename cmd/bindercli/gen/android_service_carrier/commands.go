@@ -5,10 +5,8 @@
 package android_service_carrier
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -47,7 +45,7 @@ func newCmdAndroidServiceCarrierIApnSourceService_GetApns() *cobra.Command {
 		Use:   "get-apns",
 		Short: "Call GetApns(subId int32) -> []ContentValues",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidServiceCarrierIApnSourceService_GetApns() *cobra.Command {
 
 			result, err := svcProxy.GetApns(ctx, flagSubId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.IApnSourceService.GetApns: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -112,7 +110,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnFilterComplete() *co
 		Use:   "on-filter-complete",
 		Short: "Call OnFilterComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnFilterComplete() *co
 
 			err = svcProxy.OnFilterComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingCallback.OnFilterComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendSmsComplete() *c
 		Use:   "on-send-sms-complete",
 		Short: "Call OnSendSmsComplete(result int32, messageRef int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -195,11 +193,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendSmsComplete() *c
 
 			err = svcProxy.OnSendSmsComplete(ctx, flagResult, flagMessageRef)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingCallback.OnSendSmsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -219,7 +217,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendMultipartSmsComp
 		Use:   "on-send-multipart-sms-complete",
 		Short: "Call OnSendMultipartSmsComplete(result int32, messageRefs []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -262,11 +260,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendMultipartSmsComp
 
 			err = svcProxy.OnSendMultipartSmsComplete(ctx, flagResult, flagMessageRefs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingCallback.OnSendMultipartSmsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -286,7 +284,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendMmsComplete() *c
 		Use:   "on-send-mms-complete",
 		Short: "Call OnSendMmsComplete(result int32, sendConfPdu []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -323,11 +321,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnSendMmsComplete() *c
 
 			err = svcProxy.OnSendMmsComplete(ctx, flagResult, flagSendConfPdu)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingCallback.OnSendMmsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -347,7 +345,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnDownloadMmsComplete(
 		Use:   "on-download-mms-complete",
 		Short: "Call OnDownloadMmsComplete(result int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -375,11 +373,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingCallback_OnDownloadMmsComplete(
 
 			err = svcProxy.OnDownloadMmsComplete(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingCallback.OnDownloadMmsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -413,7 +411,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_FilterSms() *cobra.Comm
 		Use:   "filter-sms",
 		Short: "Call FilterSms(pdu MessagePdu, format string, destPort int32, subId int32, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -463,11 +461,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_FilterSms() *cobra.Comm
 
 			err = svcProxy.FilterSms(ctx, flagPdu, flagFormat, flagDestPort, flagSubId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.FilterSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -491,7 +489,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendTextSms() *cobra.Co
 		Use:   "send-text-sms",
 		Short: "Call SendTextSms(text string, subId int32, destAddress string, sendSmsFlag int32, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -544,11 +542,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendTextSms() *cobra.Co
 
 			err = svcProxy.SendTextSms(ctx, flagText, flagSubId, flagDestAddress, flagSendSmsFlag, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.SendTextSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -574,7 +572,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendDataSms() *cobra.Co
 		Use:   "send-data-sms",
 		Short: "Call SendDataSms(data []byte, subId int32, destAddress string, destPort int32, sendSmsFlag int32, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -636,11 +634,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendDataSms() *cobra.Co
 
 			err = svcProxy.SendDataSms(ctx, flagData, flagSubId, flagDestAddress, flagDestPort, flagSendSmsFlag, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.SendDataSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -668,7 +666,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendMultipartTextSms() 
 		Use:   "send-multipart-text-sms",
 		Short: "Call SendMultipartTextSms(parts []string, subId int32, destAddress string, sendSmsFlag int32, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -725,11 +723,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendMultipartTextSms() 
 
 			err = svcProxy.SendMultipartTextSms(ctx, flagParts, flagSubId, flagDestAddress, flagSendSmsFlag, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.SendMultipartTextSms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -755,7 +753,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendMms() *cobra.Comman
 		Use:   "send-mms",
 		Short: "Call SendMms(pduUri Uri, subId int32, location Uri, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -797,11 +795,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_SendMms() *cobra.Comman
 
 			err = svcProxy.SendMms(ctx, flagPduUri, flagSubId, flagLocation, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.SendMms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -821,7 +819,7 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_DownloadMms() *cobra.Co
 		Use:   "download-mms",
 		Short: "Call DownloadMms(pduUri Uri, subId int32, location Uri, callback ICarrierMessagingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -863,11 +861,11 @@ func newCmdAndroidServiceCarrierICarrierMessagingService_DownloadMms() *cobra.Co
 
 			err = svcProxy.DownloadMms(ctx, flagPduUri, flagSubId, flagLocation, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierMessagingService.DownloadMms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -898,7 +896,7 @@ func newCmdAndroidServiceCarrierICarrierService_GetCarrierConfig() *cobra.Comman
 		Use:   "get-carrier-config",
 		Short: "Call GetCarrierConfig(phoneId int32, id CarrierIdentifier, result ResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -930,11 +928,11 @@ func newCmdAndroidServiceCarrierICarrierService_GetCarrierConfig() *cobra.Comman
 
 			err = svcProxy.GetCarrierConfig(ctx, flagPhoneId, flagId, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.carrier.ICarrierService.GetCarrierConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

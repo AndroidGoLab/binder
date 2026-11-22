@@ -5,10 +5,8 @@
 package android_speech_tts
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnStart() *cobra.Command {
 		Use:   "on-start",
 		Short: "Call OnStart(utteranceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -80,11 +78,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnStart() *cobra.Command {
 
 			err = svcProxy.OnStart(ctx, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(utteranceId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnStop() *cobra.Command {
 		Use:   "on-stop",
 		Short: "Call OnStop(utteranceId string, isStarted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -185,11 +183,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnStop() *cobra.Command {
 
 			err = svcProxy.OnStop(ctx, flagUtteranceId, flagIsStarted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -209,7 +207,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(utteranceId string, errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -242,11 +240,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagUtteranceId, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -266,7 +264,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnBeginSynthesis() *cobra.Comma
 		Use:   "on-begin-synthesis",
 		Short: "Call OnBeginSynthesis(utteranceId string, sampleRateInHz int32, audioFormat int32, channelCount int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -309,11 +307,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnBeginSynthesis() *cobra.Comma
 
 			err = svcProxy.OnBeginSynthesis(ctx, flagUtteranceId, flagSampleRateInHz, flagAudioFormat, flagChannelCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnBeginSynthesis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -337,7 +335,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnAudioAvailable() *cobra.Comma
 		Use:   "on-audio-available",
 		Short: "Call OnAudioAvailable(utteranceId string, audio []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -374,11 +372,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnAudioAvailable() *cobra.Comma
 
 			err = svcProxy.OnAudioAvailable(ctx, flagUtteranceId, flagAudio)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnAudioAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -398,7 +396,7 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnRangeStart() *cobra.Command {
 		Use:   "on-range-start",
 		Short: "Call OnRangeStart(utteranceId string, start int32, end int32, frame int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -441,11 +439,11 @@ func newCmdAndroidSpeechTtsITextToSpeechCallback_OnRangeStart() *cobra.Command {
 
 			err = svcProxy.OnRangeStart(ctx, flagUtteranceId, flagStart, flagEnd, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechCallback.OnRangeStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -480,7 +478,7 @@ func newCmdAndroidSpeechTtsITextToSpeechManager_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(engine string, managerCallback ITextToSpeechSessionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -518,11 +516,11 @@ func newCmdAndroidSpeechTtsITextToSpeechManager_CreateSession() *cobra.Command {
 
 			err = svcProxy.CreateSession(ctx, flagEngine, flagManagerCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechManager.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -567,7 +565,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_Speak() *cobra.Command {
 		Use:   "speak",
 		Short: "Call Speak(callingInstance binder.IBinder, text string, queueMode int32, params Bundle, utteranceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -616,11 +614,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_Speak() *cobra.Command {
 
 			result, err := svcProxy.Speak(ctx, flagCallingInstance, flagText, flagQueueMode, flagParams, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.Speak: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -644,7 +642,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_SynthesizeToFileDescriptor() *co
 		Use:   "synthesize-to-file-descriptor",
 		Short: "Call SynthesizeToFileDescriptor(callingInstance binder.IBinder, text string, fileDescriptor int32, params Bundle, utteranceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -693,11 +691,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_SynthesizeToFileDescriptor() *co
 
 			result, err := svcProxy.SynthesizeToFileDescriptor(ctx, flagCallingInstance, flagText, flagFileDescriptor, flagParams, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.SynthesizeToFileDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_PlayAudio() *cobra.Command {
 		Use:   "play-audio",
 		Short: "Call PlayAudio(callingInstance binder.IBinder, audioUri Uri, queueMode int32, params Bundle, utteranceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -767,11 +765,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_PlayAudio() *cobra.Command {
 
 			result, err := svcProxy.PlayAudio(ctx, flagCallingInstance, flagAudioUri, flagQueueMode, flagParams, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.PlayAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -793,7 +791,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_PlaySilence() *cobra.Command {
 		Use:   "play-silence",
 		Short: "Call PlaySilence(callingInstance binder.IBinder, duration int64, queueMode int32, utteranceId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -840,11 +838,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_PlaySilence() *cobra.Command {
 
 			result, err := svcProxy.PlaySilence(ctx, flagCallingInstance, flagDuration, flagQueueMode, flagUtteranceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.PlaySilence: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -868,7 +866,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_IsSpeaking() *cobra.Command {
 		Use:   "is-speaking",
 		Short: "Call IsSpeaking() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -891,11 +889,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_IsSpeaking() *cobra.Command {
 
 			result, err := svcProxy.IsSpeaking(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.IsSpeaking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -911,7 +909,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop(callingInstance binder.IBinder) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -943,11 +941,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_Stop() *cobra.Command {
 
 			result, err := svcProxy.Stop(ctx, flagCallingInstance)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -965,7 +963,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetLanguage() *cobra.Command {
 		Use:   "get-language",
 		Short: "Call GetLanguage() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -988,11 +986,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetLanguage() *cobra.Command {
 
 			result, err := svcProxy.GetLanguage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.GetLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1008,7 +1006,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetClientDefaultLanguage() *cobr
 		Use:   "get-client-default-language",
 		Short: "Call GetClientDefaultLanguage() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1031,11 +1029,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetClientDefaultLanguage() *cobr
 
 			result, err := svcProxy.GetClientDefaultLanguage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.GetClientDefaultLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1051,7 +1049,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_IsLanguageAvailable() *cobra.Com
 		Use:   "is-language-available",
 		Short: "Call IsLanguageAvailable(lang string, country string, variant string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1089,11 +1087,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_IsLanguageAvailable() *cobra.Com
 
 			result, err := svcProxy.IsLanguageAvailable(ctx, flagLang, flagCountry, flagVariant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.IsLanguageAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1115,7 +1113,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetFeaturesForLanguage() *cobra.
 		Use:   "get-features-for-language",
 		Short: "Call GetFeaturesForLanguage(lang string, country string, variant string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1153,11 +1151,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetFeaturesForLanguage() *cobra.
 
 			result, err := svcProxy.GetFeaturesForLanguage(ctx, flagLang, flagCountry, flagVariant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.GetFeaturesForLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1179,7 +1177,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_LoadLanguage() *cobra.Command {
 		Use:   "load-language",
 		Short: "Call LoadLanguage(caller binder.IBinder, lang string, country string, variant string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1226,11 +1224,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_LoadLanguage() *cobra.Command {
 
 			result, err := svcProxy.LoadLanguage(ctx, flagCaller, flagLang, flagCountry, flagVariant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.LoadLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1254,7 +1252,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(caller binder.IBinder, cb ITextToSpeechCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1296,11 +1294,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCaller, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1320,7 +1318,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetVoices() *cobra.Command {
 		Use:   "get-voices",
 		Short: "Call GetVoices() -> []Voice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1343,11 +1341,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetVoices() *cobra.Command {
 
 			result, err := svcProxy.GetVoices(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.GetVoices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1363,7 +1361,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_LoadVoice() *cobra.Command {
 		Use:   "load-voice",
 		Short: "Call LoadVoice(caller binder.IBinder, voiceName string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1400,11 +1398,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_LoadVoice() *cobra.Command {
 
 			result, err := svcProxy.LoadVoice(ctx, flagCaller, flagVoiceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.LoadVoice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1424,7 +1422,7 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetDefaultVoiceNameFor() *cobra.
 		Use:   "get-default-voice-name-for",
 		Short: "Call GetDefaultVoiceNameFor(lang string, country string, variant string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1462,11 +1460,11 @@ func newCmdAndroidSpeechTtsITextToSpeechService_GetDefaultVoiceNameFor() *cobra.
 
 			result, err := svcProxy.GetDefaultVoiceNameFor(ctx, flagLang, flagCountry, flagVariant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechService.GetDefaultVoiceNameFor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1499,7 +1497,7 @@ func newCmdAndroidSpeechTtsITextToSpeechSession_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1522,11 +1520,11 @@ func newCmdAndroidSpeechTtsITextToSpeechSession_Disconnect() *cobra.Command {
 
 			err = svcProxy.Disconnect(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechSession.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1555,7 +1553,7 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnConnected() *cobra.Com
 		Use:   "on-connected",
 		Short: "Call OnConnected(session ITextToSpeechSession, serviceBinder binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1597,11 +1595,11 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnConnected() *cobra.Com
 
 			err = svcProxy.OnConnected(ctx, flagSession, flagServiceBinder)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechSessionCallback.OnConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1621,7 +1619,7 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnDisconnected() *cobra.
 		Use:   "on-disconnected",
 		Short: "Call OnDisconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1644,11 +1642,11 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnDisconnected() *cobra.
 
 			err = svcProxy.OnDisconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechSessionCallback.OnDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1664,7 +1662,7 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnError() *cobra.Command
 		Use:   "on-error",
 		Short: "Call OnError(errorInfo string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1692,11 +1690,11 @@ func newCmdAndroidSpeechTtsITextToSpeechSessionCallback_OnError() *cobra.Command
 
 			err = svcProxy.OnError(ctx, flagErrorInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.speech.tts.ITextToSpeechSessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

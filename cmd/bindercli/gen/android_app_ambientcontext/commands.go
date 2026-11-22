@@ -5,10 +5,8 @@
 package android_app_ambientcontext
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -49,7 +47,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserver() *co
 		Use:   "register-observer",
 		Short: "Call RegisterObserver(request AmbientContextEventRequest, resultPendingIntent PendingIntent, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserver() *co
 
 			err = svcProxy.RegisterObserver(ctx, flagRequest, flagResultPendingIntent, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextManager.RegisterObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserverWithCa
 		Use:   "register-observer-with-callback",
 		Short: "Call RegisterObserverWithCallback(request AmbientContextEventRequest, packageName string, observer IAmbientContextObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -138,11 +136,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserverWithCa
 
 			err = svcProxy.RegisterObserverWithCallback(ctx, flagRequest, flagPackageName, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextManager.RegisterObserverWithCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_UnregisterObserver() *
 		Use:   "unregister-observer",
 		Short: "Call UnregisterObserver()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -185,11 +183,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_UnregisterObserver() *
 
 			err = svcProxy.UnregisterObserver(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextManager.UnregisterObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -205,7 +203,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_QueryServiceStatus() *
 		Use:   "query-service-status",
 		Short: "Call QueryServiceStatus(eventTypes []int32, statusCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -245,11 +243,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_QueryServiceStatus() *
 
 			err = svcProxy.QueryServiceStatus(ctx, flagEventTypes, flagStatusCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextManager.QueryServiceStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -267,7 +265,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_StartConsentActivity()
 		Use:   "start-consent-activity",
 		Short: "Call StartConsentActivity(eventTypes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -305,11 +303,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager_StartConsentActivity()
 
 			err = svcProxy.StartConsentActivity(ctx, flagEventTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextManager.StartConsentActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -339,7 +337,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextObserver_OnEvents() *cobra.Com
 		Use:   "on-events",
 		Short: "Call OnEvents(events []AmbientContextEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -373,11 +371,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextObserver_OnEvents() *cobra.Com
 
 			err = svcProxy.OnEvents(ctx, flagEvents)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextObserver.OnEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -395,7 +393,7 @@ func newCmdAndroidAppAmbientcontextIAmbientContextObserver_OnRegistrationComplet
 		Use:   "on-registration-complete",
 		Short: "Call OnRegistrationComplete(statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -423,11 +421,11 @@ func newCmdAndroidAppAmbientcontextIAmbientContextObserver_OnRegistrationComplet
 
 			err = svcProxy.OnRegistrationComplete(ctx, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.ambientcontext.IAmbientContextObserver.OnRegistrationComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

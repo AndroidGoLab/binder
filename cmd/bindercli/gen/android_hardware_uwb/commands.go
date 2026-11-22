@@ -5,10 +5,8 @@
 package android_hardware_uwb
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareUwbIUwb_GetChips() *cobra.Command {
 		Use:   "get-chips",
 		Short: "Call GetChips() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -66,11 +64,11 @@ func newCmdAndroidHardwareUwbIUwb_GetChips() *cobra.Command {
 
 			result, err := svcProxy.GetChips(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwb.GetChips: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -86,7 +84,7 @@ func newCmdAndroidHardwareUwbIUwb_GetChip() *cobra.Command {
 		Use:   "get-chip",
 		Short: "Call GetChip(name string) -> IUwbChip",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareUwbIUwb_GetChip() *cobra.Command {
 
 			result, err := svcProxy.GetChip(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwb.GetChip: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidHardwareUwbIUwbChip_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidHardwareUwbIUwbChip_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -196,7 +194,7 @@ func newCmdAndroidHardwareUwbIUwbChip_Open() *cobra.Command {
 		Use:   "open",
 		Short: "Call Open(clientCallback IUwbClientCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -229,11 +227,11 @@ func newCmdAndroidHardwareUwbIUwbChip_Open() *cobra.Command {
 
 			err = svcProxy.Open(ctx, flagClientCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.Open: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -251,7 +249,7 @@ func newCmdAndroidHardwareUwbIUwbChip_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -274,11 +272,11 @@ func newCmdAndroidHardwareUwbIUwbChip_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -294,7 +292,7 @@ func newCmdAndroidHardwareUwbIUwbChip_CoreInit() *cobra.Command {
 		Use:   "core-init",
 		Short: "Call CoreInit()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidHardwareUwbIUwbChip_CoreInit() *cobra.Command {
 
 			err = svcProxy.CoreInit(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.CoreInit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -337,7 +335,7 @@ func newCmdAndroidHardwareUwbIUwbChip_SessionInit() *cobra.Command {
 		Use:   "session-init",
 		Short: "Call SessionInit(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdAndroidHardwareUwbIUwbChip_SessionInit() *cobra.Command {
 
 			err = svcProxy.SessionInit(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.SessionInit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -387,7 +385,7 @@ func newCmdAndroidHardwareUwbIUwbChip_GetSupportedAndroidUciVersion() *cobra.Com
 		Use:   "get-supported-android-uci-version",
 		Short: "Call GetSupportedAndroidUciVersion() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -410,11 +408,11 @@ func newCmdAndroidHardwareUwbIUwbChip_GetSupportedAndroidUciVersion() *cobra.Com
 
 			result, err := svcProxy.GetSupportedAndroidUciVersion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.GetSupportedAndroidUciVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -430,7 +428,7 @@ func newCmdAndroidHardwareUwbIUwbChip_SendUciMessage() *cobra.Command {
 		Use:   "send-uci-message",
 		Short: "Call SendUciMessage(data []byte) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -462,11 +460,11 @@ func newCmdAndroidHardwareUwbIUwbChip_SendUciMessage() *cobra.Command {
 
 			result, err := svcProxy.SendUciMessage(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbChip.SendUciMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -496,7 +494,7 @@ func newCmdAndroidHardwareUwbIUwbClientCallback_OnUciMessage() *cobra.Command {
 		Use:   "on-uci-message",
 		Short: "Call OnUciMessage(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -528,11 +526,11 @@ func newCmdAndroidHardwareUwbIUwbClientCallback_OnUciMessage() *cobra.Command {
 
 			err = svcProxy.OnUciMessage(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbClientCallback.OnUciMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -550,7 +548,7 @@ func newCmdAndroidHardwareUwbIUwbClientCallback_OnHalEvent() *cobra.Command {
 		Use:   "on-hal-event",
 		Short: "Call OnHalEvent(event UwbEvent, status UwbStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -585,11 +583,11 @@ func newCmdAndroidHardwareUwbIUwbClientCallback_OnHalEvent() *cobra.Command {
 
 			err = svcProxy.OnHalEvent(ctx, flagEvent, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.uwb.IUwbClientCallback.OnHalEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

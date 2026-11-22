@@ -5,9 +5,7 @@
 package android_service_contentsuggestions
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ProvideCon
 		Use:   "provide-context-image",
 		Short: "Call ProvideContextImage(taskId int32, contextImage HardwareBuffer, colorSpaceId int32, imageContextRequestExtras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ProvideCon
 
 			err = svcProxy.ProvideContextImage(ctx, flagTaskId, flagContextImage, flagColorSpaceId, flagImageContextRequestExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.contentsuggestions.IContentSuggestionsService.ProvideContextImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_SuggestCon
 		Use:   "suggest-content-selections",
 		Short: "Call SuggestContentSelections(request SelectionsRequest, callback ISelectionsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -141,11 +139,11 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_SuggestCon
 
 			err = svcProxy.SuggestContentSelections(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.contentsuggestions.IContentSuggestionsService.SuggestContentSelections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -163,7 +161,7 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ClassifyCo
 		Use:   "classify-content-selections",
 		Short: "Call ClassifyContentSelections(request ClassificationsRequest, callback IClassificationsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ClassifyCo
 
 			err = svcProxy.ClassifyContentSelections(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.contentsuggestions.IContentSuggestionsService.ClassifyContentSelections: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -220,7 +218,7 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_NotifyInte
 		Use:   "notify-interaction",
 		Short: "Call NotifyInteraction(requestId string, interaction Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -250,11 +248,11 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_NotifyInte
 
 			err = svcProxy.NotifyInteraction(ctx, flagRequestId, flagInteraction)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.contentsuggestions.IContentSuggestionsService.NotifyInteraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

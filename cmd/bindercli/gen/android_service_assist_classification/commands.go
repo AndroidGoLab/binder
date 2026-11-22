@@ -5,9 +5,7 @@
 package android_service_assist_classification
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnCanc
 		Use:   "on-cancellable",
 		Short: "Call OnCancellable(cancellation ICancellationSignal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnCanc
 
 			err = svcProxy.OnCancellable(ctx, flagCancellation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationCallback.OnCancellable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -100,7 +98,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnSucc
 		Use:   "on-success",
 		Short: "Call OnSuccess(response FieldClassificationResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -125,11 +123,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnSucc
 
 			err = svcProxy.OnSuccess(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -145,7 +143,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnFail
 		Use:   "on-failure",
 		Short: "Call OnFailure()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -168,11 +166,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_OnFail
 
 			err = svcProxy.OnFailure(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -188,7 +186,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_IsComp
 		Use:   "is-completed",
 		Short: "Call IsCompleted() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -211,11 +209,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_IsComp
 
 			result, err := svcProxy.IsCompleted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationCallback.IsCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -231,7 +229,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_Cancel
 		Use:   "cancel",
 		Short: "Call Cancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationCallback_Cancel
 
 			err = svcProxy.Cancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationCallback.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -287,7 +285,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnConne
 		Use:   "on-connected",
 		Short: "Call OnConnected(debug bool, verbose bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -320,11 +318,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnConne
 
 			err = svcProxy.OnConnected(ctx, flagDebug, flagVerbose)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationService.OnConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -344,7 +342,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnDisco
 		Use:   "on-disconnected",
 		Short: "Call OnDisconnected()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -367,11 +365,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnDisco
 
 			err = svcProxy.OnDisconnected(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationService.OnDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -387,7 +385,7 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnField
 		Use:   "on-field-classification-request",
 		Short: "Call OnFieldClassificationRequest(request FieldClassificationRequest, callback IFieldClassificationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -422,11 +420,11 @@ func newCmdAndroidServiceAssistClassificationIFieldClassificationService_OnField
 
 			err = svcProxy.OnFieldClassificationRequest(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.assist.classification.IFieldClassificationService.OnFieldClassificationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

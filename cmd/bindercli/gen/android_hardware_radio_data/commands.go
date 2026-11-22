@@ -5,11 +5,9 @@
 package android_hardware_radio_data
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -60,7 +58,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_AllocatePduSessionId() *cobra.Comm
 		Use:   "allocate-pdu-session-id",
 		Short: "Call AllocatePduSessionId(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_AllocatePduSessionId() *cobra.Comm
 
 			err = svcProxy.AllocatePduSessionId(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.AllocatePduSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_CancelHandover() *cobra.Command {
 		Use:   "cancel-handover",
 		Short: "Call CancelHandover(serial int32, callId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +141,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_CancelHandover() *cobra.Command {
 
 			err = svcProxy.CancelHandover(ctx, flagSerial, flagCallId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.CancelHandover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -167,7 +165,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_DeactivateDataCall() *cobra.Comman
 		Use:   "deactivate-data-call",
 		Short: "Call DeactivateDataCall(serial int32, cid int32, reason DataRequestReason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_DeactivateDataCall() *cobra.Comman
 
 			err = svcProxy.DeactivateDataCall(ctx, flagSerial, flagCid, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.DeactivateDataCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -232,7 +230,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_GetDataCallList() *cobra.Command {
 		Use:   "get-data-call-list",
 		Short: "Call GetDataCallList(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_GetDataCallList() *cobra.Command {
 
 			err = svcProxy.GetDataCallList(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.GetDataCallList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -282,7 +280,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_GetSlicingConfig() *cobra.Command 
 		Use:   "get-slicing-config",
 		Short: "Call GetSlicingConfig(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_GetSlicingConfig() *cobra.Command 
 
 			err = svcProxy.GetSlicingConfig(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.GetSlicingConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_ReleasePduSessionId() *cobra.Comma
 		Use:   "release-pdu-session-id",
 		Short: "Call ReleasePduSessionId(serial int32, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_ReleasePduSessionId() *cobra.Comma
 
 			err = svcProxy.ReleasePduSessionId(ctx, flagSerial, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.ReleasePduSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -389,7 +387,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_ResponseAcknowledgement() *cobra.C
 		Use:   "response-acknowledgement",
 		Short: "Call ResponseAcknowledgement()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -412,11 +410,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_ResponseAcknowledgement() *cobra.C
 
 			err = svcProxy.ResponseAcknowledgement(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.ResponseAcknowledgement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -432,7 +430,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataAllowed() *cobra.Command {
 		Use:   "set-data-allowed",
 		Short: "Call SetDataAllowed(serial int32, allow bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -465,11 +463,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataAllowed() *cobra.Command {
 
 			err = svcProxy.SetDataAllowed(ctx, flagSerial, flagAllow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetDataAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -489,7 +487,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataProfile() *cobra.Command {
 		Use:   "set-data-profile",
 		Short: "Call SetDataProfile(serial int32, profiles []DataProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -528,11 +526,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataProfile() *cobra.Command {
 
 			err = svcProxy.SetDataProfile(ctx, flagSerial, flagProfiles)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetDataProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataThrottling() *cobra.Command
 		Use:   "set-data-throttling",
 		Short: "Call SetDataThrottling(serial int32, dataThrottlingAction DataThrottlingAction, completionDurationMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -591,11 +589,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetDataThrottling() *cobra.Command
 
 			err = svcProxy.SetDataThrottling(ctx, flagSerial, flagDataThrottlingAction, flagCompletionDurationMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetDataThrottling: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -617,7 +615,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetInitialAttachApn() *cobra.Comma
 		Use:   "set-initial-attach-apn",
 		Short: "Call SetInitialAttachApn(serial int32, dataProfileInfo *DataProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -679,11 +677,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetInitialAttachApn() *cobra.Comma
 
 			err = svcProxy.SetInitialAttachApn(ctx, flagSerial, flagDataProfileInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetInitialAttachApn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -723,7 +721,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetResponseFunctions() *cobra.Comm
 		Use:   "set-response-functions",
 		Short: "Call SetResponseFunctions(radioDataResponse IRadioDataResponse, radioDataIndication IRadioDataIndication)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -766,11 +764,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetResponseFunctions() *cobra.Comm
 
 			err = svcProxy.SetResponseFunctions(ctx, flagRadioDataResponse, flagRadioDataIndication)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetResponseFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -790,7 +788,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetupDataCall() *cobra.Command {
 		Use:   "setup-data-call",
 		Short: "Call SetupDataCall(serial int32, accessNetwork AccessNetwork, dataProfileInfo DataProfileInfo, roamingAllowed bool, reason DataRequestReason, addresses []LinkAddress, dnses []string, pduSessionId int32, sliceInfo *SliceInfo, matchAllRuleAllowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -906,11 +904,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_SetupDataCall() *cobra.Command {
 
 			err = svcProxy.SetupDataCall(ctx, flagSerial, flagAccessNetwork, flagDataProfileInfo, flagRoamingAllowed, flagReason, flagAddresses, flagDnses, flagPduSessionId, flagSliceInfo, flagMatchAllRuleAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.SetupDataCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -969,7 +967,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_StartHandover() *cobra.Command {
 		Use:   "start-handover",
 		Short: "Call StartHandover(serial int32, callId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1002,11 +1000,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_StartHandover() *cobra.Command {
 
 			err = svcProxy.StartHandover(ctx, flagSerial, flagCallId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.StartHandover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1026,7 +1024,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_StartKeepalive() *cobra.Command {
 		Use:   "start-keepalive",
 		Short: "Call StartKeepalive(serial int32, keepalive KeepaliveRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1075,11 +1073,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_StartKeepalive() *cobra.Command {
 
 			err = svcProxy.StartKeepalive(ctx, flagSerial, flagKeepalive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.StartKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1104,7 +1102,7 @@ func newCmdAndroidHardwareRadioDataIRadioData_StopKeepalive() *cobra.Command {
 		Use:   "stop-keepalive",
 		Short: "Call StopKeepalive(serial int32, sessionHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1137,11 +1135,11 @@ func newCmdAndroidHardwareRadioDataIRadioData_StopKeepalive() *cobra.Command {
 
 			err = svcProxy.StopKeepalive(ctx, flagSerial, flagSessionHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioData.StopKeepalive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1176,7 +1174,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_DataCallListChanged() *c
 		Use:   "data-call-list-changed",
 		Short: "Call DataCallListChanged(type_ RadioIndicationType, dcList []SetupDataCallResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1216,11 +1214,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_DataCallListChanged() *c
 
 			err = svcProxy.DataCallListChanged(ctx, flagType_, flagDcList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataIndication.DataCallListChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1240,7 +1238,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_KeepaliveStatus() *cobra
 		Use:   "keepalive-status",
 		Short: "Call KeepaliveStatus(type_ RadioIndicationType, status KeepaliveStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1273,11 +1271,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_KeepaliveStatus() *cobra
 
 			err = svcProxy.KeepaliveStatus(ctx, flagType_, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataIndication.KeepaliveStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1297,7 +1295,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_PcoData() *cobra.Command
 		Use:   "pco-data",
 		Short: "Call PcoData(type_ RadioIndicationType, pco PcoDataInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1338,11 +1336,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_PcoData() *cobra.Command
 
 			err = svcProxy.PcoData(ctx, flagType_, flagPco)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataIndication.PcoData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1364,7 +1362,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_UnthrottleApn() *cobra.C
 		Use:   "unthrottle-apn",
 		Short: "Call UnthrottleApn(type_ RadioIndicationType, dataProfileInfo DataProfileInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1426,11 +1424,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_UnthrottleApn() *cobra.C
 
 			err = svcProxy.UnthrottleApn(ctx, flagType_, flagDataProfileInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataIndication.UnthrottleApn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1470,7 +1468,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_SlicingConfigChanged() *
 		Use:   "slicing-config-changed",
 		Short: "Call SlicingConfigChanged(type_ RadioIndicationType, slicingConfig SlicingConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1511,11 +1509,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataIndication_SlicingConfigChanged() *
 
 			err = svcProxy.SlicingConfigChanged(ctx, flagType_, flagSlicingConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataIndication.SlicingConfigChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1560,7 +1558,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_AcknowledgeRequest() *cobr
 		Use:   "acknowledge-request",
 		Short: "Call AcknowledgeRequest(serial int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1588,11 +1586,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_AcknowledgeRequest() *cobr
 
 			err = svcProxy.AcknowledgeRequest(ctx, flagSerial)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.AcknowledgeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1610,7 +1608,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_AllocatePduSessionIdRespon
 		Use:   "allocate-pdu-session-id-response",
 		Short: "Call AllocatePduSessionIdResponse(info RadioResponseInfo, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1645,11 +1643,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_AllocatePduSessionIdRespon
 
 			err = svcProxy.AllocatePduSessionIdResponse(ctx, flagInfo, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.AllocatePduSessionIdResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1670,7 +1668,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_CancelHandoverResponse() *
 		Use:   "cancel-handover-response",
 		Short: "Call CancelHandoverResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1700,11 +1698,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_CancelHandoverResponse() *
 
 			err = svcProxy.CancelHandoverResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.CancelHandoverResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1723,7 +1721,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_DeactivateDataCallResponse
 		Use:   "deactivate-data-call-response",
 		Short: "Call DeactivateDataCallResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1753,11 +1751,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_DeactivateDataCallResponse
 
 			err = svcProxy.DeactivateDataCallResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.DeactivateDataCallResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1776,7 +1774,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_GetDataCallListResponse() 
 		Use:   "get-data-call-list-response",
 		Short: "Call GetDataCallListResponse(info RadioResponseInfo, dcResponse []SetupDataCallResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1817,11 +1815,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_GetDataCallListResponse() 
 
 			err = svcProxy.GetDataCallListResponse(ctx, flagInfo, flagDcResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.GetDataCallListResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1842,7 +1840,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_GetSlicingConfigResponse()
 		Use:   "get-slicing-config-response",
 		Short: "Call GetSlicingConfigResponse(info RadioResponseInfo, slicingConfig SlicingConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1884,11 +1882,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_GetSlicingConfigResponse()
 
 			err = svcProxy.GetSlicingConfigResponse(ctx, flagInfo, flagSlicingConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.GetSlicingConfigResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1909,7 +1907,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_ReleasePduSessionIdRespons
 		Use:   "release-pdu-session-id-response",
 		Short: "Call ReleasePduSessionIdResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1939,11 +1937,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_ReleasePduSessionIdRespons
 
 			err = svcProxy.ReleasePduSessionIdResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.ReleasePduSessionIdResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1962,7 +1960,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataAllowedResponse() *
 		Use:   "set-data-allowed-response",
 		Short: "Call SetDataAllowedResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1992,11 +1990,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataAllowedResponse() *
 
 			err = svcProxy.SetDataAllowedResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.SetDataAllowedResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2015,7 +2013,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataProfileResponse() *
 		Use:   "set-data-profile-response",
 		Short: "Call SetDataProfileResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2045,11 +2043,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataProfileResponse() *
 
 			err = svcProxy.SetDataProfileResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.SetDataProfileResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2068,7 +2066,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataThrottlingResponse(
 		Use:   "set-data-throttling-response",
 		Short: "Call SetDataThrottlingResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2098,11 +2096,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetDataThrottlingResponse(
 
 			err = svcProxy.SetDataThrottlingResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.SetDataThrottlingResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2121,7 +2119,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetInitialAttachApnRespons
 		Use:   "set-initial-attach-apn-response",
 		Short: "Call SetInitialAttachApnResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2151,11 +2149,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetInitialAttachApnRespons
 
 			err = svcProxy.SetInitialAttachApnResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.SetInitialAttachApnResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2174,7 +2172,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetupDataCallResponse() *c
 		Use:   "setup-data-call-response",
 		Short: "Call SetupDataCallResponse(info RadioResponseInfo, dcResponse SetupDataCallResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2263,11 +2261,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetupDataCallResponse() *c
 
 			err = svcProxy.SetupDataCallResponse(ctx, flagInfo, flagDcResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.SetupDataCallResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2322,7 +2320,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StartHandoverResponse() *c
 		Use:   "start-handover-response",
 		Short: "Call StartHandoverResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2352,11 +2350,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StartHandoverResponse() *c
 
 			err = svcProxy.StartHandoverResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.StartHandoverResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2375,7 +2373,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StartKeepaliveResponse() *
 		Use:   "start-keepalive-response",
 		Short: "Call StartKeepaliveResponse(info RadioResponseInfo, status KeepaliveStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2409,11 +2407,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StartKeepaliveResponse() *
 
 			err = svcProxy.StartKeepaliveResponse(ctx, flagInfo, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.StartKeepaliveResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2434,7 +2432,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StopKeepaliveResponse() *c
 		Use:   "stop-keepalive-response",
 		Short: "Call StopKeepaliveResponse(info RadioResponseInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2464,11 +2462,11 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_StopKeepaliveResponse() *c
 
 			err = svcProxy.StopKeepaliveResponse(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.radio.data.IRadioDataResponse.StopKeepaliveResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

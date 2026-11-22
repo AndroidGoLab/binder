@@ -5,10 +5,8 @@
 package android_database
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidDatabaseIContentObserver_OnChange() *cobra.Command {
 		Use:   "on-change",
 		Short: "Call OnChange(selfUpdate bool, uri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidDatabaseIContentObserver_OnChange() *cobra.Command {
 
 			err = svcProxy.OnChange(ctx, flagSelfUpdate, flagUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.database.IContentObserver.OnChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -94,7 +92,7 @@ func newCmdAndroidDatabaseIContentObserver_OnChangeEtc() *cobra.Command {
 		Use:   "on-change-etc",
 		Short: "Call OnChangeEtc(selfUpdate bool, uri []Uri, flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -138,11 +136,11 @@ func newCmdAndroidDatabaseIContentObserver_OnChangeEtc() *cobra.Command {
 
 			err = svcProxy.OnChangeEtc(ctx, flagSelfUpdate, flagUri, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.database.IContentObserver.OnChangeEtc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

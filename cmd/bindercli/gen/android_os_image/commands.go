@@ -5,9 +5,7 @@
 package android_os_image
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -55,7 +53,7 @@ func newCmdAndroidOsImageIDynamicSystemService_StartInstallation() *cobra.Comman
 		Use:   "start-installation",
 		Short: "Call StartInstallation(dsuSlot string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidOsImageIDynamicSystemService_StartInstallation() *cobra.Comman
 
 			result, err := svcProxy.StartInstallation(ctx, flagDsuSlot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.StartInstallation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -105,7 +103,7 @@ func newCmdAndroidOsImageIDynamicSystemService_CreatePartition() *cobra.Command 
 		Use:   "create-partition",
 		Short: "Call CreatePartition(name string, size int64, readOnly bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -143,11 +141,11 @@ func newCmdAndroidOsImageIDynamicSystemService_CreatePartition() *cobra.Command 
 
 			result, err := svcProxy.CreatePartition(ctx, flagName, flagSize, flagReadOnly)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.CreatePartition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -169,7 +167,7 @@ func newCmdAndroidOsImageIDynamicSystemService_ClosePartition() *cobra.Command {
 		Use:   "close-partition",
 		Short: "Call ClosePartition() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -192,11 +190,11 @@ func newCmdAndroidOsImageIDynamicSystemService_ClosePartition() *cobra.Command {
 
 			result, err := svcProxy.ClosePartition(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.ClosePartition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -212,7 +210,7 @@ func newCmdAndroidOsImageIDynamicSystemService_FinishInstallation() *cobra.Comma
 		Use:   "finish-installation",
 		Short: "Call FinishInstallation() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdAndroidOsImageIDynamicSystemService_FinishInstallation() *cobra.Comma
 
 			result, err := svcProxy.FinishInstallation(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.FinishInstallation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -255,7 +253,7 @@ func newCmdAndroidOsImageIDynamicSystemService_GetInstallationProgress() *cobra.
 		Use:   "get-installation-progress",
 		Short: "Call GetInstallationProgress() -> GsiProgress",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -278,11 +276,11 @@ func newCmdAndroidOsImageIDynamicSystemService_GetInstallationProgress() *cobra.
 
 			result, err := svcProxy.GetInstallationProgress(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.GetInstallationProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -298,7 +296,7 @@ func newCmdAndroidOsImageIDynamicSystemService_Abort() *cobra.Command {
 		Use:   "abort",
 		Short: "Call Abort() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -321,11 +319,11 @@ func newCmdAndroidOsImageIDynamicSystemService_Abort() *cobra.Command {
 
 			result, err := svcProxy.Abort(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.Abort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -341,7 +339,7 @@ func newCmdAndroidOsImageIDynamicSystemService_IsInUse() *cobra.Command {
 		Use:   "is-in-use",
 		Short: "Call IsInUse() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -364,11 +362,11 @@ func newCmdAndroidOsImageIDynamicSystemService_IsInUse() *cobra.Command {
 
 			result, err := svcProxy.IsInUse(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.IsInUse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidOsImageIDynamicSystemService_IsInstalled() *cobra.Command {
 		Use:   "is-installed",
 		Short: "Call IsInstalled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -407,11 +405,11 @@ func newCmdAndroidOsImageIDynamicSystemService_IsInstalled() *cobra.Command {
 
 			result, err := svcProxy.IsInstalled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.IsInstalled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -427,7 +425,7 @@ func newCmdAndroidOsImageIDynamicSystemService_IsEnabled() *cobra.Command {
 		Use:   "is-enabled",
 		Short: "Call IsEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -450,11 +448,11 @@ func newCmdAndroidOsImageIDynamicSystemService_IsEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.IsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -470,7 +468,7 @@ func newCmdAndroidOsImageIDynamicSystemService_Remove() *cobra.Command {
 		Use:   "remove",
 		Short: "Call Remove() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -493,11 +491,11 @@ func newCmdAndroidOsImageIDynamicSystemService_Remove() *cobra.Command {
 
 			result, err := svcProxy.Remove(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.Remove: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -513,7 +511,7 @@ func newCmdAndroidOsImageIDynamicSystemService_SetEnable() *cobra.Command {
 		Use:   "set-enable",
 		Short: "Call SetEnable(enable bool, oneShot bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -546,11 +544,11 @@ func newCmdAndroidOsImageIDynamicSystemService_SetEnable() *cobra.Command {
 
 			result, err := svcProxy.SetEnable(ctx, flagEnable, flagOneShot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.SetEnable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -570,7 +568,7 @@ func newCmdAndroidOsImageIDynamicSystemService_SetAshmem() *cobra.Command {
 		Use:   "set-ashmem",
 		Short: "Call SetAshmem(fd int32, size int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -603,11 +601,11 @@ func newCmdAndroidOsImageIDynamicSystemService_SetAshmem() *cobra.Command {
 
 			result, err := svcProxy.SetAshmem(ctx, flagFd, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.SetAshmem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -627,7 +625,7 @@ func newCmdAndroidOsImageIDynamicSystemService_SubmitFromAshmem() *cobra.Command
 		Use:   "submit-from-ashmem",
 		Short: "Call SubmitFromAshmem(bytes int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -655,11 +653,11 @@ func newCmdAndroidOsImageIDynamicSystemService_SubmitFromAshmem() *cobra.Command
 
 			result, err := svcProxy.SubmitFromAshmem(ctx, flagBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.SubmitFromAshmem: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -677,7 +675,7 @@ func newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey() *cobra.Command 
 		Use:   "get-avb-public-key",
 		Short: "Call GetAvbPublicKey(dst AvbPublicKey) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -701,11 +699,11 @@ func newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey() *cobra.Command 
 			var flagDst gsi.AvbPublicKey
 			result, err := svcProxy.GetAvbPublicKey(ctx, flagDst)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.GetAvbPublicKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -721,7 +719,7 @@ func newCmdAndroidOsImageIDynamicSystemService_SuggestScratchSize() *cobra.Comma
 		Use:   "suggest-scratch-size",
 		Short: "Call SuggestScratchSize() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -744,11 +742,11 @@ func newCmdAndroidOsImageIDynamicSystemService_SuggestScratchSize() *cobra.Comma
 
 			result, err := svcProxy.SuggestScratchSize(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.SuggestScratchSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -764,7 +762,7 @@ func newCmdAndroidOsImageIDynamicSystemService_GetActiveDsuSlot() *cobra.Command
 		Use:   "get-active-dsu-slot",
 		Short: "Call GetActiveDsuSlot() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -787,11 +785,11 @@ func newCmdAndroidOsImageIDynamicSystemService_GetActiveDsuSlot() *cobra.Command
 
 			result, err := svcProxy.GetActiveDsuSlot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.os.image.IDynamicSystemService.GetActiveDsuSlot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

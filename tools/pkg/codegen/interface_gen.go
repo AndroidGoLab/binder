@@ -605,6 +605,14 @@ func writeStubReadParam(
 	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_data", "\t\t", "nil, ", "parcel.ErrIncompleteCodec", true) {
 		return false
 	}
+	if requiredScannerInput(param.Type, opts) {
+		base := strings.TrimPrefix(resolveTypeRef(typeRef, param.Type), "*")
+		f.P("\t\t%s, _err := readRequiredScannerSettings[%s](_data)", varName, base)
+		f.P("\t\tif _err != nil {")
+		f.P("\t\t\treturn nil, _err")
+		f.P("\t\t}")
+		return true
+	}
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubReadArrayParam(f, param.Type, varName, opts, typeRef)
 		return false
@@ -1033,6 +1041,15 @@ func writeStubWriteReturn(
 	}
 
 	if strings.Contains(info.WriteExpr, ".MarshalParcel") {
+		if isDisplayModeReference(retType) {
+			f.P("\t\tif _result == nil {")
+			f.P("\t\t\t_reply.WriteInt32(0)")
+			f.P("\t\t} else {")
+			f.P("\t\t\t_reply.WriteInt32(1)")
+			f.P("\t\t\tif _err := _result.MarshalParcel(ctx, _reply); _err != nil { return nil, _err }")
+			f.P("\t\t}")
+			return
+		}
 		// Parcelable return: write non-null indicator + marshal.
 		f.P("\t\t_reply.WriteInt32(1)")
 		marshalExpr := strings.ReplaceAll(info.WriteExpr, "_data", "_reply")
@@ -1398,6 +1415,16 @@ func writeSignatureAwareParams(
 	}
 	f.P("\t}")
 
+	// These source-bound one-argument transactions cannot omit or reorder their settings.
+	if len(wireParams) == 1 && requiredScannerInput(m.Params[wireParams[0].index].Type, opts) {
+		f.AddImport("fmt", "")
+		f.P("\tif _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {")
+		f.P("\t\treturn %sfmt.Errorf(%q)", codecErrorPrefix(hasReturn), m.MethodName+": incompatible native scanner signature")
+		f.P("\t}")
+		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, hasReturn, opts, typeRef)
+		return
+	}
+
 	f.P("\tif _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {")
 
 	// Normal path: write all params in compiled order.
@@ -1490,7 +1517,7 @@ func writeParamToParcelIndented(
 				f.P("%s\t%s", indent, writeExpr)
 			}
 			f.P("%s} else {", indent)
-			f.P("%s\t_data.WriteInt32(-1)", indent)
+			f.P("%s\t_data.WriteInt32(%d)", indent, nullableInterfaceMarker(param.Type))
 			f.P("%s}", indent)
 			return
 		}
@@ -1596,6 +1623,12 @@ func writeParamToParcel(
 	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", "\t", codecErrorPrefix(hasReturn)) {
 		return
 	}
+	if requiredScannerInput(param.Type, opts) {
+		f.P("\tif _err := writeRequiredScannerSettings(_data, %s); _err != nil {", varName)
+		f.P("\t\treturn %s_err", codecErrorPrefix(hasReturn))
+		f.P("\t}")
+		return
+	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeArrayToParcel(f, param.Type, varName, hasReturn, opts, typeRef)
@@ -1639,7 +1672,7 @@ func writeParamToParcel(
 				f.P("\t\t%s", writeExpr)
 			}
 			f.P("\t} else {")
-			f.P("\t\t_data.WriteInt32(-1)")
+			f.P("\t\t_data.WriteInt32(%d)", nullableInterfaceMarker(param.Type))
 			f.P("\t}")
 			return
 		}
@@ -1831,6 +1864,14 @@ func readReturnValue(
 		f.P("\t\treturn _result, _err")
 		f.P("\t}")
 		f.P("\tif _nullIndicator != 0 {")
+		if isDisplayModeReference(retType) {
+			base := strings.TrimPrefix(resolveTypeRef(typeRef, retType), "*")
+			f.P("\t\t_value := new(%s)", base)
+			f.P("\t\tif _err = _value.UnmarshalParcel(_reply); _err != nil { return nil, _err }")
+			f.P("\t\t_result = _value")
+			f.P("\t}")
+			return
+		}
 		f.P("\t\tif _err = _result.UnmarshalParcel(_reply); _err != nil {")
 		f.P("\t\t\treturn _result, _err")
 		f.P("\t\t}")
@@ -2573,16 +2614,34 @@ func methodSignature(
 	return fmt.Sprintf("%s(%s) error", goName, paramStr)
 }
 
-// interfaceWireType preserves Java nullability for an incomplete scalar.
+// isDisplayModeReference identifies the scoped nullable Java display object.
 //
-// Example: a nil *ProxyInfo clears the proxy without encoding a body.
+// Example: a display preference null is encoded as the typed-object zero marker.
+func isDisplayModeReference(ts *parser.TypeSpecifier) bool {
+	return !ts.IsArray && typeIdentityName(ts) == "android.view.Display.Mode"
+}
+
+// nullableInterfaceMarker gives the established null marker for this parameter.
+//
+// Example: Display.Mode keeps Java's zero marker without changing other codecs.
+func nullableInterfaceMarker(ts *parser.TypeSpecifier) int {
+	if isDisplayModeReference(ts) {
+		return 0
+	}
+	return -1
+}
+
+// interfaceWireType preserves Java nullability for nominal values and checks required native inputs by reference.
+//
+// Example: a nil *ProxyInfo clears the proxy, but a nil *PnoSettings is invalid.
 func interfaceWireType(
 	typeRef *TypeRefResolver,
 	ts *parser.TypeSpecifier,
 	opts GenOptions,
 ) string {
 	goType := resolveTypeRef(typeRef, ts)
-	if !ts.IsArray && typeIdentityName(ts) != "List" && opts.IsIncompleteParcelable(ts) && !strings.HasPrefix(goType, "*") {
+	if !strings.HasPrefix(goType, "*") &&
+		(requiredScannerInput(ts, opts) || !ts.IsArray && typeIdentityName(ts) != "List" && opts.IsIncompleteParcelable(ts)) {
 		return "*" + goType
 	}
 	return goType

@@ -5,10 +5,8 @@
 package com_android_systemui_wallet_controller
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -43,7 +41,7 @@ func newCmdComAndroidSystemuiWalletControllerIWalletCardsUpdatedListener_Registe
 		Use:   "register-new-wallet-cards",
 		Short: "Call RegisterNewWalletCards(cards []WalletCard)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdComAndroidSystemuiWalletControllerIWalletCardsUpdatedListener_Registe
 
 			err = svcProxy.RegisterNewWalletCards(ctx, flagCards)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.wallet.controller.IWalletCardsUpdatedListener.RegisterNewWalletCards: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdComAndroidSystemuiWalletControllerIWalletContextualLocationsService_A
 		Use:   "add-wallet-cards-updated-listener",
 		Short: "Call AddWalletCardsUpdatedListener(listener IWalletCardsUpdatedListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -144,11 +142,11 @@ func newCmdComAndroidSystemuiWalletControllerIWalletContextualLocationsService_A
 
 			err = svcProxy.AddWalletCardsUpdatedListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.wallet.controller.IWalletContextualLocationsService.AddWalletCardsUpdatedListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -166,7 +164,7 @@ func newCmdComAndroidSystemuiWalletControllerIWalletContextualLocationsService_O
 		Use:   "on-wallet-contextual-locations-state-updated",
 		Short: "Call OnWalletContextualLocationsStateUpdated(storeLocations []string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -198,11 +196,11 @@ func newCmdComAndroidSystemuiWalletControllerIWalletContextualLocationsService_O
 
 			err = svcProxy.OnWalletContextualLocationsStateUpdated(ctx, flagStoreLocations)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.systemui.wallet.controller.IWalletContextualLocationsService.OnWalletContextualLocationsStateUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

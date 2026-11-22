@@ -5,9 +5,7 @@
 package android_media_metrics
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackMetrics() *cobr
 		Use:   "report-playback-metrics",
 		Short: "Call ReportPlaybackMetrics(sessionId string, metrics PlaybackMetrics)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackMetrics() *cobr
 
 			err = svcProxy.ReportPlaybackMetrics(ctx, flagSessionId, flagMetrics)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportPlaybackMetrics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetPlaybackSessionId() *cobra
 		Use:   "get-playback-session-id",
 		Short: "Call GetPlaybackSessionId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetPlaybackSessionId() *cobra
 
 			result, err := svcProxy.GetPlaybackSessionId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.GetPlaybackSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -147,7 +145,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetRecordingSessionId() *cobr
 		Use:   "get-recording-session-id",
 		Short: "Call GetRecordingSessionId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -170,11 +168,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetRecordingSessionId() *cobr
 
 			result, err := svcProxy.GetRecordingSessionId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.GetRecordingSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -190,7 +188,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportNetworkEvent() *cobra.C
 		Use:   "report-network-event",
 		Short: "Call ReportNetworkEvent(sessionId string, event NetworkEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -220,11 +218,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportNetworkEvent() *cobra.C
 
 			err = svcProxy.ReportNetworkEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportNetworkEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -242,7 +240,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackErrorEvent() *c
 		Use:   "report-playback-error-event",
 		Short: "Call ReportPlaybackErrorEvent(sessionId string, event PlaybackErrorEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -272,11 +270,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackErrorEvent() *c
 
 			err = svcProxy.ReportPlaybackErrorEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportPlaybackErrorEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -294,7 +292,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackStateEvent() *c
 		Use:   "report-playback-state-event",
 		Short: "Call ReportPlaybackStateEvent(sessionId string, event PlaybackStateEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -324,11 +322,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportPlaybackStateEvent() *c
 
 			err = svcProxy.ReportPlaybackStateEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportPlaybackStateEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -346,7 +344,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportTrackChangeEvent() *cob
 		Use:   "report-track-change-event",
 		Short: "Call ReportTrackChangeEvent(sessionId string, event TrackChangeEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -376,11 +374,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportTrackChangeEvent() *cob
 
 			err = svcProxy.ReportTrackChangeEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportTrackChangeEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -398,7 +396,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportEditingEndedEvent() *co
 		Use:   "report-editing-ended-event",
 		Short: "Call ReportEditingEndedEvent(sessionId string, event EditingEndedEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -428,11 +426,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportEditingEndedEvent() *co
 
 			err = svcProxy.ReportEditingEndedEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportEditingEndedEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -450,7 +448,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetTranscodingSessionId() *co
 		Use:   "get-transcoding-session-id",
 		Short: "Call GetTranscodingSessionId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -473,11 +471,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetTranscodingSessionId() *co
 
 			result, err := svcProxy.GetTranscodingSessionId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.GetTranscodingSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -493,7 +491,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetEditingSessionId() *cobra.
 		Use:   "get-editing-session-id",
 		Short: "Call GetEditingSessionId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -516,11 +514,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetEditingSessionId() *cobra.
 
 			result, err := svcProxy.GetEditingSessionId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.GetEditingSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -536,7 +534,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetBundleSessionId() *cobra.C
 		Use:   "get-bundle-session-id",
 		Short: "Call GetBundleSessionId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -559,11 +557,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_GetBundleSessionId() *cobra.C
 
 			result, err := svcProxy.GetBundleSessionId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.GetBundleSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -579,7 +577,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportBundleMetrics() *cobra.
 		Use:   "report-bundle-metrics",
 		Short: "Call ReportBundleMetrics(sessionId string, metrics PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -609,11 +607,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReportBundleMetrics() *cobra.
 
 			err = svcProxy.ReportBundleMetrics(ctx, flagSessionId, flagMetrics)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReportBundleMetrics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -631,7 +629,7 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReleaseSessionId() *cobra.Com
 		Use:   "release-session-id",
 		Short: "Call ReleaseSessionId(sessionId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -659,11 +657,11 @@ func newCmdAndroidMediaMetricsIMediaMetricsManager_ReleaseSessionId() *cobra.Com
 
 			err = svcProxy.ReleaseSessionId(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.metrics.IMediaMetricsManager.ReleaseSessionId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

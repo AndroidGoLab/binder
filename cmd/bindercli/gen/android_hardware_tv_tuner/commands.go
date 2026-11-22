@@ -5,11 +5,9 @@
 package android_hardware_tv_tuner
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -64,7 +62,7 @@ func newCmdAndroidHardwareTvTunerIDemux_SetFrontendDataSource() *cobra.Command {
 		Use:   "set-frontend-data-source",
 		Short: "Call SetFrontendDataSource(frontendId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -92,11 +90,11 @@ func newCmdAndroidHardwareTvTunerIDemux_SetFrontendDataSource() *cobra.Command {
 
 			err = svcProxy.SetFrontendDataSource(ctx, flagFrontendId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.SetFrontendDataSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -114,7 +112,7 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenFilter() *cobra.Command {
 		Use:   "open-filter",
 		Short: "Call OpenFilter(type_ DemuxFilterType, bufferSize int32, cb IFilterCallback) -> IFilter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -168,11 +166,11 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenFilter() *cobra.Command {
 
 			result, err := svcProxy.OpenFilter(ctx, flagType_, flagBufferSize, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.OpenFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -199,7 +197,7 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenTimeFilter() *cobra.Command {
 		Use:   "open-time-filter",
 		Short: "Call OpenTimeFilter() -> ITimeFilter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -222,11 +220,11 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenTimeFilter() *cobra.Command {
 
 			result, err := svcProxy.OpenTimeFilter(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.OpenTimeFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -242,7 +240,7 @@ func newCmdAndroidHardwareTvTunerIDemux_GetAvSyncHwId() *cobra.Command {
 		Use:   "get-av-sync-hw-id",
 		Short: "Call GetAvSyncHwId(filter IFilter) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -275,11 +273,11 @@ func newCmdAndroidHardwareTvTunerIDemux_GetAvSyncHwId() *cobra.Command {
 
 			result, err := svcProxy.GetAvSyncHwId(ctx, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.GetAvSyncHwId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -297,7 +295,7 @@ func newCmdAndroidHardwareTvTunerIDemux_GetAvSyncTime() *cobra.Command {
 		Use:   "get-av-sync-time",
 		Short: "Call GetAvSyncTime(avSyncHwId int32) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -325,11 +323,11 @@ func newCmdAndroidHardwareTvTunerIDemux_GetAvSyncTime() *cobra.Command {
 
 			result, err := svcProxy.GetAvSyncTime(ctx, flagAvSyncHwId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.GetAvSyncTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -347,7 +345,7 @@ func newCmdAndroidHardwareTvTunerIDemux_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -370,11 +368,11 @@ func newCmdAndroidHardwareTvTunerIDemux_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -390,7 +388,7 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenDvr() *cobra.Command {
 		Use:   "open-dvr",
 		Short: "Call OpenDvr(type_ DvrType, bufferSize int32, cb IDvrCallback) -> IDvr",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -434,11 +432,11 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenDvr() *cobra.Command {
 
 			result, err := svcProxy.OpenDvr(ctx, flagType_, flagBufferSize, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.OpenDvr: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -460,7 +458,7 @@ func newCmdAndroidHardwareTvTunerIDemux_ConnectCiCam() *cobra.Command {
 		Use:   "connect-ci-cam",
 		Short: "Call ConnectCiCam(ciCamId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -488,11 +486,11 @@ func newCmdAndroidHardwareTvTunerIDemux_ConnectCiCam() *cobra.Command {
 
 			err = svcProxy.ConnectCiCam(ctx, flagCiCamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.ConnectCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -510,7 +508,7 @@ func newCmdAndroidHardwareTvTunerIDemux_DisconnectCiCam() *cobra.Command {
 		Use:   "disconnect-ci-cam",
 		Short: "Call DisconnectCiCam()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -533,11 +531,11 @@ func newCmdAndroidHardwareTvTunerIDemux_DisconnectCiCam() *cobra.Command {
 
 			err = svcProxy.DisconnectCiCam(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDemux.DisconnectCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -568,7 +566,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_SetDemuxSource() *cobra.Command {
 		Use:   "set-demux-source",
 		Short: "Call SetDemuxSource(demuxId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -596,11 +594,11 @@ func newCmdAndroidHardwareTvTunerIDescrambler_SetDemuxSource() *cobra.Command {
 
 			err = svcProxy.SetDemuxSource(ctx, flagDemuxId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDescrambler.SetDemuxSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -618,7 +616,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_SetKeyToken() *cobra.Command {
 		Use:   "set-key-token",
 		Short: "Call SetKeyToken(keyToken []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -650,11 +648,11 @@ func newCmdAndroidHardwareTvTunerIDescrambler_SetKeyToken() *cobra.Command {
 
 			err = svcProxy.SetKeyToken(ctx, flagKeyToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDescrambler.SetKeyToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -672,7 +670,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_AddPid() *cobra.Command {
 		Use:   "add-pid",
 		Short: "Call AddPid(pid DemuxPid, optionalSourceFilter IFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -711,11 +709,11 @@ func newCmdAndroidHardwareTvTunerIDescrambler_AddPid() *cobra.Command {
 
 			err = svcProxy.AddPid(ctx, flagPid, flagOptionalSourceFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDescrambler.AddPid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -736,7 +734,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_RemovePid() *cobra.Command {
 		Use:   "remove-pid",
 		Short: "Call RemovePid(pid DemuxPid, optionalSourceFilter IFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -775,11 +773,11 @@ func newCmdAndroidHardwareTvTunerIDescrambler_RemovePid() *cobra.Command {
 
 			err = svcProxy.RemovePid(ctx, flagPid, flagOptionalSourceFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDescrambler.RemovePid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -800,7 +798,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -823,11 +821,11 @@ func newCmdAndroidHardwareTvTunerIDescrambler_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDescrambler.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -862,7 +860,7 @@ func newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc() *cobra.Command {
 		Use:   "get-queue-desc",
 		Short: "Call GetQueueDesc(queue MQDescriptor)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -886,11 +884,11 @@ func newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc() *cobra.Command {
 			var flagQueue fmq.MQDescriptor
 			err = svcProxy.GetQueueDesc(ctx, flagQueue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.GetQueueDesc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -906,7 +904,7 @@ func newCmdAndroidHardwareTvTunerIDvr_Configure() *cobra.Command {
 		Use:   "configure",
 		Short: "Call Configure(settings DvrSettings)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -945,11 +943,11 @@ func newCmdAndroidHardwareTvTunerIDvr_Configure() *cobra.Command {
 
 			err = svcProxy.Configure(ctx, flagSettings)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.Configure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -976,7 +974,7 @@ func newCmdAndroidHardwareTvTunerIDvr_AttachFilter() *cobra.Command {
 		Use:   "attach-filter",
 		Short: "Call AttachFilter(filter IFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1009,11 +1007,11 @@ func newCmdAndroidHardwareTvTunerIDvr_AttachFilter() *cobra.Command {
 
 			err = svcProxy.AttachFilter(ctx, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.AttachFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1031,7 +1029,7 @@ func newCmdAndroidHardwareTvTunerIDvr_DetachFilter() *cobra.Command {
 		Use:   "detach-filter",
 		Short: "Call DetachFilter(filter IFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1064,11 +1062,11 @@ func newCmdAndroidHardwareTvTunerIDvr_DetachFilter() *cobra.Command {
 
 			err = svcProxy.DetachFilter(ctx, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.DetachFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1086,7 +1084,7 @@ func newCmdAndroidHardwareTvTunerIDvr_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1109,11 +1107,11 @@ func newCmdAndroidHardwareTvTunerIDvr_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1129,7 +1127,7 @@ func newCmdAndroidHardwareTvTunerIDvr_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1152,11 +1150,11 @@ func newCmdAndroidHardwareTvTunerIDvr_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1172,7 +1170,7 @@ func newCmdAndroidHardwareTvTunerIDvr_Flush() *cobra.Command {
 		Use:   "flush",
 		Short: "Call Flush()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1195,11 +1193,11 @@ func newCmdAndroidHardwareTvTunerIDvr_Flush() *cobra.Command {
 
 			err = svcProxy.Flush(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1215,7 +1213,7 @@ func newCmdAndroidHardwareTvTunerIDvr_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1238,11 +1236,11 @@ func newCmdAndroidHardwareTvTunerIDvr_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1258,7 +1256,7 @@ func newCmdAndroidHardwareTvTunerIDvr_SetStatusCheckIntervalHint() *cobra.Comman
 		Use:   "set-status-check-interval-hint",
 		Short: "Call SetStatusCheckIntervalHint(milliseconds int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1286,11 +1284,11 @@ func newCmdAndroidHardwareTvTunerIDvr_SetStatusCheckIntervalHint() *cobra.Comman
 
 			err = svcProxy.SetStatusCheckIntervalHint(ctx, flagMilliseconds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvr.SetStatusCheckIntervalHint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1320,7 +1318,7 @@ func newCmdAndroidHardwareTvTunerIDvrCallback_OnPlaybackStatus() *cobra.Command 
 		Use:   "on-playback-status",
 		Short: "Call OnPlaybackStatus(status PlaybackStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1349,11 +1347,11 @@ func newCmdAndroidHardwareTvTunerIDvrCallback_OnPlaybackStatus() *cobra.Command 
 
 			err = svcProxy.OnPlaybackStatus(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvrCallback.OnPlaybackStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1371,7 +1369,7 @@ func newCmdAndroidHardwareTvTunerIDvrCallback_OnRecordStatus() *cobra.Command {
 		Use:   "on-record-status",
 		Short: "Call OnRecordStatus(status RecordStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1400,11 +1398,11 @@ func newCmdAndroidHardwareTvTunerIDvrCallback_OnRecordStatus() *cobra.Command {
 
 			err = svcProxy.OnRecordStatus(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IDvrCallback.OnRecordStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1447,7 +1445,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetQueueDesc() *cobra.Command {
 		Use:   "get-queue-desc",
 		Short: "Call GetQueueDesc(queue MQDescriptor)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1471,11 +1469,11 @@ func newCmdAndroidHardwareTvTunerIFilter_GetQueueDesc() *cobra.Command {
 			var flagQueue fmq.MQDescriptor
 			err = svcProxy.GetQueueDesc(ctx, flagQueue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetQueueDesc: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1491,7 +1489,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1514,11 +1512,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1534,7 +1532,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 		Use:   "configure",
 		Short: "Call Configure(settings DemuxFilterSettings)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1690,11 +1688,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 
 			err = svcProxy.Configure(ctx, flagSettings)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.Configure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1778,7 +1776,7 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureAvStreamType() *cobra.Command 
 		Use:   "configure-av-stream-type",
 		Short: "Call ConfigureAvStreamType(avStreamType AvStreamType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1809,11 +1807,11 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureAvStreamType() *cobra.Command 
 
 			err = svcProxy.ConfigureAvStreamType(ctx, flagAvStreamType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.ConfigureAvStreamType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1832,7 +1830,7 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureIpCid() *cobra.Command {
 		Use:   "configure-ip-cid",
 		Short: "Call ConfigureIpCid(ipCid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1860,11 +1858,11 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureIpCid() *cobra.Command {
 
 			err = svcProxy.ConfigureIpCid(ctx, flagIpCid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.ConfigureIpCid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1882,7 +1880,7 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureMonitorEvent() *cobra.Command 
 		Use:   "configure-monitor-event",
 		Short: "Call ConfigureMonitorEvent(monitorEventTypes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1910,11 +1908,11 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureMonitorEvent() *cobra.Command 
 
 			err = svcProxy.ConfigureMonitorEvent(ctx, flagMonitorEventTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.ConfigureMonitorEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1932,7 +1930,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1955,11 +1953,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1975,7 +1973,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1998,11 +1996,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2018,7 +2016,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Flush() *cobra.Command {
 		Use:   "flush",
 		Short: "Call Flush()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2041,11 +2039,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Flush() *cobra.Command {
 
 			err = svcProxy.Flush(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2061,7 +2059,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetAvSharedHandle() *cobra.Command {
 		Use:   "get-av-shared-handle",
 		Short: "Call GetAvSharedHandle(avMemory NativeHandle) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2085,11 +2083,11 @@ func newCmdAndroidHardwareTvTunerIFilter_GetAvSharedHandle() *cobra.Command {
 			var flagAvMemory common.NativeHandle
 			result, err := svcProxy.GetAvSharedHandle(ctx, flagAvMemory)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetAvSharedHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2105,7 +2103,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetId() *cobra.Command {
 		Use:   "get-id",
 		Short: "Call GetId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2128,11 +2126,11 @@ func newCmdAndroidHardwareTvTunerIFilter_GetId() *cobra.Command {
 
 			result, err := svcProxy.GetId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2148,7 +2146,7 @@ func newCmdAndroidHardwareTvTunerIFilter_GetId64Bit() *cobra.Command {
 		Use:   "get-id64-bit",
 		Short: "Call GetId64Bit() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2171,11 +2169,11 @@ func newCmdAndroidHardwareTvTunerIFilter_GetId64Bit() *cobra.Command {
 
 			result, err := svcProxy.GetId64Bit(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.GetId64Bit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2191,7 +2189,7 @@ func newCmdAndroidHardwareTvTunerIFilter_ReleaseAvHandle() *cobra.Command {
 		Use:   "release-av-handle",
 		Short: "Call ReleaseAvHandle(avMemory NativeHandle, avDataId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2239,11 +2237,11 @@ func newCmdAndroidHardwareTvTunerIFilter_ReleaseAvHandle() *cobra.Command {
 
 			err = svcProxy.ReleaseAvHandle(ctx, flagAvMemory, flagAvDataId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.ReleaseAvHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2263,7 +2261,7 @@ func newCmdAndroidHardwareTvTunerIFilter_SetDataSource() *cobra.Command {
 		Use:   "set-data-source",
 		Short: "Call SetDataSource(filter IFilter)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2296,11 +2294,11 @@ func newCmdAndroidHardwareTvTunerIFilter_SetDataSource() *cobra.Command {
 
 			err = svcProxy.SetDataSource(ctx, flagFilter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.SetDataSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2318,7 +2316,7 @@ func newCmdAndroidHardwareTvTunerIFilter_SetDelayHint() *cobra.Command {
 		Use:   "set-delay-hint",
 		Short: "Call SetDelayHint(hint FilterDelayHint)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2346,11 +2344,11 @@ func newCmdAndroidHardwareTvTunerIFilter_SetDelayHint() *cobra.Command {
 
 			err = svcProxy.SetDelayHint(ctx, flagHint)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilter.SetDelayHint: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2380,7 +2378,7 @@ func newCmdAndroidHardwareTvTunerIFilterCallback_OnFilterEvent() *cobra.Command 
 		Use:   "on-filter-event",
 		Short: "Call OnFilterEvent(events []DemuxFilterEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2414,11 +2412,11 @@ func newCmdAndroidHardwareTvTunerIFilterCallback_OnFilterEvent() *cobra.Command 
 
 			err = svcProxy.OnFilterEvent(ctx, flagEvents)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilterCallback.OnFilterEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2436,7 +2434,7 @@ func newCmdAndroidHardwareTvTunerIFilterCallback_OnFilterStatus() *cobra.Command
 		Use:   "on-filter-status",
 		Short: "Call OnFilterStatus(status DemuxFilterStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2465,11 +2463,11 @@ func newCmdAndroidHardwareTvTunerIFilterCallback_OnFilterStatus() *cobra.Command
 
 			err = svcProxy.OnFilterStatus(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFilterCallback.OnFilterStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2510,7 +2508,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback IFrontendCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2543,11 +2541,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2565,7 +2563,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 		Use:   "tune",
 		Short: "Call Tune(settings FrontendSettings)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2790,11 +2788,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 
 			err = svcProxy.Tune(ctx, flagSettings)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.Tune: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2918,7 +2916,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_StopTune() *cobra.Command {
 		Use:   "stop-tune",
 		Short: "Call StopTune()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2941,11 +2939,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_StopTune() *cobra.Command {
 
 			err = svcProxy.StopTune(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.StopTune: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2961,7 +2959,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2984,11 +2982,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3004,7 +3002,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 		Use:   "scan",
 		Short: "Call Scan(settings FrontendSettings, type_ FrontendScanType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3235,11 +3233,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 
 			err = svcProxy.Scan(ctx, flagSettings, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.Scan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3365,7 +3363,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_StopScan() *cobra.Command {
 		Use:   "stop-scan",
 		Short: "Call StopScan()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3388,11 +3386,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_StopScan() *cobra.Command {
 
 			err = svcProxy.StopScan(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.StopScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3408,7 +3406,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetStatus() *cobra.Command {
 		Use:   "get-status",
 		Short: "Call GetStatus(statusTypes []FrontendStatusType) -> []FrontendStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3442,11 +3440,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetStatus() *cobra.Command {
 
 			result, err := svcProxy.GetStatus(ctx, flagStatusTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.GetStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3464,7 +3462,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_SetLnb() *cobra.Command {
 		Use:   "set-lnb",
 		Short: "Call SetLnb(lnbId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3492,11 +3490,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_SetLnb() *cobra.Command {
 
 			err = svcProxy.SetLnb(ctx, flagLnbId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.SetLnb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3514,7 +3512,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_LinkCiCam() *cobra.Command {
 		Use:   "link-ci-cam",
 		Short: "Call LinkCiCam(ciCamId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3542,11 +3540,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_LinkCiCam() *cobra.Command {
 
 			result, err := svcProxy.LinkCiCam(ctx, flagCiCamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.LinkCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3564,7 +3562,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_UnlinkCiCam() *cobra.Command {
 		Use:   "unlink-ci-cam",
 		Short: "Call UnlinkCiCam(ciCamId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3592,11 +3590,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_UnlinkCiCam() *cobra.Command {
 
 			err = svcProxy.UnlinkCiCam(ctx, flagCiCamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.UnlinkCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3614,7 +3612,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetHardwareInfo() *cobra.Command {
 		Use:   "get-hardware-info",
 		Short: "Call GetHardwareInfo() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3637,11 +3635,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetHardwareInfo() *cobra.Command {
 
 			result, err := svcProxy.GetHardwareInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.GetHardwareInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3657,7 +3655,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_RemoveOutputPid() *cobra.Command {
 		Use:   "remove-output-pid",
 		Short: "Call RemoveOutputPid(pid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3685,11 +3683,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_RemoveOutputPid() *cobra.Command {
 
 			err = svcProxy.RemoveOutputPid(ctx, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.RemoveOutputPid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3707,7 +3705,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetFrontendStatusReadiness() *cobra.C
 		Use:   "get-frontend-status-readiness",
 		Short: "Call GetFrontendStatusReadiness(statusTypes []FrontendStatusType) -> []FrontendStatusReadiness",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3741,11 +3739,11 @@ func newCmdAndroidHardwareTvTunerIFrontend_GetFrontendStatusReadiness() *cobra.C
 
 			result, err := svcProxy.GetFrontendStatusReadiness(ctx, flagStatusTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontend.GetFrontendStatusReadiness: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3775,7 +3773,7 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnEvent() *cobra.Command {
 		Use:   "on-event",
 		Short: "Call OnEvent(frontendEventType FrontendEventType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3804,11 +3802,11 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnEvent() *cobra.Command {
 
 			err = svcProxy.OnEvent(ctx, flagFrontendEventType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontendCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3826,7 +3824,7 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 		Use:   "on-scan-message",
 		Short: "Call OnScanMessage(type_ FrontendScanMessageType, message FrontendScanMessage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3956,11 +3954,11 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 
 			err = svcProxy.OnScanMessage(ctx, flagType_, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.IFrontendCallback.OnScanMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4023,7 +4021,7 @@ func newCmdAndroidHardwareTvTunerILnb_SetCallback() *cobra.Command {
 		Use:   "set-callback",
 		Short: "Call SetCallback(callback ILnbCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4056,11 +4054,11 @@ func newCmdAndroidHardwareTvTunerILnb_SetCallback() *cobra.Command {
 
 			err = svcProxy.SetCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.SetCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4078,7 +4076,7 @@ func newCmdAndroidHardwareTvTunerILnb_SetVoltage() *cobra.Command {
 		Use:   "set-voltage",
 		Short: "Call SetVoltage(voltage LnbVoltage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4107,11 +4105,11 @@ func newCmdAndroidHardwareTvTunerILnb_SetVoltage() *cobra.Command {
 
 			err = svcProxy.SetVoltage(ctx, flagVoltage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.SetVoltage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4129,7 +4127,7 @@ func newCmdAndroidHardwareTvTunerILnb_SetTone() *cobra.Command {
 		Use:   "set-tone",
 		Short: "Call SetTone(tone LnbTone)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4158,11 +4156,11 @@ func newCmdAndroidHardwareTvTunerILnb_SetTone() *cobra.Command {
 
 			err = svcProxy.SetTone(ctx, flagTone)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.SetTone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4180,7 +4178,7 @@ func newCmdAndroidHardwareTvTunerILnb_SetSatellitePosition() *cobra.Command {
 		Use:   "set-satellite-position",
 		Short: "Call SetSatellitePosition(position LnbPosition)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4209,11 +4207,11 @@ func newCmdAndroidHardwareTvTunerILnb_SetSatellitePosition() *cobra.Command {
 
 			err = svcProxy.SetSatellitePosition(ctx, flagPosition)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.SetSatellitePosition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4231,7 +4229,7 @@ func newCmdAndroidHardwareTvTunerILnb_SendDiseqcMessage() *cobra.Command {
 		Use:   "send-diseqc-message",
 		Short: "Call SendDiseqcMessage(diseqcMessage []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4263,11 +4261,11 @@ func newCmdAndroidHardwareTvTunerILnb_SendDiseqcMessage() *cobra.Command {
 
 			err = svcProxy.SendDiseqcMessage(ctx, flagDiseqcMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.SendDiseqcMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4285,7 +4283,7 @@ func newCmdAndroidHardwareTvTunerILnb_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4308,11 +4306,11 @@ func newCmdAndroidHardwareTvTunerILnb_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnb.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4340,7 +4338,7 @@ func newCmdAndroidHardwareTvTunerILnbCallback_OnDiseqcMessage() *cobra.Command {
 		Use:   "on-diseqc-message",
 		Short: "Call OnDiseqcMessage(diseqcMessage []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4372,11 +4370,11 @@ func newCmdAndroidHardwareTvTunerILnbCallback_OnDiseqcMessage() *cobra.Command {
 
 			err = svcProxy.OnDiseqcMessage(ctx, flagDiseqcMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnbCallback.OnDiseqcMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4394,7 +4392,7 @@ func newCmdAndroidHardwareTvTunerILnbCallback_OnEvent() *cobra.Command {
 		Use:   "on-event",
 		Short: "Call OnEvent(lnbEventType LnbEventType)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4423,11 +4421,11 @@ func newCmdAndroidHardwareTvTunerILnbCallback_OnEvent() *cobra.Command {
 
 			err = svcProxy.OnEvent(ctx, flagLnbEventType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ILnbCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4460,7 +4458,7 @@ func newCmdAndroidHardwareTvTunerITimeFilter_SetTimeStamp() *cobra.Command {
 		Use:   "set-time-stamp",
 		Short: "Call SetTimeStamp(timeStamp int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4488,11 +4486,11 @@ func newCmdAndroidHardwareTvTunerITimeFilter_SetTimeStamp() *cobra.Command {
 
 			err = svcProxy.SetTimeStamp(ctx, flagTimeStamp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITimeFilter.SetTimeStamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4510,7 +4508,7 @@ func newCmdAndroidHardwareTvTunerITimeFilter_ClearTimeStamp() *cobra.Command {
 		Use:   "clear-time-stamp",
 		Short: "Call ClearTimeStamp()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4533,11 +4531,11 @@ func newCmdAndroidHardwareTvTunerITimeFilter_ClearTimeStamp() *cobra.Command {
 
 			err = svcProxy.ClearTimeStamp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITimeFilter.ClearTimeStamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4553,7 +4551,7 @@ func newCmdAndroidHardwareTvTunerITimeFilter_GetTimeStamp() *cobra.Command {
 		Use:   "get-time-stamp",
 		Short: "Call GetTimeStamp() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4576,11 +4574,11 @@ func newCmdAndroidHardwareTvTunerITimeFilter_GetTimeStamp() *cobra.Command {
 
 			result, err := svcProxy.GetTimeStamp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITimeFilter.GetTimeStamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4596,7 +4594,7 @@ func newCmdAndroidHardwareTvTunerITimeFilter_GetSourceTime() *cobra.Command {
 		Use:   "get-source-time",
 		Short: "Call GetSourceTime() -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4619,11 +4617,11 @@ func newCmdAndroidHardwareTvTunerITimeFilter_GetSourceTime() *cobra.Command {
 
 			result, err := svcProxy.GetSourceTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITimeFilter.GetSourceTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4639,7 +4637,7 @@ func newCmdAndroidHardwareTvTunerITimeFilter_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4662,11 +4660,11 @@ func newCmdAndroidHardwareTvTunerITimeFilter_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITimeFilter.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4708,7 +4706,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetFrontendIds() *cobra.Command {
 		Use:   "get-frontend-ids",
 		Short: "Call GetFrontendIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4731,11 +4729,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetFrontendIds() *cobra.Command {
 
 			result, err := svcProxy.GetFrontendIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetFrontendIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4751,7 +4749,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenFrontendById() *cobra.Command {
 		Use:   "open-frontend-by-id",
 		Short: "Call OpenFrontendById(frontendId int32) -> IFrontend",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4779,11 +4777,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenFrontendById() *cobra.Command {
 
 			result, err := svcProxy.OpenFrontendById(ctx, flagFrontendId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenFrontendById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4801,7 +4799,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 		Use:   "open-demux",
 		Short: "Call OpenDemux(demuxId []int32) -> IDemux",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4825,11 +4823,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 			var flagDemuxId []int32
 			result, err := svcProxy.OpenDemux(ctx, flagDemuxId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDemux: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4845,7 +4843,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxCaps() *cobra.Command {
 		Use:   "get-demux-caps",
 		Short: "Call GetDemuxCaps() -> DemuxCapabilities",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4868,11 +4866,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxCaps() *cobra.Command {
 
 			result, err := svcProxy.GetDemuxCaps(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetDemuxCaps: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4888,7 +4886,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDescrambler() *cobra.Command {
 		Use:   "open-descrambler",
 		Short: "Call OpenDescrambler() -> IDescrambler",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4911,11 +4909,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDescrambler() *cobra.Command {
 
 			result, err := svcProxy.OpenDescrambler(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDescrambler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4931,7 +4929,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetFrontendInfo() *cobra.Command {
 		Use:   "get-frontend-info",
 		Short: "Call GetFrontendInfo(frontendId int32) -> FrontendInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4959,11 +4957,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetFrontendInfo() *cobra.Command {
 
 			result, err := svcProxy.GetFrontendInfo(ctx, flagFrontendId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetFrontendInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4981,7 +4979,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetLnbIds() *cobra.Command {
 		Use:   "get-lnb-ids",
 		Short: "Call GetLnbIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5004,11 +5002,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetLnbIds() *cobra.Command {
 
 			result, err := svcProxy.GetLnbIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetLnbIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5024,7 +5022,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbById() *cobra.Command {
 		Use:   "open-lnb-by-id",
 		Short: "Call OpenLnbById(lnbId int32) -> ILnb",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5052,11 +5050,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbById() *cobra.Command {
 
 			result, err := svcProxy.OpenLnbById(ctx, flagLnbId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenLnbById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5074,7 +5072,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 		Use:   "open-lnb-by-name",
 		Short: "Call OpenLnbByName(lnbName string, lnbId []int32) -> ILnb",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5103,11 +5101,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 			var flagLnbId []int32
 			result, err := svcProxy.OpenLnbByName(ctx, flagLnbName, flagLnbId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenLnbByName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5125,7 +5123,7 @@ func newCmdAndroidHardwareTvTunerITuner_SetLna() *cobra.Command {
 		Use:   "set-lna",
 		Short: "Call SetLna(bEnable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5153,11 +5151,11 @@ func newCmdAndroidHardwareTvTunerITuner_SetLna() *cobra.Command {
 
 			err = svcProxy.SetLna(ctx, flagBEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.SetLna: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5175,7 +5173,7 @@ func newCmdAndroidHardwareTvTunerITuner_SetMaxNumberOfFrontends() *cobra.Command
 		Use:   "set-max-number-of-frontends",
 		Short: "Call SetMaxNumberOfFrontends(frontendType FrontendType, maxNumber int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5209,11 +5207,11 @@ func newCmdAndroidHardwareTvTunerITuner_SetMaxNumberOfFrontends() *cobra.Command
 
 			err = svcProxy.SetMaxNumberOfFrontends(ctx, flagFrontendType, flagMaxNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.SetMaxNumberOfFrontends: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5233,7 +5231,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetMaxNumberOfFrontends() *cobra.Command
 		Use:   "get-max-number-of-frontends",
 		Short: "Call GetMaxNumberOfFrontends(frontendType FrontendType) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5262,11 +5260,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetMaxNumberOfFrontends() *cobra.Command
 
 			result, err := svcProxy.GetMaxNumberOfFrontends(ctx, flagFrontendType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetMaxNumberOfFrontends: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5284,7 +5282,7 @@ func newCmdAndroidHardwareTvTunerITuner_IsLnaSupported() *cobra.Command {
 		Use:   "is-lna-supported",
 		Short: "Call IsLnaSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5307,11 +5305,11 @@ func newCmdAndroidHardwareTvTunerITuner_IsLnaSupported() *cobra.Command {
 
 			result, err := svcProxy.IsLnaSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.IsLnaSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5327,7 +5325,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxIds() *cobra.Command {
 		Use:   "get-demux-ids",
 		Short: "Call GetDemuxIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5350,11 +5348,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxIds() *cobra.Command {
 
 			result, err := svcProxy.GetDemuxIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetDemuxIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5370,7 +5368,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemuxById() *cobra.Command {
 		Use:   "open-demux-by-id",
 		Short: "Call OpenDemuxById(demuxId int32) -> IDemux",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5398,11 +5396,11 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemuxById() *cobra.Command {
 
 			result, err := svcProxy.OpenDemuxById(ctx, flagDemuxId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDemuxById: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5420,7 +5418,7 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxInfo() *cobra.Command {
 		Use:   "get-demux-info",
 		Short: "Call GetDemuxInfo(demuxId int32) -> DemuxInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5448,11 +5446,11 @@ func newCmdAndroidHardwareTvTunerITuner_GetDemuxInfo() *cobra.Command {
 
 			result, err := svcProxy.GetDemuxInfo(ctx, flagDemuxId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.tv.tuner.ITuner.GetDemuxInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

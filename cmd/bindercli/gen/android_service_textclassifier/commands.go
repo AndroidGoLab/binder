@@ -5,9 +5,7 @@
 package android_service_textclassifier
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierCallback_OnSuccess() *cobr
 		Use:   "on-success",
 		Short: "Call OnSuccess(result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierCallback_OnSuccess() *cobr
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -88,7 +86,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierCallback_OnFailure() *cobr
 		Use:   "on-failure",
 		Short: "Call OnFailure()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -111,11 +109,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierCallback_OnFailure() *cobr
 
 			err = svcProxy.OnFailure(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestSelection
 		Use:   "on-suggest-selection",
 		Short: "Call OnSuggestSelection(sessionId TextClassificationSessionId, request TextSelectionRequest, callback ITextClassifierCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -188,11 +186,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestSelection
 
 			err = svcProxy.OnSuggestSelection(ctx, flagSessionId, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnSuggestSelection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -210,7 +208,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnClassifyText() *
 		Use:   "on-classify-text",
 		Short: "Call OnClassifyText(sessionId TextClassificationSessionId, request TextClassificationRequest, callback ITextClassifierCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnClassifyText() *
 
 			err = svcProxy.OnClassifyText(ctx, flagSessionId, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnClassifyText: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnGenerateLinks() 
 		Use:   "on-generate-links",
 		Short: "Call OnGenerateLinks(sessionId TextClassificationSessionId, request TextLinksRequest, callback ITextClassifierCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -306,11 +304,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnGenerateLinks() 
 
 			err = svcProxy.OnGenerateLinks(ctx, flagSessionId, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnGenerateLinks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -328,7 +326,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSelectionEvent()
 		Use:   "on-selection-event",
 		Short: "Call OnSelectionEvent(sessionId TextClassificationSessionId, event SelectionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -355,11 +353,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSelectionEvent()
 
 			err = svcProxy.OnSelectionEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnSelectionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -375,7 +373,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnTextClassifierEv
 		Use:   "on-text-classifier-event",
 		Short: "Call OnTextClassifierEvent(sessionId TextClassificationSessionId, event TextClassifierEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -402,11 +400,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnTextClassifierEv
 
 			err = svcProxy.OnTextClassifierEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnTextClassifierEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -422,7 +420,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnCreateTextClassi
 		Use:   "on-create-text-classification-session",
 		Short: "Call OnCreateTextClassificationSession(context_ TextClassificationContext, sessionId TextClassificationSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -449,11 +447,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnCreateTextClassi
 
 			err = svcProxy.OnCreateTextClassificationSession(ctx, flagContext_, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnCreateTextClassificationSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -469,7 +467,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnDestroyTextClass
 		Use:   "on-destroy-text-classification-session",
 		Short: "Call OnDestroyTextClassificationSession(sessionId TextClassificationSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -494,11 +492,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnDestroyTextClass
 
 			err = svcProxy.OnDestroyTextClassificationSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnDestroyTextClassificationSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -514,7 +512,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnDetectLanguage()
 		Use:   "on-detect-language",
 		Short: "Call OnDetectLanguage(sessionId TextClassificationSessionId, request TextLanguageRequest, callback ITextClassifierCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -551,11 +549,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnDetectLanguage()
 
 			err = svcProxy.OnDetectLanguage(ctx, flagSessionId, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnDetectLanguage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -573,7 +571,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestConversat
 		Use:   "on-suggest-conversation-actions",
 		Short: "Call OnSuggestConversationActions(sessionId TextClassificationSessionId, request ConversationActionsRequest, callback ITextClassifierCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -610,11 +608,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestConversat
 
 			err = svcProxy.OnSuggestConversationActions(ctx, flagSessionId, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnSuggestConversationActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -632,7 +630,7 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnConnectedStateCh
 		Use:   "on-connected-state-changed",
 		Short: "Call OnConnectedStateChanged(connected int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -660,11 +658,11 @@ func newCmdAndroidServiceTextclassifierITextClassifierService_OnConnectedStateCh
 
 			err = svcProxy.OnConnectedStateChanged(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.textclassifier.ITextClassifierService.OnConnectedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

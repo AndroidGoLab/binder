@@ -5,9 +5,7 @@
 package android_content_integrity
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_UpdateRuleSet() *cobra.Co
 		Use:   "update-rule-set",
 		Short: "Call UpdateRuleSet(version string, rules ParceledListSlice, statusReceiver IntentSender)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_UpdateRuleSet() *cobra.Co
 
 			err = svcProxy.UpdateRuleSet(ctx, flagVersion, flagRules, flagStatusReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.integrity.IAppIntegrityManager.UpdateRuleSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -99,7 +97,7 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetVersion(
 		Use:   "get-current-rule-set-version",
 		Short: "Call GetCurrentRuleSetVersion() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -122,11 +120,11 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetVersion(
 
 			result, err := svcProxy.GetCurrentRuleSetVersion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.integrity.IAppIntegrityManager.GetCurrentRuleSetVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -142,7 +140,7 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetProvider
 		Use:   "get-current-rule-set-provider",
 		Short: "Call GetCurrentRuleSetProvider() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -165,11 +163,11 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetProvider
 
 			result, err := svcProxy.GetCurrentRuleSetProvider(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.integrity.IAppIntegrityManager.GetCurrentRuleSetProvider: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -185,7 +183,7 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRules() *cobra.
 		Use:   "get-current-rules",
 		Short: "Call GetCurrentRules() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -208,11 +206,11 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRules() *cobra.
 
 			result, err := svcProxy.GetCurrentRules(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.integrity.IAppIntegrityManager.GetCurrentRules: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -228,7 +226,7 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetWhitelistedRuleProvide
 		Use:   "get-whitelisted-rule-providers",
 		Short: "Call GetWhitelistedRuleProviders() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -251,11 +249,11 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager_GetWhitelistedRuleProvide
 
 			result, err := svcProxy.GetWhitelistedRuleProviders(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.content.integrity.IAppIntegrityManager.GetWhitelistedRuleProviders: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

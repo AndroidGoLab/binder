@@ -5,9 +5,7 @@
 package android_service_ondeviceintelligence
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -53,7 +51,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetVer
 		Use:   "get-version",
 		Short: "Call GetVersion(remoteCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetVer
 
 			err = svcProxy.GetVersion(ctx, flagRemoteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.GetVersion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -98,7 +96,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFea
 		Use:   "get-feature",
 		Short: "Call GetFeature(featureId int32, featureCallback IFeatureCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -136,11 +134,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFea
 
 			err = svcProxy.GetFeature(ctx, flagFeatureId, flagFeatureCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.GetFeature: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -160,7 +158,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_ListFe
 		Use:   "list-features",
 		Short: "Call ListFeatures(listFeaturesCallback IListFeaturesCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -193,11 +191,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_ListFe
 
 			err = svcProxy.ListFeatures(ctx, flagListFeaturesCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.ListFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFea
 		Use:   "get-feature-details",
 		Short: "Call GetFeatureDetails(feature Feature, featureDetailsCallback IFeatureDetailsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -250,11 +248,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFea
 
 			err = svcProxy.GetFeatureDetails(ctx, flagFeature, flagFeatureDetailsCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.GetFeatureDetails: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -272,7 +270,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetRea
 		Use:   "get-read-only-file-descriptor",
 		Short: "Call GetReadOnlyFileDescriptor(fileName string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -302,11 +300,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetRea
 
 			err = svcProxy.GetReadOnlyFileDescriptor(ctx, flagFileName, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.GetReadOnlyFileDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -324,7 +322,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetRea
 		Use:   "get-read-only-feature-file-descriptor-map",
 		Short: "Call GetReadOnlyFeatureFileDescriptorMap(feature Feature, remoteCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -351,11 +349,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetRea
 
 			err = svcProxy.GetReadOnlyFeatureFileDescriptorMap(ctx, flagFeature, flagRemoteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.GetReadOnlyFeatureFileDescriptorMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -371,7 +369,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_Reques
 		Use:   "request-feature-download",
 		Short: "Call RequestFeatureDownload(feature Feature, cancellationSignal ICancellationSignal, downloadCallback IDownloadCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -416,11 +414,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_Reques
 
 			err = svcProxy.RequestFeatureDownload(ctx, flagFeature, flagCancellationSignal, flagDownloadCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.RequestFeatureDownload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -440,7 +438,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_Regist
 		Use:   "register-remote-services",
 		Short: "Call RegisterRemoteServices(remoteProcessingService IRemoteProcessingService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -473,11 +471,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_Regist
 
 			err = svcProxy.RegisterRemoteServices(ctx, flagRemoteProcessingService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceIntelligenceService.RegisterRemoteServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -510,7 +508,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Re
 		Use:   "register-remote-storage-service",
 		Short: "Call RegisterRemoteStorageService(storageService IRemoteStorageService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Re
 
 			err = svcProxy.RegisterRemoteStorageService(ctx, flagStorageService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService.RegisterRemoteStorageService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -565,7 +563,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Re
 		Use:   "request-token-count",
 		Short: "Call RequestTokenCount(feature Feature, request Content, cancellationSignal ICancellationSignal, tokenCountCallback ITokenCountCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -612,11 +610,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Re
 
 			err = svcProxy.RequestTokenCount(ctx, flagFeature, flagRequest, flagCancellationSignal, flagTokenCountCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService.RequestTokenCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -636,7 +634,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Pr
 		Use:   "process-request",
 		Short: "Call ProcessRequest(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, processingSignal IProcessingSignal, callback IResponseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -698,11 +696,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Pr
 
 			err = svcProxy.ProcessRequest(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagProcessingSignal, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService.ProcessRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -726,7 +724,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Pr
 		Use:   "process-request-streaming",
 		Short: "Call ProcessRequestStreaming(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, processingSignal IProcessingSignal, callback IStreamingResponseCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -788,11 +786,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Pr
 
 			err = svcProxy.ProcessRequestStreaming(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagProcessingSignal, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService.ProcessRequestStreaming: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -816,7 +814,7 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Up
 		Use:   "update-processing-state",
 		Short: "Call UpdateProcessingState(processingState Bundle, callback IProcessingUpdateStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -851,11 +849,11 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Up
 
 			err = svcProxy.UpdateProcessingState(ctx, flagProcessingState, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService.UpdateProcessingState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -885,7 +883,7 @@ func newCmdAndroidServiceOndeviceintelligenceIProcessingUpdateStatusCallback_OnS
 		Use:   "on-success",
 		Short: "Call OnSuccess(statusParams PersistableBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -910,11 +908,11 @@ func newCmdAndroidServiceOndeviceintelligenceIProcessingUpdateStatusCallback_OnS
 
 			err = svcProxy.OnSuccess(ctx, flagStatusParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IProcessingUpdateStatusCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -930,7 +928,7 @@ func newCmdAndroidServiceOndeviceintelligenceIProcessingUpdateStatusCallback_OnF
 		Use:   "on-failure",
 		Short: "Call OnFailure(errorCode int32, errorMessage string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -963,11 +961,11 @@ func newCmdAndroidServiceOndeviceintelligenceIProcessingUpdateStatusCallback_OnF
 
 			err = svcProxy.OnFailure(ctx, flagErrorCode, flagErrorMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IProcessingUpdateStatusCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -998,7 +996,7 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteProcessingService_UpdateProc
 		Use:   "update-processing-state",
 		Short: "Call UpdateProcessingState(processingState Bundle, callback IProcessingUpdateStatusCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1033,11 +1031,11 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteProcessingService_UpdateProc
 
 			err = svcProxy.UpdateProcessingState(ctx, flagProcessingState, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IRemoteProcessingService.UpdateProcessingState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1067,7 +1065,7 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFi
 		Use:   "get-read-only-file-descriptor",
 		Short: "Call GetReadOnlyFileDescriptor(filePath string, future AndroidFuture)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1097,11 +1095,11 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFi
 
 			err = svcProxy.GetReadOnlyFileDescriptor(ctx, flagFilePath, flagFuture)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IRemoteStorageService.GetReadOnlyFileDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1119,7 +1117,7 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFe
 		Use:   "get-read-only-feature-file-descriptor-map",
 		Short: "Call GetReadOnlyFeatureFileDescriptorMap(feature Feature, remoteCallback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1146,11 +1144,11 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFe
 
 			err = svcProxy.GetReadOnlyFeatureFileDescriptorMap(ctx, flagFeature, flagRemoteCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.ondeviceintelligence.IRemoteStorageService.GetReadOnlyFeatureFileDescriptorMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

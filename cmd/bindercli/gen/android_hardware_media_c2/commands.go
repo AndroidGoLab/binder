@@ -5,11 +5,9 @@
 package android_hardware_media_c2
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -65,7 +63,7 @@ func newCmdAndroidHardwareMediaC2IComponent_ConfigureVideoTunnel() *cobra.Comman
 		Use:   "configure-video-tunnel",
 		Short: "Call ConfigureVideoTunnel(avSyncHwId int32) -> NativeHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -93,11 +91,11 @@ func newCmdAndroidHardwareMediaC2IComponent_ConfigureVideoTunnel() *cobra.Comman
 
 			result, err := svcProxy.ConfigureVideoTunnel(ctx, flagAvSyncHwId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.ConfigureVideoTunnel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -115,7 +113,7 @@ func newCmdAndroidHardwareMediaC2IComponent_CreateBlockPool() *cobra.Command {
 		Use:   "create-block-pool",
 		Short: "Call CreateBlockPool(allocator IComponentBlockPoolAllocator) -> IComponentBlockPool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -154,11 +152,11 @@ func newCmdAndroidHardwareMediaC2IComponent_CreateBlockPool() *cobra.Command {
 
 			result, err := svcProxy.CreateBlockPool(ctx, flagAllocator)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.CreateBlockPool: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -180,7 +178,7 @@ func newCmdAndroidHardwareMediaC2IComponent_DestroyBlockPool() *cobra.Command {
 		Use:   "destroy-block-pool",
 		Short: "Call DestroyBlockPool(blockPoolId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -208,11 +206,11 @@ func newCmdAndroidHardwareMediaC2IComponent_DestroyBlockPool() *cobra.Command {
 
 			err = svcProxy.DestroyBlockPool(ctx, flagBlockPoolId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.DestroyBlockPool: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -230,7 +228,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Drain() *cobra.Command {
 		Use:   "drain",
 		Short: "Call Drain(withEos bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -258,11 +256,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Drain() *cobra.Command {
 
 			err = svcProxy.Drain(ctx, flagWithEos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Drain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Flush() *cobra.Command {
 		Use:   "flush",
 		Short: "Call Flush() -> WorkBundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -303,11 +301,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Flush() *cobra.Command {
 
 			result, err := svcProxy.Flush(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Flush: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -323,7 +321,7 @@ func newCmdAndroidHardwareMediaC2IComponent_GetInterface() *cobra.Command {
 		Use:   "get-interface",
 		Short: "Call GetInterface() -> IComponentInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -346,11 +344,11 @@ func newCmdAndroidHardwareMediaC2IComponent_GetInterface() *cobra.Command {
 
 			result, err := svcProxy.GetInterface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.GetInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -366,7 +364,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Queue() *cobra.Command {
 		Use:   "queue",
 		Short: "Call Queue(workBundle WorkBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -401,11 +399,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Queue() *cobra.Command {
 
 			err = svcProxy.Queue(ctx, flagWorkBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Queue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -423,7 +421,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Release() *cobra.Command {
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -446,11 +444,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Release() *cobra.Command {
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -466,7 +464,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -489,11 +487,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Reset() *cobra.Command {
 
 			err = svcProxy.Reset(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -509,7 +507,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -532,11 +530,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidHardwareMediaC2IComponent_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -575,11 +573,11 @@ func newCmdAndroidHardwareMediaC2IComponent_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -595,7 +593,7 @@ func newCmdAndroidHardwareMediaC2IComponent_ConnectToInputSurface() *cobra.Comma
 		Use:   "connect-to-input-surface",
 		Short: "Call ConnectToInputSurface(inputSurface IInputSurface) -> IInputSurfaceConnection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -628,11 +626,11 @@ func newCmdAndroidHardwareMediaC2IComponent_ConnectToInputSurface() *cobra.Comma
 
 			result, err := svcProxy.ConnectToInputSurface(ctx, flagInputSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.ConnectToInputSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -650,7 +648,7 @@ func newCmdAndroidHardwareMediaC2IComponent_AsInputSink() *cobra.Command {
 		Use:   "as-input-sink",
 		Short: "Call AsInputSink() -> IInputSink",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -673,11 +671,11 @@ func newCmdAndroidHardwareMediaC2IComponent_AsInputSink() *cobra.Command {
 
 			result, err := svcProxy.AsInputSink(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponent.AsInputSink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -704,7 +702,7 @@ func newCmdAndroidHardwareMediaC2IComponentInterface_GetConfigurable() *cobra.Co
 		Use:   "get-configurable",
 		Short: "Call GetConfigurable() -> IConfigurable",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -727,11 +725,11 @@ func newCmdAndroidHardwareMediaC2IComponentInterface_GetConfigurable() *cobra.Co
 
 			result, err := svcProxy.GetConfigurable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentInterface.GetConfigurable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(status Status, errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -793,11 +791,11 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagStatus, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentListener.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -816,7 +814,7 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnFramesRendered() *cobra.Co
 		Use:   "on-frames-rendered",
 		Short: "Call OnFramesRendered(renderedFrames []IComponentListenerRenderedFrame)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -850,11 +848,11 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnFramesRendered() *cobra.Co
 
 			err = svcProxy.OnFramesRendered(ctx, flagRenderedFrames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentListener.OnFramesRendered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -872,7 +870,7 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnInputBuffersReleased() *co
 		Use:   "on-input-buffers-released",
 		Short: "Call OnInputBuffersReleased(inputBuffers []IComponentListenerInputBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -906,11 +904,11 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnInputBuffersReleased() *co
 
 			err = svcProxy.OnInputBuffersReleased(ctx, flagInputBuffers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentListener.OnInputBuffersReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -928,7 +926,7 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnTripped() *cobra.Command {
 		Use:   "on-tripped",
 		Short: "Call OnTripped(settingResults []SettingResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -962,11 +960,11 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnTripped() *cobra.Command {
 
 			err = svcProxy.OnTripped(ctx, flagSettingResults)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentListener.OnTripped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -984,7 +982,7 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnWorkDone() *cobra.Command 
 		Use:   "on-work-done",
 		Short: "Call OnWorkDone(workBundle WorkBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1019,11 +1017,11 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnWorkDone() *cobra.Command 
 
 			err = svcProxy.OnWorkDone(ctx, flagWorkBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentListener.OnWorkDone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1059,7 +1057,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CopyBuffer() *cobra.Command {
 		Use:   "copy-buffer",
 		Short: "Call CopyBuffer(src Buffer, dst Buffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1110,11 +1108,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CopyBuffer() *cobra.Command {
 
 			err = svcProxy.CopyBuffer(ctx, flagSrc, flagDst)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.CopyBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1134,7 +1132,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateComponent() *cobra.Comman
 		Use:   "create-component",
 		Short: "Call CreateComponent(name string, listener IComponentListener, pool IClientManager) -> IComponent",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1182,11 +1180,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateComponent() *cobra.Comman
 
 			result, err := svcProxy.CreateComponent(ctx, flagName, flagListener, flagPool)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.CreateComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1208,7 +1206,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateInterface() *cobra.Comman
 		Use:   "create-interface",
 		Short: "Call CreateInterface(name string) -> IComponentInterface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1236,11 +1234,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateInterface() *cobra.Comman
 
 			result, err := svcProxy.CreateInterface(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.CreateInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1258,7 +1256,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetConfigurable() *cobra.Comman
 		Use:   "get-configurable",
 		Short: "Call GetConfigurable() -> IConfigurable",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1281,11 +1279,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetConfigurable() *cobra.Comman
 
 			result, err := svcProxy.GetConfigurable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.GetConfigurable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1301,7 +1299,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetPoolClientManager() *cobra.C
 		Use:   "get-pool-client-manager",
 		Short: "Call GetPoolClientManager() -> IClientManager",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1324,11 +1322,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetPoolClientManager() *cobra.C
 
 			result, err := svcProxy.GetPoolClientManager(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.GetPoolClientManager: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1344,7 +1342,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetStructDescriptors() *cobra.C
 		Use:   "get-struct-descriptors",
 		Short: "Call GetStructDescriptors(indices []int32) -> []StructDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1382,11 +1380,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetStructDescriptors() *cobra.C
 
 			result, err := svcProxy.GetStructDescriptors(ctx, flagIndices)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.GetStructDescriptors: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1404,7 +1402,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_ListComponents() *cobra.Command
 		Use:   "list-components",
 		Short: "Call ListComponents() -> []IComponentStoreComponentTraits",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1427,11 +1425,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_ListComponents() *cobra.Command
 
 			result, err := svcProxy.ListComponents(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.ListComponents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1447,7 +1445,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateInputSurface() *cobra.Com
 		Use:   "create-input-surface",
 		Short: "Call CreateInputSurface() -> IInputSurface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1470,11 +1468,11 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CreateInputSurface() *cobra.Com
 
 			result, err := svcProxy.CreateInputSurface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IComponentStore.CreateInputSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1506,7 +1504,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_Config() *cobra.Command {
 		Use:   "config",
 		Short: "Call Config(inParams Params, mayBlock bool) -> IConfigurableConfigResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1543,11 +1541,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_Config() *cobra.Command {
 
 			result, err := svcProxy.Config(ctx, flagInParams, flagMayBlock)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.Config: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1566,7 +1564,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_GetId() *cobra.Command {
 		Use:   "get-id",
 		Short: "Call GetId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1589,11 +1587,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_GetId() *cobra.Command {
 
 			result, err := svcProxy.GetId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.GetId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1609,7 +1607,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1632,11 +1630,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1652,7 +1650,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_Query() *cobra.Command {
 		Use:   "query",
 		Short: "Call Query(indices []int32, mayBlock bool) -> IConfigurableQueryResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1695,11 +1693,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_Query() *cobra.Command {
 
 			result, err := svcProxy.Query(ctx, flagIndices, flagMayBlock)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.Query: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1719,7 +1717,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedParams() *cobra.Com
 		Use:   "query-supported-params",
 		Short: "Call QuerySupportedParams(start int32, count int32) -> []ParamDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1752,11 +1750,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedParams() *cobra.Com
 
 			result, err := svcProxy.QuerySupportedParams(ctx, flagStart, flagCount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.QuerySupportedParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1776,7 +1774,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedValues() *cobra.Com
 		Use:   "query-supported-values",
 		Short: "Call QuerySupportedValues(inFields []FieldSupportedValuesQuery, mayBlock bool) -> IConfigurableQuerySupportedValuesResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1815,11 +1813,11 @@ func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedValues() *cobra.Com
 
 			result, err := svcProxy.QuerySupportedValues(ctx, flagInFields, flagMayBlock)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IConfigurable.QuerySupportedValues: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1852,7 +1850,7 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Allocate() *cobra.Comma
 		Use:   "allocate",
 		Short: "Call Allocate(desc IGraphicBufferAllocatorDescription) -> IGraphicBufferAllocatorAllocation",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1881,11 +1879,11 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Allocate() *cobra.Comma
 
 			result, err := svcProxy.Allocate(ctx, flagDesc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IGraphicBufferAllocator.Allocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1905,7 +1903,7 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Deallocate() *cobra.Com
 		Use:   "deallocate",
 		Short: "Call Deallocate(id int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1933,11 +1931,11 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Deallocate() *cobra.Com
 
 			result, err := svcProxy.Deallocate(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IGraphicBufferAllocator.Deallocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1955,7 +1953,7 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_GetWaitableFd() *cobra.
 		Use:   "get-waitable-fd",
 		Short: "Call GetWaitableFd() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1978,11 +1976,11 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_GetWaitableFd() *cobra.
 
 			result, err := svcProxy.GetWaitableFd(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IGraphicBufferAllocator.GetWaitableFd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2009,7 +2007,7 @@ func newCmdAndroidHardwareMediaC2IInputSink_Queue() *cobra.Command {
 		Use:   "queue",
 		Short: "Call Queue(workBundle WorkBundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2044,11 +2042,11 @@ func newCmdAndroidHardwareMediaC2IInputSink_Queue() *cobra.Command {
 
 			err = svcProxy.Queue(ctx, flagWorkBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSink.Queue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2079,7 +2077,7 @@ func newCmdAndroidHardwareMediaC2IInputSurface_GetSurface() *cobra.Command {
 		Use:   "get-surface",
 		Short: "Call GetSurface() -> Surface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2102,11 +2100,11 @@ func newCmdAndroidHardwareMediaC2IInputSurface_GetSurface() *cobra.Command {
 
 			result, err := svcProxy.GetSurface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSurface.GetSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2122,7 +2120,7 @@ func newCmdAndroidHardwareMediaC2IInputSurface_GetConfigurable() *cobra.Command 
 		Use:   "get-configurable",
 		Short: "Call GetConfigurable() -> IConfigurable",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2145,11 +2143,11 @@ func newCmdAndroidHardwareMediaC2IInputSurface_GetConfigurable() *cobra.Command 
 
 			result, err := svcProxy.GetConfigurable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSurface.GetConfigurable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2165,7 +2163,7 @@ func newCmdAndroidHardwareMediaC2IInputSurface_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(sink IInputSink) -> IInputSurfaceConnection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2198,11 +2196,11 @@ func newCmdAndroidHardwareMediaC2IInputSurface_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagSink)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSurface.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2232,7 +2230,7 @@ func newCmdAndroidHardwareMediaC2IInputSurfaceConnection_Disconnect() *cobra.Com
 		Use:   "disconnect",
 		Short: "Call Disconnect()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2255,11 +2253,11 @@ func newCmdAndroidHardwareMediaC2IInputSurfaceConnection_Disconnect() *cobra.Com
 
 			err = svcProxy.Disconnect(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSurfaceConnection.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2275,7 +2273,7 @@ func newCmdAndroidHardwareMediaC2IInputSurfaceConnection_SignalEndOfStream() *co
 		Use:   "signal-end-of-stream",
 		Short: "Call SignalEndOfStream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2298,11 +2296,11 @@ func newCmdAndroidHardwareMediaC2IInputSurfaceConnection_SignalEndOfStream() *co
 
 			err = svcProxy.SignalEndOfStream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IInputSurfaceConnection.SignalEndOfStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2330,7 +2328,7 @@ func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Allocate() *cobra
 		Use:   "allocate",
 		Short: "Call Allocate(desc IPooledGraphicBufferAllocatorDescription) -> IPooledGraphicBufferAllocatorAllocation",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2359,11 +2357,11 @@ func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Allocate() *cobra
 
 			result, err := svcProxy.Allocate(ctx, flagDesc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IPooledGraphicBufferAllocator.Allocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2383,7 +2381,7 @@ func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Deallocate() *cob
 		Use:   "deallocate",
 		Short: "Call Deallocate(id int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2411,11 +2409,11 @@ func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Deallocate() *cob
 
 			result, err := svcProxy.Deallocate(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.media.c2.IPooledGraphicBufferAllocator.Deallocate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

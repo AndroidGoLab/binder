@@ -5,10 +5,8 @@
 package android_service_autofill
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -60,7 +58,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnConnectedStateChanged() *cob
 		Use:   "on-connected-state-changed",
 		Short: "Call OnConnectedStateChanged(connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnConnectedStateChanged() *cob
 
 			err = svcProxy.OnConnectedStateChanged(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnConnectedStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnFillRequest() *cobra.Command
 		Use:   "on-fill-request",
 		Short: "Call OnFillRequest(request FillRequest, callback IFillCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -145,11 +143,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnFillRequest() *cobra.Command
 
 			err = svcProxy.OnFillRequest(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnFillRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -167,7 +165,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnFillCredentialRequest() *cob
 		Use:   "on-fill-credential-request",
 		Short: "Call OnFillCredentialRequest(request FillRequest, callback IFillCallback, client IAutoFillManagerClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -212,11 +210,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnFillCredentialRequest() *cob
 
 			err = svcProxy.OnFillCredentialRequest(ctx, flagRequest, flagCallback, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnFillCredentialRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -236,7 +234,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnSaveRequest() *cobra.Command
 		Use:   "on-save-request",
 		Short: "Call OnSaveRequest(request SaveRequest, callback ISaveCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnSaveRequest() *cobra.Command
 
 			err = svcProxy.OnSaveRequest(ctx, flagRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnSaveRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -293,7 +291,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnSavedPasswordCountRequest() 
 		Use:   "on-saved-password-count-request",
 		Short: "Call OnSavedPasswordCountRequest(receiver IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -326,11 +324,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnSavedPasswordCountRequest() 
 
 			err = svcProxy.OnSavedPasswordCountRequest(ctx, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnSavedPasswordCountRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -348,7 +346,7 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnConvertCredentialRequest() *
 		Use:   "on-convert-credential-request",
 		Short: "Call OnConvertCredentialRequest(convertCredentialRequest ConvertCredentialRequest, convertCredentialCallback IConvertCredentialCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -383,11 +381,11 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnConvertCredentialRequest() *
 
 			err = svcProxy.OnConvertCredentialRequest(ctx, flagConvertCredentialRequest, flagConvertCredentialCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutoFillService.OnConvertCredentialRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -416,7 +414,7 @@ func newCmdAndroidServiceAutofillIAutofillFieldClassificationService_CalculateSc
 		Use:   "calculate-scores",
 		Short: "Call CalculateScores(callback RemoteCallback, actualValues []AutofillValue, userDataValues []string, categoryIds []string, defaultAlgorithm string, defaultArgs Bundle, algorithms map[any]any, args map[any]any)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -499,11 +497,11 @@ func newCmdAndroidServiceAutofillIAutofillFieldClassificationService_CalculateSc
 
 			err = svcProxy.CalculateScores(ctx, flagCallback, flagActualValues, flagUserDataValues, flagCategoryIds, flagDefaultAlgorithm, flagDefaultArgs, flagAlgorithms, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IAutofillFieldClassificationService.CalculateScores: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -543,7 +541,7 @@ func newCmdAndroidServiceAutofillIConvertCredentialCallback_OnSuccess() *cobra.C
 		Use:   "on-success",
 		Short: "Call OnSuccess(convertCredentialResponse ConvertCredentialResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -568,11 +566,11 @@ func newCmdAndroidServiceAutofillIConvertCredentialCallback_OnSuccess() *cobra.C
 
 			err = svcProxy.OnSuccess(ctx, flagConvertCredentialResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IConvertCredentialCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidServiceAutofillIConvertCredentialCallback_OnFailure() *cobra.C
 		Use:   "on-failure",
 		Short: "Call OnFailure(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -616,11 +614,11 @@ func newCmdAndroidServiceAutofillIConvertCredentialCallback_OnFailure() *cobra.C
 
 			err = svcProxy.OnFailure(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IConvertCredentialCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -651,7 +649,7 @@ func newCmdAndroidServiceAutofillIFillCallback_OnCancellable() *cobra.Command {
 		Use:   "on-cancellable",
 		Short: "Call OnCancellable(cancellation ICancellationSignal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdAndroidServiceAutofillIFillCallback_OnCancellable() *cobra.Command {
 
 			err = svcProxy.OnCancellable(ctx, flagCancellation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IFillCallback.OnCancellable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -706,7 +704,7 @@ func newCmdAndroidServiceAutofillIFillCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(response FillResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -731,11 +729,11 @@ func newCmdAndroidServiceAutofillIFillCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IFillCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -751,7 +749,7 @@ func newCmdAndroidServiceAutofillIFillCallback_OnFailure() *cobra.Command {
 		Use:   "on-failure",
 		Short: "Call OnFailure(requestId int32, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -784,11 +782,11 @@ func newCmdAndroidServiceAutofillIFillCallback_OnFailure() *cobra.Command {
 
 			err = svcProxy.OnFailure(ctx, flagRequestId, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IFillCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -821,7 +819,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_RenderSuggestion
 		Use:   "render-suggestion",
 		Short: "Call RenderSuggestion(callback IInlineSuggestionUiCallback, presentation InlinePresentation, width int32, height int32, hostInputToken binder.IBinder, displayId int32, sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -885,11 +883,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_RenderSuggestion
 
 			err = svcProxy.RenderSuggestion(ctx, flagCallback, flagPresentation, flagWidth, flagHeight, flagHostInputToken, flagDisplayId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionRenderService.RenderSuggestion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -917,7 +915,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_GetInlineSuggest
 		Use:   "get-inline-suggestions-renderer-info",
 		Short: "Call GetInlineSuggestionsRendererInfo(callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -942,11 +940,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_GetInlineSuggest
 
 			err = svcProxy.GetInlineSuggestionsRendererInfo(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionRenderService.GetInlineSuggestionsRendererInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -962,7 +960,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_DestroySuggestio
 		Use:   "destroy-suggestion-views",
 		Short: "Call DestroySuggestionViews(sessionId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -990,11 +988,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionRenderService_DestroySuggestio
 
 			err = svcProxy.DestroySuggestionViews(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionRenderService.DestroySuggestionViews: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1024,7 +1022,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUi_GetSurfacePackage() *cobra.
 		Use:   "get-surface-package",
 		Short: "Call GetSurfacePackage(callback ISurfacePackageResultCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1057,11 +1055,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUi_GetSurfacePackage() *cobra.
 
 			err = svcProxy.GetSurfacePackage(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUi.GetSurfacePackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1079,7 +1077,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUi_ReleaseSurfaceControlViewHo
 		Use:   "release-surface-control-view-host",
 		Short: "Call ReleaseSurfaceControlViewHost()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1102,11 +1100,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUi_ReleaseSurfaceControlViewHo
 
 			err = svcProxy.ReleaseSurfaceControlViewHost(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUi.ReleaseSurfaceControlViewHost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1138,7 +1136,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnClick() *cobra.Co
 		Use:   "on-click",
 		Short: "Call OnClick()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1161,11 +1159,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnClick() *cobra.Co
 
 			err = svcProxy.OnClick(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1181,7 +1179,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnLongClick() *cobr
 		Use:   "on-long-click",
 		Short: "Call OnLongClick()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1204,11 +1202,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnLongClick() *cobr
 
 			err = svcProxy.OnLongClick(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnLongClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1224,7 +1222,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnContent() *cobra.
 		Use:   "on-content",
 		Short: "Call OnContent(content IInlineSuggestionUi, surface SurfaceControlViewHostSurfacePackage, width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1269,11 +1267,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnContent() *cobra.
 
 			err = svcProxy.OnContent(ctx, flagContent, flagSurface, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1295,7 +1293,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnError() *cobra.Co
 		Use:   "on-error",
 		Short: "Call OnError()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1318,11 +1316,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnError() *cobra.Co
 
 			err = svcProxy.OnError(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1338,7 +1336,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnTransferTouchFocu
 		Use:   "on-transfer-touch-focus-to-ime-window",
 		Short: "Call OnTransferTouchFocusToImeWindow(sourceInputToken binder.IBinder, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1375,11 +1373,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnTransferTouchFocu
 
 			err = svcProxy.OnTransferTouchFocusToImeWindow(ctx, flagSourceInputToken, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnTransferTouchFocusToImeWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1399,7 +1397,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnStartIntentSender
 		Use:   "on-start-intent-sender",
 		Short: "Call OnStartIntentSender(intentSender IntentSender)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1424,11 +1422,11 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnStartIntentSender
 
 			err = svcProxy.OnStartIntentSender(ctx, flagIntentSender)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.IInlineSuggestionUiCallback.OnStartIntentSender: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1456,7 +1454,7 @@ func newCmdAndroidServiceAutofillISaveCallback_OnSuccess() *cobra.Command {
 		Use:   "on-success",
 		Short: "Call OnSuccess(intentSender IntentSender)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1481,11 +1479,11 @@ func newCmdAndroidServiceAutofillISaveCallback_OnSuccess() *cobra.Command {
 
 			err = svcProxy.OnSuccess(ctx, flagIntentSender)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.ISaveCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1501,7 +1499,7 @@ func newCmdAndroidServiceAutofillISaveCallback_OnFailure() *cobra.Command {
 		Use:   "on-failure",
 		Short: "Call OnFailure(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1529,11 +1527,11 @@ func newCmdAndroidServiceAutofillISaveCallback_OnFailure() *cobra.Command {
 
 			err = svcProxy.OnFailure(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.ISaveCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1562,7 +1560,7 @@ func newCmdAndroidServiceAutofillISurfacePackageResultCallback_OnResult() *cobra
 		Use:   "on-result",
 		Short: "Call OnResult(result SurfaceControlViewHostSurfacePackage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1587,11 +1585,11 @@ func newCmdAndroidServiceAutofillISurfacePackageResultCallback_OnResult() *cobra
 
 			err = svcProxy.OnResult(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.autofill.ISurfacePackageResultCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

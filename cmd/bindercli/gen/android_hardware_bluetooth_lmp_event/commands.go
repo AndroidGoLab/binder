@@ -5,11 +5,9 @@
 package android_hardware_bluetooth_lmp_event
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEvent_RegisterForLmpEve
 		Use:   "register-for-lmp-events",
 		Short: "Call RegisterForLmpEvents(callback IBluetoothLmpEventCallback, addressType AddressType, address []byte, lmpEventIds []LmpEventId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -102,11 +100,11 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEvent_RegisterForLmpEve
 
 			err = svcProxy.RegisterForLmpEvents(ctx, flagCallback, flagAddressType, flagAddress, flagLmpEventIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.lmp_event.IBluetoothLmpEvent.RegisterForLmpEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -130,7 +128,7 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEvent_UnregisterLmpEven
 		Use:   "unregister-lmp-events",
 		Short: "Call UnregisterLmpEvents(addressType AddressType, address []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -168,11 +166,11 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEvent_UnregisterLmpEven
 
 			err = svcProxy.UnregisterLmpEvents(ctx, flagAddressType, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.lmp_event.IBluetoothLmpEvent.UnregisterLmpEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEventCallback_OnEventGe
 		Use:   "on-event-generated",
 		Short: "Call OnEventGenerated(timestamp Timestamp, addressType AddressType, address []byte, direction Direction, lmpEventId LmpEventId, connEventCounter uint16)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -263,11 +261,11 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEventCallback_OnEventGe
 
 			err = svcProxy.OnEventGenerated(ctx, flagTimestamp, flagAddressType, flagAddress, flagDirection, flagLmpEventId, flagConnEventCounter)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.lmp_event.IBluetoothLmpEventCallback.OnEventGenerated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -295,7 +293,7 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEventCallback_OnRegiste
 		Use:   "on-registered",
 		Short: "Call OnRegistered(status bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -323,11 +321,11 @@ func newCmdAndroidHardwareBluetoothLmp_eventIBluetoothLmpEventCallback_OnRegiste
 
 			err = svcProxy.OnRegistered(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.lmp_event.IBluetoothLmpEventCallback.OnRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

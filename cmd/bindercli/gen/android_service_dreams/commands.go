@@ -5,10 +5,8 @@
 package android_service_dreams
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -64,7 +62,7 @@ func newCmdAndroidServiceDreamsIDreamManager_Dream() *cobra.Command {
 		Use:   "dream",
 		Short: "Call Dream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -87,11 +85,11 @@ func newCmdAndroidServiceDreamsIDreamManager_Dream() *cobra.Command {
 
 			err = svcProxy.Dream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.Dream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -107,7 +105,7 @@ func newCmdAndroidServiceDreamsIDreamManager_Awaken() *cobra.Command {
 		Use:   "awaken",
 		Short: "Call Awaken()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdAndroidServiceDreamsIDreamManager_Awaken() *cobra.Command {
 
 			err = svcProxy.Awaken(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.Awaken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -150,7 +148,7 @@ func newCmdAndroidServiceDreamsIDreamManager_SetDreamComponents() *cobra.Command
 		Use:   "set-dream-components",
 		Short: "Call SetDreamComponents(componentNames []ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidServiceDreamsIDreamManager_SetDreamComponents() *cobra.Command
 
 			err = svcProxy.SetDreamComponents(ctx, flagComponentNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.SetDreamComponents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -206,7 +204,7 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDreamComponents() *cobra.Command
 		Use:   "get-dream-components",
 		Short: "Call GetDreamComponents() -> []ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -229,11 +227,11 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDreamComponents() *cobra.Command
 
 			result, err := svcProxy.GetDreamComponents(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.GetDreamComponents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -249,7 +247,7 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDefaultDreamComponentForUser() *
 		Use:   "get-default-dream-component-for-user",
 		Short: "Call GetDefaultDreamComponentForUser() -> ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -272,11 +270,11 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDefaultDreamComponentForUser() *
 
 			result, err := svcProxy.GetDefaultDreamComponentForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.GetDefaultDreamComponentForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -292,7 +290,7 @@ func newCmdAndroidServiceDreamsIDreamManager_TestDream() *cobra.Command {
 		Use:   "test-dream",
 		Short: "Call TestDream(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidServiceDreamsIDreamManager_TestDream() *cobra.Command {
 
 			err = svcProxy.TestDream(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.TestDream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -337,7 +335,7 @@ func newCmdAndroidServiceDreamsIDreamManager_IsDreaming() *cobra.Command {
 		Use:   "is-dreaming",
 		Short: "Call IsDreaming() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -360,11 +358,11 @@ func newCmdAndroidServiceDreamsIDreamManager_IsDreaming() *cobra.Command {
 
 			result, err := svcProxy.IsDreaming(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.IsDreaming: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -380,7 +378,7 @@ func newCmdAndroidServiceDreamsIDreamManager_IsDreamingOrInPreview() *cobra.Comm
 		Use:   "is-dreaming-or-in-preview",
 		Short: "Call IsDreamingOrInPreview() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -403,11 +401,11 @@ func newCmdAndroidServiceDreamsIDreamManager_IsDreamingOrInPreview() *cobra.Comm
 
 			result, err := svcProxy.IsDreamingOrInPreview(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.IsDreamingOrInPreview: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -423,7 +421,7 @@ func newCmdAndroidServiceDreamsIDreamManager_FinishSelf() *cobra.Command {
 		Use:   "finish-self",
 		Short: "Call FinishSelf(token binder.IBinder, immediate bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -460,11 +458,11 @@ func newCmdAndroidServiceDreamsIDreamManager_FinishSelf() *cobra.Command {
 
 			err = svcProxy.FinishSelf(ctx, flagToken, flagImmediate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.FinishSelf: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -484,7 +482,7 @@ func newCmdAndroidServiceDreamsIDreamManager_StartDozing() *cobra.Command {
 		Use:   "start-dozing",
 		Short: "Call StartDozing(token binder.IBinder, screenState int32, screenBrightness int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -526,11 +524,11 @@ func newCmdAndroidServiceDreamsIDreamManager_StartDozing() *cobra.Command {
 
 			err = svcProxy.StartDozing(ctx, flagToken, flagScreenState, flagScreenBrightness)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.StartDozing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidServiceDreamsIDreamManager_StopDozing() *cobra.Command {
 		Use:   "stop-dozing",
 		Short: "Call StopDozing(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -584,11 +582,11 @@ func newCmdAndroidServiceDreamsIDreamManager_StopDozing() *cobra.Command {
 
 			err = svcProxy.StopDozing(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.StopDozing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -606,7 +604,7 @@ func newCmdAndroidServiceDreamsIDreamManager_ForceAmbientDisplayEnabled() *cobra
 		Use:   "force-ambient-display-enabled",
 		Short: "Call ForceAmbientDisplayEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -634,11 +632,11 @@ func newCmdAndroidServiceDreamsIDreamManager_ForceAmbientDisplayEnabled() *cobra
 
 			err = svcProxy.ForceAmbientDisplayEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.ForceAmbientDisplayEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -656,7 +654,7 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDreamComponentsForUser() *cobra.
 		Use:   "get-dream-components-for-user",
 		Short: "Call GetDreamComponentsForUser() -> []ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -679,11 +677,11 @@ func newCmdAndroidServiceDreamsIDreamManager_GetDreamComponentsForUser() *cobra.
 
 			result, err := svcProxy.GetDreamComponentsForUser(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.GetDreamComponentsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -699,7 +697,7 @@ func newCmdAndroidServiceDreamsIDreamManager_SetDreamComponentsForUser() *cobra.
 		Use:   "set-dream-components-for-user",
 		Short: "Call SetDreamComponentsForUser(componentNames []ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -733,11 +731,11 @@ func newCmdAndroidServiceDreamsIDreamManager_SetDreamComponentsForUser() *cobra.
 
 			err = svcProxy.SetDreamComponentsForUser(ctx, flagComponentNames)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.SetDreamComponentsForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -755,7 +753,7 @@ func newCmdAndroidServiceDreamsIDreamManager_SetSystemDreamComponent() *cobra.Co
 		Use:   "set-system-dream-component",
 		Short: "Call SetSystemDreamComponent(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -780,11 +778,11 @@ func newCmdAndroidServiceDreamsIDreamManager_SetSystemDreamComponent() *cobra.Co
 
 			err = svcProxy.SetSystemDreamComponent(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.SetSystemDreamComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -800,7 +798,7 @@ func newCmdAndroidServiceDreamsIDreamManager_RegisterDreamOverlayService() *cobr
 		Use:   "register-dream-overlay-service",
 		Short: "Call RegisterDreamOverlayService(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -825,11 +823,11 @@ func newCmdAndroidServiceDreamsIDreamManager_RegisterDreamOverlayService() *cobr
 
 			err = svcProxy.RegisterDreamOverlayService(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.RegisterDreamOverlayService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -845,7 +843,7 @@ func newCmdAndroidServiceDreamsIDreamManager_StartDreamActivity() *cobra.Command
 		Use:   "start-dream-activity",
 		Short: "Call StartDreamActivity(intent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -870,11 +868,11 @@ func newCmdAndroidServiceDreamsIDreamManager_StartDreamActivity() *cobra.Command
 
 			err = svcProxy.StartDreamActivity(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamManager.StartDreamActivity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -901,7 +899,7 @@ func newCmdAndroidServiceDreamsIDreamOverlay_GetClient() *cobra.Command {
 		Use:   "get-client",
 		Short: "Call GetClient(callback IDreamOverlayClientCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -934,11 +932,11 @@ func newCmdAndroidServiceDreamsIDreamOverlay_GetClient() *cobra.Command {
 
 			err = svcProxy.GetClient(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlay.GetClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -967,7 +965,7 @@ func newCmdAndroidServiceDreamsIDreamOverlayCallback_OnExitRequested() *cobra.Co
 		Use:   "on-exit-requested",
 		Short: "Call OnExitRequested()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -990,11 +988,11 @@ func newCmdAndroidServiceDreamsIDreamOverlayCallback_OnExitRequested() *cobra.Co
 
 			err = svcProxy.OnExitRequested(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlayCallback.OnExitRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1023,7 +1021,7 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_StartDream() *cobra.Command {
 		Use:   "start-dream",
 		Short: "Call StartDream(params WindowManagerLayoutParams, callback IDreamOverlayCallback, dreamComponent string, shouldShowComplications bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1068,11 +1066,11 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_StartDream() *cobra.Command {
 
 			err = svcProxy.StartDream(ctx, flagParams, flagCallback, flagDreamComponent, flagShouldShowComplications)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlayClient.StartDream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1094,7 +1092,7 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_WakeUp() *cobra.Command {
 		Use:   "wake-up",
 		Short: "Call WakeUp()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1117,11 +1115,11 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_WakeUp() *cobra.Command {
 
 			err = svcProxy.WakeUp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlayClient.WakeUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1137,7 +1135,7 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_EndDream() *cobra.Command {
 		Use:   "end-dream",
 		Short: "Call EndDream()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1160,11 +1158,11 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient_EndDream() *cobra.Command {
 
 			err = svcProxy.EndDream(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlayClient.EndDream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1191,7 +1189,7 @@ func newCmdAndroidServiceDreamsIDreamOverlayClientCallback_OnDreamOverlayClient(
 		Use:   "on-dream-overlay-client",
 		Short: "Call OnDreamOverlayClient(client IDreamOverlayClient)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1224,11 +1222,11 @@ func newCmdAndroidServiceDreamsIDreamOverlayClientCallback_OnDreamOverlayClient(
 
 			err = svcProxy.OnDreamOverlayClient(ctx, flagClient)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamOverlayClientCallback.OnDreamOverlayClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1259,7 +1257,7 @@ func newCmdAndroidServiceDreamsIDreamService_Attach() *cobra.Command {
 		Use:   "attach",
 		Short: "Call Attach(windowToken binder.IBinder, canDoze bool, isPreviewMode bool, started IRemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1311,11 +1309,11 @@ func newCmdAndroidServiceDreamsIDreamService_Attach() *cobra.Command {
 
 			err = svcProxy.Attach(ctx, flagWindowToken, flagCanDoze, flagIsPreviewMode, flagStarted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamService.Attach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1339,7 +1337,7 @@ func newCmdAndroidServiceDreamsIDreamService_Detach() *cobra.Command {
 		Use:   "detach",
 		Short: "Call Detach()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1362,11 +1360,11 @@ func newCmdAndroidServiceDreamsIDreamService_Detach() *cobra.Command {
 
 			err = svcProxy.Detach(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamService.Detach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1382,7 +1380,7 @@ func newCmdAndroidServiceDreamsIDreamService_WakeUp() *cobra.Command {
 		Use:   "wake-up",
 		Short: "Call WakeUp()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1405,11 +1403,11 @@ func newCmdAndroidServiceDreamsIDreamService_WakeUp() *cobra.Command {
 
 			err = svcProxy.WakeUp(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.dreams.IDreamService.WakeUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

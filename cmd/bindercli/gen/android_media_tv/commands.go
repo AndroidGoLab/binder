@@ -5,10 +5,8 @@
 package android_media_tv
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -88,7 +86,7 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionCreated() *cobra.Command {
 		Use:   "on-session-created",
 		Short: "Call OnSessionCreated(inputId string, token binder.IBinder, channel InputChannel, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -132,11 +130,11 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionCreated() *cobra.Command {
 
 			err = svcProxy.OnSessionCreated(ctx, flagInputId, flagToken, flagChannel, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnSessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -158,7 +156,7 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionReleased() *cobra.Command {
 		Use:   "on-session-released",
 		Short: "Call OnSessionReleased(seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -186,11 +184,11 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionReleased() *cobra.Command {
 
 			err = svcProxy.OnSessionReleased(ctx, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnSessionReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -208,7 +206,7 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionEvent() *cobra.Command {
 		Use:   "on-session-event",
 		Short: "Call OnSessionEvent(name string, args Bundle, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidMediaTvITvInputClient_OnSessionEvent() *cobra.Command {
 
 			err = svcProxy.OnSessionEvent(ctx, flagName, flagArgs, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnSessionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -267,7 +265,7 @@ func newCmdAndroidMediaTvITvInputClient_OnChannelRetuned() *cobra.Command {
 		Use:   "on-channel-retuned",
 		Short: "Call OnChannelRetuned(channelUri Uri, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -297,11 +295,11 @@ func newCmdAndroidMediaTvITvInputClient_OnChannelRetuned() *cobra.Command {
 
 			err = svcProxy.OnChannelRetuned(ctx, flagChannelUri, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnChannelRetuned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAudioPresentationsChanged() *cobra.Com
 		Use:   "on-audio-presentations-changed",
 		Short: "Call OnAudioPresentationsChanged(AudioPresentations []AudioPresentation, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -358,11 +356,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAudioPresentationsChanged() *cobra.Com
 
 			err = svcProxy.OnAudioPresentationsChanged(ctx, flagAudioPresentations, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAudioPresentationsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAudioPresentationSelected() *cobra.Com
 		Use:   "on-audio-presentation-selected",
 		Short: "Call OnAudioPresentationSelected(presentationId int32, programId int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAudioPresentationSelected() *cobra.Com
 
 			err = svcProxy.OnAudioPresentationSelected(ctx, flagPresentationId, flagProgramId, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAudioPresentationSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTracksChanged() *cobra.Command {
 		Use:   "on-tracks-changed",
 		Short: "Call OnTracksChanged(tracks []TvTrackInfo, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -485,11 +483,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTracksChanged() *cobra.Command {
 
 			err = svcProxy.OnTracksChanged(ctx, flagTracks, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTracksChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -509,7 +507,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTrackSelected() *cobra.Command {
 		Use:   "on-track-selected",
 		Short: "Call OnTrackSelected(type_ int32, trackId string, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -547,11 +545,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTrackSelected() *cobra.Command {
 
 			err = svcProxy.OnTrackSelected(ctx, flagType_, flagTrackId, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTrackSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -573,7 +571,7 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoAvailable() *cobra.Command {
 		Use:   "on-video-available",
 		Short: "Call OnVideoAvailable(seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -601,11 +599,11 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoAvailable() *cobra.Command {
 
 			err = svcProxy.OnVideoAvailable(ctx, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnVideoAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -623,7 +621,7 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoUnavailable() *cobra.Command {
 		Use:   "on-video-unavailable",
 		Short: "Call OnVideoUnavailable(reason int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -656,11 +654,11 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoUnavailable() *cobra.Command {
 
 			err = svcProxy.OnVideoUnavailable(ctx, flagReason, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnVideoUnavailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -680,7 +678,7 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoFreezeUpdated() *cobra.Command {
 		Use:   "on-video-freeze-updated",
 		Short: "Call OnVideoFreezeUpdated(isFrozen bool, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -713,11 +711,11 @@ func newCmdAndroidMediaTvITvInputClient_OnVideoFreezeUpdated() *cobra.Command {
 
 			err = svcProxy.OnVideoFreezeUpdated(ctx, flagIsFrozen, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnVideoFreezeUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -737,7 +735,7 @@ func newCmdAndroidMediaTvITvInputClient_OnContentAllowed() *cobra.Command {
 		Use:   "on-content-allowed",
 		Short: "Call OnContentAllowed(seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -765,11 +763,11 @@ func newCmdAndroidMediaTvITvInputClient_OnContentAllowed() *cobra.Command {
 
 			err = svcProxy.OnContentAllowed(ctx, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnContentAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -787,7 +785,7 @@ func newCmdAndroidMediaTvITvInputClient_OnContentBlocked() *cobra.Command {
 		Use:   "on-content-blocked",
 		Short: "Call OnContentBlocked(rating string, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -820,11 +818,11 @@ func newCmdAndroidMediaTvITvInputClient_OnContentBlocked() *cobra.Command {
 
 			err = svcProxy.OnContentBlocked(ctx, flagRating, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnContentBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -844,7 +842,7 @@ func newCmdAndroidMediaTvITvInputClient_OnLayoutSurface() *cobra.Command {
 		Use:   "on-layout-surface",
 		Short: "Call OnLayoutSurface(left int32, top int32, right int32, bottom int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -892,11 +890,11 @@ func newCmdAndroidMediaTvITvInputClient_OnLayoutSurface() *cobra.Command {
 
 			err = svcProxy.OnLayoutSurface(ctx, flagLeft, flagTop, flagRight, flagBottom, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnLayoutSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -922,7 +920,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftStatusChanged() *cobra.Comman
 		Use:   "on-time-shift-status-changed",
 		Short: "Call OnTimeShiftStatusChanged(status int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -955,11 +953,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftStatusChanged() *cobra.Comman
 
 			err = svcProxy.OnTimeShiftStatusChanged(ctx, flagStatus, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTimeShiftStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -979,7 +977,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftStartPositionChanged() *cobra
 		Use:   "on-time-shift-start-position-changed",
 		Short: "Call OnTimeShiftStartPositionChanged(timeMs int64, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1012,11 +1010,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftStartPositionChanged() *cobra
 
 			err = svcProxy.OnTimeShiftStartPositionChanged(ctx, flagTimeMs, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTimeShiftStartPositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1036,7 +1034,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftCurrentPositionChanged() *cob
 		Use:   "on-time-shift-current-position-changed",
 		Short: "Call OnTimeShiftCurrentPositionChanged(timeMs int64, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1069,11 +1067,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftCurrentPositionChanged() *cob
 
 			err = svcProxy.OnTimeShiftCurrentPositionChanged(ctx, flagTimeMs, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTimeShiftCurrentPositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1093,7 +1091,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAitInfoUpdated() *cobra.Command {
 		Use:   "on-ait-info-updated",
 		Short: "Call OnAitInfoUpdated(aitInfo AitInfo, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1123,11 +1121,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAitInfoUpdated() *cobra.Command {
 
 			err = svcProxy.OnAitInfoUpdated(ctx, flagAitInfo, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAitInfoUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1145,7 +1143,7 @@ func newCmdAndroidMediaTvITvInputClient_OnSignalStrength() *cobra.Command {
 		Use:   "on-signal-strength",
 		Short: "Call OnSignalStrength(stength int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1178,11 +1176,11 @@ func newCmdAndroidMediaTvITvInputClient_OnSignalStrength() *cobra.Command {
 
 			err = svcProxy.OnSignalStrength(ctx, flagStength, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnSignalStrength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1202,7 +1200,7 @@ func newCmdAndroidMediaTvITvInputClient_OnCueingMessageAvailability() *cobra.Com
 		Use:   "on-cueing-message-availability",
 		Short: "Call OnCueingMessageAvailability(available bool, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1235,11 +1233,11 @@ func newCmdAndroidMediaTvITvInputClient_OnCueingMessageAvailability() *cobra.Com
 
 			err = svcProxy.OnCueingMessageAvailability(ctx, flagAvailable, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnCueingMessageAvailability: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1259,7 +1257,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftMode() *cobra.Command {
 		Use:   "on-time-shift-mode",
 		Short: "Call OnTimeShiftMode(mode int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1292,11 +1290,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTimeShiftMode() *cobra.Command {
 
 			err = svcProxy.OnTimeShiftMode(ctx, flagMode, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTimeShiftMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1316,7 +1314,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAvailableSpeeds() *cobra.Command {
 		Use:   "on-available-speeds",
 		Short: "Call OnAvailableSpeeds(speeds []float32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1359,11 +1357,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAvailableSpeeds() *cobra.Command {
 
 			err = svcProxy.OnAvailableSpeeds(ctx, flagSpeeds, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAvailableSpeeds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1383,7 +1381,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTvMessage() *cobra.Command {
 		Use:   "on-tv-message",
 		Short: "Call OnTvMessage(type_ int32, data Bundle, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1418,11 +1416,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTvMessage() *cobra.Command {
 
 			err = svcProxy.OnTvMessage(ctx, flagType_, flagData, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTvMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1442,7 +1440,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTuned() *cobra.Command {
 		Use:   "on-tuned",
 		Short: "Call OnTuned(channelUri Uri, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1472,11 +1470,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTuned() *cobra.Command {
 
 			err = svcProxy.OnTuned(ctx, flagChannelUri, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTuned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1494,7 +1492,7 @@ func newCmdAndroidMediaTvITvInputClient_OnRecordingStopped() *cobra.Command {
 		Use:   "on-recording-stopped",
 		Short: "Call OnRecordingStopped(recordedProgramUri Uri, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1524,11 +1522,11 @@ func newCmdAndroidMediaTvITvInputClient_OnRecordingStopped() *cobra.Command {
 
 			err = svcProxy.OnRecordingStopped(ctx, flagRecordedProgramUri, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnRecordingStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1546,7 +1544,7 @@ func newCmdAndroidMediaTvITvInputClient_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1579,11 +1577,11 @@ func newCmdAndroidMediaTvITvInputClient_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1603,7 +1601,7 @@ func newCmdAndroidMediaTvITvInputClient_OnBroadcastInfoResponse() *cobra.Command
 		Use:   "on-broadcast-info-response",
 		Short: "Call OnBroadcastInfoResponse(response BroadcastInfoResponse, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1633,11 +1631,11 @@ func newCmdAndroidMediaTvITvInputClient_OnBroadcastInfoResponse() *cobra.Command
 
 			err = svcProxy.OnBroadcastInfoResponse(ctx, flagResponse, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnBroadcastInfoResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1655,7 +1653,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAdResponse() *cobra.Command {
 		Use:   "on-ad-response",
 		Short: "Call OnAdResponse(response AdResponse, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1685,11 +1683,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAdResponse() *cobra.Command {
 
 			err = svcProxy.OnAdResponse(ctx, flagResponse, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAdResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1707,7 +1705,7 @@ func newCmdAndroidMediaTvITvInputClient_OnAdBufferConsumed() *cobra.Command {
 		Use:   "on-ad-buffer-consumed",
 		Short: "Call OnAdBufferConsumed(buffer AdBuffer, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1737,11 +1735,11 @@ func newCmdAndroidMediaTvITvInputClient_OnAdBufferConsumed() *cobra.Command {
 
 			err = svcProxy.OnAdBufferConsumed(ctx, flagBuffer, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnAdBufferConsumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1759,7 +1757,7 @@ func newCmdAndroidMediaTvITvInputClient_OnTvInputSessionData() *cobra.Command {
 		Use:   "on-tv-input-session-data",
 		Short: "Call OnTvInputSessionData(type_ string, data Bundle, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1794,11 +1792,11 @@ func newCmdAndroidMediaTvITvInputClient_OnTvInputSessionData() *cobra.Command {
 
 			err = svcProxy.OnTvInputSessionData(ctx, flagType_, flagData, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputClient.OnTvInputSessionData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1831,7 +1829,7 @@ func newCmdAndroidMediaTvITvInputHardware_SetSurface() *cobra.Command {
 		Use:   "set-surface",
 		Short: "Call SetSurface(surface Surface, config TvStreamConfig) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1858,11 +1856,11 @@ func newCmdAndroidMediaTvITvInputHardware_SetSurface() *cobra.Command {
 
 			result, err := svcProxy.SetSurface(ctx, flagSurface, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputHardware.SetSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1878,7 +1876,7 @@ func newCmdAndroidMediaTvITvInputHardware_SetStreamVolume() *cobra.Command {
 		Use:   "set-stream-volume",
 		Short: "Call SetStreamVolume(volume float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1906,11 +1904,11 @@ func newCmdAndroidMediaTvITvInputHardware_SetStreamVolume() *cobra.Command {
 
 			err = svcProxy.SetStreamVolume(ctx, flagVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputHardware.SetStreamVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1928,7 +1926,7 @@ func newCmdAndroidMediaTvITvInputHardware_OverrideAudioSink() *cobra.Command {
 		Use:   "override-audio-sink",
 		Short: "Call OverrideAudioSink(audioType int32, audioAddress string, samplingRate int32, channelMask int32, format int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1976,11 +1974,11 @@ func newCmdAndroidMediaTvITvInputHardware_OverrideAudioSink() *cobra.Command {
 
 			err = svcProxy.OverrideAudioSink(ctx, flagAudioType, flagAudioAddress, flagSamplingRate, flagChannelMask, flagFormat)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputHardware.OverrideAudioSink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2018,7 +2016,7 @@ func newCmdAndroidMediaTvITvInputHardwareCallback_OnReleased() *cobra.Command {
 		Use:   "on-released",
 		Short: "Call OnReleased()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2041,11 +2039,11 @@ func newCmdAndroidMediaTvITvInputHardwareCallback_OnReleased() *cobra.Command {
 
 			err = svcProxy.OnReleased(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputHardwareCallback.OnReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2061,7 +2059,7 @@ func newCmdAndroidMediaTvITvInputHardwareCallback_OnStreamConfigChanged() *cobra
 		Use:   "on-stream-config-changed",
 		Short: "Call OnStreamConfigChanged(configs []TvStreamConfig)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2095,11 +2093,11 @@ func newCmdAndroidMediaTvITvInputHardwareCallback_OnStreamConfigChanged() *cobra
 
 			err = svcProxy.OnStreamConfigChanged(ctx, flagConfigs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputHardwareCallback.OnStreamConfigChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2194,7 +2192,7 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputList() *cobra.Command {
 		Use:   "get-tv-input-list",
 		Short: "Call GetTvInputList() -> []TvInputInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2217,11 +2215,11 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputList() *cobra.Command {
 
 			result, err := svcProxy.GetTvInputList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetTvInputList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2237,7 +2235,7 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputInfo() *cobra.Command {
 		Use:   "get-tv-input-info",
 		Short: "Call GetTvInputInfo(inputId string) -> TvInputInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2265,11 +2263,11 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputInfo() *cobra.Command {
 
 			result, err := svcProxy.GetTvInputInfo(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetTvInputInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2287,7 +2285,7 @@ func newCmdAndroidMediaTvITvInputManager_UpdateTvInputInfo() *cobra.Command {
 		Use:   "update-tv-input-info",
 		Short: "Call UpdateTvInputInfo(inputInfo TvInputInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2312,11 +2310,11 @@ func newCmdAndroidMediaTvITvInputManager_UpdateTvInputInfo() *cobra.Command {
 
 			err = svcProxy.UpdateTvInputInfo(ctx, flagInputInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.UpdateTvInputInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2332,7 +2330,7 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputState() *cobra.Command {
 		Use:   "get-tv-input-state",
 		Short: "Call GetTvInputState(inputId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2360,11 +2358,11 @@ func newCmdAndroidMediaTvITvInputManager_GetTvInputState() *cobra.Command {
 
 			result, err := svcProxy.GetTvInputState(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetTvInputState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2382,7 +2380,7 @@ func newCmdAndroidMediaTvITvInputManager_GetAvailableExtensionInterfaceNames() *
 		Use:   "get-available-extension-interface-names",
 		Short: "Call GetAvailableExtensionInterfaceNames(inputId string) -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2410,11 +2408,11 @@ func newCmdAndroidMediaTvITvInputManager_GetAvailableExtensionInterfaceNames() *
 
 			result, err := svcProxy.GetAvailableExtensionInterfaceNames(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetAvailableExtensionInterfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2432,7 +2430,7 @@ func newCmdAndroidMediaTvITvInputManager_GetExtensionInterface() *cobra.Command 
 		Use:   "get-extension-interface",
 		Short: "Call GetExtensionInterface(inputId string, name string) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2465,11 +2463,11 @@ func newCmdAndroidMediaTvITvInputManager_GetExtensionInterface() *cobra.Command 
 
 			result, err := svcProxy.GetExtensionInterface(ctx, flagInputId, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetExtensionInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2489,7 +2487,7 @@ func newCmdAndroidMediaTvITvInputManager_GetTvContentRatingSystemList() *cobra.C
 		Use:   "get-tv-content-rating-system-list",
 		Short: "Call GetTvContentRatingSystemList() -> []TvContentRatingSystemInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2512,11 +2510,11 @@ func newCmdAndroidMediaTvITvInputManager_GetTvContentRatingSystemList() *cobra.C
 
 			result, err := svcProxy.GetTvContentRatingSystemList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetTvContentRatingSystemList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2532,7 +2530,7 @@ func newCmdAndroidMediaTvITvInputManager_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback ITvInputManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2565,11 +2563,11 @@ func newCmdAndroidMediaTvITvInputManager_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2587,7 +2585,7 @@ func newCmdAndroidMediaTvITvInputManager_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback ITvInputManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2620,11 +2618,11 @@ func newCmdAndroidMediaTvITvInputManager_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2642,7 +2640,7 @@ func newCmdAndroidMediaTvITvInputManager_IsParentalControlsEnabled() *cobra.Comm
 		Use:   "is-parental-controls-enabled",
 		Short: "Call IsParentalControlsEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2665,11 +2663,11 @@ func newCmdAndroidMediaTvITvInputManager_IsParentalControlsEnabled() *cobra.Comm
 
 			result, err := svcProxy.IsParentalControlsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.IsParentalControlsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2685,7 +2683,7 @@ func newCmdAndroidMediaTvITvInputManager_SetParentalControlsEnabled() *cobra.Com
 		Use:   "set-parental-controls-enabled",
 		Short: "Call SetParentalControlsEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2713,11 +2711,11 @@ func newCmdAndroidMediaTvITvInputManager_SetParentalControlsEnabled() *cobra.Com
 
 			err = svcProxy.SetParentalControlsEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetParentalControlsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2735,7 +2733,7 @@ func newCmdAndroidMediaTvITvInputManager_IsRatingBlocked() *cobra.Command {
 		Use:   "is-rating-blocked",
 		Short: "Call IsRatingBlocked(rating string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2763,11 +2761,11 @@ func newCmdAndroidMediaTvITvInputManager_IsRatingBlocked() *cobra.Command {
 
 			result, err := svcProxy.IsRatingBlocked(ctx, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.IsRatingBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2785,7 +2783,7 @@ func newCmdAndroidMediaTvITvInputManager_GetBlockedRatings() *cobra.Command {
 		Use:   "get-blocked-ratings",
 		Short: "Call GetBlockedRatings() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2808,11 +2806,11 @@ func newCmdAndroidMediaTvITvInputManager_GetBlockedRatings() *cobra.Command {
 
 			result, err := svcProxy.GetBlockedRatings(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetBlockedRatings: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2828,7 +2826,7 @@ func newCmdAndroidMediaTvITvInputManager_AddBlockedRating() *cobra.Command {
 		Use:   "add-blocked-rating",
 		Short: "Call AddBlockedRating(rating string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2856,11 +2854,11 @@ func newCmdAndroidMediaTvITvInputManager_AddBlockedRating() *cobra.Command {
 
 			err = svcProxy.AddBlockedRating(ctx, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.AddBlockedRating: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2878,7 +2876,7 @@ func newCmdAndroidMediaTvITvInputManager_RemoveBlockedRating() *cobra.Command {
 		Use:   "remove-blocked-rating",
 		Short: "Call RemoveBlockedRating(rating string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2906,11 +2904,11 @@ func newCmdAndroidMediaTvITvInputManager_RemoveBlockedRating() *cobra.Command {
 
 			err = svcProxy.RemoveBlockedRating(ctx, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RemoveBlockedRating: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2928,7 +2926,7 @@ func newCmdAndroidMediaTvITvInputManager_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(client ITvInputClient, inputId string, tvAppAttributionSource AttributionSource, isRecordingSession bool, seq int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2978,11 +2976,11 @@ func newCmdAndroidMediaTvITvInputManager_CreateSession() *cobra.Command {
 
 			err = svcProxy.CreateSession(ctx, flagClient, flagInputId, flagTvAppAttributionSource, flagIsRecordingSession, flagSeq)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3006,7 +3004,7 @@ func newCmdAndroidMediaTvITvInputManager_ReleaseSession() *cobra.Command {
 		Use:   "release-session",
 		Short: "Call ReleaseSession(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3038,11 +3036,11 @@ func newCmdAndroidMediaTvITvInputManager_ReleaseSession() *cobra.Command {
 
 			err = svcProxy.ReleaseSession(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.ReleaseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3060,7 +3058,7 @@ func newCmdAndroidMediaTvITvInputManager_GetClientPid() *cobra.Command {
 		Use:   "get-client-pid",
 		Short: "Call GetClientPid(sessionId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3088,11 +3086,11 @@ func newCmdAndroidMediaTvITvInputManager_GetClientPid() *cobra.Command {
 
 			result, err := svcProxy.GetClientPid(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetClientPid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3110,7 +3108,7 @@ func newCmdAndroidMediaTvITvInputManager_GetClientPriority() *cobra.Command {
 		Use:   "get-client-priority",
 		Short: "Call GetClientPriority(useCase int32, sessionId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3143,11 +3141,11 @@ func newCmdAndroidMediaTvITvInputManager_GetClientPriority() *cobra.Command {
 
 			result, err := svcProxy.GetClientPriority(ctx, flagUseCase, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetClientPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3167,7 +3165,7 @@ func newCmdAndroidMediaTvITvInputManager_SetMainSession() *cobra.Command {
 		Use:   "set-main-session",
 		Short: "Call SetMainSession(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3199,11 +3197,11 @@ func newCmdAndroidMediaTvITvInputManager_SetMainSession() *cobra.Command {
 
 			err = svcProxy.SetMainSession(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetMainSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3221,7 +3219,7 @@ func newCmdAndroidMediaTvITvInputManager_SetSurface() *cobra.Command {
 		Use:   "set-surface",
 		Short: "Call SetSurface(sessionToken binder.IBinder, surface Surface)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3255,11 +3253,11 @@ func newCmdAndroidMediaTvITvInputManager_SetSurface() *cobra.Command {
 
 			err = svcProxy.SetSurface(ctx, flagSessionToken, flagSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3277,7 +3275,7 @@ func newCmdAndroidMediaTvITvInputManager_DispatchSurfaceChanged() *cobra.Command
 		Use:   "dispatch-surface-changed",
 		Short: "Call DispatchSurfaceChanged(sessionToken binder.IBinder, format int32, width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3324,11 +3322,11 @@ func newCmdAndroidMediaTvITvInputManager_DispatchSurfaceChanged() *cobra.Command
 
 			err = svcProxy.DispatchSurfaceChanged(ctx, flagSessionToken, flagFormat, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.DispatchSurfaceChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3352,7 +3350,7 @@ func newCmdAndroidMediaTvITvInputManager_SetVolume() *cobra.Command {
 		Use:   "set-volume",
 		Short: "Call SetVolume(sessionToken binder.IBinder, volume float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3389,11 +3387,11 @@ func newCmdAndroidMediaTvITvInputManager_SetVolume() *cobra.Command {
 
 			err = svcProxy.SetVolume(ctx, flagSessionToken, flagVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3413,7 +3411,7 @@ func newCmdAndroidMediaTvITvInputManager_Tune() *cobra.Command {
 		Use:   "tune",
 		Short: "Call Tune(sessionToken binder.IBinder, channelUri Uri, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3449,11 +3447,11 @@ func newCmdAndroidMediaTvITvInputManager_Tune() *cobra.Command {
 
 			err = svcProxy.Tune(ctx, flagSessionToken, flagChannelUri, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.Tune: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3471,7 +3469,7 @@ func newCmdAndroidMediaTvITvInputManager_SetCaptionEnabled() *cobra.Command {
 		Use:   "set-caption-enabled",
 		Short: "Call SetCaptionEnabled(sessionToken binder.IBinder, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3508,11 +3506,11 @@ func newCmdAndroidMediaTvITvInputManager_SetCaptionEnabled() *cobra.Command {
 
 			err = svcProxy.SetCaptionEnabled(ctx, flagSessionToken, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetCaptionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3532,7 +3530,7 @@ func newCmdAndroidMediaTvITvInputManager_SelectTrack() *cobra.Command {
 		Use:   "select-track",
 		Short: "Call SelectTrack(sessionToken binder.IBinder, type_ int32, trackId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3574,11 +3572,11 @@ func newCmdAndroidMediaTvITvInputManager_SelectTrack() *cobra.Command {
 
 			err = svcProxy.SelectTrack(ctx, flagSessionToken, flagType_, flagTrackId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SelectTrack: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3600,7 +3598,7 @@ func newCmdAndroidMediaTvITvInputManager_SelectAudioPresentation() *cobra.Comman
 		Use:   "select-audio-presentation",
 		Short: "Call SelectAudioPresentation(sessionToken binder.IBinder, presentationId int32, programId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3642,11 +3640,11 @@ func newCmdAndroidMediaTvITvInputManager_SelectAudioPresentation() *cobra.Comman
 
 			err = svcProxy.SelectAudioPresentation(ctx, flagSessionToken, flagPresentationId, flagProgramId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SelectAudioPresentation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3668,7 +3666,7 @@ func newCmdAndroidMediaTvITvInputManager_SetInteractiveAppNotificationEnabled() 
 		Use:   "set-interactive-app-notification-enabled",
 		Short: "Call SetInteractiveAppNotificationEnabled(sessionToken binder.IBinder, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3705,11 +3703,11 @@ func newCmdAndroidMediaTvITvInputManager_SetInteractiveAppNotificationEnabled() 
 
 			err = svcProxy.SetInteractiveAppNotificationEnabled(ctx, flagSessionToken, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetInteractiveAppNotificationEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3729,7 +3727,7 @@ func newCmdAndroidMediaTvITvInputManager_SendAppPrivateCommand() *cobra.Command 
 		Use:   "send-app-private-command",
 		Short: "Call SendAppPrivateCommand(sessionToken binder.IBinder, action string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3768,11 +3766,11 @@ func newCmdAndroidMediaTvITvInputManager_SendAppPrivateCommand() *cobra.Command 
 
 			err = svcProxy.SendAppPrivateCommand(ctx, flagSessionToken, flagAction, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SendAppPrivateCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3792,7 +3790,7 @@ func newCmdAndroidMediaTvITvInputManager_CreateOverlayView() *cobra.Command {
 		Use:   "create-overlay-view",
 		Short: "Call CreateOverlayView(sessionToken binder.IBinder, windowToken binder.IBinder, frame Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3835,11 +3833,11 @@ func newCmdAndroidMediaTvITvInputManager_CreateOverlayView() *cobra.Command {
 
 			err = svcProxy.CreateOverlayView(ctx, flagSessionToken, flagWindowToken, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.CreateOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3859,7 +3857,7 @@ func newCmdAndroidMediaTvITvInputManager_RelayoutOverlayView() *cobra.Command {
 		Use:   "relayout-overlay-view",
 		Short: "Call RelayoutOverlayView(sessionToken binder.IBinder, frame Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3893,11 +3891,11 @@ func newCmdAndroidMediaTvITvInputManager_RelayoutOverlayView() *cobra.Command {
 
 			err = svcProxy.RelayoutOverlayView(ctx, flagSessionToken, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RelayoutOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3915,7 +3913,7 @@ func newCmdAndroidMediaTvITvInputManager_RemoveOverlayView() *cobra.Command {
 		Use:   "remove-overlay-view",
 		Short: "Call RemoveOverlayView(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3947,11 +3945,11 @@ func newCmdAndroidMediaTvITvInputManager_RemoveOverlayView() *cobra.Command {
 
 			err = svcProxy.RemoveOverlayView(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RemoveOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3969,7 +3967,7 @@ func newCmdAndroidMediaTvITvInputManager_UnblockContent() *cobra.Command {
 		Use:   "unblock-content",
 		Short: "Call UnblockContent(sessionToken binder.IBinder, unblockedRating string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4006,11 +4004,11 @@ func newCmdAndroidMediaTvITvInputManager_UnblockContent() *cobra.Command {
 
 			err = svcProxy.UnblockContent(ctx, flagSessionToken, flagUnblockedRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.UnblockContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4030,7 +4028,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftPlay() *cobra.Command {
 		Use:   "time-shift-play",
 		Short: "Call TimeShiftPlay(sessionToken binder.IBinder, recordedProgramUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4064,11 +4062,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftPlay() *cobra.Command {
 
 			err = svcProxy.TimeShiftPlay(ctx, flagSessionToken, flagRecordedProgramUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftPlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4086,7 +4084,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftPause() *cobra.Command {
 		Use:   "time-shift-pause",
 		Short: "Call TimeShiftPause(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4118,11 +4116,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftPause() *cobra.Command {
 
 			err = svcProxy.TimeShiftPause(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftPause: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4140,7 +4138,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftResume() *cobra.Command {
 		Use:   "time-shift-resume",
 		Short: "Call TimeShiftResume(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4172,11 +4170,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftResume() *cobra.Command {
 
 			err = svcProxy.TimeShiftResume(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftResume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4194,7 +4192,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSeekTo() *cobra.Command {
 		Use:   "time-shift-seek-to",
 		Short: "Call TimeShiftSeekTo(sessionToken binder.IBinder, timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4231,11 +4229,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSeekTo() *cobra.Command {
 
 			err = svcProxy.TimeShiftSeekTo(ctx, flagSessionToken, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftSeekTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4255,7 +4253,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSetPlaybackParams() *cobra.Com
 		Use:   "time-shift-set-playback-params",
 		Short: "Call TimeShiftSetPlaybackParams(sessionToken binder.IBinder, params PlaybackParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4289,11 +4287,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSetPlaybackParams() *cobra.Com
 
 			err = svcProxy.TimeShiftSetPlaybackParams(ctx, flagSessionToken, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftSetPlaybackParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4311,7 +4309,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSetMode() *cobra.Command {
 		Use:   "time-shift-set-mode",
 		Short: "Call TimeShiftSetMode(sessionToken binder.IBinder, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4348,11 +4346,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftSetMode() *cobra.Command {
 
 			err = svcProxy.TimeShiftSetMode(ctx, flagSessionToken, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftSetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4372,7 +4370,7 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftEnablePositionTracking() *cobr
 		Use:   "time-shift-enable-position-tracking",
 		Short: "Call TimeShiftEnablePositionTracking(sessionToken binder.IBinder, enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4409,11 +4407,11 @@ func newCmdAndroidMediaTvITvInputManager_TimeShiftEnablePositionTracking() *cobr
 
 			err = svcProxy.TimeShiftEnablePositionTracking(ctx, flagSessionToken, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.TimeShiftEnablePositionTracking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4433,7 +4431,7 @@ func newCmdAndroidMediaTvITvInputManager_GetCurrentTunedInfos() *cobra.Command {
 		Use:   "get-current-tuned-infos",
 		Short: "Call GetCurrentTunedInfos() -> []TunedInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4456,11 +4454,11 @@ func newCmdAndroidMediaTvITvInputManager_GetCurrentTunedInfos() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentTunedInfos(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetCurrentTunedInfos: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4476,7 +4474,7 @@ func newCmdAndroidMediaTvITvInputManager_StartRecording() *cobra.Command {
 		Use:   "start-recording",
 		Short: "Call StartRecording(sessionToken binder.IBinder, programUri Uri, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4512,11 +4510,11 @@ func newCmdAndroidMediaTvITvInputManager_StartRecording() *cobra.Command {
 
 			err = svcProxy.StartRecording(ctx, flagSessionToken, flagProgramUri, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.StartRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4534,7 +4532,7 @@ func newCmdAndroidMediaTvITvInputManager_StopRecording() *cobra.Command {
 		Use:   "stop-recording",
 		Short: "Call StopRecording(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4566,11 +4564,11 @@ func newCmdAndroidMediaTvITvInputManager_StopRecording() *cobra.Command {
 
 			err = svcProxy.StopRecording(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.StopRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4588,7 +4586,7 @@ func newCmdAndroidMediaTvITvInputManager_PauseRecording() *cobra.Command {
 		Use:   "pause-recording",
 		Short: "Call PauseRecording(sessionToken binder.IBinder, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4622,11 +4620,11 @@ func newCmdAndroidMediaTvITvInputManager_PauseRecording() *cobra.Command {
 
 			err = svcProxy.PauseRecording(ctx, flagSessionToken, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.PauseRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4644,7 +4642,7 @@ func newCmdAndroidMediaTvITvInputManager_ResumeRecording() *cobra.Command {
 		Use:   "resume-recording",
 		Short: "Call ResumeRecording(sessionToken binder.IBinder, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4678,11 +4676,11 @@ func newCmdAndroidMediaTvITvInputManager_ResumeRecording() *cobra.Command {
 
 			err = svcProxy.ResumeRecording(ctx, flagSessionToken, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.ResumeRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4700,7 +4698,7 @@ func newCmdAndroidMediaTvITvInputManager_ResumePlayback() *cobra.Command {
 		Use:   "resume-playback",
 		Short: "Call ResumePlayback(sessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4732,11 +4730,11 @@ func newCmdAndroidMediaTvITvInputManager_ResumePlayback() *cobra.Command {
 
 			err = svcProxy.ResumePlayback(ctx, flagSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.ResumePlayback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4754,7 +4752,7 @@ func newCmdAndroidMediaTvITvInputManager_StopPlayback() *cobra.Command {
 		Use:   "stop-playback",
 		Short: "Call StopPlayback(sessionToken binder.IBinder, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4791,11 +4789,11 @@ func newCmdAndroidMediaTvITvInputManager_StopPlayback() *cobra.Command {
 
 			err = svcProxy.StopPlayback(ctx, flagSessionToken, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.StopPlayback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4815,7 +4813,7 @@ func newCmdAndroidMediaTvITvInputManager_RequestBroadcastInfo() *cobra.Command {
 		Use:   "request-broadcast-info",
 		Short: "Call RequestBroadcastInfo(sessionToken binder.IBinder, request BroadcastInfoRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4849,11 +4847,11 @@ func newCmdAndroidMediaTvITvInputManager_RequestBroadcastInfo() *cobra.Command {
 
 			err = svcProxy.RequestBroadcastInfo(ctx, flagSessionToken, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RequestBroadcastInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4871,7 +4869,7 @@ func newCmdAndroidMediaTvITvInputManager_RemoveBroadcastInfo() *cobra.Command {
 		Use:   "remove-broadcast-info",
 		Short: "Call RemoveBroadcastInfo(sessionToken binder.IBinder, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4908,11 +4906,11 @@ func newCmdAndroidMediaTvITvInputManager_RemoveBroadcastInfo() *cobra.Command {
 
 			err = svcProxy.RemoveBroadcastInfo(ctx, flagSessionToken, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RemoveBroadcastInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4932,7 +4930,7 @@ func newCmdAndroidMediaTvITvInputManager_RequestAd() *cobra.Command {
 		Use:   "request-ad",
 		Short: "Call RequestAd(sessionToken binder.IBinder, request AdRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4966,11 +4964,11 @@ func newCmdAndroidMediaTvITvInputManager_RequestAd() *cobra.Command {
 
 			err = svcProxy.RequestAd(ctx, flagSessionToken, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RequestAd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4988,7 +4986,7 @@ func newCmdAndroidMediaTvITvInputManager_NotifyAdBufferReady() *cobra.Command {
 		Use:   "notify-ad-buffer-ready",
 		Short: "Call NotifyAdBufferReady(sessionToken binder.IBinder, buffer AdBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5022,11 +5020,11 @@ func newCmdAndroidMediaTvITvInputManager_NotifyAdBufferReady() *cobra.Command {
 
 			err = svcProxy.NotifyAdBufferReady(ctx, flagSessionToken, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.NotifyAdBufferReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5044,7 +5042,7 @@ func newCmdAndroidMediaTvITvInputManager_NotifyTvMessage() *cobra.Command {
 		Use:   "notify-tv-message",
 		Short: "Call NotifyTvMessage(sessionToken binder.IBinder, type_ int32, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5083,11 +5081,11 @@ func newCmdAndroidMediaTvITvInputManager_NotifyTvMessage() *cobra.Command {
 
 			err = svcProxy.NotifyTvMessage(ctx, flagSessionToken, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.NotifyTvMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5107,7 +5105,7 @@ func newCmdAndroidMediaTvITvInputManager_SetTvMessageEnabled() *cobra.Command {
 		Use:   "set-tv-message-enabled",
 		Short: "Call SetTvMessageEnabled(sessionToken binder.IBinder, type_ int32, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5149,11 +5147,11 @@ func newCmdAndroidMediaTvITvInputManager_SetTvMessageEnabled() *cobra.Command {
 
 			err = svcProxy.SetTvMessageEnabled(ctx, flagSessionToken, flagType_, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetTvMessageEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5175,7 +5173,7 @@ func newCmdAndroidMediaTvITvInputManager_GetHardwareList() *cobra.Command {
 		Use:   "get-hardware-list",
 		Short: "Call GetHardwareList() -> []TvInputHardwareInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5198,11 +5196,11 @@ func newCmdAndroidMediaTvITvInputManager_GetHardwareList() *cobra.Command {
 
 			result, err := svcProxy.GetHardwareList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetHardwareList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5218,7 +5216,7 @@ func newCmdAndroidMediaTvITvInputManager_AcquireTvInputHardware() *cobra.Command
 		Use:   "acquire-tv-input-hardware",
 		Short: "Call AcquireTvInputHardware(deviceId int32, callback ITvInputHardwareCallback, info TvInputInfo, tvInputSessionId string, priorityHint int32) -> ITvInputHardware",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5268,11 +5266,11 @@ func newCmdAndroidMediaTvITvInputManager_AcquireTvInputHardware() *cobra.Command
 
 			result, err := svcProxy.AcquireTvInputHardware(ctx, flagDeviceId, flagCallback, flagInfo, flagTvInputSessionId, flagPriorityHint)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.AcquireTvInputHardware: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5296,7 +5294,7 @@ func newCmdAndroidMediaTvITvInputManager_ReleaseTvInputHardware() *cobra.Command
 		Use:   "release-tv-input-hardware",
 		Short: "Call ReleaseTvInputHardware(deviceId int32, hardware ITvInputHardware)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5334,11 +5332,11 @@ func newCmdAndroidMediaTvITvInputManager_ReleaseTvInputHardware() *cobra.Command
 
 			err = svcProxy.ReleaseTvInputHardware(ctx, flagDeviceId, flagHardware)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.ReleaseTvInputHardware: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5358,7 +5356,7 @@ func newCmdAndroidMediaTvITvInputManager_GetAvailableTvStreamConfigList() *cobra
 		Use:   "get-available-tv-stream-config-list",
 		Short: "Call GetAvailableTvStreamConfigList(inputId string) -> []TvStreamConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5386,11 +5384,11 @@ func newCmdAndroidMediaTvITvInputManager_GetAvailableTvStreamConfigList() *cobra
 
 			result, err := svcProxy.GetAvailableTvStreamConfigList(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetAvailableTvStreamConfigList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5408,7 +5406,7 @@ func newCmdAndroidMediaTvITvInputManager_CaptureFrame() *cobra.Command {
 		Use:   "capture-frame",
 		Short: "Call CaptureFrame(inputId string, surface Surface, config TvStreamConfig) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5440,11 +5438,11 @@ func newCmdAndroidMediaTvITvInputManager_CaptureFrame() *cobra.Command {
 
 			result, err := svcProxy.CaptureFrame(ctx, flagInputId, flagSurface, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.CaptureFrame: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5462,7 +5460,7 @@ func newCmdAndroidMediaTvITvInputManager_IsSingleSessionActive() *cobra.Command 
 		Use:   "is-single-session-active",
 		Short: "Call IsSingleSessionActive() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5485,11 +5483,11 @@ func newCmdAndroidMediaTvITvInputManager_IsSingleSessionActive() *cobra.Command 
 
 			result, err := svcProxy.IsSingleSessionActive(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.IsSingleSessionActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5505,7 +5503,7 @@ func newCmdAndroidMediaTvITvInputManager_GetDvbDeviceList() *cobra.Command {
 		Use:   "get-dvb-device-list",
 		Short: "Call GetDvbDeviceList() -> []DvbDeviceInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5528,11 +5526,11 @@ func newCmdAndroidMediaTvITvInputManager_GetDvbDeviceList() *cobra.Command {
 
 			result, err := svcProxy.GetDvbDeviceList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.GetDvbDeviceList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5548,7 +5546,7 @@ func newCmdAndroidMediaTvITvInputManager_OpenDvbDevice() *cobra.Command {
 		Use:   "open-dvb-device",
 		Short: "Call OpenDvbDevice(info DvbDeviceInfo, device int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5578,11 +5576,11 @@ func newCmdAndroidMediaTvITvInputManager_OpenDvbDevice() *cobra.Command {
 
 			result, err := svcProxy.OpenDvbDevice(ctx, flagInfo, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.OpenDvbDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5600,7 +5598,7 @@ func newCmdAndroidMediaTvITvInputManager_SendTvInputNotifyIntent() *cobra.Comman
 		Use:   "send-tv-input-notify-intent",
 		Short: "Call SendTvInputNotifyIntent(intent Intent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5625,11 +5623,11 @@ func newCmdAndroidMediaTvITvInputManager_SendTvInputNotifyIntent() *cobra.Comman
 
 			err = svcProxy.SendTvInputNotifyIntent(ctx, flagIntent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SendTvInputNotifyIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5645,7 +5643,7 @@ func newCmdAndroidMediaTvITvInputManager_RequestChannelBrowsable() *cobra.Comman
 		Use:   "request-channel-browsable",
 		Short: "Call RequestChannelBrowsable(channelUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5670,11 +5668,11 @@ func newCmdAndroidMediaTvITvInputManager_RequestChannelBrowsable() *cobra.Comman
 
 			err = svcProxy.RequestChannelBrowsable(ctx, flagChannelUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RequestChannelBrowsable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5690,7 +5688,7 @@ func newCmdAndroidMediaTvITvInputManager_AddHardwareDevice() *cobra.Command {
 		Use:   "add-hardware-device",
 		Short: "Call AddHardwareDevice(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5718,11 +5716,11 @@ func newCmdAndroidMediaTvITvInputManager_AddHardwareDevice() *cobra.Command {
 
 			err = svcProxy.AddHardwareDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.AddHardwareDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5740,7 +5738,7 @@ func newCmdAndroidMediaTvITvInputManager_RemoveHardwareDevice() *cobra.Command {
 		Use:   "remove-hardware-device",
 		Short: "Call RemoveHardwareDevice(deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5768,11 +5766,11 @@ func newCmdAndroidMediaTvITvInputManager_RemoveHardwareDevice() *cobra.Command {
 
 			err = svcProxy.RemoveHardwareDevice(ctx, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.RemoveHardwareDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5790,7 +5788,7 @@ func newCmdAndroidMediaTvITvInputManager_SetVideoFrozen() *cobra.Command {
 		Use:   "set-video-frozen",
 		Short: "Call SetVideoFrozen(sessionToken binder.IBinder, isFrozen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5827,11 +5825,11 @@ func newCmdAndroidMediaTvITvInputManager_SetVideoFrozen() *cobra.Command {
 
 			err = svcProxy.SetVideoFrozen(ctx, flagSessionToken, flagIsFrozen)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.SetVideoFrozen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5851,7 +5849,7 @@ func newCmdAndroidMediaTvITvInputManager_NotifyTvAdSessionData() *cobra.Command 
 		Use:   "notify-tv-ad-session-data",
 		Short: "Call NotifyTvAdSessionData(sessionToken binder.IBinder, type_ string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5890,11 +5888,11 @@ func newCmdAndroidMediaTvITvInputManager_NotifyTvAdSessionData() *cobra.Command 
 
 			err = svcProxy.NotifyTvAdSessionData(ctx, flagSessionToken, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManager.NotifyTvAdSessionData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5930,7 +5928,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputAdded() *cobra.Command {
 		Use:   "on-input-added",
 		Short: "Call OnInputAdded(inputId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5958,11 +5956,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputAdded() *cobra.Command {
 
 			err = svcProxy.OnInputAdded(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnInputAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5980,7 +5978,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputRemoved() *cobra.Command
 		Use:   "on-input-removed",
 		Short: "Call OnInputRemoved(inputId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6008,11 +6006,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputRemoved() *cobra.Command
 
 			err = svcProxy.OnInputRemoved(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnInputRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6030,7 +6028,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputUpdated() *cobra.Command
 		Use:   "on-input-updated",
 		Short: "Call OnInputUpdated(inputId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6058,11 +6056,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputUpdated() *cobra.Command
 
 			err = svcProxy.OnInputUpdated(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnInputUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6080,7 +6078,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputStateChanged() *cobra.Co
 		Use:   "on-input-state-changed",
 		Short: "Call OnInputStateChanged(inputId string, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6113,11 +6111,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnInputStateChanged() *cobra.Co
 
 			err = svcProxy.OnInputStateChanged(ctx, flagInputId, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnInputStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6137,7 +6135,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnTvInputInfoUpdated() *cobra.C
 		Use:   "on-tv-input-info-updated",
 		Short: "Call OnTvInputInfoUpdated(TvInputInfo TvInputInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6162,11 +6160,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnTvInputInfoUpdated() *cobra.C
 
 			err = svcProxy.OnTvInputInfoUpdated(ctx, flagTvInputInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnTvInputInfoUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6182,7 +6180,7 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnCurrentTunedInfosUpdated() *c
 		Use:   "on-current-tuned-infos-updated",
 		Short: "Call OnCurrentTunedInfosUpdated(currentTunedInfos []TunedInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6216,11 +6214,11 @@ func newCmdAndroidMediaTvITvInputManagerCallback_OnCurrentTunedInfosUpdated() *c
 
 			err = svcProxy.OnCurrentTunedInfosUpdated(ctx, flagCurrentTunedInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputManagerCallback.OnCurrentTunedInfosUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6260,7 +6258,7 @@ func newCmdAndroidMediaTvITvInputService_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback ITvInputServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6293,11 +6291,11 @@ func newCmdAndroidMediaTvITvInputService_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6315,7 +6313,7 @@ func newCmdAndroidMediaTvITvInputService_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback ITvInputServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6348,11 +6346,11 @@ func newCmdAndroidMediaTvITvInputService_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6370,7 +6368,7 @@ func newCmdAndroidMediaTvITvInputService_CreateSession() *cobra.Command {
 		Use:   "create-session",
 		Short: "Call CreateSession(channel InputChannel, callback ITvInputSessionCallback, inputId string, sessionId string, tvAppAttributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6417,11 +6415,11 @@ func newCmdAndroidMediaTvITvInputService_CreateSession() *cobra.Command {
 
 			err = svcProxy.CreateSession(ctx, flagChannel, flagCallback, flagInputId, flagSessionId, flagTvAppAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.CreateSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6443,7 +6441,7 @@ func newCmdAndroidMediaTvITvInputService_CreateRecordingSession() *cobra.Command
 		Use:   "create-recording-session",
 		Short: "Call CreateRecordingSession(callback ITvInputSessionCallback, inputId string, sessionId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6486,11 +6484,11 @@ func newCmdAndroidMediaTvITvInputService_CreateRecordingSession() *cobra.Command
 
 			err = svcProxy.CreateRecordingSession(ctx, flagCallback, flagInputId, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.CreateRecordingSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6512,7 +6510,7 @@ func newCmdAndroidMediaTvITvInputService_GetAvailableExtensionInterfaceNames() *
 		Use:   "get-available-extension-interface-names",
 		Short: "Call GetAvailableExtensionInterfaceNames() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6535,11 +6533,11 @@ func newCmdAndroidMediaTvITvInputService_GetAvailableExtensionInterfaceNames() *
 
 			result, err := svcProxy.GetAvailableExtensionInterfaceNames(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.GetAvailableExtensionInterfaceNames: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6555,7 +6553,7 @@ func newCmdAndroidMediaTvITvInputService_GetExtensionInterface() *cobra.Command 
 		Use:   "get-extension-interface",
 		Short: "Call GetExtensionInterface(name string) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6583,11 +6581,11 @@ func newCmdAndroidMediaTvITvInputService_GetExtensionInterface() *cobra.Command 
 
 			result, err := svcProxy.GetExtensionInterface(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.GetExtensionInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6605,7 +6603,7 @@ func newCmdAndroidMediaTvITvInputService_GetExtensionInterfacePermission() *cobr
 		Use:   "get-extension-interface-permission",
 		Short: "Call GetExtensionInterfacePermission(name string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6633,11 +6631,11 @@ func newCmdAndroidMediaTvITvInputService_GetExtensionInterfacePermission() *cobr
 
 			result, err := svcProxy.GetExtensionInterfacePermission(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.GetExtensionInterfacePermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6655,7 +6653,7 @@ func newCmdAndroidMediaTvITvInputService_NotifyHardwareAdded() *cobra.Command {
 		Use:   "notify-hardware-added",
 		Short: "Call NotifyHardwareAdded(hardwareInfo TvInputHardwareInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6680,11 +6678,11 @@ func newCmdAndroidMediaTvITvInputService_NotifyHardwareAdded() *cobra.Command {
 
 			err = svcProxy.NotifyHardwareAdded(ctx, flagHardwareInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.NotifyHardwareAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6700,7 +6698,7 @@ func newCmdAndroidMediaTvITvInputService_NotifyHardwareRemoved() *cobra.Command 
 		Use:   "notify-hardware-removed",
 		Short: "Call NotifyHardwareRemoved(hardwareInfo TvInputHardwareInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6725,11 +6723,11 @@ func newCmdAndroidMediaTvITvInputService_NotifyHardwareRemoved() *cobra.Command 
 
 			err = svcProxy.NotifyHardwareRemoved(ctx, flagHardwareInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.NotifyHardwareRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6745,7 +6743,7 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceAdded() *cobra.Command 
 		Use:   "notify-hdmi-device-added",
 		Short: "Call NotifyHdmiDeviceAdded(deviceInfo HdmiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6770,11 +6768,11 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceAdded() *cobra.Command 
 
 			err = svcProxy.NotifyHdmiDeviceAdded(ctx, flagDeviceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.NotifyHdmiDeviceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6790,7 +6788,7 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceRemoved() *cobra.Comman
 		Use:   "notify-hdmi-device-removed",
 		Short: "Call NotifyHdmiDeviceRemoved(deviceInfo HdmiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6815,11 +6813,11 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceRemoved() *cobra.Comman
 
 			err = svcProxy.NotifyHdmiDeviceRemoved(ctx, flagDeviceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.NotifyHdmiDeviceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6835,7 +6833,7 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceUpdated() *cobra.Comman
 		Use:   "notify-hdmi-device-updated",
 		Short: "Call NotifyHdmiDeviceUpdated(deviceInfo HdmiDeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6860,11 +6858,11 @@ func newCmdAndroidMediaTvITvInputService_NotifyHdmiDeviceUpdated() *cobra.Comman
 
 			err = svcProxy.NotifyHdmiDeviceUpdated(ctx, flagDeviceInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputService.NotifyHdmiDeviceUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6893,7 +6891,7 @@ func newCmdAndroidMediaTvITvInputServiceCallback_AddHardwareInput() *cobra.Comma
 		Use:   "add-hardware-input",
 		Short: "Call AddHardwareInput(deviceId int32, inputInfo TvInputInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6923,11 +6921,11 @@ func newCmdAndroidMediaTvITvInputServiceCallback_AddHardwareInput() *cobra.Comma
 
 			err = svcProxy.AddHardwareInput(ctx, flagDeviceId, flagInputInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputServiceCallback.AddHardwareInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6945,7 +6943,7 @@ func newCmdAndroidMediaTvITvInputServiceCallback_AddHdmiInput() *cobra.Command {
 		Use:   "add-hdmi-input",
 		Short: "Call AddHdmiInput(id int32, inputInfo TvInputInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6975,11 +6973,11 @@ func newCmdAndroidMediaTvITvInputServiceCallback_AddHdmiInput() *cobra.Command {
 
 			err = svcProxy.AddHdmiInput(ctx, flagId, flagInputInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputServiceCallback.AddHdmiInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6997,7 +6995,7 @@ func newCmdAndroidMediaTvITvInputServiceCallback_RemoveHardwareInput() *cobra.Co
 		Use:   "remove-hardware-input",
 		Short: "Call RemoveHardwareInput(inputId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7025,11 +7023,11 @@ func newCmdAndroidMediaTvITvInputServiceCallback_RemoveHardwareInput() *cobra.Co
 
 			err = svcProxy.RemoveHardwareInput(ctx, flagInputId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputServiceCallback.RemoveHardwareInput: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7093,7 +7091,7 @@ func newCmdAndroidMediaTvITvInputSession_Release() *cobra.Command {
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7116,11 +7114,11 @@ func newCmdAndroidMediaTvITvInputSession_Release() *cobra.Command {
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7136,7 +7134,7 @@ func newCmdAndroidMediaTvITvInputSession_SetMain() *cobra.Command {
 		Use:   "set-main",
 		Short: "Call SetMain(isMain bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7164,11 +7162,11 @@ func newCmdAndroidMediaTvITvInputSession_SetMain() *cobra.Command {
 
 			err = svcProxy.SetMain(ctx, flagIsMain)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetMain: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7186,7 +7184,7 @@ func newCmdAndroidMediaTvITvInputSession_SetSurface() *cobra.Command {
 		Use:   "set-surface",
 		Short: "Call SetSurface(surface Surface)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7211,11 +7209,11 @@ func newCmdAndroidMediaTvITvInputSession_SetSurface() *cobra.Command {
 
 			err = svcProxy.SetSurface(ctx, flagSurface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7231,7 +7229,7 @@ func newCmdAndroidMediaTvITvInputSession_DispatchSurfaceChanged() *cobra.Command
 		Use:   "dispatch-surface-changed",
 		Short: "Call DispatchSurfaceChanged(format int32, width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7269,11 +7267,11 @@ func newCmdAndroidMediaTvITvInputSession_DispatchSurfaceChanged() *cobra.Command
 
 			err = svcProxy.DispatchSurfaceChanged(ctx, flagFormat, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.DispatchSurfaceChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7295,7 +7293,7 @@ func newCmdAndroidMediaTvITvInputSession_SetVolume() *cobra.Command {
 		Use:   "set-volume",
 		Short: "Call SetVolume(volume float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7323,11 +7321,11 @@ func newCmdAndroidMediaTvITvInputSession_SetVolume() *cobra.Command {
 
 			err = svcProxy.SetVolume(ctx, flagVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7345,7 +7343,7 @@ func newCmdAndroidMediaTvITvInputSession_Tune() *cobra.Command {
 		Use:   "tune",
 		Short: "Call Tune(channelUri Uri, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7372,11 +7370,11 @@ func newCmdAndroidMediaTvITvInputSession_Tune() *cobra.Command {
 
 			err = svcProxy.Tune(ctx, flagChannelUri, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.Tune: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7392,7 +7390,7 @@ func newCmdAndroidMediaTvITvInputSession_SetCaptionEnabled() *cobra.Command {
 		Use:   "set-caption-enabled",
 		Short: "Call SetCaptionEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7420,11 +7418,11 @@ func newCmdAndroidMediaTvITvInputSession_SetCaptionEnabled() *cobra.Command {
 
 			err = svcProxy.SetCaptionEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetCaptionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7442,7 +7440,7 @@ func newCmdAndroidMediaTvITvInputSession_SelectAudioPresentation() *cobra.Comman
 		Use:   "select-audio-presentation",
 		Short: "Call SelectAudioPresentation(presentationId int32, programId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7475,11 +7473,11 @@ func newCmdAndroidMediaTvITvInputSession_SelectAudioPresentation() *cobra.Comman
 
 			err = svcProxy.SelectAudioPresentation(ctx, flagPresentationId, flagProgramId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SelectAudioPresentation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7499,7 +7497,7 @@ func newCmdAndroidMediaTvITvInputSession_SelectTrack() *cobra.Command {
 		Use:   "select-track",
 		Short: "Call SelectTrack(type_ int32, trackId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7532,11 +7530,11 @@ func newCmdAndroidMediaTvITvInputSession_SelectTrack() *cobra.Command {
 
 			err = svcProxy.SelectTrack(ctx, flagType_, flagTrackId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SelectTrack: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7556,7 +7554,7 @@ func newCmdAndroidMediaTvITvInputSession_SetInteractiveAppNotificationEnabled() 
 		Use:   "set-interactive-app-notification-enabled",
 		Short: "Call SetInteractiveAppNotificationEnabled(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7584,11 +7582,11 @@ func newCmdAndroidMediaTvITvInputSession_SetInteractiveAppNotificationEnabled() 
 
 			err = svcProxy.SetInteractiveAppNotificationEnabled(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetInteractiveAppNotificationEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7606,7 +7604,7 @@ func newCmdAndroidMediaTvITvInputSession_AppPrivateCommand() *cobra.Command {
 		Use:   "app-private-command",
 		Short: "Call AppPrivateCommand(action string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7636,11 +7634,11 @@ func newCmdAndroidMediaTvITvInputSession_AppPrivateCommand() *cobra.Command {
 
 			err = svcProxy.AppPrivateCommand(ctx, flagAction, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.AppPrivateCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7658,7 +7656,7 @@ func newCmdAndroidMediaTvITvInputSession_CreateOverlayView() *cobra.Command {
 		Use:   "create-overlay-view",
 		Short: "Call CreateOverlayView(windowToken binder.IBinder, frame Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7692,11 +7690,11 @@ func newCmdAndroidMediaTvITvInputSession_CreateOverlayView() *cobra.Command {
 
 			err = svcProxy.CreateOverlayView(ctx, flagWindowToken, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.CreateOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7714,7 +7712,7 @@ func newCmdAndroidMediaTvITvInputSession_RelayoutOverlayView() *cobra.Command {
 		Use:   "relayout-overlay-view",
 		Short: "Call RelayoutOverlayView(frame Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7739,11 +7737,11 @@ func newCmdAndroidMediaTvITvInputSession_RelayoutOverlayView() *cobra.Command {
 
 			err = svcProxy.RelayoutOverlayView(ctx, flagFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.RelayoutOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7759,7 +7757,7 @@ func newCmdAndroidMediaTvITvInputSession_RemoveOverlayView() *cobra.Command {
 		Use:   "remove-overlay-view",
 		Short: "Call RemoveOverlayView()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7782,11 +7780,11 @@ func newCmdAndroidMediaTvITvInputSession_RemoveOverlayView() *cobra.Command {
 
 			err = svcProxy.RemoveOverlayView(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.RemoveOverlayView: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7802,7 +7800,7 @@ func newCmdAndroidMediaTvITvInputSession_UnblockContent() *cobra.Command {
 		Use:   "unblock-content",
 		Short: "Call UnblockContent(unblockedRating string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7830,11 +7828,11 @@ func newCmdAndroidMediaTvITvInputSession_UnblockContent() *cobra.Command {
 
 			err = svcProxy.UnblockContent(ctx, flagUnblockedRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.UnblockContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7852,7 +7850,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftPlay() *cobra.Command {
 		Use:   "time-shift-play",
 		Short: "Call TimeShiftPlay(recordedProgramUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7877,11 +7875,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftPlay() *cobra.Command {
 
 			err = svcProxy.TimeShiftPlay(ctx, flagRecordedProgramUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftPlay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7897,7 +7895,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftPause() *cobra.Command {
 		Use:   "time-shift-pause",
 		Short: "Call TimeShiftPause()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7920,11 +7918,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftPause() *cobra.Command {
 
 			err = svcProxy.TimeShiftPause(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftPause: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7940,7 +7938,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftResume() *cobra.Command {
 		Use:   "time-shift-resume",
 		Short: "Call TimeShiftResume()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7963,11 +7961,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftResume() *cobra.Command {
 
 			err = svcProxy.TimeShiftResume(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftResume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7983,7 +7981,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSeekTo() *cobra.Command {
 		Use:   "time-shift-seek-to",
 		Short: "Call TimeShiftSeekTo(timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8011,11 +8009,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSeekTo() *cobra.Command {
 
 			err = svcProxy.TimeShiftSeekTo(ctx, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftSeekTo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8033,7 +8031,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSetPlaybackParams() *cobra.Com
 		Use:   "time-shift-set-playback-params",
 		Short: "Call TimeShiftSetPlaybackParams(params PlaybackParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8058,11 +8056,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSetPlaybackParams() *cobra.Com
 
 			err = svcProxy.TimeShiftSetPlaybackParams(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftSetPlaybackParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8078,7 +8076,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSetMode() *cobra.Command {
 		Use:   "time-shift-set-mode",
 		Short: "Call TimeShiftSetMode(mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8106,11 +8104,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftSetMode() *cobra.Command {
 
 			err = svcProxy.TimeShiftSetMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftSetMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8128,7 +8126,7 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftEnablePositionTracking() *cobr
 		Use:   "time-shift-enable-position-tracking",
 		Short: "Call TimeShiftEnablePositionTracking(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8156,11 +8154,11 @@ func newCmdAndroidMediaTvITvInputSession_TimeShiftEnablePositionTracking() *cobr
 
 			err = svcProxy.TimeShiftEnablePositionTracking(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.TimeShiftEnablePositionTracking: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8178,7 +8176,7 @@ func newCmdAndroidMediaTvITvInputSession_ResumePlayback() *cobra.Command {
 		Use:   "resume-playback",
 		Short: "Call ResumePlayback()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8201,11 +8199,11 @@ func newCmdAndroidMediaTvITvInputSession_ResumePlayback() *cobra.Command {
 
 			err = svcProxy.ResumePlayback(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.ResumePlayback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8221,7 +8219,7 @@ func newCmdAndroidMediaTvITvInputSession_StopPlayback() *cobra.Command {
 		Use:   "stop-playback",
 		Short: "Call StopPlayback(mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8249,11 +8247,11 @@ func newCmdAndroidMediaTvITvInputSession_StopPlayback() *cobra.Command {
 
 			err = svcProxy.StopPlayback(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.StopPlayback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8271,7 +8269,7 @@ func newCmdAndroidMediaTvITvInputSession_StartRecording() *cobra.Command {
 		Use:   "start-recording",
 		Short: "Call StartRecording(programUri Uri, params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8298,11 +8296,11 @@ func newCmdAndroidMediaTvITvInputSession_StartRecording() *cobra.Command {
 
 			err = svcProxy.StartRecording(ctx, flagProgramUri, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.StartRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8318,7 +8316,7 @@ func newCmdAndroidMediaTvITvInputSession_StopRecording() *cobra.Command {
 		Use:   "stop-recording",
 		Short: "Call StopRecording()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8341,11 +8339,11 @@ func newCmdAndroidMediaTvITvInputSession_StopRecording() *cobra.Command {
 
 			err = svcProxy.StopRecording(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.StopRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8361,7 +8359,7 @@ func newCmdAndroidMediaTvITvInputSession_PauseRecording() *cobra.Command {
 		Use:   "pause-recording",
 		Short: "Call PauseRecording(params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8386,11 +8384,11 @@ func newCmdAndroidMediaTvITvInputSession_PauseRecording() *cobra.Command {
 
 			err = svcProxy.PauseRecording(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.PauseRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8406,7 +8404,7 @@ func newCmdAndroidMediaTvITvInputSession_ResumeRecording() *cobra.Command {
 		Use:   "resume-recording",
 		Short: "Call ResumeRecording(params Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8431,11 +8429,11 @@ func newCmdAndroidMediaTvITvInputSession_ResumeRecording() *cobra.Command {
 
 			err = svcProxy.ResumeRecording(ctx, flagParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.ResumeRecording: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8451,7 +8449,7 @@ func newCmdAndroidMediaTvITvInputSession_RequestBroadcastInfo() *cobra.Command {
 		Use:   "request-broadcast-info",
 		Short: "Call RequestBroadcastInfo(request BroadcastInfoRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8476,11 +8474,11 @@ func newCmdAndroidMediaTvITvInputSession_RequestBroadcastInfo() *cobra.Command {
 
 			err = svcProxy.RequestBroadcastInfo(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.RequestBroadcastInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8496,7 +8494,7 @@ func newCmdAndroidMediaTvITvInputSession_RemoveBroadcastInfo() *cobra.Command {
 		Use:   "remove-broadcast-info",
 		Short: "Call RemoveBroadcastInfo(id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8524,11 +8522,11 @@ func newCmdAndroidMediaTvITvInputSession_RemoveBroadcastInfo() *cobra.Command {
 
 			err = svcProxy.RemoveBroadcastInfo(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.RemoveBroadcastInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8546,7 +8544,7 @@ func newCmdAndroidMediaTvITvInputSession_RequestAd() *cobra.Command {
 		Use:   "request-ad",
 		Short: "Call RequestAd(request AdRequest)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8571,11 +8569,11 @@ func newCmdAndroidMediaTvITvInputSession_RequestAd() *cobra.Command {
 
 			err = svcProxy.RequestAd(ctx, flagRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.RequestAd: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8591,7 +8589,7 @@ func newCmdAndroidMediaTvITvInputSession_NotifyAdBufferReady() *cobra.Command {
 		Use:   "notify-ad-buffer-ready",
 		Short: "Call NotifyAdBufferReady(buffer AdBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8616,11 +8614,11 @@ func newCmdAndroidMediaTvITvInputSession_NotifyAdBufferReady() *cobra.Command {
 
 			err = svcProxy.NotifyAdBufferReady(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.NotifyAdBufferReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8636,7 +8634,7 @@ func newCmdAndroidMediaTvITvInputSession_NotifyTvMessage() *cobra.Command {
 		Use:   "notify-tv-message",
 		Short: "Call NotifyTvMessage(type_ int32, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8666,11 +8664,11 @@ func newCmdAndroidMediaTvITvInputSession_NotifyTvMessage() *cobra.Command {
 
 			err = svcProxy.NotifyTvMessage(ctx, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.NotifyTvMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8688,7 +8686,7 @@ func newCmdAndroidMediaTvITvInputSession_SetTvMessageEnabled() *cobra.Command {
 		Use:   "set-tv-message-enabled",
 		Short: "Call SetTvMessageEnabled(type_ int32, enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8721,11 +8719,11 @@ func newCmdAndroidMediaTvITvInputSession_SetTvMessageEnabled() *cobra.Command {
 
 			err = svcProxy.SetTvMessageEnabled(ctx, flagType_, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetTvMessageEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8745,7 +8743,7 @@ func newCmdAndroidMediaTvITvInputSession_SetVideoFrozen() *cobra.Command {
 		Use:   "set-video-frozen",
 		Short: "Call SetVideoFrozen(isFrozen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8773,11 +8771,11 @@ func newCmdAndroidMediaTvITvInputSession_SetVideoFrozen() *cobra.Command {
 
 			err = svcProxy.SetVideoFrozen(ctx, flagIsFrozen)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.SetVideoFrozen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8795,7 +8793,7 @@ func newCmdAndroidMediaTvITvInputSession_NotifyTvAdSessionData() *cobra.Command 
 		Use:   "notify-tv-ad-session-data",
 		Short: "Call NotifyTvAdSessionData(type_ string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8825,11 +8823,11 @@ func newCmdAndroidMediaTvITvInputSession_NotifyTvAdSessionData() *cobra.Command 
 
 			err = svcProxy.NotifyTvAdSessionData(ctx, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSession.NotifyTvAdSessionData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8886,7 +8884,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSessionCreated() *cobra.Comma
 		Use:   "on-session-created",
 		Short: "Call OnSessionCreated(session ITvInputSession, hardwareSessionToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8928,11 +8926,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSessionCreated() *cobra.Comma
 
 			err = svcProxy.OnSessionCreated(ctx, flagSession, flagHardwareSessionToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnSessionCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8952,7 +8950,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSessionEvent() *cobra.Command
 		Use:   "on-session-event",
 		Short: "Call OnSessionEvent(name string, args Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8982,11 +8980,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSessionEvent() *cobra.Command
 
 			err = svcProxy.OnSessionEvent(ctx, flagName, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnSessionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9004,7 +9002,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnChannelRetuned() *cobra.Comma
 		Use:   "on-channel-retuned",
 		Short: "Call OnChannelRetuned(channelUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9029,11 +9027,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnChannelRetuned() *cobra.Comma
 
 			err = svcProxy.OnChannelRetuned(ctx, flagChannelUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnChannelRetuned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9049,7 +9047,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAudioPresentationsChanged() *
 		Use:   "on-audio-presentations-changed",
 		Short: "Call OnAudioPresentationsChanged(tvAudioPresentations []AudioPresentation)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9083,11 +9081,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAudioPresentationsChanged() *
 
 			err = svcProxy.OnAudioPresentationsChanged(ctx, flagTvAudioPresentations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAudioPresentationsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9105,7 +9103,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAudioPresentationSelected() *
 		Use:   "on-audio-presentation-selected",
 		Short: "Call OnAudioPresentationSelected(presentationId int32, programId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9138,11 +9136,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAudioPresentationSelected() *
 
 			err = svcProxy.OnAudioPresentationSelected(ctx, flagPresentationId, flagProgramId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAudioPresentationSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9162,7 +9160,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTracksChanged() *cobra.Comman
 		Use:   "on-tracks-changed",
 		Short: "Call OnTracksChanged(tracks []TvTrackInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9196,11 +9194,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTracksChanged() *cobra.Comman
 
 			err = svcProxy.OnTracksChanged(ctx, flagTracks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTracksChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9218,7 +9216,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTrackSelected() *cobra.Comman
 		Use:   "on-track-selected",
 		Short: "Call OnTrackSelected(type_ int32, trackId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9251,11 +9249,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTrackSelected() *cobra.Comman
 
 			err = svcProxy.OnTrackSelected(ctx, flagType_, flagTrackId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTrackSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9275,7 +9273,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoAvailable() *cobra.Comma
 		Use:   "on-video-available",
 		Short: "Call OnVideoAvailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9298,11 +9296,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoAvailable() *cobra.Comma
 
 			err = svcProxy.OnVideoAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnVideoAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9318,7 +9316,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoUnavailable() *cobra.Com
 		Use:   "on-video-unavailable",
 		Short: "Call OnVideoUnavailable(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9346,11 +9344,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoUnavailable() *cobra.Com
 
 			err = svcProxy.OnVideoUnavailable(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnVideoUnavailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9368,7 +9366,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoFreezeUpdated() *cobra.C
 		Use:   "on-video-freeze-updated",
 		Short: "Call OnVideoFreezeUpdated(isFrozen bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9396,11 +9394,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnVideoFreezeUpdated() *cobra.C
 
 			err = svcProxy.OnVideoFreezeUpdated(ctx, flagIsFrozen)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnVideoFreezeUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9418,7 +9416,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnContentAllowed() *cobra.Comma
 		Use:   "on-content-allowed",
 		Short: "Call OnContentAllowed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9441,11 +9439,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnContentAllowed() *cobra.Comma
 
 			err = svcProxy.OnContentAllowed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnContentAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9461,7 +9459,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnContentBlocked() *cobra.Comma
 		Use:   "on-content-blocked",
 		Short: "Call OnContentBlocked(rating string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9489,11 +9487,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnContentBlocked() *cobra.Comma
 
 			err = svcProxy.OnContentBlocked(ctx, flagRating)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnContentBlocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9511,7 +9509,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnLayoutSurface() *cobra.Comman
 		Use:   "on-layout-surface",
 		Short: "Call OnLayoutSurface(left int32, top int32, right int32, bottom int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9554,11 +9552,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnLayoutSurface() *cobra.Comman
 
 			err = svcProxy.OnLayoutSurface(ctx, flagLeft, flagTop, flagRight, flagBottom)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnLayoutSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9582,7 +9580,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftStatusChanged() *cob
 		Use:   "on-time-shift-status-changed",
 		Short: "Call OnTimeShiftStatusChanged(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9610,11 +9608,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftStatusChanged() *cob
 
 			err = svcProxy.OnTimeShiftStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTimeShiftStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9632,7 +9630,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftStartPositionChanged
 		Use:   "on-time-shift-start-position-changed",
 		Short: "Call OnTimeShiftStartPositionChanged(timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9660,11 +9658,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftStartPositionChanged
 
 			err = svcProxy.OnTimeShiftStartPositionChanged(ctx, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTimeShiftStartPositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9682,7 +9680,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftCurrentPositionChang
 		Use:   "on-time-shift-current-position-changed",
 		Short: "Call OnTimeShiftCurrentPositionChanged(timeMs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9710,11 +9708,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftCurrentPositionChang
 
 			err = svcProxy.OnTimeShiftCurrentPositionChanged(ctx, flagTimeMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTimeShiftCurrentPositionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9732,7 +9730,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAitInfoUpdated() *cobra.Comma
 		Use:   "on-ait-info-updated",
 		Short: "Call OnAitInfoUpdated(aitInfo AitInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9757,11 +9755,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAitInfoUpdated() *cobra.Comma
 
 			err = svcProxy.OnAitInfoUpdated(ctx, flagAitInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAitInfoUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9777,7 +9775,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSignalStrength() *cobra.Comma
 		Use:   "on-signal-strength",
 		Short: "Call OnSignalStrength(strength int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9805,11 +9803,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnSignalStrength() *cobra.Comma
 
 			err = svcProxy.OnSignalStrength(ctx, flagStrength)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnSignalStrength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9827,7 +9825,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnCueingMessageAvailability() *
 		Use:   "on-cueing-message-availability",
 		Short: "Call OnCueingMessageAvailability(available bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9855,11 +9853,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnCueingMessageAvailability() *
 
 			err = svcProxy.OnCueingMessageAvailability(ctx, flagAvailable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnCueingMessageAvailability: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9877,7 +9875,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftMode() *cobra.Comman
 		Use:   "on-time-shift-mode",
 		Short: "Call OnTimeShiftMode(mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9905,11 +9903,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTimeShiftMode() *cobra.Comman
 
 			err = svcProxy.OnTimeShiftMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTimeShiftMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9927,7 +9925,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAvailableSpeeds() *cobra.Comm
 		Use:   "on-available-speeds",
 		Short: "Call OnAvailableSpeeds(speeds []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9965,11 +9963,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAvailableSpeeds() *cobra.Comm
 
 			err = svcProxy.OnAvailableSpeeds(ctx, flagSpeeds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAvailableSpeeds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9987,7 +9985,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTuned() *cobra.Command {
 		Use:   "on-tuned",
 		Short: "Call OnTuned(channelUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10012,11 +10010,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTuned() *cobra.Command {
 
 			err = svcProxy.OnTuned(ctx, flagChannelUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTuned: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10032,7 +10030,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnRecordingStopped() *cobra.Com
 		Use:   "on-recording-stopped",
 		Short: "Call OnRecordingStopped(recordedProgramUri Uri)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10057,11 +10055,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnRecordingStopped() *cobra.Com
 
 			err = svcProxy.OnRecordingStopped(ctx, flagRecordedProgramUri)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnRecordingStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10077,7 +10075,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(error_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10105,11 +10103,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagError_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10127,7 +10125,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnBroadcastInfoResponse() *cobr
 		Use:   "on-broadcast-info-response",
 		Short: "Call OnBroadcastInfoResponse(response BroadcastInfoResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10152,11 +10150,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnBroadcastInfoResponse() *cobr
 
 			err = svcProxy.OnBroadcastInfoResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnBroadcastInfoResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10172,7 +10170,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAdResponse() *cobra.Command {
 		Use:   "on-ad-response",
 		Short: "Call OnAdResponse(response AdResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10197,11 +10195,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAdResponse() *cobra.Command {
 
 			err = svcProxy.OnAdResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAdResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10217,7 +10215,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAdBufferConsumed() *cobra.Com
 		Use:   "on-ad-buffer-consumed",
 		Short: "Call OnAdBufferConsumed(buffer AdBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10242,11 +10240,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnAdBufferConsumed() *cobra.Com
 
 			err = svcProxy.OnAdBufferConsumed(ctx, flagBuffer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnAdBufferConsumed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10262,7 +10260,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTvMessage() *cobra.Command {
 		Use:   "on-tv-message",
 		Short: "Call OnTvMessage(type_ int32, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10292,11 +10290,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTvMessage() *cobra.Command {
 
 			err = svcProxy.OnTvMessage(ctx, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTvMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10314,7 +10312,7 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTvInputSessionData() *cobra.C
 		Use:   "on-tv-input-session-data",
 		Short: "Call OnTvInputSessionData(type_ string, data Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10344,11 +10342,11 @@ func newCmdAndroidMediaTvITvInputSessionCallback_OnTvInputSessionData() *cobra.C
 
 			err = svcProxy.OnTvInputSessionData(ctx, flagType_, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvInputSessionCallback.OnTvInputSessionData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10378,7 +10376,7 @@ func newCmdAndroidMediaTvITvRemoteProvider_SetRemoteServiceInputSink() *cobra.Co
 		Use:   "set-remote-service-input-sink",
 		Short: "Call SetRemoteServiceInputSink(tvServiceInput ITvRemoteServiceInput)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10411,11 +10409,11 @@ func newCmdAndroidMediaTvITvRemoteProvider_SetRemoteServiceInputSink() *cobra.Co
 
 			err = svcProxy.SetRemoteServiceInputSink(ctx, flagTvServiceInput)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteProvider.SetRemoteServiceInputSink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10433,7 +10431,7 @@ func newCmdAndroidMediaTvITvRemoteProvider_OnInputBridgeConnected() *cobra.Comma
 		Use:   "on-input-bridge-connected",
 		Short: "Call OnInputBridgeConnected(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10465,11 +10463,11 @@ func newCmdAndroidMediaTvITvRemoteProvider_OnInputBridgeConnected() *cobra.Comma
 
 			err = svcProxy.OnInputBridgeConnected(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteProvider.OnInputBridgeConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10510,7 +10508,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_OpenInputBridge() *cobra.Command 
 		Use:   "open-input-bridge",
 		Short: "Call OpenInputBridge(token binder.IBinder, name string, width int32, height int32, maxPointers int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10562,11 +10560,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_OpenInputBridge() *cobra.Command 
 
 			err = svcProxy.OpenInputBridge(ctx, flagToken, flagName, flagWidth, flagHeight, flagMaxPointers)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.OpenInputBridge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10592,7 +10590,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_CloseInputBridge() *cobra.Command
 		Use:   "close-input-bridge",
 		Short: "Call CloseInputBridge(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10624,11 +10622,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_CloseInputBridge() *cobra.Command
 
 			err = svcProxy.CloseInputBridge(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.CloseInputBridge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10646,7 +10644,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_ClearInputBridge() *cobra.Command
 		Use:   "clear-input-bridge",
 		Short: "Call ClearInputBridge(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10678,11 +10676,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_ClearInputBridge() *cobra.Command
 
 			err = svcProxy.ClearInputBridge(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.ClearInputBridge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10700,7 +10698,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendTimestamp() *cobra.Command {
 		Use:   "send-timestamp",
 		Short: "Call SendTimestamp(token binder.IBinder, timestamp int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10737,11 +10735,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendTimestamp() *cobra.Command {
 
 			err = svcProxy.SendTimestamp(ctx, flagToken, flagTimestamp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendTimestamp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10761,7 +10759,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendKeyDown() *cobra.Command {
 		Use:   "send-key-down",
 		Short: "Call SendKeyDown(token binder.IBinder, keyCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10798,11 +10796,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendKeyDown() *cobra.Command {
 
 			err = svcProxy.SendKeyDown(ctx, flagToken, flagKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendKeyDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10822,7 +10820,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendKeyUp() *cobra.Command {
 		Use:   "send-key-up",
 		Short: "Call SendKeyUp(token binder.IBinder, keyCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10859,11 +10857,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendKeyUp() *cobra.Command {
 
 			err = svcProxy.SendKeyUp(ctx, flagToken, flagKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendKeyUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10883,7 +10881,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerDown() *cobra.Command 
 		Use:   "send-pointer-down",
 		Short: "Call SendPointerDown(token binder.IBinder, pointerId int32, x int32, y int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10930,11 +10928,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerDown() *cobra.Command 
 
 			err = svcProxy.SendPointerDown(ctx, flagToken, flagPointerId, flagX, flagY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendPointerDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10958,7 +10956,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerUp() *cobra.Command {
 		Use:   "send-pointer-up",
 		Short: "Call SendPointerUp(token binder.IBinder, pointerId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10995,11 +10993,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerUp() *cobra.Command {
 
 			err = svcProxy.SendPointerUp(ctx, flagToken, flagPointerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendPointerUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11019,7 +11017,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerSync() *cobra.Command 
 		Use:   "send-pointer-sync",
 		Short: "Call SendPointerSync(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11051,11 +11049,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendPointerSync() *cobra.Command 
 
 			err = svcProxy.SendPointerSync(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendPointerSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11073,7 +11071,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_OpenGamepadBridge() *cobra.Comman
 		Use:   "open-gamepad-bridge",
 		Short: "Call OpenGamepadBridge(token binder.IBinder, name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11110,11 +11108,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_OpenGamepadBridge() *cobra.Comman
 
 			err = svcProxy.OpenGamepadBridge(ctx, flagToken, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.OpenGamepadBridge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11134,7 +11132,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadKeyDown() *cobra.Comma
 		Use:   "send-gamepad-key-down",
 		Short: "Call SendGamepadKeyDown(token binder.IBinder, keyCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11171,11 +11169,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadKeyDown() *cobra.Comma
 
 			err = svcProxy.SendGamepadKeyDown(ctx, flagToken, flagKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendGamepadKeyDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11195,7 +11193,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadKeyUp() *cobra.Command
 		Use:   "send-gamepad-key-up",
 		Short: "Call SendGamepadKeyUp(token binder.IBinder, keyCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11232,11 +11230,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadKeyUp() *cobra.Command
 
 			err = svcProxy.SendGamepadKeyUp(ctx, flagToken, flagKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendGamepadKeyUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11256,7 +11254,7 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadAxisValue() *cobra.Com
 		Use:   "send-gamepad-axis-value",
 		Short: "Call SendGamepadAxisValue(token binder.IBinder, axis int32, value float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11298,11 +11296,11 @@ func newCmdAndroidMediaTvITvRemoteServiceInput_SendGamepadAxisValue() *cobra.Com
 
 			err = svcProxy.SendGamepadAxisValue(ctx, flagToken, flagAxis, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.ITvRemoteServiceInput.SendGamepadAxisValue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

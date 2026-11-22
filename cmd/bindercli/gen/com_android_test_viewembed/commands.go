@@ -5,9 +5,7 @@
 package com_android_test_viewembed
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbedded() *cobra.
 		Use:   "attach-embedded",
 		Short: "Call AttachEmbedded(hostToken binder.IBinder, width int32, height int32, callback IAttachEmbeddedWindowCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -97,11 +95,11 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbedded() *cobra.
 
 			err = svcProxy.AttachEmbedded(ctx, flagHostToken, flagWidth, flagHeight, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.viewembed.IAttachEmbeddedWindow.AttachEmbedded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -125,7 +123,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_Relayout() *cobra.Comman
 		Use:   "relayout",
 		Short: "Call Relayout(lp WindowManagerLayoutParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -150,11 +148,11 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_Relayout() *cobra.Comman
 
 			err = svcProxy.Relayout(ctx, flagLp)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.viewembed.IAttachEmbeddedWindow.Relayout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -170,7 +168,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbeddedSurfaceCon
 		Use:   "attach-embedded-surface-control",
 		Short: "Call AttachEmbeddedSurfaceControl(parentSurfaceControl SurfaceControl, displayId int32, inputTransferToken InputTransferToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -202,11 +200,11 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbeddedSurfaceCon
 
 			err = svcProxy.AttachEmbeddedSurfaceControl(ctx, flagParentSurfaceControl, flagDisplayId, flagInputTransferToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.viewembed.IAttachEmbeddedWindow.AttachEmbeddedSurfaceControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -224,7 +222,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_TearDownEmbeddedSurfaceC
 		Use:   "tear-down-embedded-surface-control",
 		Short: "Call TearDownEmbeddedSurfaceControl()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_TearDownEmbeddedSurfaceC
 
 			err = svcProxy.TearDownEmbeddedSurfaceControl(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.viewembed.IAttachEmbeddedWindow.TearDownEmbeddedSurfaceControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -278,7 +276,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback_OnEmbeddedWindow
 		Use:   "on-embedded-window-attached",
 		Short: "Call OnEmbeddedWindowAttached(surfacePackage SurfaceControlViewHostSurfacePackage)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -303,11 +301,11 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback_OnEmbeddedWindow
 
 			err = svcProxy.OnEmbeddedWindowAttached(ctx, flagSurfacePackage)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.test.viewembed.IAttachEmbeddedWindowCallback.OnEmbeddedWindowAttached: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

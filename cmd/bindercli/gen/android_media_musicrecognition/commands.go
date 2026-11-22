@@ -5,9 +5,7 @@
 package android_media_musicrecognition
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionAttributionTagCallback_O
 		Use:   "on-attribution-tag",
 		Short: "Call OnAttributionTag()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionAttributionTagCallback_O
 
 			err = svcProxy.OnAttributionTag(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionAttributionTagCallback.OnAttributionTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -99,7 +97,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManager_BeginRecognition
 		Use:   "begin-recognition",
 		Short: "Call BeginRecognition(recognitionRequest RecognitionRequest, callback binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManager_BeginRecognition
 
 			err = svcProxy.BeginRecognition(ctx, flagRecognitionRequest, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionManager.BeginRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecogn
 		Use:   "on-recognition-succeeded",
 		Short: "Call OnRecognitionSucceeded(result MediaMetadata, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -195,11 +193,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecogn
 
 			err = svcProxy.OnRecognitionSucceeded(ctx, flagResult, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionManagerCallback.OnRecognitionSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -215,7 +213,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecogn
 		Use:   "on-recognition-failed",
 		Short: "Call OnRecognitionFailed(failureCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -243,11 +241,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecogn
 
 			err = svcProxy.OnRecognitionFailed(ctx, flagFailureCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionManagerCallback.OnRecognitionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -265,7 +263,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnAudioS
 		Use:   "on-audio-stream-closed",
 		Short: "Call OnAudioStreamClosed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -288,11 +286,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnAudioS
 
 			err = svcProxy.OnAudioStreamClosed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionManagerCallback.OnAudioStreamClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -320,7 +318,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_OnAudioStreamSta
 		Use:   "on-audio-stream-started",
 		Short: "Call OnAudioStreamStarted(fd int32, audioFormat AudioFormat, callback IMusicRecognitionServiceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -360,11 +358,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_OnAudioStreamSta
 
 			err = svcProxy.OnAudioStreamStarted(ctx, flagFd, flagAudioFormat, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionService.OnAudioStreamStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_GetAttributionTa
 		Use:   "get-attribution-tag",
 		Short: "Call GetAttributionTag(callback IMusicRecognitionAttributionTagCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -417,11 +415,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_GetAttributionTa
 
 			err = svcProxy.GetAttributionTag(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionService.GetAttributionTag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -451,7 +449,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecogn
 		Use:   "on-recognition-succeeded",
 		Short: "Call OnRecognitionSucceeded(result MediaMetadata, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -478,11 +476,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecogn
 
 			err = svcProxy.OnRecognitionSucceeded(ctx, flagResult, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionServiceCallback.OnRecognitionSucceeded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -498,7 +496,7 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecogn
 		Use:   "on-recognition-failed",
 		Short: "Call OnRecognitionFailed(failureCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -526,11 +524,11 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecogn
 
 			err = svcProxy.OnRecognitionFailed(ctx, flagFailureCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.musicrecognition.IMusicRecognitionServiceCallback.OnRecognitionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

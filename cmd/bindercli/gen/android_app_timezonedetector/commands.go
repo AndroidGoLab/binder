@@ -5,9 +5,7 @@
 package android_app_timezonedetector
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -48,7 +46,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_GetCapabilitiesAnd
 		Use:   "get-capabilities-and-config",
 		Short: "Call GetCapabilitiesAndConfig() -> TimeZoneCapabilitiesAndConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_GetCapabilitiesAnd
 
 			result, err := svcProxy.GetCapabilitiesAndConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.GetCapabilitiesAndConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_AddListener() *cob
 		Use:   "add-listener",
 		Short: "Call AddListener(listener ITimeZoneDetectorListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -124,11 +122,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_AddListener() *cob
 
 			err = svcProxy.AddListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -146,7 +144,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_RemoveListener() *
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(listener ITimeZoneDetectorListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -179,11 +177,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_RemoveListener() *
 
 			err = svcProxy.RemoveListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -201,7 +199,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_UpdateConfiguratio
 		Use:   "update-configuration",
 		Short: "Call UpdateConfiguration(configuration TimeZoneConfiguration) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -226,11 +224,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_UpdateConfiguratio
 
 			result, err := svcProxy.UpdateConfiguration(ctx, flagConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.UpdateConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -246,7 +244,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_GetTimeZoneState()
 		Use:   "get-time-zone-state",
 		Short: "Call GetTimeZoneState() -> TimeZoneState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -269,11 +267,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_GetTimeZoneState()
 
 			result, err := svcProxy.GetTimeZoneState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.GetTimeZoneState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -289,7 +287,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_ConfirmTimeZone() 
 		Use:   "confirm-time-zone",
 		Short: "Call ConfirmTimeZone(timeZoneId string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -317,11 +315,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_ConfirmTimeZone() 
 
 			result, err := svcProxy.ConfirmTimeZone(ctx, flagTimeZoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.ConfirmTimeZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -339,7 +337,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SetManualTimeZone(
 		Use:   "set-manual-time-zone",
 		Short: "Call SetManualTimeZone(timeZoneSuggestion ManualTimeZoneSuggestion) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -364,11 +362,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SetManualTimeZone(
 
 			result, err := svcProxy.SetManualTimeZone(ctx, flagTimeZoneSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.SetManualTimeZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SuggestManualTimeZ
 		Use:   "suggest-manual-time-zone",
 		Short: "Call SuggestManualTimeZone(timeZoneSuggestion ManualTimeZoneSuggestion) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -409,11 +407,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SuggestManualTimeZ
 
 			result, err := svcProxy.SuggestManualTimeZone(ctx, flagTimeZoneSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.SuggestManualTimeZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -429,7 +427,7 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SuggestTelephonyTi
 		Use:   "suggest-telephony-time-zone",
 		Short: "Call SuggestTelephonyTimeZone(timeZoneSuggestion TelephonyTimeZoneSuggestion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -454,11 +452,11 @@ func newCmdAndroidAppTimezonedetectorITimeZoneDetectorService_SuggestTelephonyTi
 
 			err = svcProxy.SuggestTelephonyTimeZone(ctx, flagTimeZoneSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timezonedetector.ITimeZoneDetectorService.SuggestTelephonyTimeZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

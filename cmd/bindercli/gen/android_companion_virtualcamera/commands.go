@@ -5,10 +5,8 @@
 package android_companion_virtualcamera
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnStreamConfigure
 		Use:   "on-stream-configured",
 		Short: "Call OnStreamConfigured(streamId int32, surface Surface, width int32, height int32, pixelFormat Format)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -90,11 +88,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnStreamConfigure
 
 			err = svcProxy.OnStreamConfigured(ctx, flagStreamId, flagSurface, flagWidth, flagHeight, flagPixelFormat)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraCallback.OnStreamConfigured: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnProcessCaptureR
 		Use:   "on-process-capture-request",
 		Short: "Call OnProcessCaptureRequest(streamId int32, frameId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -151,11 +149,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnProcessCaptureR
 
 			err = svcProxy.OnProcessCaptureRequest(ctx, flagStreamId, flagFrameId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraCallback.OnProcessCaptureRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -175,7 +173,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnStreamClosed() 
 		Use:   "on-stream-closed",
 		Short: "Call OnStreamClosed(streamId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -203,11 +201,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraCallback_OnStreamClosed() 
 
 			err = svcProxy.OnStreamClosed(ctx, flagStreamId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraCallback.OnStreamClosed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -238,7 +236,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_RegisterCamera() *
 		Use:   "register-camera",
 		Short: "Call RegisterCamera(token binder.IBinder, configuration VirtualCameraConfiguration) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -286,11 +284,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_RegisterCamera() *
 
 			result, err := svcProxy.RegisterCamera(ctx, flagToken, flagConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraService.RegisterCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -312,7 +310,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_UnregisterCamera()
 		Use:   "unregister-camera",
 		Short: "Call UnregisterCamera(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -344,11 +342,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_UnregisterCamera()
 
 			err = svcProxy.UnregisterCamera(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraService.UnregisterCamera: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -366,7 +364,7 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_GetCameraId() *cob
 		Use:   "get-camera-id",
 		Short: "Call GetCameraId(token binder.IBinder) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -398,11 +396,11 @@ func newCmdAndroidCompanionVirtualcameraIVirtualCameraService_GetCameraId() *cob
 
 			result, err := svcProxy.GetCameraId(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualcamera.IVirtualCameraService.GetCameraId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

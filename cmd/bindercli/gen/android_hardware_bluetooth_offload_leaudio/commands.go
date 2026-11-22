@@ -5,10 +5,8 @@
 package android_hardware_bluetooth_offload_leaudio
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -42,7 +40,7 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxy_RegisterCallbacks() *
 		Use:   "register-callbacks",
 		Short: "Call RegisterCallbacks(callbacks IHciProxyCallbacks)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -75,11 +73,11 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxy_RegisterCallbacks() *
 
 			err = svcProxy.RegisterCallbacks(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.offload.leaudio.IHciProxy.RegisterCallbacks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -97,7 +95,7 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxy_SendPacket() *cobra.C
 		Use:   "send-packet",
 		Short: "Call SendPacket(handle int32, sequence_number int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -139,11 +137,11 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxy_SendPacket() *cobra.C
 
 			err = svcProxy.SendPacket(ctx, flagHandle, flagSequence_number, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.offload.leaudio.IHciProxy.SendPacket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -178,7 +176,7 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_StartStream(
 		Use:   "start-stream",
 		Short: "Call StartStream(handle int32, configuration StreamConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_StartStream(
 
 			err = svcProxy.StartStream(ctx, flagHandle, flagConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks.StartStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -240,7 +238,7 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_StopStream()
 		Use:   "stop-stream",
 		Short: "Call StopStream(handle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -268,11 +266,11 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_StopStream()
 
 			err = svcProxy.StopStream(ctx, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks.StopStream: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_LinkFeedback
 		Use:   "link-feedback",
 		Short: "Call LinkFeedback(handle int32, sequence_number int32, anchor_point_delay int32, sdu_input_status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -333,11 +331,11 @@ func newCmdAndroidHardwareBluetoothOffloadLeaudioIHciProxyCallbacks_LinkFeedback
 
 			err = svcProxy.LinkFeedback(ctx, flagHandle, flagSequence_number, flagAnchor_point_delay, flagSdu_input_status)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks.LinkFeedback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

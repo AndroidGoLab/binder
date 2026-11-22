@@ -5,10 +5,8 @@
 package android_frameworks_automotive_telemetry
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -45,7 +43,7 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_Write() *cobra.Comm
 		Use:   "write",
 		Short: "Call Write(dataList []CarData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_Write() *cobra.Comm
 
 			err = svcProxy.Write(ctx, flagDataList)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.telemetry.ICarTelemetry.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_AddCallback() *cobr
 		Use:   "add-callback",
 		Short: "Call AddCallback(config CallbackConfig, callback ICarTelemetryCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -145,11 +143,11 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_AddCallback() *cobr
 
 			err = svcProxy.AddCallback(ctx, flagConfig, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.telemetry.ICarTelemetry.AddCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_RemoveCallback() *c
 		Use:   "remove-callback",
 		Short: "Call RemoveCallback(callback ICarTelemetryCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetry_RemoveCallback() *c
 
 			err = svcProxy.RemoveCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.telemetry.ICarTelemetry.RemoveCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -234,7 +232,7 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetryCallback_OnChange() 
 		Use:   "on-change",
 		Short: "Call OnChange(ids []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -272,11 +270,11 @@ func newCmdAndroidFrameworksAutomotiveTelemetryICarTelemetryCallback_OnChange() 
 
 			err = svcProxy.OnChange(ctx, flagIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.telemetry.ICarTelemetryCallback.OnChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

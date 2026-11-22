@@ -5,11 +5,9 @@
 package android_bluetooth
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -104,7 +102,7 @@ func newCmdAndroidBluetoothIAdapter_OffToBleOn() *cobra.Command {
 		Use:   "off-to-ble-on",
 		Short: "Call OffToBleOn(quietMode bool, hciInstanceName string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -137,11 +135,11 @@ func newCmdAndroidBluetoothIAdapter_OffToBleOn() *cobra.Command {
 
 			err = svcProxy.OffToBleOn(ctx, flagQuietMode, flagHciInstanceName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.OffToBleOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -161,7 +159,7 @@ func newCmdAndroidBluetoothIAdapter_OnToBleOn() *cobra.Command {
 		Use:   "on-to-ble-on",
 		Short: "Call OnToBleOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -184,11 +182,11 @@ func newCmdAndroidBluetoothIAdapter_OnToBleOn() *cobra.Command {
 
 			err = svcProxy.OnToBleOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.OnToBleOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidBluetoothIAdapter_BleOnToOn() *cobra.Command {
 		Use:   "ble-on-to-on",
 		Short: "Call BleOnToOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -227,11 +225,11 @@ func newCmdAndroidBluetoothIAdapter_BleOnToOn() *cobra.Command {
 
 			err = svcProxy.BleOnToOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.BleOnToOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -247,7 +245,7 @@ func newCmdAndroidBluetoothIAdapter_BleOnToOff() *cobra.Command {
 		Use:   "ble-on-to-off",
 		Short: "Call BleOnToOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -270,11 +268,11 @@ func newCmdAndroidBluetoothIAdapter_BleOnToOff() *cobra.Command {
 
 			err = svcProxy.BleOnToOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.BleOnToOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -290,7 +288,7 @@ func newCmdAndroidBluetoothIAdapter_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IBluetoothCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -323,11 +321,11 @@ func newCmdAndroidBluetoothIAdapter_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -345,7 +343,7 @@ func newCmdAndroidBluetoothIAdapter_UnregisterCallback() *cobra.Command {
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IBluetoothCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -378,11 +376,11 @@ func newCmdAndroidBluetoothIAdapter_UnregisterCallback() *cobra.Command {
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -400,7 +398,7 @@ func newCmdAndroidBluetoothIAdapter_UnregAllGattClient() *cobra.Command {
 		Use:   "unreg-all-gatt-client",
 		Short: "Call UnregAllGattClient()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -423,11 +421,11 @@ func newCmdAndroidBluetoothIAdapter_UnregAllGattClient() *cobra.Command {
 
 			err = svcProxy.UnregAllGattClient(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.UnregAllGattClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -443,7 +441,7 @@ func newCmdAndroidBluetoothIAdapter_KillBluetoothProcess() *cobra.Command {
 		Use:   "kill-bluetooth-process",
 		Short: "Call KillBluetoothProcess()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -466,11 +464,11 @@ func newCmdAndroidBluetoothIAdapter_KillBluetoothProcess() *cobra.Command {
 
 			err = svcProxy.KillBluetoothProcess(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAdapter.KillBluetoothProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -502,7 +500,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnDescriptionChanged() *cobra.Com
 		Use:   "on-description-changed",
 		Short: "Call OnDescriptionChanged(description string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -530,11 +528,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnDescriptionChanged() *cobra.Com
 
 			err = svcProxy.OnDescriptionChanged(ctx, flagDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnDescriptionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnStatusChanged() *cobra.Command 
 		Use:   "on-status-changed",
 		Short: "Call OnStatusChanged(status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -580,11 +578,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnStatusChanged() *cobra.Command 
 
 			err = svcProxy.OnStatusChanged(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -602,7 +600,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnStateChanged() *cobra.Command {
 		Use:   "on-state-changed",
 		Short: "Call OnStateChanged(gainSetting int32, mute int32, gainMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -640,11 +638,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnStateChanged() *cobra.Command {
 
 			err = svcProxy.OnStateChanged(ctx, flagGainSetting, flagMute, flagGainMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -666,7 +664,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetGainSettingFailed() *cobra.C
 		Use:   "on-set-gain-setting-failed",
 		Short: "Call OnSetGainSettingFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -689,11 +687,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetGainSettingFailed() *cobra.C
 
 			err = svcProxy.OnSetGainSettingFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnSetGainSettingFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -709,7 +707,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetGainModeFailed() *cobra.Comm
 		Use:   "on-set-gain-mode-failed",
 		Short: "Call OnSetGainModeFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -732,11 +730,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetGainModeFailed() *cobra.Comm
 
 			err = svcProxy.OnSetGainModeFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnSetGainModeFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -752,7 +750,7 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetMuteFailed() *cobra.Command 
 		Use:   "on-set-mute-failed",
 		Short: "Call OnSetMuteFailed()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -775,11 +773,11 @@ func newCmdAndroidBluetoothIAudioInputCallback_OnSetMuteFailed() *cobra.Command 
 
 			err = svcProxy.OnSetMuteFailed(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IAudioInputCallback.OnSetMuteFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -920,7 +918,7 @@ func newCmdAndroidBluetoothIBluetooth_GetUuids() *cobra.Command {
 		Use:   "get-uuids",
 		Short: "Call GetUuids(attributionSource AttributionSource) -> []ParcelUuid",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -945,11 +943,11 @@ func newCmdAndroidBluetoothIBluetooth_GetUuids() *cobra.Command {
 
 			result, err := svcProxy.GetUuids(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetUuids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -965,7 +963,7 @@ func newCmdAndroidBluetoothIBluetooth_SetName() *cobra.Command {
 		Use:   "set-name",
 		Short: "Call SetName(name string, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -995,11 +993,11 @@ func newCmdAndroidBluetoothIBluetooth_SetName() *cobra.Command {
 
 			result, err := svcProxy.SetName(ctx, flagName, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1017,7 +1015,7 @@ func newCmdAndroidBluetoothIBluetooth_GetIdentityAddress() *cobra.Command {
 		Use:   "get-identity-address",
 		Short: "Call GetIdentityAddress(address string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1045,11 +1043,11 @@ func newCmdAndroidBluetoothIBluetooth_GetIdentityAddress() *cobra.Command {
 
 			result, err := svcProxy.GetIdentityAddress(ctx, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetIdentityAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1067,7 +1065,7 @@ func newCmdAndroidBluetoothIBluetooth_GetIdentityAddressWithType() *cobra.Comman
 		Use:   "get-identity-address-with-type",
 		Short: "Call GetIdentityAddressWithType(address string) -> BluetoothDeviceBluetoothAddress",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1095,11 +1093,11 @@ func newCmdAndroidBluetoothIBluetooth_GetIdentityAddressWithType() *cobra.Comman
 
 			result, err := svcProxy.GetIdentityAddressWithType(ctx, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetIdentityAddressWithType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1117,7 +1115,7 @@ func newCmdAndroidBluetoothIBluetooth_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName(attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1142,11 +1140,11 @@ func newCmdAndroidBluetoothIBluetooth_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1162,7 +1160,7 @@ func newCmdAndroidBluetoothIBluetooth_GetNameLengthForAdvertise() *cobra.Command
 		Use:   "get-name-length-for-advertise",
 		Short: "Call GetNameLengthForAdvertise(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1187,11 +1185,11 @@ func newCmdAndroidBluetoothIBluetooth_GetNameLengthForAdvertise() *cobra.Command
 
 			result, err := svcProxy.GetNameLengthForAdvertise(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetNameLengthForAdvertise: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1207,7 +1205,7 @@ func newCmdAndroidBluetoothIBluetooth_GetScanMode() *cobra.Command {
 		Use:   "get-scan-mode",
 		Short: "Call GetScanMode(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1232,11 +1230,11 @@ func newCmdAndroidBluetoothIBluetooth_GetScanMode() *cobra.Command {
 
 			result, err := svcProxy.GetScanMode(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetScanMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1252,7 +1250,7 @@ func newCmdAndroidBluetoothIBluetooth_SetScanMode() *cobra.Command {
 		Use:   "set-scan-mode",
 		Short: "Call SetScanMode(mode int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1282,11 +1280,11 @@ func newCmdAndroidBluetoothIBluetooth_SetScanMode() *cobra.Command {
 
 			result, err := svcProxy.SetScanMode(ctx, flagMode, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetScanMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1304,7 +1302,7 @@ func newCmdAndroidBluetoothIBluetooth_GetDiscoverableTimeout() *cobra.Command {
 		Use:   "get-discoverable-timeout",
 		Short: "Call GetDiscoverableTimeout(attributionSource AttributionSource) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1329,11 +1327,11 @@ func newCmdAndroidBluetoothIBluetooth_GetDiscoverableTimeout() *cobra.Command {
 
 			result, err := svcProxy.GetDiscoverableTimeout(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetDiscoverableTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1349,7 +1347,7 @@ func newCmdAndroidBluetoothIBluetooth_SetDiscoverableTimeout() *cobra.Command {
 		Use:   "set-discoverable-timeout",
 		Short: "Call SetDiscoverableTimeout(timeout int64, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1379,11 +1377,11 @@ func newCmdAndroidBluetoothIBluetooth_SetDiscoverableTimeout() *cobra.Command {
 
 			result, err := svcProxy.SetDiscoverableTimeout(ctx, flagTimeout, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetDiscoverableTimeout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1401,7 +1399,7 @@ func newCmdAndroidBluetoothIBluetooth_StartDiscovery() *cobra.Command {
 		Use:   "start-discovery",
 		Short: "Call StartDiscovery(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1426,11 +1424,11 @@ func newCmdAndroidBluetoothIBluetooth_StartDiscovery() *cobra.Command {
 
 			result, err := svcProxy.StartDiscovery(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.StartDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1446,7 +1444,7 @@ func newCmdAndroidBluetoothIBluetooth_CancelDiscovery() *cobra.Command {
 		Use:   "cancel-discovery",
 		Short: "Call CancelDiscovery(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1471,11 +1469,11 @@ func newCmdAndroidBluetoothIBluetooth_CancelDiscovery() *cobra.Command {
 
 			result, err := svcProxy.CancelDiscovery(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.CancelDiscovery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1491,7 +1489,7 @@ func newCmdAndroidBluetoothIBluetooth_IsDiscovering() *cobra.Command {
 		Use:   "is-discovering",
 		Short: "Call IsDiscovering(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1516,11 +1514,11 @@ func newCmdAndroidBluetoothIBluetooth_IsDiscovering() *cobra.Command {
 
 			result, err := svcProxy.IsDiscovering(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsDiscovering: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1536,7 +1534,7 @@ func newCmdAndroidBluetoothIBluetooth_GetDiscoveryEndMillis() *cobra.Command {
 		Use:   "get-discovery-end-millis",
 		Short: "Call GetDiscoveryEndMillis(attributionSource AttributionSource) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1561,11 +1559,11 @@ func newCmdAndroidBluetoothIBluetooth_GetDiscoveryEndMillis() *cobra.Command {
 
 			result, err := svcProxy.GetDiscoveryEndMillis(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetDiscoveryEndMillis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1581,7 +1579,7 @@ func newCmdAndroidBluetoothIBluetooth_GetAdapterConnectionState() *cobra.Command
 		Use:   "get-adapter-connection-state",
 		Short: "Call GetAdapterConnectionState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1604,11 +1602,11 @@ func newCmdAndroidBluetoothIBluetooth_GetAdapterConnectionState() *cobra.Command
 
 			result, err := svcProxy.GetAdapterConnectionState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetAdapterConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1624,7 +1622,7 @@ func newCmdAndroidBluetoothIBluetooth_GetProfileConnectionState() *cobra.Command
 		Use:   "get-profile-connection-state",
 		Short: "Call GetProfileConnectionState(profile int32, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1654,11 +1652,11 @@ func newCmdAndroidBluetoothIBluetooth_GetProfileConnectionState() *cobra.Command
 
 			result, err := svcProxy.GetProfileConnectionState(ctx, flagProfile, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetProfileConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1676,7 +1674,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBondedDevices() *cobra.Command {
 		Use:   "get-bonded-devices",
 		Short: "Call GetBondedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1701,11 +1699,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBondedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetBondedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBondedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1721,7 +1719,7 @@ func newCmdAndroidBluetoothIBluetooth_CreateBond() *cobra.Command {
 		Use:   "create-bond",
 		Short: "Call CreateBond(device BluetoothDevice, transport int32, p192Data OobData, attributionSource_sinceAPI36 AttributionSource, p256Data OobData, attributionSource_untilAPI35 AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1759,11 +1757,11 @@ func newCmdAndroidBluetoothIBluetooth_CreateBond() *cobra.Command {
 
 			result, err := svcProxy.CreateBond(ctx, flagDevice, flagTransport, flagP192Data, flagAttributionSource_sinceAPI36, flagP256Data, flagAttributionSource_untilAPI35)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.CreateBond: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1781,7 +1779,7 @@ func newCmdAndroidBluetoothIBluetooth_CreateBondOutOfBand() *cobra.Command {
 		Use:   "create-bond-out-of-band",
 		Short: "Call CreateBondOutOfBand(device BluetoothDevice, transport int32, p192Data OobData, p256Data OobData, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1817,11 +1815,11 @@ func newCmdAndroidBluetoothIBluetooth_CreateBondOutOfBand() *cobra.Command {
 
 			result, err := svcProxy.CreateBondOutOfBand(ctx, flagDevice, flagTransport, flagP192Data, flagP256Data, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.CreateBondOutOfBand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1839,7 +1837,7 @@ func newCmdAndroidBluetoothIBluetooth_CancelBondProcess() *cobra.Command {
 		Use:   "cancel-bond-process",
 		Short: "Call CancelBondProcess(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1866,11 +1864,11 @@ func newCmdAndroidBluetoothIBluetooth_CancelBondProcess() *cobra.Command {
 
 			result, err := svcProxy.CancelBondProcess(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.CancelBondProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1886,7 +1884,7 @@ func newCmdAndroidBluetoothIBluetooth_RemoveBond() *cobra.Command {
 		Use:   "remove-bond",
 		Short: "Call RemoveBond(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1913,11 +1911,11 @@ func newCmdAndroidBluetoothIBluetooth_RemoveBond() *cobra.Command {
 
 			result, err := svcProxy.RemoveBond(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RemoveBond: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1933,7 +1931,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBondState() *cobra.Command {
 		Use:   "get-bond-state",
 		Short: "Call GetBondState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1960,11 +1958,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBondState() *cobra.Command {
 
 			result, err := svcProxy.GetBondState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBondState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1980,7 +1978,7 @@ func newCmdAndroidBluetoothIBluetooth_IsBondingInitiatedLocally() *cobra.Command
 		Use:   "is-bonding-initiated-locally",
 		Short: "Call IsBondingInitiatedLocally(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2007,11 +2005,11 @@ func newCmdAndroidBluetoothIBluetooth_IsBondingInitiatedLocally() *cobra.Command
 
 			result, err := svcProxy.IsBondingInitiatedLocally(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsBondingInitiatedLocally: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2027,7 +2025,7 @@ func newCmdAndroidBluetoothIBluetooth_GetSupportedProfiles() *cobra.Command {
 		Use:   "get-supported-profiles",
 		Short: "Call GetSupportedProfiles(attributionSource AttributionSource) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2052,11 +2050,11 @@ func newCmdAndroidBluetoothIBluetooth_GetSupportedProfiles() *cobra.Command {
 
 			result, err := svcProxy.GetSupportedProfiles(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetSupportedProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2072,7 +2070,7 @@ func newCmdAndroidBluetoothIBluetooth_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2099,11 +2097,11 @@ func newCmdAndroidBluetoothIBluetooth_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2119,7 +2117,7 @@ func newCmdAndroidBluetoothIBluetooth_GetConnectionHandle() *cobra.Command {
 		Use:   "get-connection-handle",
 		Short: "Call GetConnectionHandle(device BluetoothDevice, transport int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2151,11 +2149,11 @@ func newCmdAndroidBluetoothIBluetooth_GetConnectionHandle() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionHandle(ctx, flagDevice, flagTransport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetConnectionHandle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2173,7 +2171,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteName() *cobra.Command {
 		Use:   "get-remote-name",
 		Short: "Call GetRemoteName(device BluetoothDevice, attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2200,11 +2198,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteName() *cobra.Command {
 
 			result, err := svcProxy.GetRemoteName(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRemoteName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2220,7 +2218,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteType() *cobra.Command {
 		Use:   "get-remote-type",
 		Short: "Call GetRemoteType(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2247,11 +2245,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteType() *cobra.Command {
 
 			result, err := svcProxy.GetRemoteType(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRemoteType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2267,7 +2265,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteAlias() *cobra.Command {
 		Use:   "get-remote-alias",
 		Short: "Call GetRemoteAlias(device BluetoothDevice, attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2294,11 +2292,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteAlias() *cobra.Command {
 
 			result, err := svcProxy.GetRemoteAlias(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRemoteAlias: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2314,7 +2312,7 @@ func newCmdAndroidBluetoothIBluetooth_SetRemoteAlias() *cobra.Command {
 		Use:   "set-remote-alias",
 		Short: "Call SetRemoteAlias(device BluetoothDevice, name string, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2346,11 +2344,11 @@ func newCmdAndroidBluetoothIBluetooth_SetRemoteAlias() *cobra.Command {
 
 			result, err := svcProxy.SetRemoteAlias(ctx, flagDevice, flagName, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetRemoteAlias: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2368,7 +2366,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteClass() *cobra.Command {
 		Use:   "get-remote-class",
 		Short: "Call GetRemoteClass(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2395,11 +2393,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteClass() *cobra.Command {
 
 			result, err := svcProxy.GetRemoteClass(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRemoteClass: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2415,7 +2413,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteUuids() *cobra.Command {
 		Use:   "get-remote-uuids",
 		Short: "Call GetRemoteUuids(device BluetoothDevice, attributionSource AttributionSource) -> []ParcelUuid",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2442,11 +2440,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRemoteUuids() *cobra.Command {
 
 			result, err := svcProxy.GetRemoteUuids(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRemoteUuids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2462,7 +2460,7 @@ func newCmdAndroidBluetoothIBluetooth_FetchRemoteUuids() *cobra.Command {
 		Use:   "fetch-remote-uuids",
 		Short: "Call FetchRemoteUuids(device BluetoothDevice, transport int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2494,11 +2492,11 @@ func newCmdAndroidBluetoothIBluetooth_FetchRemoteUuids() *cobra.Command {
 
 			result, err := svcProxy.FetchRemoteUuids(ctx, flagDevice, flagTransport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.FetchRemoteUuids: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2516,7 +2514,7 @@ func newCmdAndroidBluetoothIBluetooth_SdpSearch() *cobra.Command {
 		Use:   "sdp-search",
 		Short: "Call SdpSearch(device BluetoothDevice, uuid ParcelUuid, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2545,11 +2543,11 @@ func newCmdAndroidBluetoothIBluetooth_SdpSearch() *cobra.Command {
 
 			result, err := svcProxy.SdpSearch(ctx, flagDevice, flagUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SdpSearch: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2565,7 +2563,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBatteryLevel() *cobra.Command {
 		Use:   "get-battery-level",
 		Short: "Call GetBatteryLevel(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2592,11 +2590,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBatteryLevel() *cobra.Command {
 
 			result, err := svcProxy.GetBatteryLevel(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBatteryLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2612,7 +2610,7 @@ func newCmdAndroidBluetoothIBluetooth_GetMaxConnectedAudioDevices() *cobra.Comma
 		Use:   "get-max-connected-audio-devices",
 		Short: "Call GetMaxConnectedAudioDevices(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2637,11 +2635,11 @@ func newCmdAndroidBluetoothIBluetooth_GetMaxConnectedAudioDevices() *cobra.Comma
 
 			result, err := svcProxy.GetMaxConnectedAudioDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetMaxConnectedAudioDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2657,7 +2655,7 @@ func newCmdAndroidBluetoothIBluetooth_SetPin() *cobra.Command {
 		Use:   "set-pin",
 		Short: "Call SetPin(device BluetoothDevice, accept bool, len_ int32, pinCode []byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2703,11 +2701,11 @@ func newCmdAndroidBluetoothIBluetooth_SetPin() *cobra.Command {
 
 			result, err := svcProxy.SetPin(ctx, flagDevice, flagAccept, flagLen_, flagPinCode, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetPin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2729,7 +2727,7 @@ func newCmdAndroidBluetoothIBluetooth_SetPasskey() *cobra.Command {
 		Use:   "set-passkey",
 		Short: "Call SetPasskey(device BluetoothDevice, accept bool, len_ int32, passkey []byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2775,11 +2773,11 @@ func newCmdAndroidBluetoothIBluetooth_SetPasskey() *cobra.Command {
 
 			result, err := svcProxy.SetPasskey(ctx, flagDevice, flagAccept, flagLen_, flagPasskey, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetPasskey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2801,7 +2799,7 @@ func newCmdAndroidBluetoothIBluetooth_SetPairingConfirmation() *cobra.Command {
 		Use:   "set-pairing-confirmation",
 		Short: "Call SetPairingConfirmation(device BluetoothDevice, accept bool, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2833,11 +2831,11 @@ func newCmdAndroidBluetoothIBluetooth_SetPairingConfirmation() *cobra.Command {
 
 			result, err := svcProxy.SetPairingConfirmation(ctx, flagDevice, flagAccept, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetPairingConfirmation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2855,7 +2853,7 @@ func newCmdAndroidBluetoothIBluetooth_GetPhonebookAccessPermission() *cobra.Comm
 		Use:   "get-phonebook-access-permission",
 		Short: "Call GetPhonebookAccessPermission(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2882,11 +2880,11 @@ func newCmdAndroidBluetoothIBluetooth_GetPhonebookAccessPermission() *cobra.Comm
 
 			result, err := svcProxy.GetPhonebookAccessPermission(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetPhonebookAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2902,7 +2900,7 @@ func newCmdAndroidBluetoothIBluetooth_SetSilenceMode() *cobra.Command {
 		Use:   "set-silence-mode",
 		Short: "Call SetSilenceMode(device BluetoothDevice, silence bool, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2934,11 +2932,11 @@ func newCmdAndroidBluetoothIBluetooth_SetSilenceMode() *cobra.Command {
 
 			result, err := svcProxy.SetSilenceMode(ctx, flagDevice, flagSilence, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetSilenceMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2956,7 +2954,7 @@ func newCmdAndroidBluetoothIBluetooth_GetSilenceMode() *cobra.Command {
 		Use:   "get-silence-mode",
 		Short: "Call GetSilenceMode(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2983,11 +2981,11 @@ func newCmdAndroidBluetoothIBluetooth_GetSilenceMode() *cobra.Command {
 
 			result, err := svcProxy.GetSilenceMode(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetSilenceMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3003,7 +3001,7 @@ func newCmdAndroidBluetoothIBluetooth_SetPhonebookAccessPermission() *cobra.Comm
 		Use:   "set-phonebook-access-permission",
 		Short: "Call SetPhonebookAccessPermission(device BluetoothDevice, value int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3035,11 +3033,11 @@ func newCmdAndroidBluetoothIBluetooth_SetPhonebookAccessPermission() *cobra.Comm
 
 			result, err := svcProxy.SetPhonebookAccessPermission(ctx, flagDevice, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetPhonebookAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3057,7 +3055,7 @@ func newCmdAndroidBluetoothIBluetooth_GetMessageAccessPermission() *cobra.Comman
 		Use:   "get-message-access-permission",
 		Short: "Call GetMessageAccessPermission(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3084,11 +3082,11 @@ func newCmdAndroidBluetoothIBluetooth_GetMessageAccessPermission() *cobra.Comman
 
 			result, err := svcProxy.GetMessageAccessPermission(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetMessageAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3104,7 +3102,7 @@ func newCmdAndroidBluetoothIBluetooth_SetMessageAccessPermission() *cobra.Comman
 		Use:   "set-message-access-permission",
 		Short: "Call SetMessageAccessPermission(device BluetoothDevice, value int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3136,11 +3134,11 @@ func newCmdAndroidBluetoothIBluetooth_SetMessageAccessPermission() *cobra.Comman
 
 			result, err := svcProxy.SetMessageAccessPermission(ctx, flagDevice, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetMessageAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3158,7 +3156,7 @@ func newCmdAndroidBluetoothIBluetooth_GetSimAccessPermission() *cobra.Command {
 		Use:   "get-sim-access-permission",
 		Short: "Call GetSimAccessPermission(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3185,11 +3183,11 @@ func newCmdAndroidBluetoothIBluetooth_GetSimAccessPermission() *cobra.Command {
 
 			result, err := svcProxy.GetSimAccessPermission(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetSimAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3205,7 +3203,7 @@ func newCmdAndroidBluetoothIBluetooth_SetSimAccessPermission() *cobra.Command {
 		Use:   "set-sim-access-permission",
 		Short: "Call SetSimAccessPermission(device BluetoothDevice, value int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3237,11 +3235,11 @@ func newCmdAndroidBluetoothIBluetooth_SetSimAccessPermission() *cobra.Command {
 
 			result, err := svcProxy.SetSimAccessPermission(ctx, flagDevice, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetSimAccessPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3259,7 +3257,7 @@ func newCmdAndroidBluetoothIBluetooth_LogL2capcocServerConnection() *cobra.Comma
 		Use:   "log-l2capcoc-server-connection",
 		Short: "Call LogL2capcocServerConnection(device BluetoothDevice, port int32, isSecured bool, result int32, socketCreationTimeMillis int64, socketCreationLatencyMillis int64, socketConnectionTimeMillis int64, timeoutMillis int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3319,11 +3317,11 @@ func newCmdAndroidBluetoothIBluetooth_LogL2capcocServerConnection() *cobra.Comma
 
 			err = svcProxy.LogL2capcocServerConnection(ctx, flagDevice, flagPort, flagIsSecured, flagResult, flagSocketCreationTimeMillis, flagSocketCreationLatencyMillis, flagSocketConnectionTimeMillis, flagTimeoutMillis)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.LogL2capcocServerConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3353,7 +3351,7 @@ func newCmdAndroidBluetoothIBluetooth_GetSocketManager() *cobra.Command {
 		Use:   "get-socket-manager",
 		Short: "Call GetSocketManager() -> IBluetoothSocketManager",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3376,11 +3374,11 @@ func newCmdAndroidBluetoothIBluetooth_GetSocketManager() *cobra.Command {
 
 			result, err := svcProxy.GetSocketManager(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetSocketManager: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3396,7 +3394,7 @@ func newCmdAndroidBluetoothIBluetooth_LogL2capcocClientConnection() *cobra.Comma
 		Use:   "log-l2capcoc-client-connection",
 		Short: "Call LogL2capcocClientConnection(device BluetoothDevice, port int32, isSecured bool, result int32, socketCreationTimeNanos int64, socketCreationLatencyNanos int64, socketConnectionTimeNanos int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3451,11 +3449,11 @@ func newCmdAndroidBluetoothIBluetooth_LogL2capcocClientConnection() *cobra.Comma
 
 			err = svcProxy.LogL2capcocClientConnection(ctx, flagDevice, flagPort, flagIsSecured, flagResult, flagSocketCreationTimeNanos, flagSocketCreationLatencyNanos, flagSocketConnectionTimeNanos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.LogL2capcocClientConnection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3483,7 +3481,7 @@ func newCmdAndroidBluetoothIBluetooth_IsMultiAdvertisementSupported() *cobra.Com
 		Use:   "is-multi-advertisement-supported",
 		Short: "Call IsMultiAdvertisementSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3506,11 +3504,11 @@ func newCmdAndroidBluetoothIBluetooth_IsMultiAdvertisementSupported() *cobra.Com
 
 			result, err := svcProxy.IsMultiAdvertisementSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsMultiAdvertisementSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3526,7 +3524,7 @@ func newCmdAndroidBluetoothIBluetooth_IsOffloadedFilteringSupported() *cobra.Com
 		Use:   "is-offloaded-filtering-supported",
 		Short: "Call IsOffloadedFilteringSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3549,11 +3547,11 @@ func newCmdAndroidBluetoothIBluetooth_IsOffloadedFilteringSupported() *cobra.Com
 
 			result, err := svcProxy.IsOffloadedFilteringSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsOffloadedFilteringSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3569,7 +3567,7 @@ func newCmdAndroidBluetoothIBluetooth_IsOffloadedScanBatchingSupported() *cobra.
 		Use:   "is-offloaded-scan-batching-supported",
 		Short: "Call IsOffloadedScanBatchingSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3592,11 +3590,11 @@ func newCmdAndroidBluetoothIBluetooth_IsOffloadedScanBatchingSupported() *cobra.
 
 			result, err := svcProxy.IsOffloadedScanBatchingSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsOffloadedScanBatchingSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3612,7 +3610,7 @@ func newCmdAndroidBluetoothIBluetooth_IsActivityAndEnergyReportingSupported() *c
 		Use:   "is-activity-and-energy-reporting-supported",
 		Short: "Call IsActivityAndEnergyReportingSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3635,11 +3633,11 @@ func newCmdAndroidBluetoothIBluetooth_IsActivityAndEnergyReportingSupported() *c
 
 			result, err := svcProxy.IsActivityAndEnergyReportingSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsActivityAndEnergyReportingSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3655,7 +3653,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLe2MPhySupported() *cobra.Command {
 		Use:   "is-le2-m-phy-supported",
 		Short: "Call IsLe2MPhySupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3678,11 +3676,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLe2MPhySupported() *cobra.Command {
 
 			result, err := svcProxy.IsLe2MPhySupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLe2MPhySupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3698,7 +3696,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeCodedPhySupported() *cobra.Command {
 		Use:   "is-le-coded-phy-supported",
 		Short: "Call IsLeCodedPhySupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3721,11 +3719,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeCodedPhySupported() *cobra.Command {
 
 			result, err := svcProxy.IsLeCodedPhySupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeCodedPhySupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3741,7 +3739,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeExtendedAdvertisingSupported() *cobra.
 		Use:   "is-le-extended-advertising-supported",
 		Short: "Call IsLeExtendedAdvertisingSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3764,11 +3762,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeExtendedAdvertisingSupported() *cobra.
 
 			result, err := svcProxy.IsLeExtendedAdvertisingSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeExtendedAdvertisingSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3784,7 +3782,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLePeriodicAdvertisingSupported() *cobra.
 		Use:   "is-le-periodic-advertising-supported",
 		Short: "Call IsLePeriodicAdvertisingSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3807,11 +3805,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLePeriodicAdvertisingSupported() *cobra.
 
 			result, err := svcProxy.IsLePeriodicAdvertisingSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLePeriodicAdvertisingSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3827,7 +3825,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioSupported() *cobra.Command {
 		Use:   "is-le-audio-supported",
 		Short: "Call IsLeAudioSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3850,11 +3848,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioSupported() *cobra.Command {
 
 			result, err := svcProxy.IsLeAudioSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeAudioSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3870,7 +3868,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioBroadcastSourceSupported() *cobra
 		Use:   "is-le-audio-broadcast-source-supported",
 		Short: "Call IsLeAudioBroadcastSourceSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3893,11 +3891,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioBroadcastSourceSupported() *cobra
 
 			result, err := svcProxy.IsLeAudioBroadcastSourceSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeAudioBroadcastSourceSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3913,7 +3911,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioBroadcastAssistantSupported() *co
 		Use:   "is-le-audio-broadcast-assistant-supported",
 		Short: "Call IsLeAudioBroadcastAssistantSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3936,11 +3934,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeAudioBroadcastAssistantSupported() *co
 
 			result, err := svcProxy.IsLeAudioBroadcastAssistantSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeAudioBroadcastAssistantSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3956,7 +3954,7 @@ func newCmdAndroidBluetoothIBluetooth_IsDistanceMeasurementSupported() *cobra.Co
 		Use:   "is-distance-measurement-supported",
 		Short: "Call IsDistanceMeasurementSupported(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3981,11 +3979,11 @@ func newCmdAndroidBluetoothIBluetooth_IsDistanceMeasurementSupported() *cobra.Co
 
 			result, err := svcProxy.IsDistanceMeasurementSupported(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsDistanceMeasurementSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4001,7 +3999,7 @@ func newCmdAndroidBluetoothIBluetooth_GetLeMaximumAdvertisingDataLength() *cobra
 		Use:   "get-le-maximum-advertising-data-length",
 		Short: "Call GetLeMaximumAdvertisingDataLength() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4024,11 +4022,11 @@ func newCmdAndroidBluetoothIBluetooth_GetLeMaximumAdvertisingDataLength() *cobra
 
 			result, err := svcProxy.GetLeMaximumAdvertisingDataLength(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetLeMaximumAdvertisingDataLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4044,7 +4042,7 @@ func newCmdAndroidBluetoothIBluetooth_RegisterMetadataListener() *cobra.Command 
 		Use:   "register-metadata-listener",
 		Short: "Call RegisterMetadataListener(listener IBluetoothMetadataListener, device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4081,11 +4079,11 @@ func newCmdAndroidBluetoothIBluetooth_RegisterMetadataListener() *cobra.Command 
 
 			result, err := svcProxy.RegisterMetadataListener(ctx, flagListener, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RegisterMetadataListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4103,7 +4101,7 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterMetadataListener() *cobra.Comman
 		Use:   "unregister-metadata-listener",
 		Short: "Call UnregisterMetadataListener(device_untilAPI35 BluetoothDevice, listener IBluetoothMetadataListener, attributionSource_untilAPI35 AttributionSource, device_sinceAPI36 BluetoothDevice, attributionSource_sinceAPI36 AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4144,11 +4142,11 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterMetadataListener() *cobra.Comman
 
 			result, err := svcProxy.UnregisterMetadataListener(ctx, flagDevice_untilAPI35, flagListener, flagAttributionSource_untilAPI35, flagDevice_sinceAPI36, flagAttributionSource_sinceAPI36)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.UnregisterMetadataListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4166,7 +4164,7 @@ func newCmdAndroidBluetoothIBluetooth_SetMetadata() *cobra.Command {
 		Use:   "set-metadata",
 		Short: "Call SetMetadata(device BluetoothDevice, key int32, value []byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4207,11 +4205,11 @@ func newCmdAndroidBluetoothIBluetooth_SetMetadata() *cobra.Command {
 
 			result, err := svcProxy.SetMetadata(ctx, flagDevice, flagKey, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4231,7 +4229,7 @@ func newCmdAndroidBluetoothIBluetooth_GetMetadata() *cobra.Command {
 		Use:   "get-metadata",
 		Short: "Call GetMetadata(device BluetoothDevice, key int32, attributionSource AttributionSource) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4263,11 +4261,11 @@ func newCmdAndroidBluetoothIBluetooth_GetMetadata() *cobra.Command {
 
 			result, err := svcProxy.GetMetadata(ctx, flagDevice, flagKey, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4285,7 +4283,7 @@ func newCmdAndroidBluetoothIBluetooth_RequestActivityInfo() *cobra.Command {
 		Use:   "request-activity-info",
 		Short: "Call RequestActivityInfo(listener IBluetoothActivityEnergyInfoListener, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4320,11 +4318,11 @@ func newCmdAndroidBluetoothIBluetooth_RequestActivityInfo() *cobra.Command {
 
 			err = svcProxy.RequestActivityInfo(ctx, flagListener, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RequestActivityInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4342,7 +4340,7 @@ func newCmdAndroidBluetoothIBluetooth_ConnectAllEnabledProfiles() *cobra.Command
 		Use:   "connect-all-enabled-profiles",
 		Short: "Call ConnectAllEnabledProfiles(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4369,11 +4367,11 @@ func newCmdAndroidBluetoothIBluetooth_ConnectAllEnabledProfiles() *cobra.Command
 
 			result, err := svcProxy.ConnectAllEnabledProfiles(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.ConnectAllEnabledProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4389,7 +4387,7 @@ func newCmdAndroidBluetoothIBluetooth_DisconnectAllEnabledProfiles() *cobra.Comm
 		Use:   "disconnect-all-enabled-profiles",
 		Short: "Call DisconnectAllEnabledProfiles(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4416,11 +4414,11 @@ func newCmdAndroidBluetoothIBluetooth_DisconnectAllEnabledProfiles() *cobra.Comm
 
 			result, err := svcProxy.DisconnectAllEnabledProfiles(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.DisconnectAllEnabledProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4436,7 +4434,7 @@ func newCmdAndroidBluetoothIBluetooth_SetActiveDevice() *cobra.Command {
 		Use:   "set-active-device",
 		Short: "Call SetActiveDevice(device BluetoothDevice, profiles int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4468,11 +4466,11 @@ func newCmdAndroidBluetoothIBluetooth_SetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.SetActiveDevice(ctx, flagDevice, flagProfiles, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4490,7 +4488,7 @@ func newCmdAndroidBluetoothIBluetooth_GetActiveDevices() *cobra.Command {
 		Use:   "get-active-devices",
 		Short: "Call GetActiveDevices(profile int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4520,11 +4518,11 @@ func newCmdAndroidBluetoothIBluetooth_GetActiveDevices() *cobra.Command {
 
 			result, err := svcProxy.GetActiveDevices(ctx, flagProfile, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetActiveDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4542,7 +4540,7 @@ func newCmdAndroidBluetoothIBluetooth_GetMostRecentlyConnectedDevices() *cobra.C
 		Use:   "get-most-recently-connected-devices",
 		Short: "Call GetMostRecentlyConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4567,11 +4565,11 @@ func newCmdAndroidBluetoothIBluetooth_GetMostRecentlyConnectedDevices() *cobra.C
 
 			result, err := svcProxy.GetMostRecentlyConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetMostRecentlyConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4587,7 +4585,7 @@ func newCmdAndroidBluetoothIBluetooth_RemoveActiveDevice() *cobra.Command {
 		Use:   "remove-active-device",
 		Short: "Call RemoveActiveDevice(profiles int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4617,11 +4615,11 @@ func newCmdAndroidBluetoothIBluetooth_RemoveActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.RemoveActiveDevice(ctx, flagProfiles, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RemoveActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4639,7 +4637,7 @@ func newCmdAndroidBluetoothIBluetooth_RegisterBluetoothConnectionCallback() *cob
 		Use:   "register-bluetooth-connection-callback",
 		Short: "Call RegisterBluetoothConnectionCallback(callback IBluetoothConnectionCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4674,11 +4672,11 @@ func newCmdAndroidBluetoothIBluetooth_RegisterBluetoothConnectionCallback() *cob
 
 			err = svcProxy.RegisterBluetoothConnectionCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RegisterBluetoothConnectionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4696,7 +4694,7 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterBluetoothConnectionCallback() *c
 		Use:   "unregister-bluetooth-connection-callback",
 		Short: "Call UnregisterBluetoothConnectionCallback(callback IBluetoothConnectionCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4731,11 +4729,11 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterBluetoothConnectionCallback() *c
 
 			err = svcProxy.UnregisterBluetoothConnectionCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.UnregisterBluetoothConnectionCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4753,7 +4751,7 @@ func newCmdAndroidBluetoothIBluetooth_CanBondWithoutDialog() *cobra.Command {
 		Use:   "can-bond-without-dialog",
 		Short: "Call CanBondWithoutDialog(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4780,11 +4778,11 @@ func newCmdAndroidBluetoothIBluetooth_CanBondWithoutDialog() *cobra.Command {
 
 			result, err := svcProxy.CanBondWithoutDialog(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.CanBondWithoutDialog: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4800,7 +4798,7 @@ func newCmdAndroidBluetoothIBluetooth_GetPackageNameOfBondingApplication() *cobr
 		Use:   "get-package-name-of-bonding-application",
 		Short: "Call GetPackageNameOfBondingApplication(device BluetoothDevice, attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4827,11 +4825,11 @@ func newCmdAndroidBluetoothIBluetooth_GetPackageNameOfBondingApplication() *cobr
 
 			result, err := svcProxy.GetPackageNameOfBondingApplication(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetPackageNameOfBondingApplication: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4847,7 +4845,7 @@ func newCmdAndroidBluetoothIBluetooth_GenerateLocalOobData() *cobra.Command {
 		Use:   "generate-local-oob-data",
 		Short: "Call GenerateLocalOobData(transport int32, callback IBluetoothOobDataCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4887,11 +4885,11 @@ func newCmdAndroidBluetoothIBluetooth_GenerateLocalOobData() *cobra.Command {
 
 			err = svcProxy.GenerateLocalOobData(ctx, flagTransport, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GenerateLocalOobData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4911,7 +4909,7 @@ func newCmdAndroidBluetoothIBluetooth_AllowLowLatencyAudio() *cobra.Command {
 		Use:   "allow-low-latency-audio",
 		Short: "Call AllowLowLatencyAudio(allowed bool, device BluetoothDevice) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4941,11 +4939,11 @@ func newCmdAndroidBluetoothIBluetooth_AllowLowLatencyAudio() *cobra.Command {
 
 			result, err := svcProxy.AllowLowLatencyAudio(ctx, flagAllowed, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.AllowLowLatencyAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -4963,7 +4961,7 @@ func newCmdAndroidBluetoothIBluetooth_IsRequestAudioPolicyAsSinkSupported() *cob
 		Use:   "is-request-audio-policy-as-sink-supported",
 		Short: "Call IsRequestAudioPolicyAsSinkSupported(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4990,11 +4988,11 @@ func newCmdAndroidBluetoothIBluetooth_IsRequestAudioPolicyAsSinkSupported() *cob
 
 			result, err := svcProxy.IsRequestAudioPolicyAsSinkSupported(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsRequestAudioPolicyAsSinkSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5010,7 +5008,7 @@ func newCmdAndroidBluetoothIBluetooth_RequestAudioPolicyAsSink() *cobra.Command 
 		Use:   "request-audio-policy-as-sink",
 		Short: "Call RequestAudioPolicyAsSink(device BluetoothDevice, policies BluetoothSinkAudioPolicy, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5039,11 +5037,11 @@ func newCmdAndroidBluetoothIBluetooth_RequestAudioPolicyAsSink() *cobra.Command 
 
 			result, err := svcProxy.RequestAudioPolicyAsSink(ctx, flagDevice, flagPolicies, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RequestAudioPolicyAsSink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5059,7 +5057,7 @@ func newCmdAndroidBluetoothIBluetooth_GetRequestedAudioPolicyAsSink() *cobra.Com
 		Use:   "get-requested-audio-policy-as-sink",
 		Short: "Call GetRequestedAudioPolicyAsSink(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothSinkAudioPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5086,11 +5084,11 @@ func newCmdAndroidBluetoothIBluetooth_GetRequestedAudioPolicyAsSink() *cobra.Com
 
 			result, err := svcProxy.GetRequestedAudioPolicyAsSink(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetRequestedAudioPolicyAsSink: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5106,7 +5104,7 @@ func newCmdAndroidBluetoothIBluetooth_StartRfcommListener() *cobra.Command {
 		Use:   "start-rfcomm-listener",
 		Short: "Call StartRfcommListener(name string, uuid ParcelUuid, intent PendingIntent, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5140,11 +5138,11 @@ func newCmdAndroidBluetoothIBluetooth_StartRfcommListener() *cobra.Command {
 
 			result, err := svcProxy.StartRfcommListener(ctx, flagName, flagUuid, flagIntent, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.StartRfcommListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5162,7 +5160,7 @@ func newCmdAndroidBluetoothIBluetooth_StopRfcommListener() *cobra.Command {
 		Use:   "stop-rfcomm-listener",
 		Short: "Call StopRfcommListener(uuid ParcelUuid, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5189,11 +5187,11 @@ func newCmdAndroidBluetoothIBluetooth_StopRfcommListener() *cobra.Command {
 
 			result, err := svcProxy.StopRfcommListener(ctx, flagUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.StopRfcommListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5209,7 +5207,7 @@ func newCmdAndroidBluetoothIBluetooth_RetrievePendingSocketForServiceRecord() *c
 		Use:   "retrieve-pending-socket-for-service-record",
 		Short: "Call RetrievePendingSocketForServiceRecord(uuid ParcelUuid, attributionSource AttributionSource) -> IncomingRfcommSocketInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5236,11 +5234,11 @@ func newCmdAndroidBluetoothIBluetooth_RetrievePendingSocketForServiceRecord() *c
 
 			result, err := svcProxy.RetrievePendingSocketForServiceRecord(ctx, flagUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RetrievePendingSocketForServiceRecord: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5256,7 +5254,7 @@ func newCmdAndroidBluetoothIBluetooth_SetPreferredAudioProfiles() *cobra.Command
 		Use:   "set-preferred-audio-profiles",
 		Short: "Call SetPreferredAudioProfiles(device BluetoothDevice, modeToProfileBundle Bundle, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5285,11 +5283,11 @@ func newCmdAndroidBluetoothIBluetooth_SetPreferredAudioProfiles() *cobra.Command
 
 			result, err := svcProxy.SetPreferredAudioProfiles(ctx, flagDevice, flagModeToProfileBundle, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetPreferredAudioProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5305,7 +5303,7 @@ func newCmdAndroidBluetoothIBluetooth_GetPreferredAudioProfiles() *cobra.Command
 		Use:   "get-preferred-audio-profiles",
 		Short: "Call GetPreferredAudioProfiles(device BluetoothDevice, source AttributionSource) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5332,11 +5330,11 @@ func newCmdAndroidBluetoothIBluetooth_GetPreferredAudioProfiles() *cobra.Command
 
 			result, err := svcProxy.GetPreferredAudioProfiles(ctx, flagDevice, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetPreferredAudioProfiles: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5352,7 +5350,7 @@ func newCmdAndroidBluetoothIBluetooth_IsDualModeAudioEnabled() *cobra.Command {
 		Use:   "is-dual-mode-audio-enabled",
 		Short: "Call IsDualModeAudioEnabled(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5377,11 +5375,11 @@ func newCmdAndroidBluetoothIBluetooth_IsDualModeAudioEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsDualModeAudioEnabled(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsDualModeAudioEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5397,7 +5395,7 @@ func newCmdAndroidBluetoothIBluetooth_RegisterPreferredAudioProfilesChangedCallb
 		Use:   "register-preferred-audio-profiles-changed-callback",
 		Short: "Call RegisterPreferredAudioProfilesChangedCallback(callback IBluetoothPreferredAudioProfilesCallback, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5432,11 +5430,11 @@ func newCmdAndroidBluetoothIBluetooth_RegisterPreferredAudioProfilesChangedCallb
 
 			result, err := svcProxy.RegisterPreferredAudioProfilesChangedCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RegisterPreferredAudioProfilesChangedCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5454,7 +5452,7 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterPreferredAudioProfilesChangedCal
 		Use:   "unregister-preferred-audio-profiles-changed-callback",
 		Short: "Call UnregisterPreferredAudioProfilesChangedCallback(callback IBluetoothPreferredAudioProfilesCallback, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5489,11 +5487,11 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterPreferredAudioProfilesChangedCal
 
 			result, err := svcProxy.UnregisterPreferredAudioProfilesChangedCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.UnregisterPreferredAudioProfilesChangedCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5511,7 +5509,7 @@ func newCmdAndroidBluetoothIBluetooth_NotifyActiveDeviceChangeApplied() *cobra.C
 		Use:   "notify-active-device-change-applied",
 		Short: "Call NotifyActiveDeviceChangeApplied(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5538,11 +5536,11 @@ func newCmdAndroidBluetoothIBluetooth_NotifyActiveDeviceChangeApplied() *cobra.C
 
 			result, err := svcProxy.NotifyActiveDeviceChangeApplied(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.NotifyActiveDeviceChangeApplied: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5558,7 +5556,7 @@ func newCmdAndroidBluetoothIBluetooth_RegisterBluetoothQualityReportReadyCallbac
 		Use:   "register-bluetooth-quality-report-ready-callback",
 		Short: "Call RegisterBluetoothQualityReportReadyCallback(callback IBluetoothQualityReportReadyCallback, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5593,11 +5591,11 @@ func newCmdAndroidBluetoothIBluetooth_RegisterBluetoothQualityReportReadyCallbac
 
 			result, err := svcProxy.RegisterBluetoothQualityReportReadyCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RegisterBluetoothQualityReportReadyCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5615,7 +5613,7 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterBluetoothQualityReportReadyCallb
 		Use:   "unregister-bluetooth-quality-report-ready-callback",
 		Short: "Call UnregisterBluetoothQualityReportReadyCallback(callback IBluetoothQualityReportReadyCallback, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5650,11 +5648,11 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterBluetoothQualityReportReadyCallb
 
 			result, err := svcProxy.UnregisterBluetoothQualityReportReadyCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.UnregisterBluetoothQualityReportReadyCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5672,7 +5670,7 @@ func newCmdAndroidBluetoothIBluetooth_RegisterHciVendorSpecificCallback() *cobra
 		Use:   "register-hci-vendor-specific-callback",
 		Short: "Call RegisterHciVendorSpecificCallback(callback IBluetoothHciVendorSpecificCallback, eventCodes []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5720,11 +5718,11 @@ func newCmdAndroidBluetoothIBluetooth_RegisterHciVendorSpecificCallback() *cobra
 
 			err = svcProxy.RegisterHciVendorSpecificCallback(ctx, flagCallback, flagEventCodes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.RegisterHciVendorSpecificCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5744,7 +5742,7 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterHciVendorSpecificCallback() *cob
 		Use:   "unregister-hci-vendor-specific-callback",
 		Short: "Call UnregisterHciVendorSpecificCallback(callback IBluetoothHciVendorSpecificCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5777,11 +5775,11 @@ func newCmdAndroidBluetoothIBluetooth_UnregisterHciVendorSpecificCallback() *cob
 
 			err = svcProxy.UnregisterHciVendorSpecificCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.UnregisterHciVendorSpecificCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5799,7 +5797,7 @@ func newCmdAndroidBluetoothIBluetooth_SendHciVendorSpecificCommand() *cobra.Comm
 		Use:   "send-hci-vendor-specific-command",
 		Short: "Call SendHciVendorSpecificCommand(ocf int32, parameters []byte, callback IBluetoothHciVendorSpecificCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5846,11 +5844,11 @@ func newCmdAndroidBluetoothIBluetooth_SendHciVendorSpecificCommand() *cobra.Comm
 
 			err = svcProxy.SendHciVendorSpecificCommand(ctx, flagOcf, flagParameters, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SendHciVendorSpecificCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5872,7 +5870,7 @@ func newCmdAndroidBluetoothIBluetooth_GetOffloadedTransportDiscoveryDataScanSupp
 		Use:   "get-offloaded-transport-discovery-data-scan-supported",
 		Short: "Call GetOffloadedTransportDiscoveryDataScanSupported(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5897,11 +5895,11 @@ func newCmdAndroidBluetoothIBluetooth_GetOffloadedTransportDiscoveryDataScanSupp
 
 			result, err := svcProxy.GetOffloadedTransportDiscoveryDataScanSupported(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetOffloadedTransportDiscoveryDataScanSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5917,7 +5915,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothGatt() *cobra.Command {
 		Use:   "get-bluetooth-gatt",
 		Short: "Call GetBluetoothGatt() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5940,11 +5938,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothGatt() *cobra.Command {
 
 			result, err := svcProxy.GetBluetoothGatt(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBluetoothGatt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5960,7 +5958,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothScan() *cobra.Command {
 		Use:   "get-bluetooth-scan",
 		Short: "Call GetBluetoothScan() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5983,11 +5981,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothScan() *cobra.Command {
 
 			result, err := svcProxy.GetBluetoothScan(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBluetoothScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6003,7 +6001,7 @@ func newCmdAndroidBluetoothIBluetooth_GetProfile() *cobra.Command {
 		Use:   "get-profile",
 		Short: "Call GetProfile(profile int32) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6031,11 +6029,11 @@ func newCmdAndroidBluetoothIBluetooth_GetProfile() *cobra.Command {
 
 			result, err := svcProxy.GetProfile(ctx, flagProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6053,7 +6051,7 @@ func newCmdAndroidBluetoothIBluetooth_GetProfileOneway() *cobra.Command {
 		Use:   "get-profile-oneway",
 		Short: "Call GetProfileOneway(profile int32, callback IBluetoothProfileCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6091,11 +6089,11 @@ func newCmdAndroidBluetoothIBluetooth_GetProfileOneway() *cobra.Command {
 
 			err = svcProxy.GetProfileOneway(ctx, flagProfile, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetProfileOneway: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6115,7 +6113,7 @@ func newCmdAndroidBluetoothIBluetooth_SetActiveAudioDevicePolicy() *cobra.Comman
 		Use:   "set-active-audio-device-policy",
 		Short: "Call SetActiveAudioDevicePolicy(device BluetoothDevice, activeAudioDevicePolicy int32, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6147,11 +6145,11 @@ func newCmdAndroidBluetoothIBluetooth_SetActiveAudioDevicePolicy() *cobra.Comman
 
 			result, err := svcProxy.SetActiveAudioDevicePolicy(ctx, flagDevice, flagActiveAudioDevicePolicy, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetActiveAudioDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6169,7 +6167,7 @@ func newCmdAndroidBluetoothIBluetooth_GetActiveAudioDevicePolicy() *cobra.Comman
 		Use:   "get-active-audio-device-policy",
 		Short: "Call GetActiveAudioDevicePolicy(device BluetoothDevice, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6196,11 +6194,11 @@ func newCmdAndroidBluetoothIBluetooth_GetActiveAudioDevicePolicy() *cobra.Comman
 
 			result, err := svcProxy.GetActiveAudioDevicePolicy(ctx, flagDevice, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetActiveAudioDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6216,7 +6214,7 @@ func newCmdAndroidBluetoothIBluetooth_SetMicrophonePreferredForCalls() *cobra.Co
 		Use:   "set-microphone-preferred-for-calls",
 		Short: "Call SetMicrophonePreferredForCalls(device BluetoothDevice, enabled bool, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6248,11 +6246,11 @@ func newCmdAndroidBluetoothIBluetooth_SetMicrophonePreferredForCalls() *cobra.Co
 
 			result, err := svcProxy.SetMicrophonePreferredForCalls(ctx, flagDevice, flagEnabled, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetMicrophonePreferredForCalls: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6270,7 +6268,7 @@ func newCmdAndroidBluetoothIBluetooth_IsMicrophonePreferredForCalls() *cobra.Com
 		Use:   "is-microphone-preferred-for-calls",
 		Short: "Call IsMicrophonePreferredForCalls(device BluetoothDevice, source AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6297,11 +6295,11 @@ func newCmdAndroidBluetoothIBluetooth_IsMicrophonePreferredForCalls() *cobra.Com
 
 			result, err := svcProxy.IsMicrophonePreferredForCalls(ctx, flagDevice, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsMicrophonePreferredForCalls: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6317,7 +6315,7 @@ func newCmdAndroidBluetoothIBluetooth_SetOnHeadDetectionEnabled() *cobra.Command
 		Use:   "set-on-head-detection-enabled",
 		Short: "Call SetOnHeadDetectionEnabled(device BluetoothDevice, enableState int32, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6349,11 +6347,11 @@ func newCmdAndroidBluetoothIBluetooth_SetOnHeadDetectionEnabled() *cobra.Command
 
 			result, err := svcProxy.SetOnHeadDetectionEnabled(ctx, flagDevice, flagEnableState, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetOnHeadDetectionEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6371,7 +6369,7 @@ func newCmdAndroidBluetoothIBluetooth_SetOnHead() *cobra.Command {
 		Use:   "set-on-head",
 		Short: "Call SetOnHead(device BluetoothDevice, state int32, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6403,11 +6401,11 @@ func newCmdAndroidBluetoothIBluetooth_SetOnHead() *cobra.Command {
 
 			result, err := svcProxy.SetOnHead(ctx, flagDevice, flagState, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.SetOnHead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6425,7 +6423,7 @@ func newCmdAndroidBluetoothIBluetooth_IsLeCocSocketOffloadSupported() *cobra.Com
 		Use:   "is-le-coc-socket-offload-supported",
 		Short: "Call IsLeCocSocketOffloadSupported(source AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6450,11 +6448,11 @@ func newCmdAndroidBluetoothIBluetooth_IsLeCocSocketOffloadSupported() *cobra.Com
 
 			result, err := svcProxy.IsLeCocSocketOffloadSupported(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsLeCocSocketOffloadSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6470,7 +6468,7 @@ func newCmdAndroidBluetoothIBluetooth_IsRfcommSocketOffloadSupported() *cobra.Co
 		Use:   "is-rfcomm-socket-offload-supported",
 		Short: "Call IsRfcommSocketOffloadSupported(source AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6495,11 +6493,11 @@ func newCmdAndroidBluetoothIBluetooth_IsRfcommSocketOffloadSupported() *cobra.Co
 
 			result, err := svcProxy.IsRfcommSocketOffloadSupported(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsRfcommSocketOffloadSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6515,7 +6513,7 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothAdvertise() *cobra.Command {
 		Use:   "get-bluetooth-advertise",
 		Short: "Call GetBluetoothAdvertise() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6538,11 +6536,11 @@ func newCmdAndroidBluetoothIBluetooth_GetBluetoothAdvertise() *cobra.Command {
 
 			result, err := svcProxy.GetBluetoothAdvertise(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetBluetoothAdvertise: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6558,7 +6556,7 @@ func newCmdAndroidBluetoothIBluetooth_GetDistanceMeasurement() *cobra.Command {
 		Use:   "get-distance-measurement",
 		Short: "Call GetDistanceMeasurement() -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6581,11 +6579,11 @@ func newCmdAndroidBluetoothIBluetooth_GetDistanceMeasurement() *cobra.Command {
 
 			result, err := svcProxy.GetDistanceMeasurement(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetDistanceMeasurement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6601,7 +6599,7 @@ func newCmdAndroidBluetoothIBluetooth_GetKeyMissingCount() *cobra.Command {
 		Use:   "get-key-missing-count",
 		Short: "Call GetKeyMissingCount(device BluetoothDevice, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6628,11 +6626,11 @@ func newCmdAndroidBluetoothIBluetooth_GetKeyMissingCount() *cobra.Command {
 
 			result, err := svcProxy.GetKeyMissingCount(ctx, flagDevice, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetKeyMissingCount: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6648,7 +6646,7 @@ func newCmdAndroidBluetoothIBluetooth_GetEncryptionStatus() *cobra.Command {
 		Use:   "get-encryption-status",
 		Short: "Call GetEncryptionStatus(device BluetoothDevice, source AttributionSource, transport int32) -> EncryptionStatusInnerParcel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6680,11 +6678,11 @@ func newCmdAndroidBluetoothIBluetooth_GetEncryptionStatus() *cobra.Command {
 
 			result, err := svcProxy.GetEncryptionStatus(ctx, flagDevice, flagSource, flagTransport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.GetEncryptionStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6702,7 +6700,7 @@ func newCmdAndroidBluetoothIBluetooth_IsConnected() *cobra.Command {
 		Use:   "is-connected",
 		Short: "Call IsConnected(device BluetoothDevice, source AttributionSource, transport int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6734,11 +6732,11 @@ func newCmdAndroidBluetoothIBluetooth_IsConnected() *cobra.Command {
 
 			result, err := svcProxy.IsConnected(ctx, flagDevice, flagSource, flagTransport)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetooth.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6788,7 +6786,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6815,11 +6813,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6835,7 +6833,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6862,11 +6860,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6882,7 +6880,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectedDevices() *cobra.Command {
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6907,11 +6905,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6927,7 +6925,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetDevicesMatchingConnectionStates() *
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6967,11 +6965,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetDevicesMatchingConnectionStates() *
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6989,7 +6987,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7016,11 +7014,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7036,7 +7034,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetActiveDevice() *cobra.Command {
 		Use:   "set-active-device",
 		Short: "Call SetActiveDevice(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7063,11 +7061,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.SetActiveDevice(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7083,7 +7081,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetActiveDevice() *cobra.Command {
 		Use:   "get-active-device",
 		Short: "Call GetActiveDevice(attributionSource AttributionSource) -> BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7108,11 +7106,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.GetActiveDevice(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7128,7 +7126,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetConnectionPolicy() *cobra.Command {
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7160,11 +7158,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7182,7 +7180,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectionPolicy() *cobra.Command {
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7209,11 +7207,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7229,7 +7227,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetAvrcpAbsoluteVolume() *cobra.Comman
 		Use:   "set-avrcp-absolute-volume",
 		Short: "Call SetAvrcpAbsoluteVolume(volume int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7259,11 +7257,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetAvrcpAbsoluteVolume() *cobra.Comman
 
 			err = svcProxy.SetAvrcpAbsoluteVolume(ctx, flagVolume, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetAvrcpAbsoluteVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7281,7 +7279,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsA2dpPlaying() *cobra.Command {
 		Use:   "is-a2dp-playing",
 		Short: "Call IsA2dpPlaying(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7308,11 +7306,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsA2dpPlaying() *cobra.Command {
 
 			result, err := svcProxy.IsA2dpPlaying(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.IsA2dpPlaying: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7328,7 +7326,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetSupportedCodecTypes() *cobra.Comman
 		Use:   "get-supported-codec-types",
 		Short: "Call GetSupportedCodecTypes(attributionSource AttributionSource) -> []BluetoothCodecType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7353,11 +7351,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetSupportedCodecTypes() *cobra.Comman
 
 			result, err := svcProxy.GetSupportedCodecTypes(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetSupportedCodecTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7373,7 +7371,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetCodecStatus() *cobra.Command {
 		Use:   "get-codec-status",
 		Short: "Call GetCodecStatus(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothCodecStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7400,11 +7398,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetCodecStatus() *cobra.Command {
 
 			result, err := svcProxy.GetCodecStatus(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetCodecStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7420,7 +7418,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetCodecConfigPreference() *cobra.Comm
 		Use:   "set-codec-config-preference",
 		Short: "Call SetCodecConfigPreference(device BluetoothDevice, codecConfig BluetoothCodecConfig, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7449,11 +7447,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetCodecConfigPreference() *cobra.Comm
 
 			err = svcProxy.SetCodecConfigPreference(ctx, flagDevice, flagCodecConfig, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetCodecConfigPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7469,7 +7467,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_EnableOptionalCodecs() *cobra.Command 
 		Use:   "enable-optional-codecs",
 		Short: "Call EnableOptionalCodecs(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7496,11 +7494,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_EnableOptionalCodecs() *cobra.Command 
 
 			err = svcProxy.EnableOptionalCodecs(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.EnableOptionalCodecs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7516,7 +7514,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_DisableOptionalCodecs() *cobra.Command
 		Use:   "disable-optional-codecs",
 		Short: "Call DisableOptionalCodecs(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7543,11 +7541,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_DisableOptionalCodecs() *cobra.Command
 
 			err = svcProxy.DisableOptionalCodecs(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.DisableOptionalCodecs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7563,7 +7561,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsOptionalCodecsSupported() *cobra.Com
 		Use:   "is-optional-codecs-supported",
 		Short: "Call IsOptionalCodecsSupported(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7590,11 +7588,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsOptionalCodecsSupported() *cobra.Com
 
 			result, err := svcProxy.IsOptionalCodecsSupported(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.IsOptionalCodecsSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7610,7 +7608,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsOptionalCodecsEnabled() *cobra.Comma
 		Use:   "is-optional-codecs-enabled",
 		Short: "Call IsOptionalCodecsEnabled(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7637,11 +7635,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_IsOptionalCodecsEnabled() *cobra.Comma
 
 			result, err := svcProxy.IsOptionalCodecsEnabled(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.IsOptionalCodecsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7657,7 +7655,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetOptionalCodecsEnabled() *cobra.Comm
 		Use:   "set-optional-codecs-enabled",
 		Short: "Call SetOptionalCodecsEnabled(device BluetoothDevice, value int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7689,11 +7687,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetOptionalCodecsEnabled() *cobra.Comm
 
 			err = svcProxy.SetOptionalCodecsEnabled(ctx, flagDevice, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetOptionalCodecsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7711,7 +7709,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetDynamicBufferSupport() *cobra.Comma
 		Use:   "get-dynamic-buffer-support",
 		Short: "Call GetDynamicBufferSupport(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7736,11 +7734,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetDynamicBufferSupport() *cobra.Comma
 
 			result, err := svcProxy.GetDynamicBufferSupport(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetDynamicBufferSupport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7756,7 +7754,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetBufferConstraints() *cobra.Command 
 		Use:   "get-buffer-constraints",
 		Short: "Call GetBufferConstraints(attributionSource AttributionSource) -> BufferConstraints",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7781,11 +7779,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_GetBufferConstraints() *cobra.Command 
 
 			result, err := svcProxy.GetBufferConstraints(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.GetBufferConstraints: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7801,7 +7799,7 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetBufferLengthMillis() *cobra.Command
 		Use:   "set-buffer-length-millis",
 		Short: "Call SetBufferLengthMillis(codec int32, size int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7836,11 +7834,11 @@ func newCmdAndroidBluetoothIBluetoothA2dp_SetBufferLengthMillis() *cobra.Command
 
 			result, err := svcProxy.SetBufferLengthMillis(ctx, flagCodec, flagSize, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dp.SetBufferLengthMillis: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7879,7 +7877,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7906,11 +7904,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7926,7 +7924,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7953,11 +7951,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7973,7 +7971,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectedDevices() *cobra.Comma
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7998,11 +7996,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectedDevices() *cobra.Comma
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8018,7 +8016,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetDevicesMatchingConnectionStates
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8058,11 +8056,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetDevicesMatchingConnectionStates
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8080,7 +8078,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectionState() *cobra.Comman
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8107,11 +8105,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectionState() *cobra.Comman
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8127,7 +8125,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetAudioConfig() *cobra.Command {
 		Use:   "get-audio-config",
 		Short: "Call GetAudioConfig(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothAudioConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8154,11 +8152,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetAudioConfig() *cobra.Command {
 
 			result, err := svcProxy.GetAudioConfig(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.GetAudioConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8174,7 +8172,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_SetConnectionPolicy() *cobra.Comma
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8206,11 +8204,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_SetConnectionPolicy() *cobra.Comma
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8228,7 +8226,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectionPolicy() *cobra.Comma
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8255,11 +8253,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_GetConnectionPolicy() *cobra.Comma
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8275,7 +8273,7 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_IsA2dpPlaying() *cobra.Command {
 		Use:   "is-a2dp-playing",
 		Short: "Call IsA2dpPlaying(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8302,11 +8300,11 @@ func newCmdAndroidBluetoothIBluetoothA2dpSink_IsA2dpPlaying() *cobra.Command {
 
 			result, err := svcProxy.IsA2dpPlaying(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothA2dpSink.IsA2dpPlaying: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8333,7 +8331,7 @@ func newCmdAndroidBluetoothIBluetoothActivityEnergyInfoListener_OnBluetoothActiv
 		Use:   "on-bluetooth-activity-energy-info-available",
 		Short: "Call OnBluetoothActivityEnergyInfoAvailable(info BluetoothActivityEnergyInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8358,11 +8356,11 @@ func newCmdAndroidBluetoothIBluetoothActivityEnergyInfoListener_OnBluetoothActiv
 
 			err = svcProxy.OnBluetoothActivityEnergyInfoAvailable(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothActivityEnergyInfoListener.OnBluetoothActivityEnergyInfoAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8398,7 +8396,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_StartAdvertisingSet() *cobra.Comm
 		Use:   "start-advertising-set",
 		Short: "Call StartAdvertisingSet(parameters AdvertisingSetParameters, advertiseData AdvertiseData, scanResponse AdvertiseData, periodicParameters PeriodicAdvertisingParameters, periodicData AdvertiseData, duration int32, maxExtAdvEvents int32, gattServerCallback IBluetoothGattServerCallback, callback IAdvertisingSetCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8463,11 +8461,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_StartAdvertisingSet() *cobra.Comm
 
 			err = svcProxy.StartAdvertisingSet(ctx, flagParameters, flagAdvertiseData, flagScanResponse, flagPeriodicParameters, flagPeriodicData, flagDuration, flagMaxExtAdvEvents, flagGattServerCallback, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.StartAdvertisingSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8491,7 +8489,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_StopAdvertisingSet() *cobra.Comma
 		Use:   "stop-advertising-set",
 		Short: "Call StopAdvertisingSet(callback IAdvertisingSetCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8526,11 +8524,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_StopAdvertisingSet() *cobra.Comma
 
 			err = svcProxy.StopAdvertisingSet(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.StopAdvertisingSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8548,7 +8546,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_GetOwnAddress() *cobra.Command {
 		Use:   "get-own-address",
 		Short: "Call GetOwnAddress(advertiserId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8578,11 +8576,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_GetOwnAddress() *cobra.Command {
 
 			err = svcProxy.GetOwnAddress(ctx, flagAdvertiserId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.GetOwnAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8600,7 +8598,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_EnableAdvertisingSet() *cobra.Com
 		Use:   "enable-advertising-set",
 		Short: "Call EnableAdvertisingSet(advertiserId int32, enable bool, duration int32, maxExtAdvEvents int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8645,11 +8643,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_EnableAdvertisingSet() *cobra.Com
 
 			err = svcProxy.EnableAdvertisingSet(ctx, flagAdvertiserId, flagEnable, flagDuration, flagMaxExtAdvEvents, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.EnableAdvertisingSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8673,7 +8671,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetAdvertisingData() *cobra.Comma
 		Use:   "set-advertising-data",
 		Short: "Call SetAdvertisingData(advertiserId int32, data AdvertiseData, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8705,11 +8703,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetAdvertisingData() *cobra.Comma
 
 			err = svcProxy.SetAdvertisingData(ctx, flagAdvertiserId, flagData, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetAdvertisingData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8727,7 +8725,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetScanResponseData() *cobra.Comm
 		Use:   "set-scan-response-data",
 		Short: "Call SetScanResponseData(advertiserId int32, data AdvertiseData, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8759,11 +8757,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetScanResponseData() *cobra.Comm
 
 			err = svcProxy.SetScanResponseData(ctx, flagAdvertiserId, flagData, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetScanResponseData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8781,7 +8779,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetAdvertisingParameters() *cobra
 		Use:   "set-advertising-parameters",
 		Short: "Call SetAdvertisingParameters(advertiserId int32, parameters AdvertisingSetParameters, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8813,11 +8811,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetAdvertisingParameters() *cobra
 
 			err = svcProxy.SetAdvertisingParameters(ctx, flagAdvertiserId, flagParameters, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetAdvertisingParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8835,7 +8833,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingParameters(
 		Use:   "set-periodic-advertising-parameters",
 		Short: "Call SetPeriodicAdvertisingParameters(advertiserId int32, parameters PeriodicAdvertisingParameters, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8867,11 +8865,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingParameters(
 
 			err = svcProxy.SetPeriodicAdvertisingParameters(ctx, flagAdvertiserId, flagParameters, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetPeriodicAdvertisingParameters: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8889,7 +8887,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingData() *cob
 		Use:   "set-periodic-advertising-data",
 		Short: "Call SetPeriodicAdvertisingData(advertiserId int32, data AdvertiseData, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8921,11 +8919,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingData() *cob
 
 			err = svcProxy.SetPeriodicAdvertisingData(ctx, flagAdvertiserId, flagData, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetPeriodicAdvertisingData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8943,7 +8941,7 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingEnable() *c
 		Use:   "set-periodic-advertising-enable",
 		Short: "Call SetPeriodicAdvertisingEnable(advertiserId int32, enable bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8978,11 +8976,11 @@ func newCmdAndroidBluetoothIBluetoothAdvertise_SetPeriodicAdvertisingEnable() *c
 
 			err = svcProxy.SetPeriodicAdvertisingEnable(ctx, flagAdvertiserId, flagEnable, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAdvertise.SetPeriodicAdvertisingEnable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9015,7 +9013,7 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetConnectedDevices() *cobr
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9040,11 +9038,11 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetConnectedDevices() *cobr
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAvrcpController.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9060,7 +9058,7 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetDevicesMatchingConnectio
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9100,11 +9098,11 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetDevicesMatchingConnectio
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAvrcpController.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9122,7 +9120,7 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetConnectionState() *cobra
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9149,11 +9147,11 @@ func newCmdAndroidBluetoothIBluetoothAvrcpController_GetConnectionState() *cobra
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothAvrcpController.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9185,7 +9183,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnBluetoothStateChange() *cobra.Co
 		Use:   "on-bluetooth-state-change",
 		Short: "Call OnBluetoothStateChange(prevState int32, newState int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9218,11 +9216,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnBluetoothStateChange() *cobra.Co
 
 			err = svcProxy.OnBluetoothStateChange(ctx, flagPrevState, flagNewState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.OnBluetoothStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9242,7 +9240,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnAdapterNameChange() *cobra.Comma
 		Use:   "on-adapter-name-change",
 		Short: "Call OnAdapterNameChange(name string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9270,11 +9268,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnAdapterNameChange() *cobra.Comma
 
 			err = svcProxy.OnAdapterNameChange(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.OnAdapterNameChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9292,7 +9290,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnAdapterAddressChange() *cobra.Co
 		Use:   "on-adapter-address-change",
 		Short: "Call OnAdapterAddressChange(address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9320,11 +9318,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnAdapterAddressChange() *cobra.Co
 
 			err = svcProxy.OnAdapterAddressChange(ctx, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.OnAdapterAddressChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9342,7 +9340,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_SetAdapterServiceBinder() *cobra.C
 		Use:   "set-adapter-service-binder",
 		Short: "Call SetAdapterServiceBinder(adapterServiceBinder binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9374,11 +9372,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_SetAdapterServiceBinder() *cobra.C
 
 			err = svcProxy.SetAdapterServiceBinder(ctx, flagAdapterServiceBinder)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.SetAdapterServiceBinder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9396,7 +9394,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnMediaProfileConnectionChange() *
 		Use:   "on-media-profile-connection-change",
 		Short: "Call OnMediaProfileConnectionChange(connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9424,11 +9422,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnMediaProfileConnectionChange() *
 
 			err = svcProxy.OnMediaProfileConnectionChange(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.OnMediaProfileConnectionChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9446,7 +9444,7 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnWatchConnectionChange() *cobra.C
 		Use:   "on-watch-connection-change",
 		Short: "Call OnWatchConnectionChange(connected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9474,11 +9472,11 @@ func newCmdAndroidBluetoothIBluetoothCallback_OnWatchConnectionChange() *cobra.C
 
 			err = svcProxy.OnWatchConnectionChange(ctx, flagConnected)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCallback.OnWatchConnectionChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9508,7 +9506,7 @@ func newCmdAndroidBluetoothIBluetoothConnectionCallback_OnDeviceConnected() *cob
 		Use:   "on-device-connected",
 		Short: "Call OnDeviceConnected(device BluetoothDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9533,11 +9531,11 @@ func newCmdAndroidBluetoothIBluetoothConnectionCallback_OnDeviceConnected() *cob
 
 			err = svcProxy.OnDeviceConnected(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothConnectionCallback.OnDeviceConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9553,7 +9551,7 @@ func newCmdAndroidBluetoothIBluetoothConnectionCallback_OnDeviceDisconnected() *
 		Use:   "on-device-disconnected",
 		Short: "Call OnDeviceDisconnected(device BluetoothDevice, hciReason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9583,11 +9581,11 @@ func newCmdAndroidBluetoothIBluetoothConnectionCallback_OnDeviceDisconnected() *
 
 			err = svcProxy.OnDeviceDisconnected(ctx, flagDevice, flagHciReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothConnectionCallback.OnDeviceDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9625,7 +9623,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectedDevices() *c
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9650,11 +9648,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectedDevices() *c
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9670,7 +9668,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetDevicesMatchingConnec
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9710,11 +9708,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetDevicesMatchingConnec
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9732,7 +9730,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectionState() *co
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9759,11 +9757,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectionState() *co
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9779,7 +9777,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_SetConnectionPolicy() *c
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9811,11 +9809,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_SetConnectionPolicy() *c
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9833,7 +9831,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectionPolicy() *c
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9860,11 +9858,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetConnectionPolicy() *c
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9880,7 +9878,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetAllGroupIds() *cobra.
 		Use:   "get-all-group-ids",
 		Short: "Call GetAllGroupIds(uuid ParcelUuid, attributionSource AttributionSource) -> []any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9907,11 +9905,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetAllGroupIds() *cobra.
 
 			result, err := svcProxy.GetAllGroupIds(ctx, flagUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetAllGroupIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9927,7 +9925,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetGroupUuidMapByDevice(
 		Use:   "get-group-uuid-map-by-device",
 		Short: "Call GetGroupUuidMapByDevice(device BluetoothDevice, attributionSource AttributionSource) -> map[any]any",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9954,11 +9952,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetGroupUuidMapByDevice(
 
 			result, err := svcProxy.GetGroupUuidMapByDevice(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetGroupUuidMapByDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9974,7 +9972,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetDesiredGroupSize() *c
 		Use:   "get-desired-group-size",
 		Short: "Call GetDesiredGroupSize(group_id int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10004,11 +10002,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_GetDesiredGroupSize() *c
 
 			result, err := svcProxy.GetDesiredGroupSize(ctx, flagGroup_id, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.GetDesiredGroupSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10026,7 +10024,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_LockGroup() *cobra.Comma
 		Use:   "lock-group",
 		Short: "Call LockGroup(groupId int32, callback IBluetoothCsipSetCoordinatorLockCallback, attributionSource AttributionSource) -> ParcelUuid",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10066,11 +10064,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_LockGroup() *cobra.Comma
 
 			result, err := svcProxy.LockGroup(ctx, flagGroupId, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.LockGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10090,7 +10088,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_UnlockGroup() *cobra.Com
 		Use:   "unlock-group",
 		Short: "Call UnlockGroup(lockUuid ParcelUuid, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10117,11 +10115,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinator_UnlockGroup() *cobra.Com
 
 			err = svcProxy.UnlockGroup(ctx, flagLockUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinator.UnlockGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10148,7 +10146,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinatorCallback_OnCsisSetMemberA
 		Use:   "on-csis-set-member-available",
 		Short: "Call OnCsisSetMemberAvailable(device BluetoothDevice, groupId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10178,11 +10176,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinatorCallback_OnCsisSetMemberA
 
 			err = svcProxy.OnCsisSetMemberAvailable(ctx, flagDevice, flagGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinatorCallback.OnCsisSetMemberAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10211,7 +10209,7 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinatorLockCallback_OnGroupLockS
 		Use:   "on-group-lock-set",
 		Short: "Call OnGroupLockSet(groupId int32, opStatus int32, isLocked bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10249,11 +10247,11 @@ func newCmdAndroidBluetoothIBluetoothCsipSetCoordinatorLockCallback_OnGroupLockS
 
 			err = svcProxy.OnGroupLockSet(ctx, flagGroupId, flagOpStatus, flagIsLocked)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothCsipSetCoordinatorLockCallback.OnGroupLockSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10320,7 +10318,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_GetDevicesMatchingConnectionStates() *
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10360,11 +10358,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_GetDevicesMatchingConnectionStates() *
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10382,7 +10380,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterClient() *cobra.Command {
 		Use:   "register-client",
 		Short: "Call RegisterClient(appId ParcelUuid, callback IBluetoothGattCallback, eatt_support bool, attributionSource_untilAPI35 AttributionSource, transport int32, attributionSource_sinceAPI36 AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10431,11 +10429,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterClient() *cobra.Command {
 
 			err = svcProxy.RegisterClient(ctx, flagAppId, flagCallback, flagEatt_support, flagAttributionSource_untilAPI35, flagTransport, flagAttributionSource_sinceAPI36)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.RegisterClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10457,7 +10455,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_UnregisterClient() *cobra.Command {
 		Use:   "unregister-client",
 		Short: "Call UnregisterClient(clientIf int32, callback IBluetoothGattCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10497,11 +10495,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_UnregisterClient() *cobra.Command {
 
 			err = svcProxy.UnregisterClient(ctx, flagClientIf, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.UnregisterClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10521,7 +10519,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientConnect() *cobra.Command {
 		Use:   "client-connect",
 		Short: "Call ClientConnect(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, addressType int32, isDirect bool, transport int32, opportunistic bool, phy int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10593,11 +10591,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientConnect() *cobra.Command {
 
 			err = svcProxy.ClientConnect(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAddressType, flagIsDirect, flagTransport, flagOpportunistic, flagPhy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ClientConnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10629,7 +10627,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientDisconnect() *cobra.Command {
 		Use:   "client-disconnect",
 		Short: "Call ClientDisconnect(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10676,11 +10674,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientDisconnect() *cobra.Command {
 
 			err = svcProxy.ClientDisconnect(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ClientDisconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10702,7 +10700,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientSetPreferredPhy() *cobra.Command
 		Use:   "client-set-preferred-phy",
 		Short: "Call ClientSetPreferredPhy(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, txPhy int32, rxPhy int32, phyOptions int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10764,11 +10762,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientSetPreferredPhy() *cobra.Command
 
 			err = svcProxy.ClientSetPreferredPhy(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagPhyOptions, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ClientSetPreferredPhy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10796,7 +10794,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientReadPhy() *cobra.Command {
 		Use:   "client-read-phy",
 		Short: "Call ClientReadPhy(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, attributionSources AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10843,11 +10841,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClientReadPhy() *cobra.Command {
 
 			err = svcProxy.ClientReadPhy(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSources)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ClientReadPhy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10869,7 +10867,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_RefreshDevice() *cobra.Command {
 		Use:   "refresh-device",
 		Short: "Call RefreshDevice(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10916,11 +10914,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_RefreshDevice() *cobra.Command {
 
 			err = svcProxy.RefreshDevice(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.RefreshDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10942,7 +10940,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_DiscoverServices() *cobra.Command {
 		Use:   "discover-services",
 		Short: "Call DiscoverServices(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10989,11 +10987,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_DiscoverServices() *cobra.Command {
 
 			err = svcProxy.DiscoverServices(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.DiscoverServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11015,7 +11013,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_DiscoverServiceByUuid() *cobra.Command
 		Use:   "discover-service-by-uuid",
 		Short: "Call DiscoverServiceByUuid(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, uuid ParcelUuid, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11064,11 +11062,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_DiscoverServiceByUuid() *cobra.Command
 
 			err = svcProxy.DiscoverServiceByUuid(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.DiscoverServiceByUuid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11090,7 +11088,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadCharacteristic() *cobra.Command {
 		Use:   "read-characteristic",
 		Short: "Call ReadCharacteristic(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, handle int32, authReq int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11147,11 +11145,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadCharacteristic() *cobra.Command {
 
 			err = svcProxy.ReadCharacteristic(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagHandle, flagAuthReq, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ReadCharacteristic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11177,7 +11175,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadUsingCharacteristicUuid() *cobra.C
 		Use:   "read-using-characteristic-uuid",
 		Short: "Call ReadUsingCharacteristicUuid(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, uuid ParcelUuid, startHandle int32, endHandle int32, authReq int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11241,11 +11239,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadUsingCharacteristicUuid() *cobra.C
 
 			err = svcProxy.ReadUsingCharacteristicUuid(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagUuid, flagStartHandle, flagEndHandle, flagAuthReq, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ReadUsingCharacteristicUuid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11273,7 +11271,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_WriteCharacteristic() *cobra.Command {
 		Use:   "write-characteristic",
 		Short: "Call WriteCharacteristic(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, handle int32, writeType int32, authReq int32, value []byte, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11344,11 +11342,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_WriteCharacteristic() *cobra.Command {
 
 			result, err := svcProxy.WriteCharacteristic(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagHandle, flagWriteType, flagAuthReq, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.WriteCharacteristic: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11378,7 +11376,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadDescriptor() *cobra.Command {
 		Use:   "read-descriptor",
 		Short: "Call ReadDescriptor(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, handle int32, authReq int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11435,11 +11433,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadDescriptor() *cobra.Command {
 
 			err = svcProxy.ReadDescriptor(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagHandle, flagAuthReq, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ReadDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11465,7 +11463,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_WriteDescriptor() *cobra.Command {
 		Use:   "write-descriptor",
 		Short: "Call WriteDescriptor(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, handle int32, authReq int32, value []byte, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11531,11 +11529,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_WriteDescriptor() *cobra.Command {
 
 			result, err := svcProxy.WriteDescriptor(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagHandle, flagAuthReq, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.WriteDescriptor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11563,7 +11561,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterForNotification() *cobra.Comma
 		Use:   "register-for-notification",
 		Short: "Call RegisterForNotification(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, handle int32, enable bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11620,11 +11618,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterForNotification() *cobra.Comma
 
 			err = svcProxy.RegisterForNotification(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagHandle, flagEnable, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.RegisterForNotification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11650,7 +11648,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_BeginReliableWrite() *cobra.Command {
 		Use:   "begin-reliable-write",
 		Short: "Call BeginReliableWrite(clientIf int32, device BluetoothDevice, address string, attributionSource_sinceAPI36 AttributionSource, attributionSource_untilAPI35 AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11689,11 +11687,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_BeginReliableWrite() *cobra.Command {
 
 			err = svcProxy.BeginReliableWrite(ctx, flagClientIf, flagDevice, flagAddress, flagAttributionSource_sinceAPI36, flagAttributionSource_untilAPI35)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.BeginReliableWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11713,7 +11711,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_EndReliableWrite() *cobra.Command {
 		Use:   "end-reliable-write",
 		Short: "Call EndReliableWrite(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, execute bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11765,11 +11763,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_EndReliableWrite() *cobra.Command {
 
 			err = svcProxy.EndReliableWrite(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagExecute, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.EndReliableWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11793,7 +11791,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadRemoteRssi() *cobra.Command {
 		Use:   "read-remote-rssi",
 		Short: "Call ReadRemoteRssi(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11840,11 +11838,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ReadRemoteRssi() *cobra.Command {
 
 			err = svcProxy.ReadRemoteRssi(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ReadRemoteRssi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11866,7 +11864,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ConfigureMTU() *cobra.Command {
 		Use:   "configure-m-t-u",
 		Short: "Call ConfigureMTU(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, mtu int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11918,11 +11916,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ConfigureMTU() *cobra.Command {
 
 			err = svcProxy.ConfigureMTU(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagMtu, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ConfigureMTU: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11946,7 +11944,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ConnectionParameterUpdate() *cobra.Com
 		Use:   "connection-parameter-update",
 		Short: "Call ConnectionParameterUpdate(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, connectionPriority int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11998,11 +11996,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ConnectionParameterUpdate() *cobra.Com
 
 			err = svcProxy.ConnectionParameterUpdate(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagConnectionPriority, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ConnectionParameterUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12026,7 +12024,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_LeConnectionUpdate() *cobra.Command {
 		Use:   "le-connection-update",
 		Short: "Call LeConnectionUpdate(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, minInterval int32, maxInterval int32, peripheralLatency int32, supervisionTimeout int32, minConnectionEventLen int32, maxConnectionEventLen int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12103,11 +12101,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_LeConnectionUpdate() *cobra.Command {
 
 			err = svcProxy.LeConnectionUpdate(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagMinInterval, flagMaxInterval, flagPeripheralLatency, flagSupervisionTimeout, flagMinConnectionEventLen, flagMaxConnectionEventLen, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.LeConnectionUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12141,7 +12139,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterServer() *cobra.Command {
 		Use:   "register-server",
 		Short: "Call RegisterServer(appId ParcelUuid, callback IBluetoothGattServerCallback, eatt_support bool, attributionSource_untilAPI35 AttributionSource, transport int32, attributionSource_sinceAPI36 AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12190,11 +12188,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterServer() *cobra.Command {
 
 			err = svcProxy.RegisterServer(ctx, flagAppId, flagCallback, flagEatt_support, flagAttributionSource_untilAPI35, flagTransport, flagAttributionSource_sinceAPI36)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.RegisterServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12216,7 +12214,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_UnregisterServer() *cobra.Command {
 		Use:   "unregister-server",
 		Short: "Call UnregisterServer(serverIf int32, callback IBluetoothGattServerCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12256,11 +12254,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_UnregisterServer() *cobra.Command {
 
 			err = svcProxy.UnregisterServer(ctx, flagServerIf, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.UnregisterServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12280,7 +12278,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerConnect() *cobra.Command {
 		Use:   "server-connect",
 		Short: "Call ServerConnect(serverIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, addressType int32, isDirect bool, transport int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12342,11 +12340,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerConnect() *cobra.Command {
 
 			err = svcProxy.ServerConnect(ctx, flagServerIf, flagCallback, flagAddress, flagDevice, flagAddressType, flagIsDirect, flagTransport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ServerConnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12374,7 +12372,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerDisconnect() *cobra.Command {
 		Use:   "server-disconnect",
 		Short: "Call ServerDisconnect(serverIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12421,11 +12419,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerDisconnect() *cobra.Command {
 
 			err = svcProxy.ServerDisconnect(ctx, flagServerIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ServerDisconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12447,7 +12445,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerSetPreferredPhy() *cobra.Command
 		Use:   "server-set-preferred-phy",
 		Short: "Call ServerSetPreferredPhy(clientIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, txPhy int32, rxPhy int32, phyOptions int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12509,11 +12507,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerSetPreferredPhy() *cobra.Command
 
 			err = svcProxy.ServerSetPreferredPhy(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagPhyOptions, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ServerSetPreferredPhy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12541,7 +12539,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerReadPhy() *cobra.Command {
 		Use:   "server-read-phy",
 		Short: "Call ServerReadPhy(clientIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12588,11 +12586,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ServerReadPhy() *cobra.Command {
 
 			err = svcProxy.ServerReadPhy(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ServerReadPhy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12614,7 +12612,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_AddService() *cobra.Command {
 		Use:   "add-service",
 		Short: "Call AddService(serverIf int32, callback IBluetoothGattServerCallback, service BluetoothGattService, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12656,11 +12654,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_AddService() *cobra.Command {
 
 			err = svcProxy.AddService(ctx, flagServerIf, flagCallback, flagService, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.AddService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12680,7 +12678,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_RemoveService() *cobra.Command {
 		Use:   "remove-service",
 		Short: "Call RemoveService(serverIf int32, callback IBluetoothGattServerCallback, handle int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12725,11 +12723,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_RemoveService() *cobra.Command {
 
 			err = svcProxy.RemoveService(ctx, flagServerIf, flagCallback, flagHandle, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.RemoveService: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12751,7 +12749,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClearServices() *cobra.Command {
 		Use:   "clear-services",
 		Short: "Call ClearServices(serverIf int32, callback IBluetoothGattServerCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12791,11 +12789,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_ClearServices() *cobra.Command {
 
 			err = svcProxy.ClearServices(ctx, flagServerIf, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.ClearServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12815,7 +12813,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_SendResponse() *cobra.Command {
 		Use:   "send-response",
 		Short: "Call SendResponse(serverIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, requestId int32, status int32, offset int32, value []byte, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12886,11 +12884,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_SendResponse() *cobra.Command {
 
 			err = svcProxy.SendResponse(ctx, flagServerIf, flagCallback, flagAddress, flagDevice, flagRequestId, flagStatus, flagOffset, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.SendResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12920,7 +12918,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_SendNotification() *cobra.Command {
 		Use:   "send-notification",
 		Short: "Call SendNotification(serverIf int32, callback IBluetoothGattServerCallback, address string, device BluetoothDevice, handle int32, confirm bool, value []byte, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12986,11 +12984,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_SendNotification() *cobra.Command {
 
 			result, err := svcProxy.SendNotification(ctx, flagServerIf, flagCallback, flagAddress, flagDevice, flagHandle, flagConfirm, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.SendNotification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13018,7 +13016,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_DisconnectAll() *cobra.Command {
 		Use:   "disconnect-all",
 		Short: "Call DisconnectAll(attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13043,11 +13041,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_DisconnectAll() *cobra.Command {
 
 			err = svcProxy.DisconnectAll(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.DisconnectAll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13063,7 +13061,7 @@ func newCmdAndroidBluetoothIBluetoothGatt_SubrateModeRequest() *cobra.Command {
 		Use:   "subrate-mode-request",
 		Short: "Call SubrateModeRequest(clientIf int32, callback IBluetoothGattCallback, address string, device BluetoothDevice, subrateMode int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13115,11 +13113,11 @@ func newCmdAndroidBluetoothIBluetoothGatt_SubrateModeRequest() *cobra.Command {
 
 			result, err := svcProxy.SubrateModeRequest(ctx, flagClientIf, flagCallback, flagAddress, flagDevice, flagSubrateMode, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGatt.SubrateModeRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13169,7 +13167,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientRegistered() *cobra.Co
 		Use:   "on-client-registered",
 		Short: "Call OnClientRegistered(status int32, clientIf int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13202,11 +13200,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientRegistered() *cobra.Co
 
 			err = svcProxy.OnClientRegistered(ctx, flagStatus, flagClientIf)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnClientRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13226,7 +13224,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientConnectionState() *cob
 		Use:   "on-client-connection-state",
 		Short: "Call OnClientConnectionState(status int32, clientIf int32, connected_sinceAPI36 bool, connected_untilAPI35 bool, device BluetoothDevice, address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13276,11 +13274,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientConnectionState() *cob
 
 			err = svcProxy.OnClientConnectionState(ctx, flagStatus, flagClientIf, flagConnected_sinceAPI36, flagConnected_untilAPI35, flagDevice, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnClientConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13306,7 +13304,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyUpdate() *cobra.Command {
 		Use:   "on-phy-update",
 		Short: "Call OnPhyUpdate(address string, device BluetoothDevice, txPhy int32, rxPhy int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13351,11 +13349,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyUpdate() *cobra.Command {
 
 			err = svcProxy.OnPhyUpdate(ctx, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnPhyUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13379,7 +13377,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyRead() *cobra.Command {
 		Use:   "on-phy-read",
 		Short: "Call OnPhyRead(address string, device BluetoothDevice, txPhy int32, rxPhy int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13424,11 +13422,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyRead() *cobra.Command {
 
 			err = svcProxy.OnPhyRead(ctx, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnPhyRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13452,7 +13450,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnSearchComplete() *cobra.Comm
 		Use:   "on-search-complete",
 		Short: "Call OnSearchComplete(address string, device BluetoothDevice, services []BluetoothGattService, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13498,11 +13496,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnSearchComplete() *cobra.Comm
 
 			err = svcProxy.OnSearchComplete(ctx, flagAddress, flagDevice, flagServices, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnSearchComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13524,7 +13522,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnCharacteristicRead() *cobra.
 		Use:   "on-characteristic-read",
 		Short: "Call OnCharacteristicRead(address string, device BluetoothDevice, status int32, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13573,11 +13571,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnCharacteristicRead() *cobra.
 
 			err = svcProxy.OnCharacteristicRead(ctx, flagAddress, flagDevice, flagStatus, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnCharacteristicRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13601,7 +13599,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnCharacteristicWrite() *cobra
 		Use:   "on-characteristic-write",
 		Short: "Call OnCharacteristicWrite(address string, device BluetoothDevice, status int32, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13650,11 +13648,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnCharacteristicWrite() *cobra
 
 			err = svcProxy.OnCharacteristicWrite(ctx, flagAddress, flagDevice, flagStatus, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnCharacteristicWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13678,7 +13676,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnExecuteWrite() *cobra.Comman
 		Use:   "on-execute-write",
 		Short: "Call OnExecuteWrite(address string, device BluetoothDevice, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13713,11 +13711,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnExecuteWrite() *cobra.Comman
 
 			err = svcProxy.OnExecuteWrite(ctx, flagAddress, flagDevice, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnExecuteWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13737,7 +13735,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnDescriptorRead() *cobra.Comm
 		Use:   "on-descriptor-read",
 		Short: "Call OnDescriptorRead(address string, device BluetoothDevice, status int32, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13786,11 +13784,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnDescriptorRead() *cobra.Comm
 
 			err = svcProxy.OnDescriptorRead(ctx, flagAddress, flagDevice, flagStatus, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnDescriptorRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13814,7 +13812,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnDescriptorWrite() *cobra.Com
 		Use:   "on-descriptor-write",
 		Short: "Call OnDescriptorWrite(address string, device BluetoothDevice, status int32, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13863,11 +13861,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnDescriptorWrite() *cobra.Com
 
 			err = svcProxy.OnDescriptorWrite(ctx, flagAddress, flagDevice, flagStatus, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnDescriptorWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13891,7 +13889,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnNotify() *cobra.Command {
 		Use:   "on-notify",
 		Short: "Call OnNotify(address string, device BluetoothDevice, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13935,11 +13933,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnNotify() *cobra.Command {
 
 			err = svcProxy.OnNotify(ctx, flagAddress, flagDevice, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnNotify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13961,7 +13959,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnReadRemoteRssi() *cobra.Comm
 		Use:   "on-read-remote-rssi",
 		Short: "Call OnReadRemoteRssi(address string, device BluetoothDevice, rssi int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14001,11 +13999,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnReadRemoteRssi() *cobra.Comm
 
 			err = svcProxy.OnReadRemoteRssi(ctx, flagAddress, flagDevice, flagRssi, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnReadRemoteRssi: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14027,7 +14025,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnConfigureMTU() *cobra.Comman
 		Use:   "on-configure-m-t-u",
 		Short: "Call OnConfigureMTU(address string, device BluetoothDevice, mtu int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14067,11 +14065,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnConfigureMTU() *cobra.Comman
 
 			err = svcProxy.OnConfigureMTU(ctx, flagAddress, flagDevice, flagMtu, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnConfigureMTU: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14093,7 +14091,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnConnectionUpdated() *cobra.C
 		Use:   "on-connection-updated",
 		Short: "Call OnConnectionUpdated(address string, device BluetoothDevice, interval int32, latency int32, timeout int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14143,11 +14141,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnConnectionUpdated() *cobra.C
 
 			err = svcProxy.OnConnectionUpdated(ctx, flagAddress, flagDevice, flagInterval, flagLatency, flagTimeout, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnConnectionUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14173,7 +14171,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnServiceChanged() *cobra.Comm
 		Use:   "on-service-changed",
 		Short: "Call OnServiceChanged(address string, device BluetoothDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14203,11 +14201,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnServiceChanged() *cobra.Comm
 
 			err = svcProxy.OnServiceChanged(ctx, flagAddress, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnServiceChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14225,7 +14223,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnSubrateChange() *cobra.Comma
 		Use:   "on-subrate-change",
 		Short: "Call OnSubrateChange(address string, device BluetoothDevice, subrateMode int32, status_param3 int32, contNum int32, timeout int32, status_untilAPI35 int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14280,11 +14278,11 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnSubrateChange() *cobra.Comma
 
 			err = svcProxy.OnSubrateChange(ctx, flagAddress, flagDevice, flagSubrateMode, flagStatus_param3, flagContNum, flagTimeout, flagStatus_untilAPI35)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattCallback.OnSubrateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14336,7 +14334,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerRegistered() *co
 		Use:   "on-server-registered",
 		Short: "Call OnServerRegistered(status int32, serverIf int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14369,11 +14367,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerRegistered() *co
 
 			err = svcProxy.OnServerRegistered(ctx, flagStatus, flagServerIf)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnServerRegistered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14393,7 +14391,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerConnectionState(
 		Use:   "on-server-connection-state",
 		Short: "Call OnServerConnectionState(status int32, serverIf int32, connected_sinceAPI36 bool, connected_untilAPI35 bool, device BluetoothDevice, address string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14443,11 +14441,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerConnectionState(
 
 			err = svcProxy.OnServerConnectionState(ctx, flagStatus, flagServerIf, flagConnected_sinceAPI36, flagConnected_untilAPI35, flagDevice, flagAddress)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnServerConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14473,7 +14471,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServiceAdded() *cobra.
 		Use:   "on-service-added",
 		Short: "Call OnServiceAdded(status int32, service BluetoothGattService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14503,11 +14501,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServiceAdded() *cobra.
 
 			err = svcProxy.OnServiceAdded(ctx, flagStatus, flagService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnServiceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14525,7 +14523,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnCharacteristicReadRequ
 		Use:   "on-characteristic-read-request",
 		Short: "Call OnCharacteristicReadRequest(address string, device BluetoothDevice, transId int32, offset int32, isLong bool, handle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14575,11 +14573,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnCharacteristicReadRequ
 
 			err = svcProxy.OnCharacteristicReadRequest(ctx, flagAddress, flagDevice, flagTransId, flagOffset, flagIsLong, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnCharacteristicReadRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14605,7 +14603,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnDescriptorReadRequest(
 		Use:   "on-descriptor-read-request",
 		Short: "Call OnDescriptorReadRequest(address string, device BluetoothDevice, transId int32, offset int32, isLong bool, handle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14655,11 +14653,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnDescriptorReadRequest(
 
 			err = svcProxy.OnDescriptorReadRequest(ctx, flagAddress, flagDevice, flagTransId, flagOffset, flagIsLong, flagHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnDescriptorReadRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14685,7 +14683,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnCharacteristicWriteReq
 		Use:   "on-characteristic-write-request",
 		Short: "Call OnCharacteristicWriteRequest(address string, device BluetoothDevice, transId int32, offset int32, length int32, isPrep bool, needRsp bool, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14754,11 +14752,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnCharacteristicWriteReq
 
 			err = svcProxy.OnCharacteristicWriteRequest(ctx, flagAddress, flagDevice, flagTransId, flagOffset, flagLength, flagIsPrep, flagNeedRsp, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnCharacteristicWriteRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14790,7 +14788,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnDescriptorWriteRequest
 		Use:   "on-descriptor-write-request",
 		Short: "Call OnDescriptorWriteRequest(address string, device BluetoothDevice, transId int32, offset int32, length int32, isPrep bool, needRsp bool, handle int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14859,11 +14857,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnDescriptorWriteRequest
 
 			err = svcProxy.OnDescriptorWriteRequest(ctx, flagAddress, flagDevice, flagTransId, flagOffset, flagLength, flagIsPrep, flagNeedRsp, flagHandle, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnDescriptorWriteRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14895,7 +14893,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnExecuteWrite() *cobra.
 		Use:   "on-execute-write",
 		Short: "Call OnExecuteWrite(address string, device BluetoothDevice, transId int32, execWrite bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14935,11 +14933,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnExecuteWrite() *cobra.
 
 			err = svcProxy.OnExecuteWrite(ctx, flagAddress, flagDevice, flagTransId, flagExecWrite)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnExecuteWrite: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14961,7 +14959,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnNotificationSent() *co
 		Use:   "on-notification-sent",
 		Short: "Call OnNotificationSent(address string, device BluetoothDevice, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14996,11 +14994,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnNotificationSent() *co
 
 			err = svcProxy.OnNotificationSent(ctx, flagAddress, flagDevice, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnNotificationSent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15020,7 +15018,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnMtuChanged() *cobra.Co
 		Use:   "on-mtu-changed",
 		Short: "Call OnMtuChanged(address string, device BluetoothDevice, mtu int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15055,11 +15053,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnMtuChanged() *cobra.Co
 
 			err = svcProxy.OnMtuChanged(ctx, flagAddress, flagDevice, flagMtu)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnMtuChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15079,7 +15077,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyUpdate() *cobra.Com
 		Use:   "on-phy-update",
 		Short: "Call OnPhyUpdate(address string, device BluetoothDevice, txPhy int32, rxPhy int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15124,11 +15122,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyUpdate() *cobra.Com
 
 			err = svcProxy.OnPhyUpdate(ctx, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnPhyUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15152,7 +15150,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyRead() *cobra.Comma
 		Use:   "on-phy-read",
 		Short: "Call OnPhyRead(address string, device BluetoothDevice, txPhy int32, rxPhy int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15197,11 +15195,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyRead() *cobra.Comma
 
 			err = svcProxy.OnPhyRead(ctx, flagAddress, flagDevice, flagTxPhy, flagRxPhy, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnPhyRead: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15225,7 +15223,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnConnectionUpdated() *c
 		Use:   "on-connection-updated",
 		Short: "Call OnConnectionUpdated(address string, device BluetoothDevice, interval int32, latency int32, timeout int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15275,11 +15273,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnConnectionUpdated() *c
 
 			err = svcProxy.OnConnectionUpdated(ctx, flagAddress, flagDevice, flagInterval, flagLatency, flagTimeout, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnConnectionUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15305,7 +15303,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnSubrateChange() *cobra
 		Use:   "on-subrate-change",
 		Short: "Call OnSubrateChange(address string, device BluetoothDevice, subrateMode int32, status_param3 int32, contNum int32, timeout int32, status_untilAPI35 int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15360,11 +15358,11 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnSubrateChange() *cobra
 
 			err = svcProxy.OnSubrateChange(ctx, flagAddress, flagDevice, flagSubrateMode, flagStatus_param3, flagContNum, flagTimeout, flagStatus_untilAPI35)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothGattServerCallback.OnSubrateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15423,7 +15421,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectedDevices() *cobra.Comm
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15448,11 +15446,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectedDevices() *cobra.Comm
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15468,7 +15466,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetDevicesMatchingConnectionState
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15508,11 +15506,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetDevicesMatchingConnectionState
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15530,7 +15528,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectionState() *cobra.Comma
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15557,11 +15555,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectionState() *cobra.Comma
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15577,7 +15575,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetConnectionPolicy() *cobra.Comm
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15609,11 +15607,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetConnectionPolicy() *cobra.Comm
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15631,7 +15629,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectionPolicy() *cobra.Comm
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15658,11 +15656,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetConnectionPolicy() *cobra.Comm
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15678,7 +15676,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetHapGroup() *cobra.Command {
 		Use:   "get-hap-group",
 		Short: "Call GetHapGroup(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15705,11 +15703,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetHapGroup() *cobra.Command {
 
 			result, err := svcProxy.GetHapGroup(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetHapGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15725,7 +15723,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetActivePresetIndex() *cobra.Com
 		Use:   "get-active-preset-index",
 		Short: "Call GetActivePresetIndex(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15752,11 +15750,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetActivePresetIndex() *cobra.Com
 
 			result, err := svcProxy.GetActivePresetIndex(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetActivePresetIndex: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15772,7 +15770,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetActivePresetInfo() *cobra.Comm
 		Use:   "get-active-preset-info",
 		Short: "Call GetActivePresetInfo(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothHapPresetInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15799,11 +15797,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetActivePresetInfo() *cobra.Comm
 
 			result, err := svcProxy.GetActivePresetInfo(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetActivePresetInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15819,7 +15817,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SelectPreset() *cobra.Command {
 		Use:   "select-preset",
 		Short: "Call SelectPreset(device BluetoothDevice, presetIndex int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15851,11 +15849,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SelectPreset() *cobra.Command {
 
 			err = svcProxy.SelectPreset(ctx, flagDevice, flagPresetIndex, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SelectPreset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15873,7 +15871,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SelectPresetForGroup() *cobra.Com
 		Use:   "select-preset-for-group",
 		Short: "Call SelectPresetForGroup(groupId int32, presetIndex int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15908,11 +15906,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SelectPresetForGroup() *cobra.Com
 
 			err = svcProxy.SelectPresetForGroup(ctx, flagGroupId, flagPresetIndex, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SelectPresetForGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15932,7 +15930,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToNextPreset() *cobra.Comma
 		Use:   "switch-to-next-preset",
 		Short: "Call SwitchToNextPreset(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15959,11 +15957,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToNextPreset() *cobra.Comma
 
 			err = svcProxy.SwitchToNextPreset(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SwitchToNextPreset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15979,7 +15977,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToNextPresetForGroup() *cob
 		Use:   "switch-to-next-preset-for-group",
 		Short: "Call SwitchToNextPresetForGroup(groupId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16009,11 +16007,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToNextPresetForGroup() *cob
 
 			err = svcProxy.SwitchToNextPresetForGroup(ctx, flagGroupId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SwitchToNextPresetForGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16031,7 +16029,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToPreviousPreset() *cobra.C
 		Use:   "switch-to-previous-preset",
 		Short: "Call SwitchToPreviousPreset(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16058,11 +16056,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToPreviousPreset() *cobra.C
 
 			err = svcProxy.SwitchToPreviousPreset(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SwitchToPreviousPreset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16078,7 +16076,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToPreviousPresetForGroup() 
 		Use:   "switch-to-previous-preset-for-group",
 		Short: "Call SwitchToPreviousPresetForGroup(groupId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16108,11 +16106,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SwitchToPreviousPresetForGroup() 
 
 			err = svcProxy.SwitchToPreviousPresetForGroup(ctx, flagGroupId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SwitchToPreviousPresetForGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16130,7 +16128,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetPresetInfo() *cobra.Command {
 		Use:   "get-preset-info",
 		Short: "Call GetPresetInfo(device BluetoothDevice, presetIndex int32, attributionSource AttributionSource) -> BluetoothHapPresetInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16162,11 +16160,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetPresetInfo() *cobra.Command {
 
 			result, err := svcProxy.GetPresetInfo(ctx, flagDevice, flagPresetIndex, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetPresetInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16184,7 +16182,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetAllPresetInfo() *cobra.Command
 		Use:   "get-all-preset-info",
 		Short: "Call GetAllPresetInfo(device BluetoothDevice, attributionSource AttributionSource) -> []BluetoothHapPresetInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16211,11 +16209,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetAllPresetInfo() *cobra.Command
 
 			result, err := svcProxy.GetAllPresetInfo(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetAllPresetInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16231,7 +16229,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetFeatures() *cobra.Command {
 		Use:   "get-features",
 		Short: "Call GetFeatures(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16258,11 +16256,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_GetFeatures() *cobra.Command {
 
 			result, err := svcProxy.GetFeatures(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.GetFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16278,7 +16276,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetPresetName() *cobra.Command {
 		Use:   "set-preset-name",
 		Short: "Call SetPresetName(device BluetoothDevice, presetIndex int32, name string, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16315,11 +16313,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetPresetName() *cobra.Command {
 
 			err = svcProxy.SetPresetName(ctx, flagDevice, flagPresetIndex, flagName, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SetPresetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16339,7 +16337,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetPresetNameForGroup() *cobra.Co
 		Use:   "set-preset-name-for-group",
 		Short: "Call SetPresetNameForGroup(groupId int32, presetIndex int32, name string, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16379,11 +16377,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetPresetNameForGroup() *cobra.Co
 
 			err = svcProxy.SetPresetNameForGroup(ctx, flagGroupId, flagPresetIndex, flagName, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.SetPresetNameForGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16405,7 +16403,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_RegisterCallback() *cobra.Command
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IBluetoothHapClientCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16440,11 +16438,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_RegisterCallback() *cobra.Command
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16462,7 +16460,7 @@ func newCmdAndroidBluetoothIBluetoothHapClient_UnregisterCallback() *cobra.Comma
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IBluetoothHapClientCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16497,11 +16495,11 @@ func newCmdAndroidBluetoothIBluetoothHapClient_UnregisterCallback() *cobra.Comma
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClient.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16535,7 +16533,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelected() *cobra
 		Use:   "on-preset-selected",
 		Short: "Call OnPresetSelected(device BluetoothDevice, presetIndex int32, reasonCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16570,11 +16568,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelected() *cobra
 
 			err = svcProxy.OnPresetSelected(ctx, flagDevice, flagPresetIndex, flagReasonCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnPresetSelected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16594,7 +16592,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelectionFailed()
 		Use:   "on-preset-selection-failed",
 		Short: "Call OnPresetSelectionFailed(device BluetoothDevice, statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16624,11 +16622,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelectionFailed()
 
 			err = svcProxy.OnPresetSelectionFailed(ctx, flagDevice, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnPresetSelectionFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16646,7 +16644,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelectionForGroup
 		Use:   "on-preset-selection-for-group-failed",
 		Short: "Call OnPresetSelectionForGroupFailed(hapGroupId int32, statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16679,11 +16677,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetSelectionForGroup
 
 			err = svcProxy.OnPresetSelectionForGroupFailed(ctx, flagHapGroupId, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnPresetSelectionForGroupFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16703,7 +16701,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetInfoChanged() *co
 		Use:   "on-preset-info-changed",
 		Short: "Call OnPresetInfoChanged(device BluetoothDevice, presetInfoList []BluetoothHapPresetInfo, statusCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16744,11 +16742,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnPresetInfoChanged() *co
 
 			err = svcProxy.OnPresetInfoChanged(ctx, flagDevice, flagPresetInfoList, flagStatusCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnPresetInfoChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16768,7 +16766,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnSetPresetNameFailed() *
 		Use:   "on-set-preset-name-failed",
 		Short: "Call OnSetPresetNameFailed(device BluetoothDevice, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16798,11 +16796,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnSetPresetNameFailed() *
 
 			err = svcProxy.OnSetPresetNameFailed(ctx, flagDevice, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnSetPresetNameFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16820,7 +16818,7 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnSetPresetNameForGroupFa
 		Use:   "on-set-preset-name-for-group-failed",
 		Short: "Call OnSetPresetNameForGroupFailed(hapGroupId int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16853,11 +16851,11 @@ func newCmdAndroidBluetoothIBluetoothHapClientCallback_OnSetPresetNameForGroupFa
 
 			err = svcProxy.OnSetPresetNameForGroupFailed(ctx, flagHapGroupId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHapClientCallback.OnSetPresetNameForGroupFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16890,7 +16888,7 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnCommandStatus()
 		Use:   "on-command-status",
 		Short: "Call OnCommandStatus(ocf int32, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16923,11 +16921,11 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnCommandStatus()
 
 			err = svcProxy.OnCommandStatus(ctx, flagOcf, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHciVendorSpecificCallback.OnCommandStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16947,7 +16945,7 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnCommandComplete
 		Use:   "on-command-complete",
 		Short: "Call OnCommandComplete(ocf int32, returnParameters []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16984,11 +16982,11 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnCommandComplete
 
 			err = svcProxy.OnCommandComplete(ctx, flagOcf, flagReturnParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHciVendorSpecificCallback.OnCommandComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17008,7 +17006,7 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnEvent() *cobra.
 		Use:   "on-event",
 		Short: "Call OnEvent(code int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17045,11 +17043,11 @@ func newCmdAndroidBluetoothIBluetoothHciVendorSpecificCallback_OnEvent() *cobra.
 
 			err = svcProxy.OnEvent(ctx, flagCode, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHciVendorSpecificCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17103,7 +17101,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectedDevices() *cobra.Comman
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17128,11 +17126,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectedDevices() *cobra.Comman
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17148,7 +17146,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetDevicesMatchingConnectionStates(
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17188,11 +17186,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetDevicesMatchingConnectionStates(
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17210,7 +17208,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectionState() *cobra.Command
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17237,11 +17235,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectionState() *cobra.Command
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17257,7 +17255,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StartVoiceRecognition() *cobra.Comm
 		Use:   "start-voice-recognition",
 		Short: "Call StartVoiceRecognition(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17284,11 +17282,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StartVoiceRecognition() *cobra.Comm
 
 			result, err := svcProxy.StartVoiceRecognition(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.StartVoiceRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17304,7 +17302,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StopVoiceRecognition() *cobra.Comma
 		Use:   "stop-voice-recognition",
 		Short: "Call StopVoiceRecognition(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17331,11 +17329,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StopVoiceRecognition() *cobra.Comma
 
 			result, err := svcProxy.StopVoiceRecognition(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.StopVoiceRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17351,7 +17349,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsAudioConnected() *cobra.Command {
 		Use:   "is-audio-connected",
 		Short: "Call IsAudioConnected(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17378,11 +17376,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsAudioConnected() *cobra.Command {
 
 			result, err := svcProxy.IsAudioConnected(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.IsAudioConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17398,7 +17396,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SendVendorSpecificResultCode() *cob
 		Use:   "send-vendor-specific-result-code",
 		Short: "Call SendVendorSpecificResultCode(device BluetoothDevice, command string, arg string, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17435,11 +17433,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SendVendorSpecificResultCode() *cob
 
 			result, err := svcProxy.SendVendorSpecificResultCode(ctx, flagDevice, flagCommand, flagArg, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.SendVendorSpecificResultCode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17459,7 +17457,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17486,11 +17484,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17506,7 +17504,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17533,11 +17531,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17553,7 +17551,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetConnectionPolicy() *cobra.Comman
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17585,11 +17583,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17607,7 +17605,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectionPolicy() *cobra.Comman
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17634,11 +17632,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17654,7 +17652,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetAudioState() *cobra.Command {
 		Use:   "get-audio-state",
 		Short: "Call GetAudioState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17681,11 +17679,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetAudioState() *cobra.Command {
 
 			result, err := svcProxy.GetAudioState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetAudioState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17701,7 +17699,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_ConnectAudio() *cobra.Command {
 		Use:   "connect-audio",
 		Short: "Call ConnectAudio(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17726,11 +17724,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_ConnectAudio() *cobra.Command {
 
 			result, err := svcProxy.ConnectAudio(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.ConnectAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17746,7 +17744,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_DisconnectAudio() *cobra.Command {
 		Use:   "disconnect-audio",
 		Short: "Call DisconnectAudio(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17771,11 +17769,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_DisconnectAudio() *cobra.Command {
 
 			result, err := svcProxy.DisconnectAudio(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.DisconnectAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17791,7 +17789,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetAudioRouteAllowed() *cobra.Comma
 		Use:   "set-audio-route-allowed",
 		Short: "Call SetAudioRouteAllowed(allowed bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17821,11 +17819,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetAudioRouteAllowed() *cobra.Comma
 
 			err = svcProxy.SetAudioRouteAllowed(ctx, flagAllowed, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.SetAudioRouteAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17843,7 +17841,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetAudioRouteAllowed() *cobra.Comma
 		Use:   "get-audio-route-allowed",
 		Short: "Call GetAudioRouteAllowed(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17868,11 +17866,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetAudioRouteAllowed() *cobra.Comma
 
 			result, err := svcProxy.GetAudioRouteAllowed(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetAudioRouteAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17888,7 +17886,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetForceScoAudio() *cobra.Command {
 		Use:   "set-force-sco-audio",
 		Short: "Call SetForceScoAudio(forced bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17918,11 +17916,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetForceScoAudio() *cobra.Command {
 
 			err = svcProxy.SetForceScoAudio(ctx, flagForced, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.SetForceScoAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -17940,7 +17938,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StartScoUsingVirtualVoiceCall() *co
 		Use:   "start-sco-using-virtual-voice-call",
 		Short: "Call StartScoUsingVirtualVoiceCall(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -17965,11 +17963,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StartScoUsingVirtualVoiceCall() *co
 
 			result, err := svcProxy.StartScoUsingVirtualVoiceCall(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.StartScoUsingVirtualVoiceCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -17985,7 +17983,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StopScoUsingVirtualVoiceCall() *cob
 		Use:   "stop-sco-using-virtual-voice-call",
 		Short: "Call StopScoUsingVirtualVoiceCall(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18010,11 +18008,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_StopScoUsingVirtualVoiceCall() *cob
 
 			result, err := svcProxy.StopScoUsingVirtualVoiceCall(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.StopScoUsingVirtualVoiceCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18030,7 +18028,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetActiveDevice() *cobra.Command {
 		Use:   "set-active-device",
 		Short: "Call SetActiveDevice(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18057,11 +18055,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_SetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.SetActiveDevice(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.SetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18077,7 +18075,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetActiveDevice() *cobra.Command {
 		Use:   "get-active-device",
 		Short: "Call GetActiveDevice(attributionSource AttributionSource) -> BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18102,11 +18100,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_GetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.GetActiveDevice(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.GetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18122,7 +18120,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsInbandRingingEnabled() *cobra.Com
 		Use:   "is-inband-ringing-enabled",
 		Short: "Call IsInbandRingingEnabled(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18147,11 +18145,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsInbandRingingEnabled() *cobra.Com
 
 			result, err := svcProxy.IsInbandRingingEnabled(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.IsInbandRingingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18167,7 +18165,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsNoiseReductionSupported() *cobra.
 		Use:   "is-noise-reduction-supported",
 		Short: "Call IsNoiseReductionSupported(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18194,11 +18192,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsNoiseReductionSupported() *cobra.
 
 			result, err := svcProxy.IsNoiseReductionSupported(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.IsNoiseReductionSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18214,7 +18212,7 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsVoiceRecognitionSupported() *cobr
 		Use:   "is-voice-recognition-supported",
 		Short: "Call IsVoiceRecognitionSupported(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18241,11 +18239,11 @@ func newCmdAndroidBluetoothIBluetoothHeadset_IsVoiceRecognitionSupported() *cobr
 
 			result, err := svcProxy.IsVoiceRecognitionSupported(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadset.IsVoiceRecognitionSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18298,7 +18296,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18325,11 +18323,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18345,7 +18343,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18372,11 +18370,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18392,7 +18390,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectedDevices() *cobra.
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18417,11 +18415,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectedDevices() *cobra.
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18437,7 +18435,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetDevicesMatchingConnectionS
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18477,11 +18475,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetDevicesMatchingConnectionS
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18499,7 +18497,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectionState() *cobra.C
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18526,11 +18524,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectionState() *cobra.C
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18546,7 +18544,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SetConnectionPolicy() *cobra.
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18578,11 +18576,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SetConnectionPolicy() *cobra.
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18600,7 +18598,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectionPolicy() *cobra.
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18627,11 +18625,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetConnectionPolicy() *cobra.
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18647,7 +18645,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_StartVoiceRecognition() *cobr
 		Use:   "start-voice-recognition",
 		Short: "Call StartVoiceRecognition(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18674,11 +18672,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_StartVoiceRecognition() *cobr
 
 			result, err := svcProxy.StartVoiceRecognition(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.StartVoiceRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18694,7 +18692,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_StopVoiceRecognition() *cobra
 		Use:   "stop-voice-recognition",
 		Short: "Call StopVoiceRecognition(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18721,11 +18719,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_StopVoiceRecognition() *cobra
 
 			result, err := svcProxy.StopVoiceRecognition(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.StopVoiceRecognition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18741,7 +18739,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentCalls() *cobra.Comm
 		Use:   "get-current-calls",
 		Short: "Call GetCurrentCalls(device BluetoothDevice, attributionSource AttributionSource) -> []BluetoothHeadsetClientCall",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18768,11 +18766,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentCalls() *cobra.Comm
 
 			result, err := svcProxy.GetCurrentCalls(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetCurrentCalls: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18788,7 +18786,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentAgEvents() *cobra.C
 		Use:   "get-current-ag-events",
 		Short: "Call GetCurrentAgEvents(device BluetoothDevice, attributionSource AttributionSource) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18815,11 +18813,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentAgEvents() *cobra.C
 
 			result, err := svcProxy.GetCurrentAgEvents(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetCurrentAgEvents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18835,7 +18833,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_AcceptCall() *cobra.Command {
 		Use:   "accept-call",
 		Short: "Call AcceptCall(device BluetoothDevice, flag int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18867,11 +18865,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_AcceptCall() *cobra.Command {
 
 			result, err := svcProxy.AcceptCall(ctx, flagDevice, flagFlag, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.AcceptCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18889,7 +18887,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_HoldCall() *cobra.Command {
 		Use:   "hold-call",
 		Short: "Call HoldCall(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18916,11 +18914,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_HoldCall() *cobra.Command {
 
 			result, err := svcProxy.HoldCall(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.HoldCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18936,7 +18934,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_RejectCall() *cobra.Command {
 		Use:   "reject-call",
 		Short: "Call RejectCall(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -18963,11 +18961,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_RejectCall() *cobra.Command {
 
 			result, err := svcProxy.RejectCall(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.RejectCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -18983,7 +18981,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_TerminateCall() *cobra.Comman
 		Use:   "terminate-call",
 		Short: "Call TerminateCall(device BluetoothDevice, call BluetoothHeadsetClientCall, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19012,11 +19010,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_TerminateCall() *cobra.Comman
 
 			result, err := svcProxy.TerminateCall(ctx, flagDevice, flagCall, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.TerminateCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19032,7 +19030,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_EnterPrivateMode() *cobra.Com
 		Use:   "enter-private-mode",
 		Short: "Call EnterPrivateMode(device BluetoothDevice, index int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19064,11 +19062,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_EnterPrivateMode() *cobra.Com
 
 			result, err := svcProxy.EnterPrivateMode(ctx, flagDevice, flagIndex, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.EnterPrivateMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19086,7 +19084,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_ExplicitCallTransfer() *cobra
 		Use:   "explicit-call-transfer",
 		Short: "Call ExplicitCallTransfer(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19113,11 +19111,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_ExplicitCallTransfer() *cobra
 
 			result, err := svcProxy.ExplicitCallTransfer(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.ExplicitCallTransfer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19133,7 +19131,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Dial() *cobra.Command {
 		Use:   "dial",
 		Short: "Call Dial(device BluetoothDevice, number string, attributionSource AttributionSource) -> BluetoothHeadsetClientCall",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19165,11 +19163,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_Dial() *cobra.Command {
 
 			result, err := svcProxy.Dial(ctx, flagDevice, flagNumber, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.Dial: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19187,7 +19185,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SendDTMF() *cobra.Command {
 		Use:   "send-d-t-m-f",
 		Short: "Call SendDTMF(device BluetoothDevice, code byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19219,11 +19217,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SendDTMF() *cobra.Command {
 
 			result, err := svcProxy.SendDTMF(ctx, flagDevice, flagCode, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.SendDTMF: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19241,7 +19239,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetLastVoiceTagNumber() *cobr
 		Use:   "get-last-voice-tag-number",
 		Short: "Call GetLastVoiceTagNumber(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19268,11 +19266,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetLastVoiceTagNumber() *cobr
 
 			result, err := svcProxy.GetLastVoiceTagNumber(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetLastVoiceTagNumber: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19288,7 +19286,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetAudioState() *cobra.Comman
 		Use:   "get-audio-state",
 		Short: "Call GetAudioState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19315,11 +19313,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetAudioState() *cobra.Comman
 
 			result, err := svcProxy.GetAudioState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetAudioState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19335,7 +19333,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_ConnectAudio() *cobra.Command
 		Use:   "connect-audio",
 		Short: "Call ConnectAudio(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19362,11 +19360,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_ConnectAudio() *cobra.Command
 
 			result, err := svcProxy.ConnectAudio(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.ConnectAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19382,7 +19380,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_DisconnectAudio() *cobra.Comm
 		Use:   "disconnect-audio",
 		Short: "Call DisconnectAudio(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19409,11 +19407,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_DisconnectAudio() *cobra.Comm
 
 			result, err := svcProxy.DisconnectAudio(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.DisconnectAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19429,7 +19427,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SetAudioRouteAllowed() *cobra
 		Use:   "set-audio-route-allowed",
 		Short: "Call SetAudioRouteAllowed(device BluetoothDevice, allowed bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19461,11 +19459,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SetAudioRouteAllowed() *cobra
 
 			err = svcProxy.SetAudioRouteAllowed(ctx, flagDevice, flagAllowed, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.SetAudioRouteAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -19483,7 +19481,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetAudioRouteAllowed() *cobra
 		Use:   "get-audio-route-allowed",
 		Short: "Call GetAudioRouteAllowed(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19510,11 +19508,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetAudioRouteAllowed() *cobra
 
 			result, err := svcProxy.GetAudioRouteAllowed(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetAudioRouteAllowed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19530,7 +19528,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SendVendorAtCommand() *cobra.
 		Use:   "send-vendor-at-command",
 		Short: "Call SendVendorAtCommand(device BluetoothDevice, vendorId int32, atCommand string, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19567,11 +19565,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_SendVendorAtCommand() *cobra.
 
 			result, err := svcProxy.SendVendorAtCommand(ctx, flagDevice, flagVendorId, flagAtCommand, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.SendVendorAtCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19591,7 +19589,7 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentAgFeatures() *cobra
 		Use:   "get-current-ag-features",
 		Short: "Call GetCurrentAgFeatures(device BluetoothDevice, attributionSource AttributionSource) -> Bundle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19618,11 +19616,11 @@ func newCmdAndroidBluetoothIBluetoothHeadsetClient_GetCurrentAgFeatures() *cobra
 
 			result, err := svcProxy.GetCurrentAgFeatures(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHeadsetClient.GetCurrentAgFeatures: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19662,7 +19660,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19689,11 +19687,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19709,7 +19707,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19736,11 +19734,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19756,7 +19754,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectedDevices() *cobra.Com
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19781,11 +19779,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectedDevices() *cobra.Com
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19801,7 +19799,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDevicesMatchingConnectionStat
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19841,11 +19839,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDevicesMatchingConnectionStat
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19863,7 +19861,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectionState() *cobra.Comm
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19890,11 +19888,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectionState() *cobra.Comm
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19910,7 +19908,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetActiveDevice() *cobra.Command
 		Use:   "set-active-device",
 		Short: "Call SetActiveDevice(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19937,11 +19935,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetActiveDevice() *cobra.Command
 
 			result, err := svcProxy.SetActiveDevice(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.SetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -19957,7 +19955,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetActiveDevices() *cobra.Comman
 		Use:   "get-active-devices",
 		Short: "Call GetActiveDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -19982,11 +19980,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetActiveDevices() *cobra.Comman
 
 			result, err := svcProxy.GetActiveDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetActiveDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20002,7 +20000,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetConnectionPolicy() *cobra.Com
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20034,11 +20032,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetConnectionPolicy() *cobra.Com
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20056,7 +20054,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectionPolicy() *cobra.Com
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20083,11 +20081,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetConnectionPolicy() *cobra.Com
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20103,7 +20101,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetVolume() *cobra.Command {
 		Use:   "set-volume",
 		Short: "Call SetVolume(volume int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20133,11 +20131,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_SetVolume() *cobra.Command {
 
 			err = svcProxy.SetVolume(ctx, flagVolume, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.SetVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -20155,7 +20153,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetHiSyncId() *cobra.Command {
 		Use:   "get-hi-sync-id",
 		Short: "Call GetHiSyncId(device BluetoothDevice, attributionSource AttributionSource) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20182,11 +20180,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetHiSyncId() *cobra.Command {
 
 			result, err := svcProxy.GetHiSyncId(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetHiSyncId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20202,7 +20200,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDeviceSide() *cobra.Command {
 		Use:   "get-device-side",
 		Short: "Call GetDeviceSide(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20229,11 +20227,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDeviceSide() *cobra.Command {
 
 			result, err := svcProxy.GetDeviceSide(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetDeviceSide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20249,7 +20247,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDeviceMode() *cobra.Command {
 		Use:   "get-device-mode",
 		Short: "Call GetDeviceMode(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20276,11 +20274,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDeviceMode() *cobra.Command {
 
 			result, err := svcProxy.GetDeviceMode(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetDeviceMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20296,7 +20294,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetAdvertisementServiceData() *c
 		Use:   "get-advertisement-service-data",
 		Short: "Call GetAdvertisementServiceData(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothHearingAidAdvertisementServiceData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20323,11 +20321,11 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetAdvertisementServiceData() *c
 
 			result, err := svcProxy.GetAdvertisementServiceData(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHearingAid.GetAdvertisementServiceData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20366,7 +20364,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_RegisterApp() *cobra.Command {
 		Use:   "register-app",
 		Short: "Call RegisterApp(sdp BluetoothHidDeviceAppSdpSettings, inQos BluetoothHidDeviceAppQosSettings, outQos BluetoothHidDeviceAppQosSettings, callback IBluetoothHidDeviceCallback, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20407,11 +20405,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_RegisterApp() *cobra.Command {
 
 			result, err := svcProxy.RegisterApp(ctx, flagSdp, flagInQos, flagOutQos, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.RegisterApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20429,7 +20427,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_UnregisterApp() *cobra.Command {
 		Use:   "unregister-app",
 		Short: "Call UnregisterApp(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20454,11 +20452,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_UnregisterApp() *cobra.Command {
 
 			result, err := svcProxy.UnregisterApp(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.UnregisterApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20474,7 +20472,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_SendReport() *cobra.Command {
 		Use:   "send-report",
 		Short: "Call SendReport(device BluetoothDevice, id int32, data []byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20515,11 +20513,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_SendReport() *cobra.Command {
 
 			result, err := svcProxy.SendReport(ctx, flagDevice, flagId, flagData, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.SendReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20539,7 +20537,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_ReplyReport() *cobra.Command {
 		Use:   "reply-report",
 		Short: "Call ReplyReport(device BluetoothDevice, type_ byte, id byte, data []byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20585,11 +20583,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_ReplyReport() *cobra.Command {
 
 			result, err := svcProxy.ReplyReport(ctx, flagDevice, flagType_, flagId, flagData, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.ReplyReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20611,7 +20609,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_ReportError() *cobra.Command {
 		Use:   "report-error",
 		Short: "Call ReportError(device BluetoothDevice, error_ byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20643,11 +20641,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_ReportError() *cobra.Command {
 
 			result, err := svcProxy.ReportError(ctx, flagDevice, flagError_, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.ReportError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20665,7 +20663,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Unplug() *cobra.Command {
 		Use:   "unplug",
 		Short: "Call Unplug(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20692,11 +20690,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Unplug() *cobra.Command {
 
 			result, err := svcProxy.Unplug(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.Unplug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20712,7 +20710,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20739,11 +20737,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20759,7 +20757,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20786,11 +20784,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20806,7 +20804,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetConnectedDevices() *cobra.Comm
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20831,11 +20829,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetConnectedDevices() *cobra.Comm
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20851,7 +20849,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetDevicesMatchingConnectionState
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20891,11 +20889,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetDevicesMatchingConnectionState
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20913,7 +20911,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetConnectionState() *cobra.Comma
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20940,11 +20938,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetConnectionState() *cobra.Comma
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -20960,7 +20958,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetUserAppName() *cobra.Command {
 		Use:   "get-user-app-name",
 		Short: "Call GetUserAppName(attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -20985,11 +20983,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_GetUserAppName() *cobra.Command {
 
 			result, err := svcProxy.GetUserAppName(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.GetUserAppName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21005,7 +21003,7 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_SetConnectionPolicy() *cobra.Comm
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21037,11 +21035,11 @@ func newCmdAndroidBluetoothIBluetoothHidDevice_SetConnectionPolicy() *cobra.Comm
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDevice.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21076,7 +21074,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnAppStatusChanged() *cob
 		Use:   "on-app-status-changed",
 		Short: "Call OnAppStatusChanged(device BluetoothDevice, registered bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21106,11 +21104,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnAppStatusChanged() *cob
 
 			err = svcProxy.OnAppStatusChanged(ctx, flagDevice, flagRegistered)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnAppStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21128,7 +21126,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnConnectionStateChanged(
 		Use:   "on-connection-state-changed",
 		Short: "Call OnConnectionStateChanged(device BluetoothDevice, state int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21158,11 +21156,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnConnectionStateChanged(
 
 			err = svcProxy.OnConnectionStateChanged(ctx, flagDevice, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnConnectionStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21180,7 +21178,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnGetReport() *cobra.Comm
 		Use:   "on-get-report",
 		Short: "Call OnGetReport(device BluetoothDevice, type_ byte, id byte, bufferSize int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21220,11 +21218,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnGetReport() *cobra.Comm
 
 			err = svcProxy.OnGetReport(ctx, flagDevice, flagType_, flagId, flagBufferSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnGetReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21246,7 +21244,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnSetReport() *cobra.Comm
 		Use:   "on-set-report",
 		Short: "Call OnSetReport(device BluetoothDevice, type_ byte, id byte, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21290,11 +21288,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnSetReport() *cobra.Comm
 
 			err = svcProxy.OnSetReport(ctx, flagDevice, flagType_, flagId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnSetReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21316,7 +21314,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnSetProtocol() *cobra.Co
 		Use:   "on-set-protocol",
 		Short: "Call OnSetProtocol(device BluetoothDevice, protocol byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21346,11 +21344,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnSetProtocol() *cobra.Co
 
 			err = svcProxy.OnSetProtocol(ctx, flagDevice, flagProtocol)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnSetProtocol: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21368,7 +21366,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnInterruptData() *cobra.
 		Use:   "on-interrupt-data",
 		Short: "Call OnInterruptData(device BluetoothDevice, reportId byte, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21407,11 +21405,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnInterruptData() *cobra.
 
 			err = svcProxy.OnInterruptData(ctx, flagDevice, flagReportId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnInterruptData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21431,7 +21429,7 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnVirtualCableUnplug() *c
 		Use:   "on-virtual-cable-unplug",
 		Short: "Call OnVirtualCableUnplug(device BluetoothDevice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21456,11 +21454,11 @@ func newCmdAndroidBluetoothIBluetoothHidDeviceCallback_OnVirtualCableUnplug() *c
 
 			err = svcProxy.OnVirtualCableUnplug(ctx, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidDeviceCallback.OnVirtualCableUnplug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -21503,7 +21501,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21530,11 +21528,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21550,7 +21548,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21577,11 +21575,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21597,7 +21595,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectedDevices() *cobra.Comman
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21622,11 +21620,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectedDevices() *cobra.Comman
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21642,7 +21640,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetDevicesMatchingConnectionStates(
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21682,11 +21680,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetDevicesMatchingConnectionStates(
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21704,7 +21702,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectionState() *cobra.Command
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21731,11 +21729,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectionState() *cobra.Command
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21751,7 +21749,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetConnectionPolicy() *cobra.Comman
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21783,11 +21781,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21805,7 +21803,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectionPolicy() *cobra.Comman
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21832,11 +21830,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21852,7 +21850,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetPreferredTransport() *cobra.Comm
 		Use:   "set-preferred-transport",
 		Short: "Call SetPreferredTransport(device BluetoothDevice, transport int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21884,11 +21882,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetPreferredTransport() *cobra.Comm
 
 			result, err := svcProxy.SetPreferredTransport(ctx, flagDevice, flagTransport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SetPreferredTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21906,7 +21904,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetPreferredTransport() *cobra.Comm
 		Use:   "get-preferred-transport",
 		Short: "Call GetPreferredTransport(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21933,11 +21931,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetPreferredTransport() *cobra.Comm
 
 			result, err := svcProxy.GetPreferredTransport(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetPreferredTransport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -21953,7 +21951,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetProtocolMode() *cobra.Command {
 		Use:   "get-protocol-mode",
 		Short: "Call GetProtocolMode(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -21980,11 +21978,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetProtocolMode() *cobra.Command {
 
 			result, err := svcProxy.GetProtocolMode(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetProtocolMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22000,7 +21998,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_VirtualUnplug() *cobra.Command {
 		Use:   "virtual-unplug",
 		Short: "Call VirtualUnplug(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22027,11 +22025,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_VirtualUnplug() *cobra.Command {
 
 			result, err := svcProxy.VirtualUnplug(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.VirtualUnplug: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22047,7 +22045,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetProtocolMode() *cobra.Command {
 		Use:   "set-protocol-mode",
 		Short: "Call SetProtocolMode(device BluetoothDevice, protocolMode int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22079,11 +22077,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetProtocolMode() *cobra.Command {
 
 			result, err := svcProxy.SetProtocolMode(ctx, flagDevice, flagProtocolMode, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SetProtocolMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22101,7 +22099,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetReport() *cobra.Command {
 		Use:   "get-report",
 		Short: "Call GetReport(device BluetoothDevice, reportType byte, reportId byte, bufferSize int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22143,11 +22141,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetReport() *cobra.Command {
 
 			result, err := svcProxy.GetReport(ctx, flagDevice, flagReportType, flagReportId, flagBufferSize, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22169,7 +22167,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetReport() *cobra.Command {
 		Use:   "set-report",
 		Short: "Call SetReport(device BluetoothDevice, reportType byte, report string, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22206,11 +22204,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetReport() *cobra.Command {
 
 			result, err := svcProxy.SetReport(ctx, flagDevice, flagReportType, flagReport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SetReport: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22230,7 +22228,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SendData() *cobra.Command {
 		Use:   "send-data",
 		Short: "Call SendData(device BluetoothDevice, report string, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22262,11 +22260,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SendData() *cobra.Command {
 
 			result, err := svcProxy.SendData(ctx, flagDevice, flagReport, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SendData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22284,7 +22282,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetIdleTime() *cobra.Command {
 		Use:   "get-idle-time",
 		Short: "Call GetIdleTime(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22311,11 +22309,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_GetIdleTime() *cobra.Command {
 
 			result, err := svcProxy.GetIdleTime(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.GetIdleTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22331,7 +22329,7 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetIdleTime() *cobra.Command {
 		Use:   "set-idle-time",
 		Short: "Call SetIdleTime(device BluetoothDevice, idleTime byte, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22363,11 +22361,11 @@ func newCmdAndroidBluetoothIBluetoothHidHost_SetIdleTime() *cobra.Command {
 
 			result, err := svcProxy.SetIdleTime(ctx, flagDevice, flagIdleTime, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothHidHost.SetIdleTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22431,7 +22429,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22458,11 +22456,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22478,7 +22476,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22505,11 +22503,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22525,7 +22523,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectedDevices() *cobra.Comman
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22550,11 +22548,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectedDevices() *cobra.Comman
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22570,7 +22568,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetDevicesMatchingConnectionStates(
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22610,11 +22608,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetDevicesMatchingConnectionStates(
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22632,7 +22630,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectionState() *cobra.Command
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22659,11 +22657,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectionState() *cobra.Command
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22679,7 +22677,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetActiveDevice() *cobra.Command {
 		Use:   "set-active-device",
 		Short: "Call SetActiveDevice(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22706,11 +22704,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetActiveDevice() *cobra.Command {
 
 			result, err := svcProxy.SetActiveDevice(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetActiveDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22726,7 +22724,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetActiveDevices() *cobra.Command {
 		Use:   "get-active-devices",
 		Short: "Call GetActiveDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22751,11 +22749,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetActiveDevices() *cobra.Command {
 
 			result, err := svcProxy.GetActiveDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetActiveDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22771,7 +22769,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetConnectionPolicy() *cobra.Comman
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22803,11 +22801,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22825,7 +22823,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectionPolicy() *cobra.Comman
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22852,11 +22850,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectionPolicy() *cobra.Comman
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22872,7 +22870,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectedGroupLeadDevice() *cobr
 		Use:   "get-connected-group-lead-device",
 		Short: "Call GetConnectedGroupLeadDevice(groupId int32, attributionSource AttributionSource) -> BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22902,11 +22900,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetConnectedGroupLeadDevice() *cobr
 
 			result, err := svcProxy.GetConnectedGroupLeadDevice(ctx, flagGroupId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetConnectedGroupLeadDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22924,7 +22922,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetCodecStatus() *cobra.Command {
 		Use:   "get-codec-status",
 		Short: "Call GetCodecStatus(groupId int32, source AttributionSource) -> BluetoothLeAudioCodecStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -22954,11 +22952,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetCodecStatus() *cobra.Command {
 
 			result, err := svcProxy.GetCodecStatus(ctx, flagGroupId, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetCodecStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -22976,7 +22974,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetCodecConfigPreference() *cobra.C
 		Use:   "set-codec-config-preference",
 		Short: "Call SetCodecConfigPreference(groupId int32, inputCodecConfig BluetoothLeAudioCodecConfig, outputCodecConfig BluetoothLeAudioCodecConfig, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23010,11 +23008,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetCodecConfigPreference() *cobra.C
 
 			err = svcProxy.SetCodecConfigPreference(ctx, flagGroupId, flagInputCodecConfig, flagOutputCodecConfig, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetCodecConfigPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23032,7 +23030,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetBroadcastToUnicastFallbackGroup(
 		Use:   "set-broadcast-to-unicast-fallback-group",
 		Short: "Call SetBroadcastToUnicastFallbackGroup(groupId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23062,11 +23060,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetBroadcastToUnicastFallbackGroup(
 
 			err = svcProxy.SetBroadcastToUnicastFallbackGroup(ctx, flagGroupId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetBroadcastToUnicastFallbackGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23084,7 +23082,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetBroadcastToUnicastFallbackGroup(
 		Use:   "get-broadcast-to-unicast-fallback-group",
 		Short: "Call GetBroadcastToUnicastFallbackGroup(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23109,11 +23107,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetBroadcastToUnicastFallbackGroup(
 
 			result, err := svcProxy.GetBroadcastToUnicastFallbackGroup(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetBroadcastToUnicastFallbackGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23129,7 +23127,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_RegisterCallback() *cobra.Command {
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IBluetoothLeAudioCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23164,11 +23162,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_RegisterCallback() *cobra.Command {
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23186,7 +23184,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterCallback() *cobra.Command
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IBluetoothLeAudioCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23221,11 +23219,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterCallback() *cobra.Command
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23243,7 +23241,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetCcidInformation() *cobra.Command
 		Use:   "set-ccid-information",
 		Short: "Call SetCcidInformation(userUuid ParcelUuid, ccid int32, contextType int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23280,11 +23278,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetCcidInformation() *cobra.Command
 
 			err = svcProxy.SetCcidInformation(ctx, flagUserUuid, flagCcid, flagContextType, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetCcidInformation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23304,7 +23302,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetInCall() *cobra.Command {
 		Use:   "set-in-call",
 		Short: "Call SetInCall(inCall bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23334,11 +23332,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetInCall() *cobra.Command {
 
 			err = svcProxy.SetInCall(ctx, flagInCall, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetInCall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23356,7 +23354,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetInactiveForHfpHandover() *cobra.
 		Use:   "set-inactive-for-hfp-handover",
 		Short: "Call SetInactiveForHfpHandover(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23383,11 +23381,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetInactiveForHfpHandover() *cobra.
 
 			err = svcProxy.SetInactiveForHfpHandover(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetInactiveForHfpHandover: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23403,7 +23401,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetGroupId() *cobra.Command {
 		Use:   "get-group-id",
 		Short: "Call GetGroupId(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23430,11 +23428,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetGroupId() *cobra.Command {
 
 			result, err := svcProxy.GetGroupId(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetGroupId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23450,7 +23448,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetVolume() *cobra.Command {
 		Use:   "set-volume",
 		Short: "Call SetVolume(volume int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23480,11 +23478,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_SetVolume() *cobra.Command {
 
 			err = svcProxy.SetVolume(ctx, flagVolume, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.SetVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23502,7 +23500,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GroupAddNode() *cobra.Command {
 		Use:   "group-add-node",
 		Short: "Call GroupAddNode(group_id int32, device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23534,11 +23532,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GroupAddNode() *cobra.Command {
 
 			result, err := svcProxy.GroupAddNode(ctx, flagGroup_id, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GroupAddNode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23556,7 +23554,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GroupRemoveNode() *cobra.Command {
 		Use:   "group-remove-node",
 		Short: "Call GroupRemoveNode(group_id int32, device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23588,11 +23586,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GroupRemoveNode() *cobra.Command {
 
 			result, err := svcProxy.GroupRemoveNode(ctx, flagGroup_id, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GroupRemoveNode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23610,7 +23608,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetAudioLocation() *cobra.Command {
 		Use:   "get-audio-location",
 		Short: "Call GetAudioLocation(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23637,11 +23635,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetAudioLocation() *cobra.Command {
 
 			result, err := svcProxy.GetAudioLocation(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetAudioLocation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23657,7 +23655,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsInbandRingtoneEnabled() *cobra.Co
 		Use:   "is-inband-ringtone-enabled",
 		Short: "Call IsInbandRingtoneEnabled(attributionSource AttributionSource, groupId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23687,11 +23685,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsInbandRingtoneEnabled() *cobra.Co
 
 			result, err := svcProxy.IsInbandRingtoneEnabled(ctx, flagAttributionSource, flagGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.IsInbandRingtoneEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -23709,7 +23707,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_RegisterLeBroadcastCallback() *cobr
 		Use:   "register-le-broadcast-callback",
 		Short: "Call RegisterLeBroadcastCallback(callback IBluetoothLeBroadcastCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23744,11 +23742,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_RegisterLeBroadcastCallback() *cobr
 
 			err = svcProxy.RegisterLeBroadcastCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.RegisterLeBroadcastCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23766,7 +23764,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterLeBroadcastCallback() *co
 		Use:   "unregister-le-broadcast-callback",
 		Short: "Call UnregisterLeBroadcastCallback(callback IBluetoothLeBroadcastCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23801,11 +23799,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterLeBroadcastCallback() *co
 
 			err = svcProxy.UnregisterLeBroadcastCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.UnregisterLeBroadcastCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23823,7 +23821,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_StartBroadcast() *cobra.Command {
 		Use:   "start-broadcast",
 		Short: "Call StartBroadcast(broadcastSettings BluetoothLeBroadcastSettings, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23850,11 +23848,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_StartBroadcast() *cobra.Command {
 
 			err = svcProxy.StartBroadcast(ctx, flagBroadcastSettings, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.StartBroadcast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23870,7 +23868,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_StopBroadcast() *cobra.Command {
 		Use:   "stop-broadcast",
 		Short: "Call StopBroadcast(broadcastId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23900,11 +23898,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_StopBroadcast() *cobra.Command {
 
 			err = svcProxy.StopBroadcast(ctx, flagBroadcastId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.StopBroadcast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23922,7 +23920,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UpdateBroadcast() *cobra.Command {
 		Use:   "update-broadcast",
 		Short: "Call UpdateBroadcast(broadcastId int32, broadcastSettings BluetoothLeBroadcastSettings, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -23954,11 +23952,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_UpdateBroadcast() *cobra.Command {
 
 			err = svcProxy.UpdateBroadcast(ctx, flagBroadcastId, flagBroadcastSettings, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.UpdateBroadcast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -23976,7 +23974,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsPlaying() *cobra.Command {
 		Use:   "is-playing",
 		Short: "Call IsPlaying(broadcastId int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24006,11 +24004,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsPlaying() *cobra.Command {
 
 			result, err := svcProxy.IsPlaying(ctx, flagBroadcastId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.IsPlaying: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24028,7 +24026,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetAllBroadcastMetadata() *cobra.Co
 		Use:   "get-all-broadcast-metadata",
 		Short: "Call GetAllBroadcastMetadata(attributionSource AttributionSource) -> []BluetoothLeBroadcastMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24053,11 +24051,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetAllBroadcastMetadata() *cobra.Co
 
 			result, err := svcProxy.GetAllBroadcastMetadata(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetAllBroadcastMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24073,7 +24071,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumNumberOfBroadcasts() *cob
 		Use:   "get-maximum-number-of-broadcasts",
 		Short: "Call GetMaximumNumberOfBroadcasts(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24098,11 +24096,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumNumberOfBroadcasts() *cob
 
 			result, err := svcProxy.GetMaximumNumberOfBroadcasts(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetMaximumNumberOfBroadcasts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24118,7 +24116,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumStreamsPerBroadcast() *co
 		Use:   "get-maximum-streams-per-broadcast",
 		Short: "Call GetMaximumStreamsPerBroadcast(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24143,11 +24141,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumStreamsPerBroadcast() *co
 
 			result, err := svcProxy.GetMaximumStreamsPerBroadcast(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetMaximumStreamsPerBroadcast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24163,7 +24161,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumSubgroupsPerBroadcast() *
 		Use:   "get-maximum-subgroups-per-broadcast",
 		Short: "Call GetMaximumSubgroupsPerBroadcast(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24188,11 +24186,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetMaximumSubgroupsPerBroadcast() *
 
 			result, err := svcProxy.GetMaximumSubgroupsPerBroadcast(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.GetMaximumSubgroupsPerBroadcast: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24208,7 +24206,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsBroadcastActive() *cobra.Command 
 		Use:   "is-broadcast-active",
 		Short: "Call IsBroadcastActive(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24233,11 +24231,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_IsBroadcastActive() *cobra.Command 
 
 			result, err := svcProxy.IsBroadcastActive(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudio.IsBroadcastActive: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24269,7 +24267,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnCodecConfigChanged() *cob
 		Use:   "on-codec-config-changed",
 		Short: "Call OnCodecConfigChanged(groupId int32, status BluetoothLeAudioCodecStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24299,11 +24297,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnCodecConfigChanged() *cob
 
 			err = svcProxy.OnCodecConfigChanged(ctx, flagGroupId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnCodecConfigChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24321,7 +24319,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupNodeAdded() *cobra.C
 		Use:   "on-group-node-added",
 		Short: "Call OnGroupNodeAdded(device BluetoothDevice, groupId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24351,11 +24349,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupNodeAdded() *cobra.C
 
 			err = svcProxy.OnGroupNodeAdded(ctx, flagDevice, flagGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnGroupNodeAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24373,7 +24371,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupNodeRemoved() *cobra
 		Use:   "on-group-node-removed",
 		Short: "Call OnGroupNodeRemoved(device BluetoothDevice, groupId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24403,11 +24401,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupNodeRemoved() *cobra
 
 			err = svcProxy.OnGroupNodeRemoved(ctx, flagDevice, flagGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnGroupNodeRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24425,7 +24423,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupStatusChanged() *cob
 		Use:   "on-group-status-changed",
 		Short: "Call OnGroupStatusChanged(groupId int32, groupStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24458,11 +24456,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupStatusChanged() *cob
 
 			err = svcProxy.OnGroupStatusChanged(ctx, flagGroupId, flagGroupStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnGroupStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24482,7 +24480,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupStreamStatusChanged(
 		Use:   "on-group-stream-status-changed",
 		Short: "Call OnGroupStreamStatusChanged(groupId int32, groupStreamStatus int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24515,11 +24513,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnGroupStreamStatusChanged(
 
 			err = svcProxy.OnGroupStreamStatusChanged(ctx, flagGroupId, flagGroupStreamStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnGroupStreamStatusChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24539,7 +24537,7 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnBroadcastToUnicastFallbac
 		Use:   "on-broadcast-to-unicast-fallback-group-changed",
 		Short: "Call OnBroadcastToUnicastFallbackGroupChanged(groupId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24567,11 +24565,11 @@ func newCmdAndroidBluetoothIBluetoothLeAudioCallback_OnBroadcastToUnicastFallbac
 
 			err = svcProxy.OnBroadcastToUnicastFallbackGroupChanged(ctx, flagGroupId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeAudioCallback.OnBroadcastToUnicastFallbackGroupChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24615,7 +24613,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionState() *
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(sink BluetoothDevice, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24642,11 +24640,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionState() *
 
 			result, err := svcProxy.GetConnectionState(ctx, flagSink, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24662,7 +24660,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetDevicesMatchingConn
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, source AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24702,11 +24700,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetDevicesMatchingConn
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24724,7 +24722,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectedDevices() 
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(source AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24749,11 +24747,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectedDevices() 
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24769,7 +24767,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_SetConnectionPolicy() 
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, source AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24801,11 +24799,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_SetConnectionPolicy() 
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24823,7 +24821,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionPolicy() 
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24850,11 +24848,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionPolicy() 
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -24870,7 +24868,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RegisterCallback() *co
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(cb IBluetoothLeBroadcastAssistantCallback, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24905,11 +24903,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RegisterCallback() *co
 
 			err = svcProxy.RegisterCallback(ctx, flagCb, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24927,7 +24925,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_UnregisterCallback() *
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(cb IBluetoothLeBroadcastAssistantCallback, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -24962,11 +24960,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_UnregisterCallback() *
 
 			err = svcProxy.UnregisterCallback(ctx, flagCb, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -24984,7 +24982,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StartSearchingForSourc
 		Use:   "start-searching-for-sources",
 		Short: "Call StartSearchingForSources(filters []ScanFilter, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25020,11 +25018,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StartSearchingForSourc
 
 			err = svcProxy.StartSearchingForSources(ctx, flagFilters, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.StartSearchingForSources: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25042,7 +25040,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StopSearchingForSource
 		Use:   "stop-searching-for-sources",
 		Short: "Call StopSearchingForSources(source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25067,11 +25065,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StopSearchingForSource
 
 			err = svcProxy.StopSearchingForSources(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.StopSearchingForSources: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25087,7 +25085,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_IsSearchInProgress() *
 		Use:   "is-search-in-progress",
 		Short: "Call IsSearchInProgress(source AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25112,11 +25110,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_IsSearchInProgress() *
 
 			result, err := svcProxy.IsSearchInProgress(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.IsSearchInProgress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -25132,7 +25130,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_AddSource() *cobra.Com
 		Use:   "add-source",
 		Short: "Call AddSource(sink BluetoothDevice, sourceMetadata BluetoothLeBroadcastMetadata, isGroupOp bool, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25166,11 +25164,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_AddSource() *cobra.Com
 
 			err = svcProxy.AddSource(ctx, flagSink, flagSourceMetadata, flagIsGroupOp, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.AddSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25188,7 +25186,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_ModifySource() *cobra.
 		Use:   "modify-source",
 		Short: "Call ModifySource(sink BluetoothDevice, sourceId int32, updatedMetadata BluetoothLeBroadcastMetadata, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25222,11 +25220,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_ModifySource() *cobra.
 
 			err = svcProxy.ModifySource(ctx, flagSink, flagSourceId, flagUpdatedMetadata, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.ModifySource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25244,7 +25242,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RemoveSource() *cobra.
 		Use:   "remove-source",
 		Short: "Call RemoveSource(sink BluetoothDevice, sourceId int32, source AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25276,11 +25274,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RemoveSource() *cobra.
 
 			err = svcProxy.RemoveSource(ctx, flagSink, flagSourceId, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.RemoveSource: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25298,7 +25296,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetAllSources() *cobra
 		Use:   "get-all-sources",
 		Short: "Call GetAllSources(sink BluetoothDevice, source AttributionSource) -> []BluetoothLeBroadcastReceiveState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25325,11 +25323,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetAllSources() *cobra
 
 			result, err := svcProxy.GetAllSources(ctx, flagSink, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetAllSources: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -25345,7 +25343,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetMaximumSourceCapaci
 		Use:   "get-maximum-source-capacity",
 		Short: "Call GetMaximumSourceCapacity(sink BluetoothDevice, source AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25372,11 +25370,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetMaximumSourceCapaci
 
 			result, err := svcProxy.GetMaximumSourceCapacity(ctx, flagSink, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetMaximumSourceCapacity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -25392,7 +25390,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetSourceMetadata() *c
 		Use:   "get-source-metadata",
 		Short: "Call GetSourceMetadata(sink BluetoothDevice, sourceId int32, source AttributionSource) -> BluetoothLeBroadcastMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25424,11 +25422,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetSourceMetadata() *c
 
 			result, err := svcProxy.GetSourceMetadata(ctx, flagSink, flagSourceId, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistant.GetSourceMetadata: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -25469,7 +25467,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStarte
 		Use:   "on-search-started",
 		Short: "Call OnSearchStarted(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25497,11 +25495,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStarte
 
 			err = svcProxy.OnSearchStarted(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSearchStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25519,7 +25517,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStartF
 		Use:   "on-search-start-failed",
 		Short: "Call OnSearchStartFailed(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25547,11 +25545,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStartF
 
 			err = svcProxy.OnSearchStartFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSearchStartFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25569,7 +25567,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStoppe
 		Use:   "on-search-stopped",
 		Short: "Call OnSearchStopped(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25597,11 +25595,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStoppe
 
 			err = svcProxy.OnSearchStopped(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSearchStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25619,7 +25617,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStopFa
 		Use:   "on-search-stop-failed",
 		Short: "Call OnSearchStopFailed(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25647,11 +25645,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSearchStopFa
 
 			err = svcProxy.OnSearchStopFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSearchStopFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25669,7 +25667,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceFound(
 		Use:   "on-source-found",
 		Short: "Call OnSourceFound(source BluetoothLeBroadcastMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25694,11 +25692,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceFound(
 
 			err = svcProxy.OnSourceFound(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceFound: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25714,7 +25712,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceAdded(
 		Use:   "on-source-added",
 		Short: "Call OnSourceAdded(sink BluetoothDevice, sourceId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25749,11 +25747,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceAdded(
 
 			err = svcProxy.OnSourceAdded(ctx, flagSink, flagSourceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25773,7 +25771,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceAddFai
 		Use:   "on-source-add-failed",
 		Short: "Call OnSourceAddFailed(sink BluetoothDevice, source BluetoothLeBroadcastMetadata, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25805,11 +25803,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceAddFai
 
 			err = svcProxy.OnSourceAddFailed(ctx, flagSink, flagSource, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceAddFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25827,7 +25825,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceModifi
 		Use:   "on-source-modified",
 		Short: "Call OnSourceModified(sink BluetoothDevice, sourceId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25862,11 +25860,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceModifi
 
 			err = svcProxy.OnSourceModified(ctx, flagSink, flagSourceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceModified: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25886,7 +25884,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceModify
 		Use:   "on-source-modify-failed",
 		Short: "Call OnSourceModifyFailed(sink BluetoothDevice, sourceId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25921,11 +25919,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceModify
 
 			err = svcProxy.OnSourceModifyFailed(ctx, flagSink, flagSourceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceModifyFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -25945,7 +25943,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceRemove
 		Use:   "on-source-removed",
 		Short: "Call OnSourceRemoved(sink BluetoothDevice, sourceId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -25980,11 +25978,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceRemove
 
 			err = svcProxy.OnSourceRemoved(ctx, flagSink, flagSourceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26004,7 +26002,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceRemove
 		Use:   "on-source-remove-failed",
 		Short: "Call OnSourceRemoveFailed(sink BluetoothDevice, sourceId int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26039,11 +26037,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceRemove
 
 			err = svcProxy.OnSourceRemoveFailed(ctx, flagSink, flagSourceId, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceRemoveFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26063,7 +26061,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnReceiveState
 		Use:   "on-receive-state-changed",
 		Short: "Call OnReceiveStateChanged(sink BluetoothDevice, sourceId int32, state BluetoothLeBroadcastReceiveState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26095,11 +26093,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnReceiveState
 
 			err = svcProxy.OnReceiveStateChanged(ctx, flagSink, flagSourceId, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnReceiveStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26117,7 +26115,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceLost()
 		Use:   "on-source-lost",
 		Short: "Call OnSourceLost(broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26145,11 +26143,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistantCallback_OnSourceLost()
 
 			err = svcProxy.OnSourceLost(ctx, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastAssistantCallback.OnSourceLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26186,7 +26184,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStarted() *c
 		Use:   "on-broadcast-started",
 		Short: "Call OnBroadcastStarted(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26219,11 +26217,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStarted() *c
 
 			err = svcProxy.OnBroadcastStarted(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26243,7 +26241,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStartFailed(
 		Use:   "on-broadcast-start-failed",
 		Short: "Call OnBroadcastStartFailed(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26271,11 +26269,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStartFailed(
 
 			err = svcProxy.OnBroadcastStartFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastStartFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26293,7 +26291,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStopped() *c
 		Use:   "on-broadcast-stopped",
 		Short: "Call OnBroadcastStopped(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26326,11 +26324,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStopped() *c
 
 			err = svcProxy.OnBroadcastStopped(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26350,7 +26348,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStopFailed()
 		Use:   "on-broadcast-stop-failed",
 		Short: "Call OnBroadcastStopFailed(reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26378,11 +26376,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastStopFailed()
 
 			err = svcProxy.OnBroadcastStopFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastStopFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26400,7 +26398,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnPlaybackStarted() *co
 		Use:   "on-playback-started",
 		Short: "Call OnPlaybackStarted(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26433,11 +26431,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnPlaybackStarted() *co
 
 			err = svcProxy.OnPlaybackStarted(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnPlaybackStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26457,7 +26455,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnPlaybackStopped() *co
 		Use:   "on-playback-stopped",
 		Short: "Call OnPlaybackStopped(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26490,11 +26488,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnPlaybackStopped() *co
 
 			err = svcProxy.OnPlaybackStopped(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnPlaybackStopped: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26514,7 +26512,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastUpdated() *c
 		Use:   "on-broadcast-updated",
 		Short: "Call OnBroadcastUpdated(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26547,11 +26545,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastUpdated() *c
 
 			err = svcProxy.OnBroadcastUpdated(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastUpdated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26571,7 +26569,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastUpdateFailed
 		Use:   "on-broadcast-update-failed",
 		Short: "Call OnBroadcastUpdateFailed(reason int32, broadcastId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26604,11 +26602,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastUpdateFailed
 
 			err = svcProxy.OnBroadcastUpdateFailed(ctx, flagReason, flagBroadcastId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastUpdateFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26628,7 +26626,7 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastMetadataChan
 		Use:   "on-broadcast-metadata-changed",
 		Short: "Call OnBroadcastMetadataChanged(broadcastId int32, metadata BluetoothLeBroadcastMetadata)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26658,11 +26656,11 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastCallback_OnBroadcastMetadataChan
 
 			err = svcProxy.OnBroadcastMetadataChanged(ctx, flagBroadcastId, flagMetadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothLeBroadcastCallback.OnBroadcastMetadataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26709,7 +26707,7 @@ func newCmdAndroidBluetoothIBluetoothManager_RegisterAdapter() *cobra.Command {
 		Use:   "register-adapter",
 		Short: "Call RegisterAdapter(callback IBluetoothManagerCallback) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26742,11 +26740,11 @@ func newCmdAndroidBluetoothIBluetoothManager_RegisterAdapter() *cobra.Command {
 
 			result, err := svcProxy.RegisterAdapter(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.RegisterAdapter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -26764,7 +26762,7 @@ func newCmdAndroidBluetoothIBluetoothManager_UnregisterAdapter() *cobra.Command 
 		Use:   "unregister-adapter",
 		Short: "Call UnregisterAdapter(callback IBluetoothManagerCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26797,11 +26795,11 @@ func newCmdAndroidBluetoothIBluetoothManager_UnregisterAdapter() *cobra.Command 
 
 			err = svcProxy.UnregisterAdapter(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.UnregisterAdapter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -26819,7 +26817,7 @@ func newCmdAndroidBluetoothIBluetoothManager_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26842,11 +26840,11 @@ func newCmdAndroidBluetoothIBluetoothManager_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -26862,7 +26860,7 @@ func newCmdAndroidBluetoothIBluetoothManager_GetAddress() *cobra.Command {
 		Use:   "get-address",
 		Short: "Call GetAddress(attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26887,11 +26885,11 @@ func newCmdAndroidBluetoothIBluetoothManager_GetAddress() *cobra.Command {
 
 			result, err := svcProxy.GetAddress(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.GetAddress: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -26907,7 +26905,7 @@ func newCmdAndroidBluetoothIBluetoothManager_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName(attributionSource AttributionSource) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26932,11 +26930,11 @@ func newCmdAndroidBluetoothIBluetoothManager_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -26952,7 +26950,7 @@ func newCmdAndroidBluetoothIBluetoothManager_IsHearingAidProfileSupported() *cob
 		Use:   "is-hearing-aid-profile-supported",
 		Short: "Call IsHearingAidProfileSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -26975,11 +26973,11 @@ func newCmdAndroidBluetoothIBluetoothManager_IsHearingAidProfileSupported() *cob
 
 			result, err := svcProxy.IsHearingAidProfileSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.IsHearingAidProfileSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -26995,7 +26993,7 @@ func newCmdAndroidBluetoothIBluetoothManager_IsBleScanAvailable() *cobra.Command
 		Use:   "is-ble-scan-available",
 		Short: "Call IsBleScanAvailable() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27018,11 +27016,11 @@ func newCmdAndroidBluetoothIBluetoothManager_IsBleScanAvailable() *cobra.Command
 
 			result, err := svcProxy.IsBleScanAvailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.IsBleScanAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27038,7 +27036,7 @@ func newCmdAndroidBluetoothIBluetoothManager_Enable() *cobra.Command {
 		Use:   "enable",
 		Short: "Call Enable(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27063,11 +27061,11 @@ func newCmdAndroidBluetoothIBluetoothManager_Enable() *cobra.Command {
 
 			result, err := svcProxy.Enable(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.Enable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27083,7 +27081,7 @@ func newCmdAndroidBluetoothIBluetoothManager_EnableBle() *cobra.Command {
 		Use:   "enable-ble",
 		Short: "Call EnableBle(attributionSource AttributionSource, b binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27117,11 +27115,11 @@ func newCmdAndroidBluetoothIBluetoothManager_EnableBle() *cobra.Command {
 
 			result, err := svcProxy.EnableBle(ctx, flagAttributionSource, flagB)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.EnableBle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27139,7 +27137,7 @@ func newCmdAndroidBluetoothIBluetoothManager_EnableNoAutoConnect() *cobra.Comman
 		Use:   "enable-no-auto-connect",
 		Short: "Call EnableNoAutoConnect(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27164,11 +27162,11 @@ func newCmdAndroidBluetoothIBluetoothManager_EnableNoAutoConnect() *cobra.Comman
 
 			result, err := svcProxy.EnableNoAutoConnect(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.EnableNoAutoConnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27184,7 +27182,7 @@ func newCmdAndroidBluetoothIBluetoothManager_Disable() *cobra.Command {
 		Use:   "disable",
 		Short: "Call Disable(attributionSource AttributionSource, persist bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27214,11 +27212,11 @@ func newCmdAndroidBluetoothIBluetoothManager_Disable() *cobra.Command {
 
 			result, err := svcProxy.Disable(ctx, flagAttributionSource, flagPersist)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.Disable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27236,7 +27234,7 @@ func newCmdAndroidBluetoothIBluetoothManager_DisableBle() *cobra.Command {
 		Use:   "disable-ble",
 		Short: "Call DisableBle(attributionSource AttributionSource, b binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27270,11 +27268,11 @@ func newCmdAndroidBluetoothIBluetoothManager_DisableBle() *cobra.Command {
 
 			result, err := svcProxy.DisableBle(ctx, flagAttributionSource, flagB)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.DisableBle: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27292,7 +27290,7 @@ func newCmdAndroidBluetoothIBluetoothManager_FactoryReset() *cobra.Command {
 		Use:   "factory-reset",
 		Short: "Call FactoryReset(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27317,11 +27315,11 @@ func newCmdAndroidBluetoothIBluetoothManager_FactoryReset() *cobra.Command {
 
 			result, err := svcProxy.FactoryReset(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.FactoryReset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27337,7 +27335,7 @@ func newCmdAndroidBluetoothIBluetoothManager_SetBtHciSnoopLogMode() *cobra.Comma
 		Use:   "set-bt-hci-snoop-log-mode",
 		Short: "Call SetBtHciSnoopLogMode(mode int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27365,11 +27363,11 @@ func newCmdAndroidBluetoothIBluetoothManager_SetBtHciSnoopLogMode() *cobra.Comma
 
 			result, err := svcProxy.SetBtHciSnoopLogMode(ctx, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.SetBtHciSnoopLogMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27387,7 +27385,7 @@ func newCmdAndroidBluetoothIBluetoothManager_GetBtHciSnoopLogMode() *cobra.Comma
 		Use:   "get-bt-hci-snoop-log-mode",
 		Short: "Call GetBtHciSnoopLogMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27410,11 +27408,11 @@ func newCmdAndroidBluetoothIBluetoothManager_GetBtHciSnoopLogMode() *cobra.Comma
 
 			result, err := svcProxy.GetBtHciSnoopLogMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.GetBtHciSnoopLogMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27430,7 +27428,7 @@ func newCmdAndroidBluetoothIBluetoothManager_IsAutoOnSupported() *cobra.Command 
 		Use:   "is-auto-on-supported",
 		Short: "Call IsAutoOnSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27453,11 +27451,11 @@ func newCmdAndroidBluetoothIBluetoothManager_IsAutoOnSupported() *cobra.Command 
 
 			result, err := svcProxy.IsAutoOnSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.IsAutoOnSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27473,7 +27471,7 @@ func newCmdAndroidBluetoothIBluetoothManager_IsAutoOnEnabled() *cobra.Command {
 		Use:   "is-auto-on-enabled",
 		Short: "Call IsAutoOnEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27496,11 +27494,11 @@ func newCmdAndroidBluetoothIBluetoothManager_IsAutoOnEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsAutoOnEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.IsAutoOnEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27516,7 +27514,7 @@ func newCmdAndroidBluetoothIBluetoothManager_SetAutoOnEnabled() *cobra.Command {
 		Use:   "set-auto-on-enabled",
 		Short: "Call SetAutoOnEnabled(status bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27544,11 +27542,11 @@ func newCmdAndroidBluetoothIBluetoothManager_SetAutoOnEnabled() *cobra.Command {
 
 			err = svcProxy.SetAutoOnEnabled(ctx, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.SetAutoOnEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -27566,7 +27564,7 @@ func newCmdAndroidBluetoothIBluetoothManager_GetServiceMessenger() *cobra.Comman
 		Use:   "get-service-messenger",
 		Short: "Call GetServiceMessenger() -> Messenger",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27589,11 +27587,11 @@ func newCmdAndroidBluetoothIBluetoothManager_GetServiceMessenger() *cobra.Comman
 
 			result, err := svcProxy.GetServiceMessenger(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManager.GetServiceMessenger: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27623,7 +27621,7 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothServiceUp() *cob
 		Use:   "on-bluetooth-service-up",
 		Short: "Call OnBluetoothServiceUp(bluetoothService binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27655,11 +27653,11 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothServiceUp() *cob
 
 			err = svcProxy.OnBluetoothServiceUp(ctx, flagBluetoothService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManagerCallback.OnBluetoothServiceUp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -27677,7 +27675,7 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothServiceDown() *c
 		Use:   "on-bluetooth-service-down",
 		Short: "Call OnBluetoothServiceDown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27700,11 +27698,11 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothServiceDown() *c
 
 			err = svcProxy.OnBluetoothServiceDown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManagerCallback.OnBluetoothServiceDown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -27720,7 +27718,7 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothOn() *cobra.Comm
 		Use:   "on-bluetooth-on",
 		Short: "Call OnBluetoothOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27743,11 +27741,11 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothOn() *cobra.Comm
 
 			err = svcProxy.OnBluetoothOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManagerCallback.OnBluetoothOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -27763,7 +27761,7 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothOff() *cobra.Com
 		Use:   "on-bluetooth-off",
 		Short: "Call OnBluetoothOff()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27786,11 +27784,11 @@ func newCmdAndroidBluetoothIBluetoothManagerCallback_OnBluetoothOff() *cobra.Com
 
 			err = svcProxy.OnBluetoothOff(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothManagerCallback.OnBluetoothOff: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -27825,7 +27823,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27850,11 +27848,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27870,7 +27868,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetClient() *cobra.Command {
 		Use:   "get-client",
 		Short: "Call GetClient(attributionSource AttributionSource) -> BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27895,11 +27893,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetClient() *cobra.Command {
 
 			result, err := svcProxy.GetClient(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27915,7 +27913,7 @@ func newCmdAndroidBluetoothIBluetoothMap_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27942,11 +27940,11 @@ func newCmdAndroidBluetoothIBluetoothMap_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -27962,7 +27960,7 @@ func newCmdAndroidBluetoothIBluetoothMap_IsConnected() *cobra.Command {
 		Use:   "is-connected",
 		Short: "Call IsConnected(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -27989,11 +27987,11 @@ func newCmdAndroidBluetoothIBluetoothMap_IsConnected() *cobra.Command {
 
 			result, err := svcProxy.IsConnected(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28009,7 +28007,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectedDevices() *cobra.Command {
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28034,11 +28032,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28054,7 +28052,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetDevicesMatchingConnectionStates() *c
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28094,11 +28092,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetDevicesMatchingConnectionStates() *c
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28116,7 +28114,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28143,11 +28141,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28163,7 +28161,7 @@ func newCmdAndroidBluetoothIBluetoothMap_SetConnectionPolicy() *cobra.Command {
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28195,11 +28193,11 @@ func newCmdAndroidBluetoothIBluetoothMap_SetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28217,7 +28215,7 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectionPolicy() *cobra.Command {
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28244,11 +28242,11 @@ func newCmdAndroidBluetoothIBluetoothMap_GetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMap.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28282,7 +28280,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28309,11 +28307,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28329,7 +28327,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28356,11 +28354,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28376,7 +28374,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectedDevices() *cobra.Comm
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28401,11 +28399,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectedDevices() *cobra.Comm
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28421,7 +28419,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetDevicesMatchingConnectionState
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28461,11 +28459,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetDevicesMatchingConnectionState
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28483,7 +28481,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionState() *cobra.Comma
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28510,11 +28508,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionState() *cobra.Comma
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28530,7 +28528,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_SetConnectionPolicy() *cobra.Comm
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28562,11 +28560,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_SetConnectionPolicy() *cobra.Comm
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28584,7 +28582,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionPolicy() *cobra.Comm
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28611,11 +28609,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionPolicy() *cobra.Comm
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28631,7 +28629,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient_SendMessage() *cobra.Command {
 		Use:   "send-message",
 		Short: "Call SendMessage(device BluetoothDevice, contacts []Uri, message string, sentIntent PendingIntent, deliveryIntent PendingIntent, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28678,11 +28676,11 @@ func newCmdAndroidBluetoothIBluetoothMapClient_SendMessage() *cobra.Command {
 
 			result, err := svcProxy.SendMessage(ctx, flagDevice, flagContacts, flagMessage, flagSentIntent, flagDeliveryIntent, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMapClient.SendMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28713,7 +28711,7 @@ func newCmdAndroidBluetoothIBluetoothMetadataListener_OnMetadataChanged() *cobra
 		Use:   "on-metadata-changed",
 		Short: "Call OnMetadataChanged(devices BluetoothDevice, key int32, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28752,11 +28750,11 @@ func newCmdAndroidBluetoothIBluetoothMetadataListener_OnMetadataChanged() *cobra
 
 			err = svcProxy.OnMetadataChanged(ctx, flagDevices, flagKey, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothMetadataListener.OnMetadataChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -28788,7 +28786,7 @@ func newCmdAndroidBluetoothIBluetoothOobDataCallback_OnOobData() *cobra.Command 
 		Use:   "on-oob-data",
 		Short: "Call OnOobData(transport int32, oobData OobData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28818,11 +28816,11 @@ func newCmdAndroidBluetoothIBluetoothOobDataCallback_OnOobData() *cobra.Command 
 
 			err = svcProxy.OnOobData(ctx, flagTransport, flagOobData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothOobDataCallback.OnOobData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -28840,7 +28838,7 @@ func newCmdAndroidBluetoothIBluetoothOobDataCallback_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(errorCode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28868,11 +28866,11 @@ func newCmdAndroidBluetoothIBluetoothOobDataCallback_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagErrorCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothOobDataCallback.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -28908,7 +28906,7 @@ func newCmdAndroidBluetoothIBluetoothPan_IsTetheringOn() *cobra.Command {
 		Use:   "is-tethering-on",
 		Short: "Call IsTetheringOn(attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28933,11 +28931,11 @@ func newCmdAndroidBluetoothIBluetoothPan_IsTetheringOn() *cobra.Command {
 
 			result, err := svcProxy.IsTetheringOn(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.IsTetheringOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -28953,7 +28951,7 @@ func newCmdAndroidBluetoothIBluetoothPan_SetBluetoothTethering() *cobra.Command 
 		Use:   "set-bluetooth-tethering",
 		Short: "Call SetBluetoothTethering(callback IBluetoothPanCallback, id int32, value bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -28998,11 +28996,11 @@ func newCmdAndroidBluetoothIBluetoothPan_SetBluetoothTethering() *cobra.Command 
 
 			err = svcProxy.SetBluetoothTethering(ctx, flagCallback, flagId, flagValue, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.SetBluetoothTethering: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -29024,7 +29022,7 @@ func newCmdAndroidBluetoothIBluetoothPan_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29051,11 +29049,11 @@ func newCmdAndroidBluetoothIBluetoothPan_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29071,7 +29069,7 @@ func newCmdAndroidBluetoothIBluetoothPan_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29098,11 +29096,11 @@ func newCmdAndroidBluetoothIBluetoothPan_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29118,7 +29116,7 @@ func newCmdAndroidBluetoothIBluetoothPan_GetConnectedDevices() *cobra.Command {
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29143,11 +29141,11 @@ func newCmdAndroidBluetoothIBluetoothPan_GetConnectedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29163,7 +29161,7 @@ func newCmdAndroidBluetoothIBluetoothPan_GetDevicesMatchingConnectionStates() *c
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29203,11 +29201,11 @@ func newCmdAndroidBluetoothIBluetoothPan_GetDevicesMatchingConnectionStates() *c
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29225,7 +29223,7 @@ func newCmdAndroidBluetoothIBluetoothPan_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29252,11 +29250,11 @@ func newCmdAndroidBluetoothIBluetoothPan_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29272,7 +29270,7 @@ func newCmdAndroidBluetoothIBluetoothPan_SetConnectionPolicy() *cobra.Command {
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29304,11 +29302,11 @@ func newCmdAndroidBluetoothIBluetoothPan_SetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPan.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29338,7 +29336,7 @@ func newCmdAndroidBluetoothIBluetoothPanCallback_OnAvailable() *cobra.Command {
 		Use:   "on-available",
 		Short: "Call OnAvailable(iface string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29366,11 +29364,11 @@ func newCmdAndroidBluetoothIBluetoothPanCallback_OnAvailable() *cobra.Command {
 
 			err = svcProxy.OnAvailable(ctx, flagIface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPanCallback.OnAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -29388,7 +29386,7 @@ func newCmdAndroidBluetoothIBluetoothPanCallback_OnUnavailable() *cobra.Command 
 		Use:   "on-unavailable",
 		Short: "Call OnUnavailable()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29411,11 +29409,11 @@ func newCmdAndroidBluetoothIBluetoothPanCallback_OnUnavailable() *cobra.Command 
 
 			err = svcProxy.OnUnavailable(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPanCallback.OnUnavailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -29446,7 +29444,7 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetConnectedDevices() *cobra.Command {
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29471,11 +29469,11 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetConnectedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbap.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29491,7 +29489,7 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetDevicesMatchingConnectionStates() *
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29531,11 +29529,11 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetDevicesMatchingConnectionStates() *
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbap.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29553,7 +29551,7 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29580,11 +29578,11 @@ func newCmdAndroidBluetoothIBluetoothPbap_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbap.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29600,7 +29598,7 @@ func newCmdAndroidBluetoothIBluetoothPbap_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29627,11 +29625,11 @@ func newCmdAndroidBluetoothIBluetoothPbap_Disconnect() *cobra.Command {
 
 			err = svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbap.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -29647,7 +29645,7 @@ func newCmdAndroidBluetoothIBluetoothPbap_SetConnectionPolicy() *cobra.Command {
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29679,11 +29677,11 @@ func newCmdAndroidBluetoothIBluetoothPbap_SetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbap.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29718,7 +29716,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_Connect() *cobra.Command {
 		Use:   "connect",
 		Short: "Call Connect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29745,11 +29743,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_Connect() *cobra.Command {
 
 			result, err := svcProxy.Connect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.Connect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29765,7 +29763,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29792,11 +29790,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29812,7 +29810,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectedDevices() *cobra.Com
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29837,11 +29835,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectedDevices() *cobra.Com
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29857,7 +29855,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetDevicesMatchingConnectionStat
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29897,11 +29895,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetDevicesMatchingConnectionStat
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29919,7 +29917,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectionState() *cobra.Comm
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29946,11 +29944,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectionState() *cobra.Comm
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -29966,7 +29964,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_SetConnectionPolicy() *cobra.Com
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -29998,11 +29996,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_SetConnectionPolicy() *cobra.Com
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30020,7 +30018,7 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectionPolicy() *cobra.Com
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30047,11 +30045,11 @@ func newCmdAndroidBluetoothIBluetoothPbapClient_GetConnectionPolicy() *cobra.Com
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPbapClient.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30078,7 +30076,7 @@ func newCmdAndroidBluetoothIBluetoothPreferredAudioProfilesCallback_OnPreferredA
 		Use:   "on-preferred-audio-profiles-changed",
 		Short: "Call OnPreferredAudioProfilesChanged(device BluetoothDevice, preferredAudioProfiles Bundle, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30110,11 +30108,11 @@ func newCmdAndroidBluetoothIBluetoothPreferredAudioProfilesCallback_OnPreferredA
 
 			err = svcProxy.OnPreferredAudioProfilesChanged(ctx, flagDevice, flagPreferredAudioProfiles, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothPreferredAudioProfilesCallback.OnPreferredAudioProfilesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30143,7 +30141,7 @@ func newCmdAndroidBluetoothIBluetoothProfileCallback_GetProfileReply() *cobra.Co
 		Use:   "get-profile-reply",
 		Short: "Call GetProfileReply(binder_ binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30175,11 +30173,11 @@ func newCmdAndroidBluetoothIBluetoothProfileCallback_GetProfileReply() *cobra.Co
 
 			err = svcProxy.GetProfileReply(ctx, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothProfileCallback.GetProfileReply: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30209,7 +30207,7 @@ func newCmdAndroidBluetoothIBluetoothProfileServiceConnection_OnServiceConnected
 		Use:   "on-service-connected",
 		Short: "Call OnServiceConnected(comp ComponentName, service binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30243,11 +30241,11 @@ func newCmdAndroidBluetoothIBluetoothProfileServiceConnection_OnServiceConnected
 
 			err = svcProxy.OnServiceConnected(ctx, flagComp, flagService)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothProfileServiceConnection.OnServiceConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30265,7 +30263,7 @@ func newCmdAndroidBluetoothIBluetoothProfileServiceConnection_OnServiceDisconnec
 		Use:   "on-service-disconnected",
 		Short: "Call OnServiceDisconnected(comp ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30290,11 +30288,11 @@ func newCmdAndroidBluetoothIBluetoothProfileServiceConnection_OnServiceDisconnec
 
 			err = svcProxy.OnServiceDisconnected(ctx, flagComp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothProfileServiceConnection.OnServiceDisconnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30321,7 +30319,7 @@ func newCmdAndroidBluetoothIBluetoothQualityReportReadyCallback_OnBluetoothQuali
 		Use:   "on-bluetooth-quality-report-ready",
 		Short: "Call OnBluetoothQualityReportReady(device BluetoothDevice, bluetoothQualityReport BluetoothQualityReport, status int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30353,11 +30351,11 @@ func newCmdAndroidBluetoothIBluetoothQualityReportReadyCallback_OnBluetoothQuali
 
 			err = svcProxy.OnBluetoothQualityReportReady(ctx, flagDevice, flagBluetoothQualityReport, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothQualityReportReadyCallback.OnBluetoothQualityReportReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30394,7 +30392,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetState() *cobra.Command {
 		Use:   "get-state",
 		Short: "Call GetState(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30419,11 +30417,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetState() *cobra.Command {
 
 			result, err := svcProxy.GetState(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30439,7 +30437,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetClient() *cobra.Command {
 		Use:   "get-client",
 		Short: "Call GetClient(attributionSource AttributionSource) -> BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30464,11 +30462,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetClient() *cobra.Command {
 
 			result, err := svcProxy.GetClient(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetClient: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30484,7 +30482,7 @@ func newCmdAndroidBluetoothIBluetoothSap_Disconnect() *cobra.Command {
 		Use:   "disconnect",
 		Short: "Call Disconnect(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30511,11 +30509,11 @@ func newCmdAndroidBluetoothIBluetoothSap_Disconnect() *cobra.Command {
 
 			result, err := svcProxy.Disconnect(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.Disconnect: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30531,7 +30529,7 @@ func newCmdAndroidBluetoothIBluetoothSap_IsConnected() *cobra.Command {
 		Use:   "is-connected",
 		Short: "Call IsConnected(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30558,11 +30556,11 @@ func newCmdAndroidBluetoothIBluetoothSap_IsConnected() *cobra.Command {
 
 			result, err := svcProxy.IsConnected(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.IsConnected: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30578,7 +30576,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectedDevices() *cobra.Command {
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30603,11 +30601,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectedDevices() *cobra.Command {
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30623,7 +30621,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetDevicesMatchingConnectionStates() *c
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30663,11 +30661,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetDevicesMatchingConnectionStates() *c
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30685,7 +30683,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectionState() *cobra.Command {
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30712,11 +30710,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectionState() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30732,7 +30730,7 @@ func newCmdAndroidBluetoothIBluetoothSap_SetConnectionPolicy() *cobra.Command {
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30764,11 +30762,11 @@ func newCmdAndroidBluetoothIBluetoothSap_SetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30786,7 +30784,7 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectionPolicy() *cobra.Command {
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30813,11 +30811,11 @@ func newCmdAndroidBluetoothIBluetoothSap_GetConnectionPolicy() *cobra.Command {
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSap.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -30855,7 +30853,7 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterScanner() *cobra.Command {
 		Use:   "register-scanner",
 		Short: "Call RegisterScanner(callback IScannerCallback, workSource WorkSource, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30892,11 +30890,11 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterScanner() *cobra.Command {
 
 			err = svcProxy.RegisterScanner(ctx, flagCallback, flagWorkSource, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.RegisterScanner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30914,7 +30912,7 @@ func newCmdAndroidBluetoothIBluetoothScan_UnregisterScanner() *cobra.Command {
 		Use:   "unregister-scanner",
 		Short: "Call UnregisterScanner(scannerId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -30944,11 +30942,11 @@ func newCmdAndroidBluetoothIBluetoothScan_UnregisterScanner() *cobra.Command {
 
 			err = svcProxy.UnregisterScanner(ctx, flagScannerId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.UnregisterScanner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -30966,7 +30964,7 @@ func newCmdAndroidBluetoothIBluetoothScan_StartScan() *cobra.Command {
 		Use:   "start-scan",
 		Short: "Call StartScan(scannerId int32, settings ScanSettings, filters []ScanFilter, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31009,11 +31007,11 @@ func newCmdAndroidBluetoothIBluetoothScan_StartScan() *cobra.Command {
 
 			err = svcProxy.StartScan(ctx, flagScannerId, flagSettings, flagFilters, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.StartScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31033,7 +31031,7 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterPiAndStartScan() *cobra.Comman
 		Use:   "register-pi-and-start-scan",
 		Short: "Call RegisterPiAndStartScan(intent PendingIntent, settings ScanSettings, filters []ScanFilter, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31073,11 +31071,11 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterPiAndStartScan() *cobra.Comman
 
 			err = svcProxy.RegisterPiAndStartScan(ctx, flagIntent, flagSettings, flagFilters, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.RegisterPiAndStartScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31095,7 +31093,7 @@ func newCmdAndroidBluetoothIBluetoothScan_StopScan() *cobra.Command {
 		Use:   "stop-scan",
 		Short: "Call StopScan(scannerId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31125,11 +31123,11 @@ func newCmdAndroidBluetoothIBluetoothScan_StopScan() *cobra.Command {
 
 			err = svcProxy.StopScan(ctx, flagScannerId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.StopScan: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31147,7 +31145,7 @@ func newCmdAndroidBluetoothIBluetoothScan_StopScanForIntent() *cobra.Command {
 		Use:   "stop-scan-for-intent",
 		Short: "Call StopScanForIntent(intent PendingIntent, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31174,11 +31172,11 @@ func newCmdAndroidBluetoothIBluetoothScan_StopScanForIntent() *cobra.Command {
 
 			err = svcProxy.StopScanForIntent(ctx, flagIntent, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.StopScanForIntent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31194,7 +31192,7 @@ func newCmdAndroidBluetoothIBluetoothScan_FlushPendingBatchResults() *cobra.Comm
 		Use:   "flush-pending-batch-results",
 		Short: "Call FlushPendingBatchResults(scannerId int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31224,11 +31222,11 @@ func newCmdAndroidBluetoothIBluetoothScan_FlushPendingBatchResults() *cobra.Comm
 
 			err = svcProxy.FlushPendingBatchResults(ctx, flagScannerId, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.FlushPendingBatchResults: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31246,7 +31244,7 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterSync() *cobra.Command {
 		Use:   "register-sync",
 		Short: "Call RegisterSync(scanResult ScanResult, skip int32, timeout int32, callback IPeriodicAdvertisingCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31293,11 +31291,11 @@ func newCmdAndroidBluetoothIBluetoothScan_RegisterSync() *cobra.Command {
 
 			err = svcProxy.RegisterSync(ctx, flagScanResult, flagSkip, flagTimeout, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.RegisterSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31319,7 +31317,7 @@ func newCmdAndroidBluetoothIBluetoothScan_UnregisterSync() *cobra.Command {
 		Use:   "unregister-sync",
 		Short: "Call UnregisterSync(callback IPeriodicAdvertisingCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31354,11 +31352,11 @@ func newCmdAndroidBluetoothIBluetoothScan_UnregisterSync() *cobra.Command {
 
 			err = svcProxy.UnregisterSync(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.UnregisterSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31376,7 +31374,7 @@ func newCmdAndroidBluetoothIBluetoothScan_TransferSync() *cobra.Command {
 		Use:   "transfer-sync",
 		Short: "Call TransferSync(bda BluetoothDevice, serviceData int32, syncHandle int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31413,11 +31411,11 @@ func newCmdAndroidBluetoothIBluetoothScan_TransferSync() *cobra.Command {
 
 			err = svcProxy.TransferSync(ctx, flagBda, flagServiceData, flagSyncHandle, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.TransferSync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31437,7 +31435,7 @@ func newCmdAndroidBluetoothIBluetoothScan_TransferSetInfo() *cobra.Command {
 		Use:   "transfer-set-info",
 		Short: "Call TransferSetInfo(bda BluetoothDevice, serviceData int32, advertisingHandle int32, callback IPeriodicAdvertisingCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31484,11 +31482,11 @@ func newCmdAndroidBluetoothIBluetoothScan_TransferSetInfo() *cobra.Command {
 
 			err = svcProxy.TransferSetInfo(ctx, flagBda, flagServiceData, flagAdvertisingHandle, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.TransferSetInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31510,7 +31508,7 @@ func newCmdAndroidBluetoothIBluetoothScan_NumHwTrackFiltersAvailable() *cobra.Co
 		Use:   "num-hw-track-filters-available",
 		Short: "Call NumHwTrackFiltersAvailable(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31535,11 +31533,11 @@ func newCmdAndroidBluetoothIBluetoothScan_NumHwTrackFiltersAvailable() *cobra.Co
 
 			result, err := svcProxy.NumHwTrackFiltersAvailable(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothScan.NumHwTrackFiltersAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -31572,7 +31570,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_ConnectSocket() *cobra.Comman
 		Use:   "connect-socket",
 		Short: "Call ConnectSocket(device BluetoothDevice, type_ int32, uuid *ParcelUuid, port int32, flag int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31617,11 +31615,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_ConnectSocket() *cobra.Comman
 
 			result, err := svcProxy.ConnectSocket(ctx, flagDevice, flagType_, flagUuid, flagPort, flagFlag, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.ConnectSocket: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -31643,7 +31641,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_ConnectSocketWithOffload() *c
 		Use:   "connect-socket-with-offload",
 		Short: "Call ConnectSocketWithOffload(device BluetoothDevice, type_ int32, uuid *ParcelUuid, port int32, flag int32, dataPath int32, socketName string, hubId int64, endpointId int64, maximumPacketSize int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31713,11 +31711,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_ConnectSocketWithOffload() *c
 
 			result, err := svcProxy.ConnectSocketWithOffload(ctx, flagDevice, flagType_, flagUuid, flagPort, flagFlag, flagDataPath, flagSocketName, flagHubId, flagEndpointId, flagMaximumPacketSize, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.ConnectSocketWithOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -31749,7 +31747,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_CreateSocketChannel() *cobra.
 		Use:   "create-socket-channel",
 		Short: "Call CreateSocketChannel(type_ int32, serviceName string, uuid *ParcelUuid, port int32, flag int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31797,11 +31795,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_CreateSocketChannel() *cobra.
 
 			result, err := svcProxy.CreateSocketChannel(ctx, flagType_, flagServiceName, flagUuid, flagPort, flagFlag, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.CreateSocketChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -31825,7 +31823,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_CreateSocketChannelWithOffloa
 		Use:   "create-socket-channel-with-offload",
 		Short: "Call CreateSocketChannelWithOffload(type_ int32, serviceName string, uuid *ParcelUuid, port int32, flag int32, dataPath int32, socketName string, hubId int64, endpointId int64, maximumPacketSize int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31898,11 +31896,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_CreateSocketChannelWithOffloa
 
 			result, err := svcProxy.CreateSocketChannelWithOffload(ctx, flagType_, flagServiceName, flagUuid, flagPort, flagFlag, flagDataPath, flagSocketName, flagHubId, flagEndpointId, flagMaximumPacketSize, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.CreateSocketChannelWithOffload: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -31936,7 +31934,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_RequestMaximumTxDataLength() 
 		Use:   "request-maximum-tx-data-length",
 		Short: "Call RequestMaximumTxDataLength(device BluetoothDevice, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -31963,11 +31961,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_RequestMaximumTxDataLength() 
 
 			err = svcProxy.RequestMaximumTxDataLength(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.RequestMaximumTxDataLength: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -31983,7 +31981,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_GetL2capLocalChannelId() *cob
 		Use:   "get-l2cap-local-channel-id",
 		Short: "Call GetL2capLocalChannelId(connectionUuid ParcelUuid, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32010,11 +32008,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_GetL2capLocalChannelId() *cob
 
 			result, err := svcProxy.GetL2capLocalChannelId(ctx, flagConnectionUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.GetL2capLocalChannelId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32030,7 +32028,7 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_GetL2capRemoteChannelId() *co
 		Use:   "get-l2cap-remote-channel-id",
 		Short: "Call GetL2capRemoteChannelId(connectionUuid ParcelUuid, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32057,11 +32055,11 @@ func newCmdAndroidBluetoothIBluetoothSocketManager_GetL2capRemoteChannelId() *co
 
 			result, err := svcProxy.GetL2capRemoteChannelId(ctx, flagConnectionUuid, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothSocketManager.GetL2capRemoteChannelId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32116,7 +32114,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectedDevices() *cobra.
 		Use:   "get-connected-devices",
 		Short: "Call GetConnectedDevices(attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32141,11 +32139,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectedDevices() *cobra.
 
 			result, err := svcProxy.GetConnectedDevices(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetConnectedDevices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32161,7 +32159,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetDevicesMatchingConnectionS
 		Use:   "get-devices-matching-connection-states",
 		Short: "Call GetDevicesMatchingConnectionStates(states []int32, attributionSource AttributionSource) -> []BluetoothDevice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32201,11 +32199,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetDevicesMatchingConnectionS
 
 			result, err := svcProxy.GetDevicesMatchingConnectionStates(ctx, flagStates, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetDevicesMatchingConnectionStates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32223,7 +32221,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectionState() *cobra.C
 		Use:   "get-connection-state",
 		Short: "Call GetConnectionState(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32250,11 +32248,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectionState() *cobra.C
 
 			result, err := svcProxy.GetConnectionState(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetConnectionState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32270,7 +32268,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetConnectionPolicy() *cobra.
 		Use:   "set-connection-policy",
 		Short: "Call SetConnectionPolicy(device BluetoothDevice, connectionPolicy int32, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32302,11 +32300,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetConnectionPolicy() *cobra.
 
 			result, err := svcProxy.SetConnectionPolicy(ctx, flagDevice, flagConnectionPolicy, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32324,7 +32322,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectionPolicy() *cobra.
 		Use:   "get-connection-policy",
 		Short: "Call GetConnectionPolicy(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32351,11 +32349,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetConnectionPolicy() *cobra.
 
 			result, err := svcProxy.GetConnectionPolicy(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetConnectionPolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32371,7 +32369,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_IsVolumeOffsetAvailable() *co
 		Use:   "is-volume-offset-available",
 		Short: "Call IsVolumeOffsetAvailable(device BluetoothDevice, attributionSource AttributionSource) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32398,11 +32396,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_IsVolumeOffsetAvailable() *co
 
 			result, err := svcProxy.IsVolumeOffsetAvailable(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.IsVolumeOffsetAvailable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32418,7 +32416,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetNumberOfVolumeOffsetInstan
 		Use:   "get-number-of-volume-offset-instances",
 		Short: "Call GetNumberOfVolumeOffsetInstances(device BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32445,11 +32443,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetNumberOfVolumeOffsetInstan
 
 			result, err := svcProxy.GetNumberOfVolumeOffsetInstances(ctx, flagDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetNumberOfVolumeOffsetInstances: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32465,7 +32463,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetVolumeOffset() *cobra.Comm
 		Use:   "set-volume-offset",
 		Short: "Call SetVolumeOffset(device BluetoothDevice, instanceId int32, volumeOffset int32, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32502,11 +32500,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetVolumeOffset() *cobra.Comm
 
 			err = svcProxy.SetVolumeOffset(ctx, flagDevice, flagInstanceId, flagVolumeOffset, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetVolumeOffset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32526,7 +32524,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetDeviceVolume() *cobra.Comm
 		Use:   "set-device-volume",
 		Short: "Call SetDeviceVolume(device BluetoothDevice, volume int32, isGroupOp bool, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32563,11 +32561,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetDeviceVolume() *cobra.Comm
 
 			err = svcProxy.SetDeviceVolume(ctx, flagDevice, flagVolume, flagIsGroupOp, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetDeviceVolume: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32587,7 +32585,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_RegisterCallback() *cobra.Com
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IBluetoothVolumeControlCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32622,11 +32620,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_RegisterCallback() *cobra.Com
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32644,7 +32642,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_UnregisterCallback() *cobra.C
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IBluetoothVolumeControlCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32679,11 +32677,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_UnregisterCallback() *cobra.C
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32701,7 +32699,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_NotifyNewRegisteredCallback()
 		Use:   "notify-new-registered-callback",
 		Short: "Call NotifyNewRegisteredCallback(callback IBluetoothVolumeControlCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32736,11 +32734,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_NotifyNewRegisteredCallback()
 
 			err = svcProxy.NotifyNewRegisteredCallback(ctx, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.NotifyNewRegisteredCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32758,7 +32756,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetNumberOfAudioInputControlS
 		Use:   "get-number-of-audio-input-control-services",
 		Short: "Call GetNumberOfAudioInputControlServices(attributionSource AttributionSource, device BluetoothDevice) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32785,11 +32783,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetNumberOfAudioInputControlS
 
 			result, err := svcProxy.GetNumberOfAudioInputControlServices(ctx, flagAttributionSource, flagDevice)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetNumberOfAudioInputControlServices: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32805,7 +32803,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_RegisterAudioInputControlCall
 		Use:   "register-audio-input-control-callback",
 		Short: "Call RegisterAudioInputControlCallback(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, callback IAudioInputCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32847,11 +32845,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_RegisterAudioInputControlCall
 
 			err = svcProxy.RegisterAudioInputControlCallback(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.RegisterAudioInputControlCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32871,7 +32869,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_UnregisterAudioInputControlCa
 		Use:   "unregister-audio-input-control-callback",
 		Short: "Call UnregisterAudioInputControlCallback(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, callback IAudioInputCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32913,11 +32911,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_UnregisterAudioInputControlCa
 
 			err = svcProxy.UnregisterAudioInputControlCallback(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.UnregisterAudioInputControlCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -32937,7 +32935,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingUnit(
 		Use:   "get-audio-input-gain-setting-unit",
 		Short: "Call GetAudioInputGainSettingUnit(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -32969,11 +32967,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingUnit(
 
 			result, err := svcProxy.GetAudioInputGainSettingUnit(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputGainSettingUnit: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -32991,7 +32989,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingMin()
 		Use:   "get-audio-input-gain-setting-min",
 		Short: "Call GetAudioInputGainSettingMin(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33023,11 +33021,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingMin()
 
 			result, err := svcProxy.GetAudioInputGainSettingMin(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputGainSettingMin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33045,7 +33043,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingMax()
 		Use:   "get-audio-input-gain-setting-max",
 		Short: "Call GetAudioInputGainSettingMax(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33077,11 +33075,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSettingMax()
 
 			result, err := svcProxy.GetAudioInputGainSettingMax(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputGainSettingMax: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33099,7 +33097,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputDescription() *c
 		Use:   "get-audio-input-description",
 		Short: "Call GetAudioInputDescription(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33131,11 +33129,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputDescription() *c
 
 			result, err := svcProxy.GetAudioInputDescription(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33153,7 +33151,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_IsAudioInputDescriptionWritab
 		Use:   "is-audio-input-description-writable",
 		Short: "Call IsAudioInputDescriptionWritable(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33185,11 +33183,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_IsAudioInputDescriptionWritab
 
 			result, err := svcProxy.IsAudioInputDescriptionWritable(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.IsAudioInputDescriptionWritable: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33207,7 +33205,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputDescription() *c
 		Use:   "set-audio-input-description",
 		Short: "Call SetAudioInputDescription(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, description string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33244,11 +33242,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputDescription() *c
 
 			result, err := svcProxy.SetAudioInputDescription(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetAudioInputDescription: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33268,7 +33266,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputStatus() *cobra.
 		Use:   "get-audio-input-status",
 		Short: "Call GetAudioInputStatus(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33300,11 +33298,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputStatus() *cobra.
 
 			result, err := svcProxy.GetAudioInputStatus(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33322,7 +33320,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputType() *cobra.Co
 		Use:   "get-audio-input-type",
 		Short: "Call GetAudioInputType(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33354,11 +33352,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputType() *cobra.Co
 
 			result, err := svcProxy.GetAudioInputType(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputType: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33376,7 +33374,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSetting() *c
 		Use:   "get-audio-input-gain-setting",
 		Short: "Call GetAudioInputGainSetting(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33408,11 +33406,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainSetting() *c
 
 			result, err := svcProxy.GetAudioInputGainSetting(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputGainSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33430,7 +33428,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputGainSetting() *c
 		Use:   "set-audio-input-gain-setting",
 		Short: "Call SetAudioInputGainSetting(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, gainSetting int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33467,11 +33465,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputGainSetting() *c
 
 			result, err := svcProxy.SetAudioInputGainSetting(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagGainSetting)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetAudioInputGainSetting: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33491,7 +33489,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainMode() *cobr
 		Use:   "get-audio-input-gain-mode",
 		Short: "Call GetAudioInputGainMode(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33523,11 +33521,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputGainMode() *cobr
 
 			result, err := svcProxy.GetAudioInputGainMode(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputGainMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33545,7 +33543,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputGainMode() *cobr
 		Use:   "set-audio-input-gain-mode",
 		Short: "Call SetAudioInputGainMode(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, gainMode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33582,11 +33580,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputGainMode() *cobr
 
 			result, err := svcProxy.SetAudioInputGainMode(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagGainMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetAudioInputGainMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33606,7 +33604,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputMute() *cobra.Co
 		Use:   "get-audio-input-mute",
 		Short: "Call GetAudioInputMute(attributionSource AttributionSource, device BluetoothDevice, instanceId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33638,11 +33636,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_GetAudioInputMute() *cobra.Co
 
 			result, err := svcProxy.GetAudioInputMute(ctx, flagAttributionSource, flagDevice, flagInstanceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.GetAudioInputMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33660,7 +33658,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputMute() *cobra.Co
 		Use:   "set-audio-input-mute",
 		Short: "Call SetAudioInputMute(attributionSource AttributionSource, device BluetoothDevice, instanceId int32, mute int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33697,11 +33695,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControl_SetAudioInputMute() *cobra.Co
 
 			result, err := svcProxy.SetAudioInputMute(ctx, flagAttributionSource, flagDevice, flagInstanceId, flagMute)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControl.SetAudioInputMute: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -33735,7 +33733,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetChanged
 		Use:   "on-volume-offset-changed",
 		Short: "Call OnVolumeOffsetChanged(device BluetoothDevice, instanceId int32, volumeOffset int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33770,11 +33768,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetChanged
 
 			err = svcProxy.OnVolumeOffsetChanged(ctx, flagDevice, flagInstanceId, flagVolumeOffset)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControlCallback.OnVolumeOffsetChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -33794,7 +33792,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetAudioLo
 		Use:   "on-volume-offset-audio-location-changed",
 		Short: "Call OnVolumeOffsetAudioLocationChanged(device BluetoothDevice, instanceId int32, audioLocation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33829,11 +33827,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetAudioLo
 
 			err = svcProxy.OnVolumeOffsetAudioLocationChanged(ctx, flagDevice, flagInstanceId, flagAudioLocation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControlCallback.OnVolumeOffsetAudioLocationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -33853,7 +33851,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetAudioDe
 		Use:   "on-volume-offset-audio-description-changed",
 		Short: "Call OnVolumeOffsetAudioDescriptionChanged(device BluetoothDevice, instanceId int32, audioDescription string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33888,11 +33886,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnVolumeOffsetAudioDe
 
 			err = svcProxy.OnVolumeOffsetAudioDescriptionChanged(ctx, flagDevice, flagInstanceId, flagAudioDescription)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControlCallback.OnVolumeOffsetAudioDescriptionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -33912,7 +33910,7 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnDeviceVolumeChanged
 		Use:   "on-device-volume-changed",
 		Short: "Call OnDeviceVolumeChanged(device BluetoothDevice, volume int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -33942,11 +33940,11 @@ func newCmdAndroidBluetoothIBluetoothVolumeControlCallback_OnDeviceVolumeChanged
 
 			err = svcProxy.OnDeviceVolumeChanged(ctx, flagDevice, flagVolume)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IBluetoothVolumeControlCallback.OnDeviceVolumeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -33980,7 +33978,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetSupportedDistanceMeasurementM
 		Use:   "get-supported-distance-measurement-methods",
 		Short: "Call GetSupportedDistanceMeasurementMethods(attributionSource AttributionSource) -> []DistanceMeasurementMethod",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34005,11 +34003,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetSupportedDistanceMeasurementM
 
 			result, err := svcProxy.GetSupportedDistanceMeasurementMethods(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.GetSupportedDistanceMeasurementMethods: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -34025,7 +34023,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_StartDistanceMeasurement() *cobr
 		Use:   "start-distance-measurement",
 		Short: "Call StartDistanceMeasurement(uuid ParcelUuid, params DistanceMeasurementParams, callback IDistanceMeasurementCallback, attributionSource AttributionSource)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34064,11 +34062,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_StartDistanceMeasurement() *cobr
 
 			err = svcProxy.StartDistanceMeasurement(ctx, flagUuid, flagParams, flagCallback, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.StartDistanceMeasurement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -34086,7 +34084,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_StopDistanceMeasurement() *cobra
 		Use:   "stop-distance-measurement",
 		Short: "Call StopDistanceMeasurement(uuid ParcelUuid, device BluetoothDevice, method int32, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34120,11 +34118,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_StopDistanceMeasurement() *cobra
 
 			result, err := svcProxy.StopDistanceMeasurement(ctx, flagUuid, flagDevice, flagMethod, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.StopDistanceMeasurement: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -34142,7 +34140,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetChannelSoundingMaxSupportedSe
 		Use:   "get-channel-sounding-max-supported-security-level",
 		Short: "Call GetChannelSoundingMaxSupportedSecurityLevel(remoteDevice BluetoothDevice, attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34169,11 +34167,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetChannelSoundingMaxSupportedSe
 
 			result, err := svcProxy.GetChannelSoundingMaxSupportedSecurityLevel(ctx, flagRemoteDevice, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.GetChannelSoundingMaxSupportedSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -34189,7 +34187,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetLocalChannelSoundingMaxSuppor
 		Use:   "get-local-channel-sounding-max-supported-security-level",
 		Short: "Call GetLocalChannelSoundingMaxSupportedSecurityLevel(attributionSource AttributionSource) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34214,11 +34212,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetLocalChannelSoundingMaxSuppor
 
 			result, err := svcProxy.GetLocalChannelSoundingMaxSupportedSecurityLevel(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.GetLocalChannelSoundingMaxSupportedSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -34234,7 +34232,7 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetChannelSoundingSupportedSecur
 		Use:   "get-channel-sounding-supported-security-levels",
 		Short: "Call GetChannelSoundingSupportedSecurityLevels(attributionSource AttributionSource) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -34259,11 +34257,11 @@ func newCmdAndroidBluetoothIDistanceMeasurement_GetChannelSoundingSupportedSecur
 
 			result, err := svcProxy.GetChannelSoundingSupportedSecurityLevels(ctx, flagAttributionSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.bluetooth.IDistanceMeasurement.GetChannelSoundingSupportedSecurityLevels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

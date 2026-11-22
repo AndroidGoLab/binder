@@ -5,9 +5,7 @@
 package android_hardware_automotive_ivn
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetMyDeviceId() *cobra.
 		Use:   "get-my-device-id",
 		Short: "Call GetMyDeviceId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetMyDeviceId() *cobra.
 
 			result, err := svcProxy.GetMyDeviceId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetMyDeviceId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetOtherDeviceIds() *co
 		Use:   "get-other-device-ids",
 		Short: "Call GetOtherDeviceIds() -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -110,11 +108,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetOtherDeviceIds() *co
 
 			result, err := svcProxy.GetOtherDeviceIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetOtherDeviceIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -130,7 +128,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetDeviceIdForOccupantZ
 		Use:   "get-device-id-for-occupant-zone",
 		Short: "Call GetDeviceIdForOccupantZone(zoneId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -158,11 +156,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetDeviceIdForOccupantZ
 
 			result, err := svcProxy.GetDeviceIdForOccupantZone(ctx, flagZoneId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetDeviceIdForOccupantZone: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -180,7 +178,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetOccupantZonesForDevi
 		Use:   "get-occupant-zones-for-device",
 		Short: "Call GetOccupantZonesForDevice(androidDeviceId int32) -> []OccupantZoneInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -208,11 +206,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetOccupantZonesForDevi
 
 			result, err := svcProxy.GetOccupantZonesForDevice(ctx, flagAndroidDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetOccupantZonesForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -230,7 +228,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetMyEndpointInfo() *co
 		Use:   "get-my-endpoint-info",
 		Short: "Call GetMyEndpointInfo() -> EndpointInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -253,11 +251,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetMyEndpointInfo() *co
 
 			result, err := svcProxy.GetMyEndpointInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetMyEndpointInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -273,7 +271,7 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetEndpointInfoForDevic
 		Use:   "get-endpoint-info-for-device",
 		Short: "Call GetEndpointInfoForDevice(androidDeviceId int32) -> EndpointInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -301,11 +299,11 @@ func newCmdAndroidHardwareAutomotiveIvnIIvnAndroidDevice_GetEndpointInfoForDevic
 
 			result, err := svcProxy.GetEndpointInfoForDevice(ctx, flagAndroidDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.ivn.IIvnAndroidDevice.GetEndpointInfoForDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

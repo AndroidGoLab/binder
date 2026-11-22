@@ -5,10 +5,8 @@
 package android_hardware_oemlock
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidHardwareOemlockIOemLock_GetName() *cobra.Command {
 		Use:   "get-name",
 		Short: "Call GetName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidHardwareOemlockIOemLock_GetName() *cobra.Command {
 
 			result, err := svcProxy.GetName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.oemlock.IOemLock.GetName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidHardwareOemlockIOemLock_IsOemUnlockAllowedByCarrier() *cobra.C
 		Use:   "is-oem-unlock-allowed-by-carrier",
 		Short: "Call IsOemUnlockAllowedByCarrier() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -110,11 +108,11 @@ func newCmdAndroidHardwareOemlockIOemLock_IsOemUnlockAllowedByCarrier() *cobra.C
 
 			result, err := svcProxy.IsOemUnlockAllowedByCarrier(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.oemlock.IOemLock.IsOemUnlockAllowedByCarrier: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -130,7 +128,7 @@ func newCmdAndroidHardwareOemlockIOemLock_IsOemUnlockAllowedByDevice() *cobra.Co
 		Use:   "is-oem-unlock-allowed-by-device",
 		Short: "Call IsOemUnlockAllowedByDevice() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -153,11 +151,11 @@ func newCmdAndroidHardwareOemlockIOemLock_IsOemUnlockAllowedByDevice() *cobra.Co
 
 			result, err := svcProxy.IsOemUnlockAllowedByDevice(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.oemlock.IOemLock.IsOemUnlockAllowedByDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -173,7 +171,7 @@ func newCmdAndroidHardwareOemlockIOemLock_SetOemUnlockAllowedByCarrier() *cobra.
 		Use:   "set-oem-unlock-allowed-by-carrier",
 		Short: "Call SetOemUnlockAllowedByCarrier(allowed bool, signature []byte) -> OemLockSecureStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -210,11 +208,11 @@ func newCmdAndroidHardwareOemlockIOemLock_SetOemUnlockAllowedByCarrier() *cobra.
 
 			result, err := svcProxy.SetOemUnlockAllowedByCarrier(ctx, flagAllowed, flagSignature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.oemlock.IOemLock.SetOemUnlockAllowedByCarrier: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -234,7 +232,7 @@ func newCmdAndroidHardwareOemlockIOemLock_SetOemUnlockAllowedByDevice() *cobra.C
 		Use:   "set-oem-unlock-allowed-by-device",
 		Short: "Call SetOemUnlockAllowedByDevice(allowed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -262,11 +260,11 @@ func newCmdAndroidHardwareOemlockIOemLock_SetOemUnlockAllowedByDevice() *cobra.C
 
 			err = svcProxy.SetOemUnlockAllowedByDevice(ctx, flagAllowed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.oemlock.IOemLock.SetOemUnlockAllowedByDevice: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

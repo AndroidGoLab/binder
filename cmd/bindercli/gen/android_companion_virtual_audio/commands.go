@@ -5,10 +5,8 @@
 package android_companion_virtual_audio
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -45,7 +43,7 @@ func newCmdAndroidCompanionVirtualAudioIAudioConfigChangedCallback_OnPlaybackCon
 		Use:   "on-playback-config-changed",
 		Short: "Call OnPlaybackConfigChanged(configs []AudioPlaybackConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -79,11 +77,11 @@ func newCmdAndroidCompanionVirtualAudioIAudioConfigChangedCallback_OnPlaybackCon
 
 			err = svcProxy.OnPlaybackConfigChanged(ctx, flagConfigs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.audio.IAudioConfigChangedCallback.OnPlaybackConfigChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -101,7 +99,7 @@ func newCmdAndroidCompanionVirtualAudioIAudioConfigChangedCallback_OnRecordingCo
 		Use:   "on-recording-config-changed",
 		Short: "Call OnRecordingConfigChanged(configs []AudioRecordingConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -135,11 +133,11 @@ func newCmdAndroidCompanionVirtualAudioIAudioConfigChangedCallback_OnRecordingCo
 
 			err = svcProxy.OnRecordingConfigChanged(ctx, flagConfigs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.audio.IAudioConfigChangedCallback.OnRecordingConfigChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidCompanionVirtualAudioIAudioRoutingCallback_OnAppsNeedingAudioR
 		Use:   "on-apps-needing-audio-routing-changed",
 		Short: "Call OnAppsNeedingAudioRoutingChanged(appUids []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidCompanionVirtualAudioIAudioRoutingCallback_OnAppsNeedingAudioR
 
 			err = svcProxy.OnAppsNeedingAudioRoutingChanged(ctx, flagAppUids)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtual.audio.IAudioRoutingCallback.OnAppsNeedingAudioRoutingChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

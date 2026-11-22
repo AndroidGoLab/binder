@@ -5,9 +5,7 @@
 package fuzztest
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -39,7 +37,7 @@ func newCmdFuzztestITestService_RepeatData() *cobra.Command {
 		Use:   "repeat-data",
 		Short: "Call RepeatData(token bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdFuzztestITestService_RepeatData() *cobra.Command {
 
 			result, err := svcProxy.RepeatData(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("fuzztest.ITestService.RepeatData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

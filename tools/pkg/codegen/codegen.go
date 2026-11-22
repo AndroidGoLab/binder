@@ -3,7 +3,6 @@ package codegen
 import (
 	"errors"
 	"fmt"
-	"go/ast"
 	goparser "go/parser"
 	"go/token"
 	"os"
@@ -168,6 +167,9 @@ func (g *Generator) GenerateAll() (_err error) {
 
 	// Collect cycle types for sub-package generation.
 	g.CycleTypes = make(map[string]string)
+	if _, ok := registry.Lookup(windowConfigurationIdentity); ok {
+		g.CycleTypes[windowConfigurationIdentity] = "android.app.types"
+	}
 	cycleTypeCallback := func(qualifiedName, typesPkg string) {
 		g.CycleTypes[qualifiedName] = typesPkg
 	}
@@ -183,6 +185,20 @@ func (g *Generator) GenerateAll() (_err error) {
 		goPackage := lastPackageSegment(pkg)
 		if goPackage == "" {
 			goPackage = "aidl"
+		}
+
+		if qualifiedName == windowConfigurationIdentity {
+			body, err := g.generateDefinition(def, "windowconfiguration", qualifiedName, WithImportGraph(importGraph))
+			if err != nil {
+				return fmt.Errorf("generating shared WindowConfiguration body: %w", err)
+			}
+			dir := filepath.Join(g.OutputDir, windowConfigurationGoPackage)
+			const filename = "windowconfiguration.go"
+			if err := writeOutputFile(dir, filename, body); err != nil {
+				return fmt.Errorf("writing shared WindowConfiguration body: %w", err)
+			}
+			generatedFiles[filepath.Join(dir, filename)] = true
+			generatedDirs[dir] = true
 		}
 
 		src, err := g.generateDefinition(def, goPackage, qualifiedName,
@@ -451,7 +467,7 @@ func (g *Generator) generateCycleTypeSource(
 	}
 
 	goPackage := "types"
-	origPkg, typeName := definitionParts(registry, qualifiedName, def)
+	origPkg, _ := definitionParts(registry, qualifiedName, def)
 
 	if iface, isIface := def.(*parser.InterfaceDecl); isIface && !splitInterfaceHasStableSignature(iface, origPkg, registry, importGraph) {
 		return generateCycleInterfaceDefinition(iface, goPackage), nil
@@ -479,66 +495,15 @@ func (g *Generator) generateCycleTypeSource(
 		WithCycleTypeCallback(cycleTypeCallback),
 	)
 	if err == nil && len(projected) != 0 {
-		if decl, ok := def.(*parser.ParcelableDecl); ok {
-			err = checkSplitJavaFields(src, qualifiedName, AIDLToGoName(typeName), decl)
-			if err == nil {
-				canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph))
-				if canonicalErr != nil {
-					return nil, canonicalErr
-				}
-				blocked := make(map[string]string)
-				for _, field := range decl.JavaWireFormat {
-					name := AIDLToGoName(field.Name)
-					guard := field.GoType + " " + AIDLToGoName(typeName) + "." + name
-					if field.GoType != "" && strings.Contains(string(src), strconv.Quote(guard+": %w")) &&
-						!strings.Contains(string(canonical), strconv.Quote(guard+": %w")) {
-						blocked[name] = guard
-					}
-				}
-				err = verifyCycleParity(canonical, src, blocked)
+		if _, ok := def.(*parser.ParcelableDecl); ok {
+			canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph))
+			if canonicalErr != nil {
+				return nil, canonicalErr
 			}
+			err = verifyCycleParity(canonical, src)
 		}
 	}
 	return src, err
-}
-
-// checkSplitJavaFields rejects a copied delegate dropped without a codec error.
-//
-// Example: a blocked URI field must produce ErrIncompleteCodec, not shift later fields.
-func checkSplitJavaFields(src []byte, qualifiedName, goName string, decl *parser.ParcelableDecl) error {
-	if len(decl.Fields) != 0 {
-		return nil
-	}
-	file, err := goparser.ParseFile(token.NewFileSet(), qualifiedName, src, 0)
-	if err != nil {
-		return err
-	}
-	fields := make(map[string]bool)
-	for _, node := range file.Decls {
-		gen, ok := node.(*ast.GenDecl)
-		if !ok || gen.Tok != token.TYPE {
-			continue
-		}
-		for _, spec := range gen.Specs {
-			if st, ok := spec.(*ast.TypeSpec).Type.(*ast.StructType); ok {
-				for _, field := range st.Fields.List {
-					for _, name := range field.Names {
-						fields[name.Name] = true
-					}
-				}
-			}
-		}
-	}
-	for _, field := range decl.JavaWireFormat {
-		if field.GoType == "" || (field.WriteMethod != "delegate" && field.WriteMethod != "typed_object") {
-			continue
-		}
-		name := AIDLToGoName(field.Name)
-		if !fields[name] && !strings.Contains(string(src), strconv.Quote(field.GoType+" "+goName+"."+name+": %w")) {
-			return fmt.Errorf("cycle copy %s omitted Java wire field %s", qualifiedName, name)
-		}
-	}
-	return nil
 }
 
 // recordSplitImports records imports from the conservative emission pass.
@@ -738,6 +703,31 @@ func (g *Generator) GenerateAllSmokeTests() (_err error) {
 	return errors.Join(errs...)
 }
 
+// windowConfigurationIdentity names the Android Parcelable using shared codec ownership.
+//
+// Example: Configuration delegates to it without importing the android.app cycle.
+const windowConfigurationIdentity = "android.app.WindowConfiguration"
+
+// windowConfigurationGoPackage is the leaf package owning the shared codec.
+//
+// Example: the canonical and split Android app packages alias this type.
+const windowConfigurationGoPackage = "android/app/windowconfiguration"
+
+// windowConfigurationAlias exposes the shared generated codec in an owning package.
+//
+// Example: existing references to app.WindowConfiguration keep compiling.
+func windowConfigurationAlias(goPackage string) ([]byte, error) {
+	f := NewGoFile(goPackage)
+	f.AddImport(goModulePath+"/"+windowConfigurationGoPackage, "")
+	f.P("// Code generated by aidlgen. DO NOT EDIT.")
+	f.P("")
+	f.P("// WindowConfiguration is Android's unframed window bounds and state.")
+	f.P("//")
+	f.P("// Example: Configuration writes this body before its sequence fields.")
+	f.P("type WindowConfiguration = windowconfiguration.WindowConfiguration")
+	return f.Bytes()
+}
+
 // generateDefinition dispatches to the appropriate generator for a definition.
 func (g *Generator) generateDefinition(
 	def parser.Definition,
@@ -745,6 +735,9 @@ func (g *Generator) generateDefinition(
 	qualifiedName string,
 	extraOptions ...GenOption,
 ) ([]byte, error) {
+	if qualifiedName == windowConfigurationIdentity && goPackage != "windowconfiguration" {
+		return windowConfigurationAlias(goPackage)
+	}
 	registry := g.Resolver.Registry
 	aidlPkg, typeName := definitionParts(registry, qualifiedName, def)
 	baseOpts := []GenOption{WithRegistry(registry), WithCurrentPkg(aidlPkg), WithCurrentDef(qualifiedName)}

@@ -5,10 +5,8 @@
 package com_android_server_inputflinger
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdComAndroidServerInputflingerIInputFilter_IsEnabled() *cobra.Command {
 		Use:   "is-enabled",
 		Short: "Call IsEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -69,11 +67,11 @@ func newCmdComAndroidServerInputflingerIInputFilter_IsEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.IsEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -89,7 +87,7 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyKey() *cobra.Command {
 		Use:   "notify-key",
 		Short: "Call NotifyKey(event KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyKey() *cobra.Command {
 
 			err = svcProxy.NotifyKey(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.NotifyKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -162,7 +160,7 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyInputDevicesChanged() 
 		Use:   "notify-input-devices-changed",
 		Short: "Call NotifyInputDevicesChanged(deviceInfos []DeviceInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -196,11 +194,11 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyInputDevicesChanged() 
 
 			err = svcProxy.NotifyInputDevicesChanged(ctx, flagDeviceInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.NotifyInputDevicesChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -218,7 +216,7 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyConfigurationChanged()
 		Use:   "notify-configuration-changed",
 		Short: "Call NotifyConfigurationChanged(config InputFilterConfiguration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -246,11 +244,11 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyConfigurationChanged()
 
 			err = svcProxy.NotifyConfigurationChanged(ctx, flagConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFilter.NotifyConfigurationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdComAndroidServerInputflingerIInputFlingerRust_CreateInputFilter() *co
 		Use:   "create-input-filter",
 		Short: "Call CreateInputFilter(callbacks IInputFilterIInputFilterCallbacks) -> IInputFilter",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -313,11 +311,11 @@ func newCmdComAndroidServerInputflingerIInputFlingerRust_CreateInputFilter() *co
 
 			result, err := svcProxy.CreateInputFilter(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputFlingerRust.CreateInputFilter: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -346,7 +344,7 @@ func newCmdComAndroidServerInputflingerIInputThread_Finish() *cobra.Command {
 		Use:   "finish",
 		Short: "Call Finish()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -369,11 +367,11 @@ func newCmdComAndroidServerInputflingerIInputThread_Finish() *cobra.Command {
 
 			err = svcProxy.Finish(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.server.inputflinger.IInputThread.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

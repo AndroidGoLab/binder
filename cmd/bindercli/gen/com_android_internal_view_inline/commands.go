@@ -5,9 +5,7 @@
 package com_android_internal_view_inline
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnContent() *cobra
 		Use:   "on-content",
 		Short: "Call OnContent(content SurfaceControlViewHostSurfacePackage, width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -78,11 +76,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnContent() *cobra
 
 			err = svcProxy.OnContent(ctx, flagContent, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentCallback.OnContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -102,7 +100,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnClick() *cobra.C
 		Use:   "on-click",
 		Short: "Call OnClick()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -125,11 +123,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnClick() *cobra.C
 
 			err = svcProxy.OnClick(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentCallback.OnClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -145,7 +143,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnLongClick() *cob
 		Use:   "on-long-click",
 		Short: "Call OnLongClick()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -168,11 +166,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentCallback_OnLongClick() *cob
 
 			err = svcProxy.OnLongClick(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentCallback.OnLongClick: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -201,7 +199,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_ProvideContent() *
 		Use:   "provide-content",
 		Short: "Call ProvideContent(width int32, height int32, callback IInlineContentCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -244,11 +242,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_ProvideContent() *
 
 			err = svcProxy.ProvideContent(ctx, flagWidth, flagHeight, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentProvider.ProvideContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -270,7 +268,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_RequestSurfacePack
 		Use:   "request-surface-package",
 		Short: "Call RequestSurfacePackage()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -293,11 +291,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_RequestSurfacePack
 
 			err = svcProxy.RequestSurfacePackage(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentProvider.RequestSurfacePackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -313,7 +311,7 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_OnSurfacePackageRe
 		Use:   "on-surface-package-released",
 		Short: "Call OnSurfacePackageReleased()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -336,11 +334,11 @@ func newCmdComAndroidInternalViewInlineIInlineContentProvider_OnSurfacePackageRe
 
 			err = svcProxy.OnSurfacePackageReleased(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.internal.view.inline.IInlineContentProvider.OnSurfacePackageReleased: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -6095,6 +6095,7 @@ parcelables:
         - expression-derived field (byte)1
         - uncertain dest.writeParcelable(mHttpProxy,flags)
         - uncertain dest.writeParcelable(mNat64Prefix,0)
+        - unproved initializer ArrayList<LinkProperties>stackedLinks=newArrayList<>(mStackedLinks.values())
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalApiUrl:null,0)
         - ternary mParcelSensitiveFields?mCaptivePortalApiUrl:null
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalData:null,0)
@@ -6523,7 +6524,9 @@ parcelables:
           write_method: int32
       confined_java_codec: true
       java_wire_notes:
+        - unproved initializer finalQosSocketFilterqosSocketFilter=(QosSocketFilter)mQosFilter
         - uncertain qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
+        - unproved Parcel destination qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
         - skipped return;
         - 'skipped Log.e(LOG_TAG,"Parceling failed, unknown type of filter present: "+mQosFilter);'
     - name: QosSession
@@ -6551,6 +6554,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mDestination,flags)
+        - unproved initializer byte[]gatewayBytes=(mGateway==null)?null:mGateway.getAddress()
     - name: ScoredNetwork
       java_wire_format:
         - name: NetworkKey

@@ -67,11 +67,16 @@ func run(
 	// Build an index of parcelable short names → AIDL qualified names
 	// so that typed_object fields can be resolved to concrete Go types.
 	parcelableIndex := buildParcelableIndex(specs)
+	packages := make([]*spec.PackageSpec, 0, len(specs))
+	for _, pkg := range specs {
+		packages = append(packages, pkg)
+	}
+	completeJava := codegen.CompleteJavaParcelables(packages)
 
 	// Convert specs to parser AST and register in a type registry.
 	registry := resolver.NewTypeRegistry()
 	for _, ps := range specs {
-		if err := registerPackageSpec(registry, ps, parcelableIndex); err != nil {
+		if err := registerPackageSpec(registry, ps, parcelableIndex, completeJava); err != nil {
 			return fmt.Errorf("registering package %s: %w", ps.AIDLPackage, err)
 		}
 	}
@@ -85,10 +90,6 @@ func run(
 	// Generate Go code.
 	fmt.Fprintf(os.Stderr, "Generating Go code into %s...\n", outputDir)
 	gen := codegen.NewGenerator(r, outputDir)
-	packages := make([]*spec.PackageSpec, 0, len(specs))
-	for _, pkg := range specs {
-		packages = append(packages, pkg)
-	}
 	gen.IncompleteCodecs = codegen.IncompleteParcelables(packages)
 	gen.NativeImplsDir = nativeImplsDir
 	gen.SetSkipErrors(true)
@@ -250,6 +251,7 @@ func registerPackageSpec(
 	registry *resolver.TypeRegistry,
 	ps *spec.PackageSpec,
 	parcIdx parcelableIndex,
+	completeJava map[string]bool,
 ) error {
 	for _, iface := range ps.Interfaces {
 		qualifiedName := ps.AIDLPackage + "." + iface.Name
@@ -259,7 +261,7 @@ func registerPackageSpec(
 
 	for _, parc := range ps.Parcelables {
 		qualifiedName := ps.AIDLPackage + "." + parc.Name
-		def, err := convertParcelableToAST(parc, ps.AIDLPackage, parcIdx)
+		def, err := convertParcelableToAST(parc, ps.AIDLPackage, parcIdx, completeJava)
 		if err != nil {
 			return fmt.Errorf("parcelable %s: %w", qualifiedName, err)
 		}
@@ -364,7 +366,7 @@ func convertTypeRefToAST(
 		FixedSize: tr.FixedSize,
 	}
 
-	if tr.IsNullable {
+	if tr.IsNullable || (!tr.IsArray && tr.Binding != nil && tr.Binding.Canonical == "android.view.Display.Mode") {
 		ts.Annots = append(ts.Annots, &parser.Annotation{Name: "nullable"})
 	}
 
@@ -481,6 +483,7 @@ func convertParcelableToAST(
 	parc spec.ParcelableSpec,
 	currentPkg string,
 	parcIdx parcelableIndex,
+	completeJava map[string]bool,
 ) (*parser.ParcelableDecl, error) {
 	decl := &parser.ParcelableDecl{
 		ParcName:         parc.Name,
@@ -500,6 +503,10 @@ func convertParcelableToAST(
 		seenNames := map[string]int{} // track Go field names for dedup
 		jwfList := mergeNullFlagPairs(parc.JavaWireFormat)
 		for _, jwf := range jwfList {
+			if currentPkg == "android.content.res" && parc.Name == "Configuration" &&
+				jwf.Name == "1" && jwf.WriteMethod == "int32" && jwf.Condition == "userSetLocale" {
+				jwf.Name, jwf.WriteMethod, jwf.Condition = "UserSetLocale", "bool", ""
+			}
 			// Strip "This." prefix from field names to get clean Go
 			// identifiers. Java writeToParcel often references fields
 			// as "this.field" → spec records them as "This.field".
@@ -522,7 +529,8 @@ func convertParcelableToAST(
 						if identity == "" {
 							identity = parcIdx[e.DelegateType]
 						}
-						if (identity != "" || e.DelegateType != "") && !clipItemOpaqueProjection(currentPkg, parc.Name, jwf.Name, e.Name, identity) {
+						if (identity != "" || e.DelegateType != "") &&
+							(completeJava[identity] || !clipItemOpaqueProjection(currentPkg, parc.Name, jwf.Name, e.Name, identity)) {
 							return nil, fmt.Errorf("repeated field %s element %s: typed_object identity cannot be projected", jwf.Name, e.Name)
 						}
 					}
@@ -559,6 +567,12 @@ func convertParcelableToAST(
 			// the cycle-breaking back-edge computation for unrelated packages.
 			if (jwf.WriteMethod == "typed_object" || jwf.WriteMethod == "delegate") && validName {
 				qualifiedName := parcIdx[jwf.Name]
+				if currentPkg == "android.app" && parc.Name == "WindowConfiguration" {
+					switch jwf.Name {
+					case "Bounds", "AppBounds", "MaxBounds":
+						qualifiedName = "android.graphics.Rect"
+					}
+				}
 				if qualifiedName == "" && jwf.DelegateType != "" {
 					qualifiedName = parcIdx[jwf.DelegateType]
 				}
@@ -591,6 +605,21 @@ func convertParcelableToAST(
 			// field guarded by "hasGainmap()"), use the specific write_method
 			// but clear the condition — the codegen can't translate Java
 			// method calls to Go, and the field has no corresponding struct field.
+			if codegen.RequiredDisplayModeArray(currentPkg, parc, jwf.Name, jwf.WriteMethod) {
+				elementType := "int"
+				if jwf.WriteMethod == "float_array" {
+					elementType = "float"
+				}
+				wireFields = append(wireFields, parser.JavaWireField{
+					Name:        jwf.Name,
+					WriteMethod: "required_" + jwf.WriteMethod,
+				})
+				decl.Fields = append(decl.Fields, &parser.FieldDecl{
+					FieldName: jwf.Name,
+					Type:      &parser.TypeSpecifier{Name: elementType, IsArray: true},
+				})
+				continue
+			}
 			if !validName || !resolvableCond || !knownType {
 				wm := jwf.WriteMethod
 				// Fields with unresolvable conditions or invalid names that

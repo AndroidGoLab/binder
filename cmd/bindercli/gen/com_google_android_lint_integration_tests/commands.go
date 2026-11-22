@@ -5,8 +5,7 @@
 package com_google_android_lint_integration_tests
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdComGoogleAndroidLintIntegration_testsIFoo_Method() *cobra.Command {
 		Use:   "method",
 		Short: "Call Method()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdComGoogleAndroidLintIntegration_testsIFoo_Method() *cobra.Command {
 
 			err = svcProxy.Method(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.google.android.lint.integration_tests.IFoo.Method: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

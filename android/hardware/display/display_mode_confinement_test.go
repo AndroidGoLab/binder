@@ -41,9 +41,9 @@ func (t *modeTransport) Transact(_ context.Context, _ uint32, _ binder.Transacti
 	return t.reply, nil
 }
 
-// TestDisplayModeClearAndPresence checks null framing without decoding an unsupported body.
+// TestDisplayModeClearAndPresence exercises both display getters and setter framing.
 //
-// Example: a present result is distinguishable from a rejected setter argument.
+// Example: a present mode requires a complete body; a zero marker clears the preference.
 func TestDisplayModeClearAndPresence(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
@@ -55,10 +55,10 @@ func TestDisplayModeClearAndPresence(t *testing.T) {
 	require.GreaterOrEqual(t, len(request), 8)
 	require.Equal(t, []byte{7, 0, 0, 0, 0, 0, 0, 0}, request[len(request)-8:])
 	transport.request = nil
-	err := proxy.SetUserPreferredDisplayMode(ctx, 7, &view.DisplayMode{})
-	require.ErrorIs(t, err, parcel.ErrIncompleteCodec)
-	require.NotErrorIs(t, err, parcel.ErrIncompleteResult)
-	require.Nil(t, transport.request)
+	transport.reply = parcel.New()
+	binder.WriteStatus(transport.reply, nil)
+	require.NoError(t, proxy.SetUserPreferredDisplayMode(ctx, 7, &view.DisplayMode{}))
+	require.NotEmpty(t, transport.request)
 	for _, getter := range []func(context.Context, int32) (*view.DisplayMode, error){proxy.GetUserPreferredDisplayMode, proxy.GetSystemPreferredDisplayMode} {
 		transport.reply = parcel.New()
 		binder.WriteStatus(transport.reply, nil)
@@ -74,11 +74,21 @@ func TestDisplayModeClearAndPresence(t *testing.T) {
 		transport.reply.WriteInt32(1080)
 		transport.reply.WriteFloat32(60)
 		transport.reply.WriteFloat32(60)
-		transport.reply.WriteInt32(0)
-		transport.reply.WriteInt32(0)
+		transport.reply.WriteInt32(1)
+		transport.reply.WriteFloat32(30)
+		transport.reply.WriteInt32(1)
+		transport.reply.WriteInt32(2)
 		got, err = getter(ctx, 7)
-		require.ErrorIs(t, err, parcel.ErrIncompleteResult)
-		require.ErrorIs(t, err, parcel.ErrIncompleteCodec)
+		require.NoError(t, err)
+		require.NotNil(t, got)
+		require.Equal(t, int32(9), got.ModeId)
+		require.Equal(t, []float32{30}, got.AlternativeRefreshRates)
+		require.Equal(t, []int32{2}, got.SupportedHdrTypes)
+		transport.reply = parcel.New()
+		binder.WriteStatus(transport.reply, nil)
+		transport.reply.WriteInt32(1)
+		got, err = getter(ctx, 7)
+		require.Error(t, err)
 		require.Nil(t, got)
 		transport.reply = parcel.New()
 		binder.WriteStatus(transport.reply, parcel.ErrIncompleteCodec)

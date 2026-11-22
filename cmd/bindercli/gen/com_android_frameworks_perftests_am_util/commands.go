@@ -5,9 +5,7 @@
 package com_android_frameworks_perftests_am_util
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdComAndroidFrameworksPerftestsAmUtilICommandReceiver_SendCommand() *co
 		Use:   "send-command",
 		Short: "Call SendCommand(command int32, seq int32, sourcePackage string, targetPackage string, flags int32, bundle Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -91,11 +89,11 @@ func newCmdComAndroidFrameworksPerftestsAmUtilICommandReceiver_SendCommand() *co
 
 			err = svcProxy.SendCommand(ctx, flagCommand, flagSeq, flagSourcePackage, flagTargetPackage, flagFlags, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.perftests.am.util.ICommandReceiver.SendCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -132,7 +130,7 @@ func newCmdComAndroidFrameworksPerftestsAmUtilITimeReceiverCallback_SendTime() *
 		Use:   "send-time",
 		Short: "Call SendTime(type_ string, timeNs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -165,11 +163,11 @@ func newCmdComAndroidFrameworksPerftestsAmUtilITimeReceiverCallback_SendTime() *
 
 			err = svcProxy.SendTime(ctx, flagType_, flagTimeNs)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.frameworks.perftests.am.util.ITimeReceiverCallback.SendTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

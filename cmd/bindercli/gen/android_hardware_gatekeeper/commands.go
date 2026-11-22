@@ -5,10 +5,8 @@
 package android_hardware_gatekeeper
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_DeleteAllUsers() *cobra.Command 
 		Use:   "delete-all-users",
 		Short: "Call DeleteAllUsers()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -66,11 +64,11 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_DeleteAllUsers() *cobra.Command 
 
 			err = svcProxy.DeleteAllUsers(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gatekeeper.IGatekeeper.DeleteAllUsers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -86,7 +84,7 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_DeleteUser() *cobra.Command {
 		Use:   "delete-user",
 		Short: "Call DeleteUser(uid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_DeleteUser() *cobra.Command {
 
 			err = svcProxy.DeleteUser(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gatekeeper.IGatekeeper.DeleteUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -136,7 +134,7 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_Enroll() *cobra.Command {
 		Use:   "enroll",
 		Short: "Call Enroll(uid int32, currentPasswordHandle []byte, currentPassword []byte, desiredPassword []byte) -> GatekeeperEnrollResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -191,11 +189,11 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_Enroll() *cobra.Command {
 
 			result, err := svcProxy.Enroll(ctx, flagUid, flagCurrentPasswordHandle, flagCurrentPassword, flagDesiredPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gatekeeper.IGatekeeper.Enroll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -219,7 +217,7 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_Verify() *cobra.Command {
 		Use:   "verify",
 		Short: "Call Verify(uid int32, challenge int64, enrolledPasswordHandle []byte, providedPassword []byte) -> GatekeeperVerifyResponse",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -270,11 +268,11 @@ func newCmdAndroidHardwareGatekeeperIGatekeeper_Verify() *cobra.Command {
 
 			result, err := svcProxy.Verify(ctx, flagUid, flagChallenge, flagEnrolledPasswordHandle, flagProvidedPassword)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.gatekeeper.IGatekeeper.Verify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

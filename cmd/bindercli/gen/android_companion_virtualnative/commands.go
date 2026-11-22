@@ -5,9 +5,7 @@
 package android_companion_virtualnative
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidCompanionVirtualnativeIVirtualDeviceManagerNative_GetDeviceIds
 		Use:   "get-device-ids-for-uid",
 		Short: "Call GetDeviceIdsForUid(uid int32) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidCompanionVirtualnativeIVirtualDeviceManagerNative_GetDeviceIds
 
 			result, err := svcProxy.GetDeviceIdsForUid(ctx, flagUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualnative.IVirtualDeviceManagerNative.GetDeviceIdsForUid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -90,7 +88,7 @@ func newCmdAndroidCompanionVirtualnativeIVirtualDeviceManagerNative_GetDevicePol
 		Use:   "get-device-policy",
 		Short: "Call GetDevicePolicy(deviceId int32, policyType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -123,11 +121,11 @@ func newCmdAndroidCompanionVirtualnativeIVirtualDeviceManagerNative_GetDevicePol
 
 			result, err := svcProxy.GetDevicePolicy(ctx, flagDeviceId, flagPolicyType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.companion.virtualnative.IVirtualDeviceManagerNative.GetDevicePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

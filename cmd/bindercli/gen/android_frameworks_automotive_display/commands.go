@@ -5,9 +5,7 @@
 package android_frameworks_automotive_display
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -44,7 +42,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetDisplayIdList()
 		Use:   "get-display-id-list",
 		Short: "Call GetDisplayIdList() -> []int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -67,11 +65,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetDisplayIdList()
 
 			result, err := svcProxy.GetDisplayIdList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.GetDisplayIdList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -87,7 +85,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetDisplayInfo() *
 		Use:   "get-display-info",
 		Short: "Call GetDisplayInfo(id int64) -> DisplayDesc",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -115,11 +113,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetDisplayInfo() *
 
 			result, err := svcProxy.GetDisplayInfo(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.GetDisplayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -137,7 +135,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetHGraphicBufferP
 		Use:   "get-h-graphic-buffer-producer",
 		Short: "Call GetHGraphicBufferProducer(id int64) -> NativeHandle",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -165,11 +163,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetHGraphicBufferP
 
 			result, err := svcProxy.GetHGraphicBufferProducer(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.GetHGraphicBufferProducer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -187,7 +185,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_HideWindow() *cobr
 		Use:   "hide-window",
 		Short: "Call HideWindow(id int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_HideWindow() *cobr
 
 			err = svcProxy.HideWindow(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.HideWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -237,7 +235,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_ShowWindow() *cobr
 		Use:   "show-window",
 		Short: "Call ShowWindow(id int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -265,11 +263,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_ShowWindow() *cobr
 
 			err = svcProxy.ShowWindow(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.ShowWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -287,7 +285,7 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetSurface() *cobr
 		Use:   "get-surface",
 		Short: "Call GetSurface(id int64) -> Surface",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -315,11 +313,11 @@ func newCmdAndroidFrameworksAutomotiveDisplayICarDisplayProxy_GetSurface() *cobr
 
 			result, err := svcProxy.GetSurface(ctx, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.automotive.display.ICarDisplayProxy.GetSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

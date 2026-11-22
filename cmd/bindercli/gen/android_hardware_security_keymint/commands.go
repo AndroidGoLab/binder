@@ -5,11 +5,9 @@
 package android_hardware_security_keymint
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -60,7 +58,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetHardwareInfo() *cobra
 		Use:   "get-hardware-info",
 		Short: "Call GetHardwareInfo() -> KeyMintHardwareInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -83,11 +81,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetHardwareInfo() *cobra
 
 			result, err := svcProxy.GetHardwareInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.GetHardwareInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -103,7 +101,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_AddRngEntropy() *cobra.C
 		Use:   "add-rng-entropy",
 		Short: "Call AddRngEntropy(data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -135,11 +133,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_AddRngEntropy() *cobra.C
 
 			err = svcProxy.AddRngEntropy(ctx, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.AddRngEntropy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -157,7 +155,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GenerateKey() *cobra.Com
 		Use:   "generate-key",
 		Short: "Call GenerateKey(keyParams []KeyParameter, attestationKey *AttestationKey) -> KeyCreationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GenerateKey() *cobra.Com
 
 			result, err := svcProxy.GenerateKey(ctx, flagKeyParams, flagAttestationKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.GenerateKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -238,7 +236,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ImportKey() *cobra.Comma
 		Use:   "import-key",
 		Short: "Call ImportKey(keyParams []KeyParameter, keyFormat KeyFormat, keyData []byte, attestationKey *AttestationKey) -> KeyCreationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -309,11 +307,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ImportKey() *cobra.Comma
 
 			result, err := svcProxy.ImportKey(ctx, flagKeyParams, flagKeyFormat, flagKeyData, flagAttestationKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.ImportKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -338,7 +336,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ImportWrappedKey() *cobr
 		Use:   "import-wrapped-key",
 		Short: "Call ImportWrappedKey(wrappedKeyData []byte, wrappingKeyBlob []byte, maskingKey []byte, unwrappingParams []KeyParameter, passwordSid int64, biometricSid int64) -> KeyCreationResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -409,11 +407,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ImportWrappedKey() *cobr
 
 			result, err := svcProxy.ImportWrappedKey(ctx, flagWrappedKeyData, flagWrappingKeyBlob, flagMaskingKey, flagUnwrappingParams, flagPasswordSid, flagBiometricSid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.ImportWrappedKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -441,7 +439,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_UpgradeKey() *cobra.Comm
 		Use:   "upgrade-key",
 		Short: "Call UpgradeKey(keyBlobToUpgrade []byte, upgradeParams []KeyParameter) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -484,11 +482,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_UpgradeKey() *cobra.Comm
 
 			result, err := svcProxy.UpgradeKey(ctx, flagKeyBlobToUpgrade, flagUpgradeParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.UpgradeKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -508,7 +506,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeleteKey() *cobra.Comma
 		Use:   "delete-key",
 		Short: "Call DeleteKey(keyBlob []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -540,11 +538,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeleteKey() *cobra.Comma
 
 			err = svcProxy.DeleteKey(ctx, flagKeyBlob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.DeleteKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -562,7 +560,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeleteAllKeys() *cobra.C
 		Use:   "delete-all-keys",
 		Short: "Call DeleteAllKeys()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -585,11 +583,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeleteAllKeys() *cobra.C
 
 			err = svcProxy.DeleteAllKeys(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.DeleteAllKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -605,7 +603,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DestroyAttestationIds() 
 		Use:   "destroy-attestation-ids",
 		Short: "Call DestroyAttestationIds()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -628,11 +626,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DestroyAttestationIds() 
 
 			err = svcProxy.DestroyAttestationIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.DestroyAttestationIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -648,7 +646,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_Begin() *cobra.Command {
 		Use:   "begin",
 		Short: "Call Begin(purpose KeyPurpose, keyBlob []byte, params []KeyParameter, authToken *HardwareAuthToken) -> BeginResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -713,11 +711,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_Begin() *cobra.Command {
 
 			result, err := svcProxy.Begin(ctx, flagPurpose, flagKeyBlob, flagParams, flagAuthToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.Begin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -745,7 +743,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeviceLocked() *cobra.Co
 		Use:   "device-locked",
 		Short: "Call DeviceLocked(passwordOnly bool, timestampToken *TimeStampToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -785,11 +783,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_DeviceLocked() *cobra.Co
 
 			err = svcProxy.DeviceLocked(ctx, flagPasswordOnly, flagTimestampToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.DeviceLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -810,7 +808,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_EarlyBootEnded() *cobra.
 		Use:   "early-boot-ended",
 		Short: "Call EarlyBootEnded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -833,11 +831,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_EarlyBootEnded() *cobra.
 
 			err = svcProxy.EarlyBootEnded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.EarlyBootEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -853,7 +851,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ConvertStorageKeyToEphem
 		Use:   "convert-storage-key-to-ephemeral",
 		Short: "Call ConvertStorageKeyToEphemeral(storageKeyBlob []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -885,11 +883,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_ConvertStorageKeyToEphem
 
 			result, err := svcProxy.ConvertStorageKeyToEphemeral(ctx, flagStorageKeyBlob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.ConvertStorageKeyToEphemeral: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -907,7 +905,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetKeyCharacteristics() 
 		Use:   "get-key-characteristics",
 		Short: "Call GetKeyCharacteristics(keyBlob []byte, appId []byte, appData []byte) -> []KeyCharacteristics",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -957,11 +955,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetKeyCharacteristics() 
 
 			result, err := svcProxy.GetKeyCharacteristics(ctx, flagKeyBlob, flagAppId, flagAppData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.GetKeyCharacteristics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -983,7 +981,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetRootOfTrustChallenge(
 		Use:   "get-root-of-trust-challenge",
 		Short: "Call GetRootOfTrustChallenge() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1006,11 +1004,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetRootOfTrustChallenge(
 
 			result, err := svcProxy.GetRootOfTrustChallenge(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.GetRootOfTrustChallenge: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1026,7 +1024,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetRootOfTrust() *cobra.
 		Use:   "get-root-of-trust",
 		Short: "Call GetRootOfTrust(challenge []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1058,11 +1056,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_GetRootOfTrust() *cobra.
 
 			result, err := svcProxy.GetRootOfTrust(ctx, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.GetRootOfTrust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1080,7 +1078,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_SendRootOfTrust() *cobra
 		Use:   "send-root-of-trust",
 		Short: "Call SendRootOfTrust(rootOfTrust []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1112,11 +1110,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintDevice_SendRootOfTrust() *cobra
 
 			err = svcProxy.SendRootOfTrust(ctx, flagRootOfTrust)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintDevice.SendRootOfTrust: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1148,7 +1146,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_UpdateAad() *cobra.Co
 		Use:   "update-aad",
 		Short: "Call UpdateAad(input []byte, authToken *HardwareAuthToken, timeStampToken *TimeStampToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1208,11 +1206,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_UpdateAad() *cobra.Co
 
 			err = svcProxy.UpdateAad(ctx, flagInput, flagAuthToken, flagTimeStampToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintOperation.UpdateAad: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1239,7 +1237,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Update() *cobra.Comma
 		Use:   "update",
 		Short: "Call Update(input []byte, authToken *HardwareAuthToken, timeStampToken *TimeStampToken) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1299,11 +1297,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Update() *cobra.Comma
 
 			result, err := svcProxy.Update(ctx, flagInput, flagAuthToken, flagTimeStampToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintOperation.Update: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1330,7 +1328,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Finish() *cobra.Comma
 		Use:   "finish",
 		Short: "Call Finish(input []byte, signature []byte, authToken *HardwareAuthToken, timestampToken *TimeStampToken, confirmationToken []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1408,11 +1406,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Finish() *cobra.Comma
 
 			result, err := svcProxy.Finish(ctx, flagInput, flagSignature, flagAuthToken, flagTimestampToken, flagConfirmationToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintOperation.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1443,7 +1441,7 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Abort() *cobra.Comman
 		Use:   "abort",
 		Short: "Call Abort()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1466,11 +1464,11 @@ func newCmdAndroidHardwareSecurityKeymintIKeyMintOperation_Abort() *cobra.Comman
 
 			err = svcProxy.Abort(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IKeyMintOperation.Abort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1500,7 +1498,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GetHardwa
 		Use:   "get-hardware-info",
 		Short: "Call GetHardwareInfo() -> RpcHardwareInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1523,11 +1521,11 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GetHardwa
 
 			result, err := svcProxy.GetHardwareInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GetHardwareInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1543,7 +1541,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateE
 		Use:   "generate-ecdsa-p256-key-pair",
 		Short: "Call GenerateEcdsaP256KeyPair(testMode bool, macedPublicKey MacedPublicKey) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1572,11 +1570,11 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateE
 			var flagMacedPublicKey keymint.MacedPublicKey
 			result, err := svcProxy.GenerateEcdsaP256KeyPair(ctx, flagTestMode, flagMacedPublicKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateEcdsaP256KeyPair: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1594,7 +1592,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 		Use:   "generate-certificate-request",
 		Short: "Call GenerateCertificateRequest(testMode bool, keysToSign []MacedPublicKey, endpointEncryptionCertChain []byte, challenge []byte, deviceInfo DeviceInfo, protectedData ProtectedData) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1653,11 +1651,11 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 			var flagProtectedData keymint.ProtectedData
 			result, err := svcProxy.GenerateCertificateRequest(ctx, flagTestMode, flagKeysToSign, flagEndpointEncryptionCertChain, flagChallenge, flagDeviceInfo, flagProtectedData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateCertificateRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1681,7 +1679,7 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 		Use:   "generate-certificate-request-v2",
 		Short: "Call GenerateCertificateRequestV2(keysToSign []MacedPublicKey, challenge []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1724,11 +1722,11 @@ func newCmdAndroidHardwareSecurityKeymintIRemotelyProvisionedComponent_GenerateC
 
 			result, err := svcProxy.GenerateCertificateRequestV2(ctx, flagKeysToSign, flagChallenge)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.security.keymint.IRemotelyProvisionedComponent.GenerateCertificateRequestV2: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

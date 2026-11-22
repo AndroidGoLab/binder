@@ -200,26 +200,22 @@ func (p *WifiScannerImplProxy) Scan(
 	scanSettings *SingleScanSettings,
 ) (bool, error) {
 	var _result bool
-	if scanSettings != nil {
-		return _result, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings scanSettings: %w", parcel.ErrIncompleteCodec)
-	}
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
 	_compiledDescs := []string{
 		"Landroid/net/wifi/nl80211/SingleScanSettings;",
 	}
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(0)
-	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
-			switch _pi {
-			case 0:
-				_data.WriteInt32(0)
-			}
-		}
+	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
+		return _result, fmt.Errorf("scan: incompatible native scanner signature")
+	}
+	if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+		return _result, _err
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
@@ -232,6 +228,11 @@ func (p *WifiScannerImplProxy) Scan(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -250,26 +251,22 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	scanSettings *SingleScanSettings,
 ) (int32, error) {
 	var _result int32
-	if scanSettings != nil {
-		return _result, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings scanSettings: %w", parcel.ErrIncompleteCodec)
-	}
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
 	_compiledDescs := []string{
 		"Landroid/net/wifi/nl80211/SingleScanSettings;",
 	}
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(0)
-	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
-			switch _pi {
-			case 0:
-				_data.WriteInt32(0)
-			}
-		}
+	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
+		return _result, fmt.Errorf("scanRequest: incompatible native scanner signature")
+	}
+	if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+		return _result, _err
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
@@ -282,6 +279,11 @@ func (p *WifiScannerImplProxy) ScanRequest(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -412,26 +414,22 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	pnoSettings *PnoSettings,
 ) (bool, error) {
 	var _result bool
-	if pnoSettings != nil {
-		return _result, fmt.Errorf("android.net.wifi.nl80211.PnoSettings pnoSettings: %w", parcel.ErrIncompleteCodec)
-	}
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
 	_compiledDescs := []string{
 		"Landroid/net/wifi/nl80211/PnoSettings;",
 	}
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(0)
-	} else {
-		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
-		for _, _pi := range _paramMap {
-			switch _pi {
-			case 0:
-				_data.WriteInt32(0)
-			}
-		}
+	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
+		return _result, fmt.Errorf("startPnoScan: incompatible native scanner signature")
+	}
+	if _err := writeRequiredScannerSettings(_data, pnoSettings); _err != nil {
+		return _result, _err
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
@@ -444,6 +442,11 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -581,44 +584,54 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiScannerImplScan:
-		var _arg_scanSettings *SingleScanSettings
-		{
-			_marker, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _marker != 0 {
-				return nil, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings _arg_scanSettings: %w", parcel.ErrIncompleteCodec)
-			}
+		_arg_scanSettings, _err := readRequiredScannerSettings[SingleScanSettings](_data)
+		if _err != nil {
+			return nil, _err
 		}
 		_result, _err := s.Impl.Scan(ctx, _arg_scanSettings)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiScannerImplScanRequest:
-		var _arg_scanSettings *SingleScanSettings
-		{
-			_marker, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _marker != 0 {
-				return nil, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings _arg_scanSettings: %w", parcel.ErrIncompleteCodec)
-			}
+		_arg_scanSettings, _err := readRequiredScannerSettings[SingleScanSettings](_data)
+		if _err != nil {
+			return nil, _err
 		}
 		_result, _err := s.Impl.ScanRequest(ctx, _arg_scanSettings)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiScannerImplSubscribeScanEvents:
 		var _arg_handler IScanEvent
@@ -653,24 +666,29 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_err := s.Impl.UnsubscribePnoScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplStartPnoScan:
-		var _arg_pnoSettings *PnoSettings
-		{
-			_marker, _err := _data.ReadInt32()
-			if _err != nil {
-				return nil, _err
-			}
-			if _marker != 0 {
-				return nil, fmt.Errorf("android.net.wifi.nl80211.PnoSettings _arg_pnoSettings: %w", parcel.ErrIncompleteCodec)
-			}
+		_arg_pnoSettings, _err := readRequiredScannerSettings[PnoSettings](_data)
+		if _err != nil {
+			return nil, _err
 		}
 		_result, _err := s.Impl.StartPnoScan(ctx, _arg_pnoSettings)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiScannerImplStopPnoScan:
 		_result, _err := s.Impl.StopPnoScan(ctx)

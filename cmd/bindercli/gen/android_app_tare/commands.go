@@ -5,8 +5,7 @@
 package android_app_tare
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdAndroidAppTareIEconomyManager_GetEnabledMode() *cobra.Command {
 		Use:   "get-enabled-mode",
 		Short: "Call GetEnabledMode() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdAndroidAppTareIEconomyManager_GetEnabledMode() *cobra.Command {
 
 			result, err := svcProxy.GetEnabledMode(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.tare.IEconomyManager.GetEnabledMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

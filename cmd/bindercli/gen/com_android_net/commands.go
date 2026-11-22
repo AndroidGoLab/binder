@@ -5,9 +5,7 @@
 package com_android_net
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -41,7 +39,7 @@ func newCmdComAndroidNetIProxyCallback_GetProxyPort() *cobra.Command {
 		Use:   "get-proxy-port",
 		Short: "Call GetProxyPort(callback binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdComAndroidNetIProxyCallback_GetProxyPort() *cobra.Command {
 
 			err = svcProxy.GetProxyPort(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.net.IProxyCallback.GetProxyPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdComAndroidNetIProxyPortListener_SetProxyPort() *cobra.Command {
 		Use:   "set-proxy-port",
 		Short: "Call SetProxyPort(port int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdComAndroidNetIProxyPortListener_SetProxyPort() *cobra.Command {
 
 			err = svcProxy.SetProxyPort(ctx, flagPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.net.IProxyPortListener.SetProxyPort: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdComAndroidNetIProxyService_ResolvePacFile() *cobra.Command {
 		Use:   "resolve-pac-file",
 		Short: "Call ResolvePacFile(host string, url string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -201,11 +199,11 @@ func newCmdComAndroidNetIProxyService_ResolvePacFile() *cobra.Command {
 
 			result, err := svcProxy.ResolvePacFile(ctx, flagHost, flagUrl)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.net.IProxyService.ResolvePacFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -225,7 +223,7 @@ func newCmdComAndroidNetIProxyService_SetPacFile() *cobra.Command {
 		Use:   "set-pac-file",
 		Short: "Call SetPacFile(scriptContents string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -253,11 +251,11 @@ func newCmdComAndroidNetIProxyService_SetPacFile() *cobra.Command {
 
 			err = svcProxy.SetPacFile(ctx, flagScriptContents)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.net.IProxyService.SetPacFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

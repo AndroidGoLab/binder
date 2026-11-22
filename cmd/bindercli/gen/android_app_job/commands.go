@@ -5,9 +5,7 @@
 package android_app_job
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -52,7 +50,7 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeGetTransferredDownloadBytesMessa
 		Use:   "acknowledge-get-transferred-download-bytes-message",
 		Short: "Call AcknowledgeGetTransferredDownloadBytesMessage(jobId int32, workId int32, transferredBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -90,11 +88,11 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeGetTransferredDownloadBytesMessa
 
 			err = svcProxy.AcknowledgeGetTransferredDownloadBytesMessage(ctx, flagJobId, flagWorkId, flagTransferredBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.AcknowledgeGetTransferredDownloadBytesMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -116,7 +114,7 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeGetTransferredUploadBytesMessage
 		Use:   "acknowledge-get-transferred-upload-bytes-message",
 		Short: "Call AcknowledgeGetTransferredUploadBytesMessage(jobId int32, workId int32, transferredBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -154,11 +152,11 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeGetTransferredUploadBytesMessage
 
 			err = svcProxy.AcknowledgeGetTransferredUploadBytesMessage(ctx, flagJobId, flagWorkId, flagTransferredBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.AcknowledgeGetTransferredUploadBytesMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -180,7 +178,7 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeStartMessage() *cobra.Command {
 		Use:   "acknowledge-start-message",
 		Short: "Call AcknowledgeStartMessage(jobId int32, ongoing bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -213,11 +211,11 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeStartMessage() *cobra.Command {
 
 			err = svcProxy.AcknowledgeStartMessage(ctx, flagJobId, flagOngoing)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.AcknowledgeStartMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -237,7 +235,7 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeStopMessage() *cobra.Command {
 		Use:   "acknowledge-stop-message",
 		Short: "Call AcknowledgeStopMessage(jobId int32, reschedule bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -270,11 +268,11 @@ func newCmdAndroidAppJobIJobCallback_AcknowledgeStopMessage() *cobra.Command {
 
 			err = svcProxy.AcknowledgeStopMessage(ctx, flagJobId, flagReschedule)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.AcknowledgeStopMessage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -294,7 +292,7 @@ func newCmdAndroidAppJobIJobCallback_DequeueWork() *cobra.Command {
 		Use:   "dequeue-work",
 		Short: "Call DequeueWork(jobId int32) -> JobWorkItem",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -322,11 +320,11 @@ func newCmdAndroidAppJobIJobCallback_DequeueWork() *cobra.Command {
 
 			result, err := svcProxy.DequeueWork(ctx, flagJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.DequeueWork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -344,7 +342,7 @@ func newCmdAndroidAppJobIJobCallback_CompleteWork() *cobra.Command {
 		Use:   "complete-work",
 		Short: "Call CompleteWork(jobId int32, workId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -377,11 +375,11 @@ func newCmdAndroidAppJobIJobCallback_CompleteWork() *cobra.Command {
 
 			result, err := svcProxy.CompleteWork(ctx, flagJobId, flagWorkId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.CompleteWork: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -401,7 +399,7 @@ func newCmdAndroidAppJobIJobCallback_JobFinished() *cobra.Command {
 		Use:   "job-finished",
 		Short: "Call JobFinished(jobId int32, reschedule bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -434,11 +432,11 @@ func newCmdAndroidAppJobIJobCallback_JobFinished() *cobra.Command {
 
 			err = svcProxy.JobFinished(ctx, flagJobId, flagReschedule)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.JobFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -458,7 +456,7 @@ func newCmdAndroidAppJobIJobCallback_UpdateEstimatedNetworkBytes() *cobra.Comman
 		Use:   "update-estimated-network-bytes",
 		Short: "Call UpdateEstimatedNetworkBytes(jobId int32, item JobWorkItem, downloadBytes int64, uploadBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -498,11 +496,11 @@ func newCmdAndroidAppJobIJobCallback_UpdateEstimatedNetworkBytes() *cobra.Comman
 
 			err = svcProxy.UpdateEstimatedNetworkBytes(ctx, flagJobId, flagItem, flagDownloadBytes, flagUploadBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.UpdateEstimatedNetworkBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -524,7 +522,7 @@ func newCmdAndroidAppJobIJobCallback_UpdateTransferredNetworkBytes() *cobra.Comm
 		Use:   "update-transferred-network-bytes",
 		Short: "Call UpdateTransferredNetworkBytes(jobId int32, item JobWorkItem, transferredDownloadBytes int64, transferredUploadBytes int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -564,11 +562,11 @@ func newCmdAndroidAppJobIJobCallback_UpdateTransferredNetworkBytes() *cobra.Comm
 
 			err = svcProxy.UpdateTransferredNetworkBytes(ctx, flagJobId, flagItem, flagTransferredDownloadBytes, flagTransferredUploadBytes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.UpdateTransferredNetworkBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -590,7 +588,7 @@ func newCmdAndroidAppJobIJobCallback_SetNotification() *cobra.Command {
 		Use:   "set-notification",
 		Short: "Call SetNotification(jobId int32, notificationId int32, notification Notification, jobEndNotificationPolicy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -630,11 +628,11 @@ func newCmdAndroidAppJobIJobCallback_SetNotification() *cobra.Command {
 
 			err = svcProxy.SetNotification(ctx, flagJobId, flagNotificationId, flagNotification, flagJobEndNotificationPolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobCallback.SetNotification: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -683,7 +681,7 @@ func newCmdAndroidAppJobIJobScheduler_Schedule() *cobra.Command {
 		Use:   "schedule",
 		Short: "Call Schedule(namespace string, job JobInfo) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -713,11 +711,11 @@ func newCmdAndroidAppJobIJobScheduler_Schedule() *cobra.Command {
 
 			result, err := svcProxy.Schedule(ctx, flagNamespace, flagJob)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.Schedule: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -735,7 +733,7 @@ func newCmdAndroidAppJobIJobScheduler_Enqueue() *cobra.Command {
 		Use:   "enqueue",
 		Short: "Call Enqueue(namespace string, job JobInfo, work JobWorkItem) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -767,11 +765,11 @@ func newCmdAndroidAppJobIJobScheduler_Enqueue() *cobra.Command {
 
 			result, err := svcProxy.Enqueue(ctx, flagNamespace, flagJob, flagWork)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.Enqueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -789,7 +787,7 @@ func newCmdAndroidAppJobIJobScheduler_ScheduleAsPackage() *cobra.Command {
 		Use:   "schedule-as-package",
 		Short: "Call ScheduleAsPackage(namespace string, job JobInfo, packageName string, tag string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -829,11 +827,11 @@ func newCmdAndroidAppJobIJobScheduler_ScheduleAsPackage() *cobra.Command {
 
 			result, err := svcProxy.ScheduleAsPackage(ctx, flagNamespace, flagJob, flagPackageName, flagTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.ScheduleAsPackage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -855,7 +853,7 @@ func newCmdAndroidAppJobIJobScheduler_Cancel() *cobra.Command {
 		Use:   "cancel",
 		Short: "Call Cancel(namespace string, jobId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -888,11 +886,11 @@ func newCmdAndroidAppJobIJobScheduler_Cancel() *cobra.Command {
 
 			err = svcProxy.Cancel(ctx, flagNamespace, flagJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -912,7 +910,7 @@ func newCmdAndroidAppJobIJobScheduler_CancelAll() *cobra.Command {
 		Use:   "cancel-all",
 		Short: "Call CancelAll()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -935,11 +933,11 @@ func newCmdAndroidAppJobIJobScheduler_CancelAll() *cobra.Command {
 
 			err = svcProxy.CancelAll(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.CancelAll: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -955,7 +953,7 @@ func newCmdAndroidAppJobIJobScheduler_CancelAllInNamespace() *cobra.Command {
 		Use:   "cancel-all-in-namespace",
 		Short: "Call CancelAllInNamespace(namespace string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -983,11 +981,11 @@ func newCmdAndroidAppJobIJobScheduler_CancelAllInNamespace() *cobra.Command {
 
 			err = svcProxy.CancelAllInNamespace(ctx, flagNamespace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.CancelAllInNamespace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1005,7 +1003,7 @@ func newCmdAndroidAppJobIJobScheduler_GetAllPendingJobs() *cobra.Command {
 		Use:   "get-all-pending-jobs",
 		Short: "Call GetAllPendingJobs() -> map[string]ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1028,11 +1026,11 @@ func newCmdAndroidAppJobIJobScheduler_GetAllPendingJobs() *cobra.Command {
 
 			result, err := svcProxy.GetAllPendingJobs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetAllPendingJobs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1048,7 +1046,7 @@ func newCmdAndroidAppJobIJobScheduler_GetAllPendingJobsInNamespace() *cobra.Comm
 		Use:   "get-all-pending-jobs-in-namespace",
 		Short: "Call GetAllPendingJobsInNamespace(namespace string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1076,11 +1074,11 @@ func newCmdAndroidAppJobIJobScheduler_GetAllPendingJobsInNamespace() *cobra.Comm
 
 			result, err := svcProxy.GetAllPendingJobsInNamespace(ctx, flagNamespace)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetAllPendingJobsInNamespace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1098,7 +1096,7 @@ func newCmdAndroidAppJobIJobScheduler_GetPendingJob() *cobra.Command {
 		Use:   "get-pending-job",
 		Short: "Call GetPendingJob(namespace string, jobId int32) -> JobInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1131,11 +1129,11 @@ func newCmdAndroidAppJobIJobScheduler_GetPendingJob() *cobra.Command {
 
 			result, err := svcProxy.GetPendingJob(ctx, flagNamespace, flagJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetPendingJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1155,7 +1153,7 @@ func newCmdAndroidAppJobIJobScheduler_GetPendingJobReason() *cobra.Command {
 		Use:   "get-pending-job-reason",
 		Short: "Call GetPendingJobReason(namespace string, jobId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1188,11 +1186,11 @@ func newCmdAndroidAppJobIJobScheduler_GetPendingJobReason() *cobra.Command {
 
 			result, err := svcProxy.GetPendingJobReason(ctx, flagNamespace, flagJobId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetPendingJobReason: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1212,7 +1210,7 @@ func newCmdAndroidAppJobIJobScheduler_CanRunUserInitiatedJobs() *cobra.Command {
 		Use:   "can-run-user-initiated-jobs",
 		Short: "Call CanRunUserInitiatedJobs(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1240,11 +1238,11 @@ func newCmdAndroidAppJobIJobScheduler_CanRunUserInitiatedJobs() *cobra.Command {
 
 			result, err := svcProxy.CanRunUserInitiatedJobs(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.CanRunUserInitiatedJobs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1262,7 +1260,7 @@ func newCmdAndroidAppJobIJobScheduler_HasRunUserInitiatedJobsPermission() *cobra
 		Use:   "has-run-user-initiated-jobs-permission",
 		Short: "Call HasRunUserInitiatedJobsPermission(packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1290,11 +1288,11 @@ func newCmdAndroidAppJobIJobScheduler_HasRunUserInitiatedJobsPermission() *cobra
 
 			result, err := svcProxy.HasRunUserInitiatedJobsPermission(ctx, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.HasRunUserInitiatedJobsPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1312,7 +1310,7 @@ func newCmdAndroidAppJobIJobScheduler_GetStartedJobs() *cobra.Command {
 		Use:   "get-started-jobs",
 		Short: "Call GetStartedJobs() -> []JobInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1335,11 +1333,11 @@ func newCmdAndroidAppJobIJobScheduler_GetStartedJobs() *cobra.Command {
 
 			result, err := svcProxy.GetStartedJobs(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetStartedJobs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1355,7 +1353,7 @@ func newCmdAndroidAppJobIJobScheduler_GetAllJobSnapshots() *cobra.Command {
 		Use:   "get-all-job-snapshots",
 		Short: "Call GetAllJobSnapshots() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1378,11 +1376,11 @@ func newCmdAndroidAppJobIJobScheduler_GetAllJobSnapshots() *cobra.Command {
 
 			result, err := svcProxy.GetAllJobSnapshots(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.GetAllJobSnapshots: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1398,7 +1396,7 @@ func newCmdAndroidAppJobIJobScheduler_RegisterUserVisibleJobObserver() *cobra.Co
 		Use:   "register-user-visible-job-observer",
 		Short: "Call RegisterUserVisibleJobObserver(observer IUserVisibleJobObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1431,11 +1429,11 @@ func newCmdAndroidAppJobIJobScheduler_RegisterUserVisibleJobObserver() *cobra.Co
 
 			err = svcProxy.RegisterUserVisibleJobObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.RegisterUserVisibleJobObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1453,7 +1451,7 @@ func newCmdAndroidAppJobIJobScheduler_UnregisterUserVisibleJobObserver() *cobra.
 		Use:   "unregister-user-visible-job-observer",
 		Short: "Call UnregisterUserVisibleJobObserver(observer IUserVisibleJobObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1486,11 +1484,11 @@ func newCmdAndroidAppJobIJobScheduler_UnregisterUserVisibleJobObserver() *cobra.
 
 			err = svcProxy.UnregisterUserVisibleJobObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.UnregisterUserVisibleJobObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1508,7 +1506,7 @@ func newCmdAndroidAppJobIJobScheduler_NotePendingUserRequestedAppStop() *cobra.C
 		Use:   "note-pending-user-requested-app-stop",
 		Short: "Call NotePendingUserRequestedAppStop(packageName string, debugReason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1541,11 +1539,11 @@ func newCmdAndroidAppJobIJobScheduler_NotePendingUserRequestedAppStop() *cobra.C
 
 			err = svcProxy.NotePendingUserRequestedAppStop(ctx, flagPackageName, flagDebugReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobScheduler.NotePendingUserRequestedAppStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1580,7 +1578,7 @@ func newCmdAndroidAppJobIJobService_StartJob() *cobra.Command {
 		Use:   "start-job",
 		Short: "Call StartJob(jobParams JobParameters)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1605,11 +1603,11 @@ func newCmdAndroidAppJobIJobService_StartJob() *cobra.Command {
 
 			err = svcProxy.StartJob(ctx, flagJobParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobService.StartJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1625,7 +1623,7 @@ func newCmdAndroidAppJobIJobService_StopJob() *cobra.Command {
 		Use:   "stop-job",
 		Short: "Call StopJob(jobParams JobParameters)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1650,11 +1648,11 @@ func newCmdAndroidAppJobIJobService_StopJob() *cobra.Command {
 
 			err = svcProxy.StopJob(ctx, flagJobParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobService.StopJob: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1670,7 +1668,7 @@ func newCmdAndroidAppJobIJobService_OnNetworkChanged() *cobra.Command {
 		Use:   "on-network-changed",
 		Short: "Call OnNetworkChanged(jobParams JobParameters)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1695,11 +1693,11 @@ func newCmdAndroidAppJobIJobService_OnNetworkChanged() *cobra.Command {
 
 			err = svcProxy.OnNetworkChanged(ctx, flagJobParams)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobService.OnNetworkChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1715,7 +1713,7 @@ func newCmdAndroidAppJobIJobService_GetTransferredDownloadBytes() *cobra.Command
 		Use:   "get-transferred-download-bytes",
 		Short: "Call GetTransferredDownloadBytes(jobParams JobParameters, jobWorkItem JobWorkItem)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1742,11 +1740,11 @@ func newCmdAndroidAppJobIJobService_GetTransferredDownloadBytes() *cobra.Command
 
 			err = svcProxy.GetTransferredDownloadBytes(ctx, flagJobParams, flagJobWorkItem)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobService.GetTransferredDownloadBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1762,7 +1760,7 @@ func newCmdAndroidAppJobIJobService_GetTransferredUploadBytes() *cobra.Command {
 		Use:   "get-transferred-upload-bytes",
 		Short: "Call GetTransferredUploadBytes(jobParams JobParameters, jobWorkItem JobWorkItem)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1789,11 +1787,11 @@ func newCmdAndroidAppJobIJobService_GetTransferredUploadBytes() *cobra.Command {
 
 			err = svcProxy.GetTransferredUploadBytes(ctx, flagJobParams, flagJobWorkItem)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IJobService.GetTransferredUploadBytes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1820,7 +1818,7 @@ func newCmdAndroidAppJobIUserVisibleJobObserver_OnUserVisibleJobStateChanged() *
 		Use:   "on-user-visible-job-state-changed",
 		Short: "Call OnUserVisibleJobStateChanged(summary UserVisibleJobSummary, isRunning bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1850,11 +1848,11 @@ func newCmdAndroidAppJobIUserVisibleJobObserver_OnUserVisibleJobStateChanged() *
 
 			err = svcProxy.OnUserVisibleJobStateChanged(ctx, flagSummary, flagIsRunning)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.job.IUserVisibleJobObserver.OnUserVisibleJobStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

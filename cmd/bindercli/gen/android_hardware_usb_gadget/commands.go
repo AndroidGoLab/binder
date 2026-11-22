@@ -5,9 +5,7 @@
 package android_hardware_usb_gadget
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_SetCurrentUsbFunctions() *cobra.Co
 		Use:   "set-current-usb-functions",
 		Short: "Call SetCurrentUsbFunctions(functions int64, callback IUsbGadgetCallback, timeoutMs int64, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -91,11 +89,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_SetCurrentUsbFunctions() *cobra.Co
 
 			err = svcProxy.SetCurrentUsbFunctions(ctx, flagFunctions, flagCallback, flagTimeoutMs, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadget.SetCurrentUsbFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -119,7 +117,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_GetCurrentUsbFunctions() *cobra.Co
 		Use:   "get-current-usb-functions",
 		Short: "Call GetCurrentUsbFunctions(callback IUsbGadgetCallback, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_GetCurrentUsbFunctions() *cobra.Co
 
 			err = svcProxy.GetCurrentUsbFunctions(ctx, flagCallback, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadget.GetCurrentUsbFunctions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_GetUsbSpeed() *cobra.Command {
 		Use:   "get-usb-speed",
 		Short: "Call GetUsbSpeed(callback IUsbGadgetCallback, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_GetUsbSpeed() *cobra.Command {
 
 			err = svcProxy.GetUsbSpeed(ctx, flagCallback, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadget.GetUsbSpeed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_Reset() *cobra.Command {
 		Use:   "reset",
 		Short: "Call Reset(callback IUsbGadgetCallback, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -281,11 +279,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadget_Reset() *cobra.Command {
 
 			err = svcProxy.Reset(ctx, flagCallback, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadget.Reset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -319,7 +317,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_SetCurrentUsbFunctionsCb()
 		Use:   "set-current-usb-functions-cb",
 		Short: "Call SetCurrentUsbFunctionsCb(functions int64, status Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -358,11 +356,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_SetCurrentUsbFunctionsCb()
 
 			err = svcProxy.SetCurrentUsbFunctionsCb(ctx, flagFunctions, flagStatus, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadgetCallback.SetCurrentUsbFunctionsCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -384,7 +382,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_GetCurrentUsbFunctionsCb()
 		Use:   "get-current-usb-functions-cb",
 		Short: "Call GetCurrentUsbFunctionsCb(functions int64, status Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -423,11 +421,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_GetCurrentUsbFunctionsCb()
 
 			err = svcProxy.GetCurrentUsbFunctionsCb(ctx, flagFunctions, flagStatus, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadgetCallback.GetCurrentUsbFunctionsCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -449,7 +447,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_GetUsbSpeedCb() *cobra.Com
 		Use:   "get-usb-speed-cb",
 		Short: "Call GetUsbSpeedCb(speed UsbSpeed, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -483,11 +481,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_GetUsbSpeedCb() *cobra.Com
 
 			err = svcProxy.GetUsbSpeedCb(ctx, flagSpeed, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadgetCallback.GetUsbSpeedCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -507,7 +505,7 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_ResetCb() *cobra.Command {
 		Use:   "reset-cb",
 		Short: "Call ResetCb(status Status, transactionId int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -541,11 +539,11 @@ func newCmdAndroidHardwareUsbGadgetIUsbGadgetCallback_ResetCb() *cobra.Command {
 
 			err = svcProxy.ResetCb(ctx, flagStatus, flagTransactionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.usb.gadget.IUsbGadgetCallback.ResetCb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,10 +5,8 @@
 package android_service_remotelockscreenvalidation
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -43,7 +41,7 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationCa
 		Use:   "on-success",
 		Short: "Call OnSuccess(result RemoteLockscreenValidationResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -68,11 +66,11 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationCa
 
 			err = svcProxy.OnSuccess(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.remotelockscreenvalidation.IRemoteLockscreenValidationCallback.OnSuccess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -88,7 +86,7 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationCa
 		Use:   "on-failure",
 		Short: "Call OnFailure(message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -116,11 +114,11 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationCa
 
 			err = svcProxy.OnFailure(ctx, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.remotelockscreenvalidation.IRemoteLockscreenValidationCallback.OnFailure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -149,7 +147,7 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationSe
 		Use:   "validate-lockscreen-guess",
 		Short: "Call ValidateLockscreenGuess(guess []byte, callback IRemoteLockscreenValidationCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -191,11 +189,11 @@ func newCmdAndroidServiceRemotelockscreenvalidationIRemoteLockscreenValidationSe
 
 			err = svcProxy.ValidateLockscreenGuess(ctx, flagGuess, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.remotelockscreenvalidation.IRemoteLockscreenValidationService.ValidateLockscreenGuess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

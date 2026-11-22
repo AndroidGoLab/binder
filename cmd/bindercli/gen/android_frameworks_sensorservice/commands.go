@@ -5,11 +5,9 @@
 package android_frameworks_sensorservice
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -48,7 +46,7 @@ func newCmdAndroidFrameworksSensorserviceIDirectReportChannel_Configure() *cobra
 		Use:   "configure",
 		Short: "Call Configure(sensorHandle int32, rate ISensorsRateLevel) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -82,11 +80,11 @@ func newCmdAndroidFrameworksSensorserviceIDirectReportChannel_Configure() *cobra
 
 			result, err := svcProxy.Configure(ctx, flagSensorHandle, flagRate)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.IDirectReportChannel.Configure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -118,7 +116,7 @@ func newCmdAndroidFrameworksSensorserviceIEventQueue_DisableSensor() *cobra.Comm
 		Use:   "disable-sensor",
 		Short: "Call DisableSensor(sensorHandle int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -146,11 +144,11 @@ func newCmdAndroidFrameworksSensorserviceIEventQueue_DisableSensor() *cobra.Comm
 
 			err = svcProxy.DisableSensor(ctx, flagSensorHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.IEventQueue.DisableSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -168,7 +166,7 @@ func newCmdAndroidFrameworksSensorserviceIEventQueue_EnableSensor() *cobra.Comma
 		Use:   "enable-sensor",
 		Short: "Call EnableSensor(sensorHandle int32, samplingPeriodUs int32, maxBatchReportLatencyUs int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -206,11 +204,11 @@ func newCmdAndroidFrameworksSensorserviceIEventQueue_EnableSensor() *cobra.Comma
 
 			err = svcProxy.EnableSensor(ctx, flagSensorHandle, flagSamplingPeriodUs, flagMaxBatchReportLatencyUs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.IEventQueue.EnableSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -243,7 +241,7 @@ func newCmdAndroidFrameworksSensorserviceIEventQueueCallback_OnEvent() *cobra.Co
 		Use:   "on-event",
 		Short: "Call OnEvent(event Event)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -362,11 +360,11 @@ func newCmdAndroidFrameworksSensorserviceIEventQueueCallback_OnEvent() *cobra.Co
 
 			err = svcProxy.OnEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.IEventQueueCallback.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -454,7 +452,7 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateAshmemDirectChanne
 		Use:   "create-ashmem-direct-channel",
 		Short: "Call CreateAshmemDirectChannel(mem Ashmem, size int64) -> IDirectReportChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -486,11 +484,11 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateAshmemDirectChanne
 
 			result, err := svcProxy.CreateAshmemDirectChannel(ctx, flagMem, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.ISensorManager.CreateAshmemDirectChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -510,7 +508,7 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateEventQueue() *cobr
 		Use:   "create-event-queue",
 		Short: "Call CreateEventQueue(callback IEventQueueCallback) -> IEventQueue",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -543,11 +541,11 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateEventQueue() *cobr
 
 			result, err := svcProxy.CreateEventQueue(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.ISensorManager.CreateEventQueue: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -565,7 +563,7 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateGrallocDirectChann
 		Use:   "create-gralloc-direct-channel",
 		Short: "Call CreateGrallocDirectChannel(buffer int32, size int64) -> IDirectReportChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -598,11 +596,11 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_CreateGrallocDirectChann
 
 			result, err := svcProxy.CreateGrallocDirectChannel(ctx, flagBuffer, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.ISensorManager.CreateGrallocDirectChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -622,7 +620,7 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_GetDefaultSensor() *cobr
 		Use:   "get-default-sensor",
 		Short: "Call GetDefaultSensor(type_ SensorType) -> SensorInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -651,11 +649,11 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_GetDefaultSensor() *cobr
 
 			result, err := svcProxy.GetDefaultSensor(ctx, flagType_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.ISensorManager.GetDefaultSensor: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -673,7 +671,7 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_GetSensorList() *cobra.C
 		Use:   "get-sensor-list",
 		Short: "Call GetSensorList() -> []SensorInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -696,11 +694,11 @@ func newCmdAndroidFrameworksSensorserviceISensorManager_GetSensorList() *cobra.C
 
 			result, err := svcProxy.GetSensorList(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.frameworks.sensorservice.ISensorManager.GetSensorList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

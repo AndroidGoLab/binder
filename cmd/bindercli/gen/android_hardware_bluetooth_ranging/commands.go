@@ -5,11 +5,9 @@
 package android_hardware_bluetooth_ranging
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -48,7 +46,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetVendorSpe
 		Use:   "get-vendor-specific-data",
 		Short: "Call GetVendorSpecificData() -> []VendorSpecificData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -71,11 +69,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetVendorSpe
 
 			result, err := svcProxy.GetVendorSpecificData(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSounding.GetVendorSpecificData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -91,7 +89,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetSupported
 		Use:   "get-supported-session-types",
 		Short: "Call GetSupportedSessionTypes() -> []SessionType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -114,11 +112,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetSupported
 
 			result, err := svcProxy.GetSupportedSessionTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSounding.GetSupportedSessionTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -134,7 +132,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetMaxSuppor
 		Use:   "get-max-supported-cs-security-level",
 		Short: "Call GetMaxSupportedCsSecurityLevel() -> CsSecurityLevel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -157,11 +155,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_GetMaxSuppor
 
 			result, err := svcProxy.GetMaxSupportedCsSecurityLevel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSounding.GetMaxSupportedCsSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -177,7 +175,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_OpenSession(
 		Use:   "open-session",
 		Short: "Call OpenSession(params BluetoothChannelSoundingParameters, callback IBluetoothChannelSoundingSessionCallback) -> IBluetoothChannelSoundingSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -252,11 +250,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSounding_OpenSession(
 
 			result, err := svcProxy.OpenSession(ctx, flagParams, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSounding.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -305,7 +303,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_GetVe
 		Use:   "get-vendor-specific-replies",
 		Short: "Call GetVendorSpecificReplies() -> []VendorSpecificData",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -328,11 +326,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_GetVe
 
 			result, err := svcProxy.GetVendorSpecificReplies(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession.GetVendorSpecificReplies: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -348,7 +346,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_GetSu
 		Use:   "get-supported-result-types",
 		Short: "Call GetSupportedResultTypes() -> []ResultType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -371,11 +369,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_GetSu
 
 			result, err := svcProxy.GetSupportedResultTypes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession.GetSupportedResultTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -391,7 +389,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_IsAbo
 		Use:   "is-aborted-procedure-required",
 		Short: "Call IsAbortedProcedureRequired() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -414,11 +412,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_IsAbo
 
 			result, err := svcProxy.IsAbortedProcedureRequired(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession.IsAbortedProcedureRequired: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -434,7 +432,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_Write
 		Use:   "write-raw-data",
 		Short: "Call WriteRawData(rawData ChannelSoudingRawData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -604,11 +602,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_Write
 
 			err = svcProxy.WriteRawData(ctx, flagRawData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession.WriteRawData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -651,7 +649,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_Close
 		Use:   "close",
 		Short: "Call Close(reason Reason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -680,11 +678,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSession_Close
 
 			err = svcProxy.Close(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -717,7 +715,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 		Use:   "on-opened",
 		Short: "Call OnOpened(reason Reason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -746,11 +744,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 
 			err = svcProxy.OnOpened(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback.OnOpened: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -768,7 +766,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 		Use:   "on-open-failed",
 		Short: "Call OnOpenFailed(reason Reason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -797,11 +795,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 
 			err = svcProxy.OnOpenFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback.OnOpenFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -819,7 +817,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 		Use:   "on-result",
 		Short: "Call OnResult(result RangingResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -862,11 +860,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 
 			err = svcProxy.OnResult(ctx, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback.OnResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -893,7 +891,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 		Use:   "on-close",
 		Short: "Call OnClose(reason Reason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -922,11 +920,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 
 			err = svcProxy.OnClose(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback.OnClose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -944,7 +942,7 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 		Use:   "on-close-failed",
 		Short: "Call OnCloseFailed(reason Reason)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -973,11 +971,11 @@ func newCmdAndroidHardwareBluetoothRangingIBluetoothChannelSoundingSessionCallba
 
 			err = svcProxy.OnCloseFailed(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback.OnCloseFailed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

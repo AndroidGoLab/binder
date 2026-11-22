@@ -5,9 +5,7 @@
 package android_service_storage
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidServiceStorageIExternalStorageService_StartSession() *cobra.Co
 		Use:   "start-session",
 		Short: "Call StartSession(sessionId string, type_ int32, deviceFd int32, upperPath string, lowerPath string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -95,11 +93,11 @@ func newCmdAndroidServiceStorageIExternalStorageService_StartSession() *cobra.Co
 
 			err = svcProxy.StartSession(ctx, flagSessionId, flagType_, flagDeviceFd, flagUpperPath, flagLowerPath, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.storage.IExternalStorageService.StartSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -125,7 +123,7 @@ func newCmdAndroidServiceStorageIExternalStorageService_EndSession() *cobra.Comm
 		Use:   "end-session",
 		Short: "Call EndSession(sessionId string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -155,11 +153,11 @@ func newCmdAndroidServiceStorageIExternalStorageService_EndSession() *cobra.Comm
 
 			err = svcProxy.EndSession(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.storage.IExternalStorageService.EndSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -177,7 +175,7 @@ func newCmdAndroidServiceStorageIExternalStorageService_NotifyVolumeStateChanged
 		Use:   "notify-volume-state-changed",
 		Short: "Call NotifyVolumeStateChanged(sessionId string, vol StorageVolume, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -209,11 +207,11 @@ func newCmdAndroidServiceStorageIExternalStorageService_NotifyVolumeStateChanged
 
 			err = svcProxy.NotifyVolumeStateChanged(ctx, flagSessionId, flagVol, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.storage.IExternalStorageService.NotifyVolumeStateChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -231,7 +229,7 @@ func newCmdAndroidServiceStorageIExternalStorageService_FreeCache() *cobra.Comma
 		Use:   "free-cache",
 		Short: "Call FreeCache(sessionId string, volumeUuid string, bytes int64, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdAndroidServiceStorageIExternalStorageService_FreeCache() *cobra.Comma
 
 			err = svcProxy.FreeCache(ctx, flagSessionId, flagVolumeUuid, flagBytes, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.storage.IExternalStorageService.FreeCache: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -297,7 +295,7 @@ func newCmdAndroidServiceStorageIExternalStorageService_NotifyAnrDelayStarted() 
 		Use:   "notify-anr-delay-started",
 		Short: "Call NotifyAnrDelayStarted(packageName string, uid int32, tid int32, reason int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -340,11 +338,11 @@ func newCmdAndroidServiceStorageIExternalStorageService_NotifyAnrDelayStarted() 
 
 			err = svcProxy.NotifyAnrDelayStarted(ctx, flagPackageName, flagUid, flagTid, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.storage.IExternalStorageService.NotifyAnrDelayStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

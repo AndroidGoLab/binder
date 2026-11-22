@@ -5,9 +5,7 @@
 package com_android_wm_shell_startingsurface
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdComAndroidWmShellStartingsurfaceIStartingWindow_SetStartingWindowList
 		Use:   "set-starting-window-listener",
 		Short: "Call SetStartingWindowListener(listener IStartingWindowListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdComAndroidWmShellStartingsurfaceIStartingWindow_SetStartingWindowList
 
 			err = svcProxy.SetStartingWindowListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.startingsurface.IStartingWindow.SetStartingWindowListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -106,7 +104,7 @@ func newCmdComAndroidWmShellStartingsurfaceIStartingWindowListener_OnTaskLaunchi
 		Use:   "on-task-launching",
 		Short: "Call OnTaskLaunching(taskId int32, supportedType int32, splashScreenBackgroundColor int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -144,11 +142,11 @@ func newCmdComAndroidWmShellStartingsurfaceIStartingWindowListener_OnTaskLaunchi
 
 			err = svcProxy.OnTaskLaunching(ctx, flagTaskId, flagSupportedType, flagSplashScreenBackgroundColor)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.startingsurface.IStartingWindowListener.OnTaskLaunching: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

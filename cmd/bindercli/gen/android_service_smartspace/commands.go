@@ -5,9 +5,7 @@
 package android_service_smartspace
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_OnCreateSmartspaceSession(
 		Use:   "on-create-smartspace-session",
 		Short: "Call OnCreateSmartspaceSession(context_ SmartspaceConfig, sessionId SmartspaceSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_OnCreateSmartspaceSession(
 
 			err = svcProxy.OnCreateSmartspaceSession(ctx, flagContext_, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.OnCreateSmartspaceSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_NotifySmartspaceEvent() *c
 		Use:   "notify-smartspace-event",
 		Short: "Call NotifySmartspaceEvent(sessionId SmartspaceSessionId, event SmartspaceTargetEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -119,11 +117,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_NotifySmartspaceEvent() *c
 
 			err = svcProxy.NotifySmartspaceEvent(ctx, flagSessionId, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.NotifySmartspaceEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -139,7 +137,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_RequestSmartspaceUpdate() 
 		Use:   "request-smartspace-update",
 		Short: "Call RequestSmartspaceUpdate(sessionId SmartspaceSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -164,11 +162,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_RequestSmartspaceUpdate() 
 
 			err = svcProxy.RequestSmartspaceUpdate(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.RequestSmartspaceUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -184,7 +182,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_RegisterSmartspaceUpdates(
 		Use:   "register-smartspace-updates",
 		Short: "Call RegisterSmartspaceUpdates(sessionId SmartspaceSessionId, callback ISmartspaceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_RegisterSmartspaceUpdates(
 
 			err = svcProxy.RegisterSmartspaceUpdates(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.RegisterSmartspaceUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_UnregisterSmartspaceUpdate
 		Use:   "unregister-smartspace-updates",
 		Short: "Call UnregisterSmartspaceUpdates(sessionId SmartspaceSessionId, callback ISmartspaceCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -276,11 +274,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_UnregisterSmartspaceUpdate
 
 			err = svcProxy.UnregisterSmartspaceUpdates(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.UnregisterSmartspaceUpdates: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -298,7 +296,7 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_OnDestroySmartspaceSession
 		Use:   "on-destroy-smartspace-session",
 		Short: "Call OnDestroySmartspaceSession(sessionId SmartspaceSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -323,11 +321,11 @@ func newCmdAndroidServiceSmartspaceISmartspaceService_OnDestroySmartspaceSession
 
 			err = svcProxy.OnDestroySmartspaceSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.smartspace.ISmartspaceService.OnDestroySmartspaceSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,11 +5,9 @@
 package android_hardware_drm
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -51,7 +49,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_Decrypt() *cobra.Command {
 		Use:   "decrypt",
 		Short: "Call Decrypt(args DecryptArgs) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -163,11 +161,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_Decrypt() *cobra.Command {
 
 			result, err := svcProxy.Decrypt(ctx, flagArgs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.Decrypt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_GetLogMessages() *cobra.Command {
 		Use:   "get-log-messages",
 		Short: "Call GetLogMessages() -> []LogMessage",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -227,11 +225,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_GetLogMessages() *cobra.Command {
 
 			result, err := svcProxy.GetLogMessages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.GetLogMessages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -247,7 +245,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_NotifyResolution() *cobra.Command {
 		Use:   "notify-resolution",
 		Short: "Call NotifyResolution(width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -280,11 +278,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_NotifyResolution() *cobra.Command {
 
 			err = svcProxy.NotifyResolution(ctx, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.NotifyResolution: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -304,7 +302,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_RequiresSecureDecoderComponent() *cob
 		Use:   "requires-secure-decoder-component",
 		Short: "Call RequiresSecureDecoderComponent(mime string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -332,11 +330,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_RequiresSecureDecoderComponent() *cob
 
 			result, err := svcProxy.RequiresSecureDecoderComponent(ctx, flagMime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.RequiresSecureDecoderComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -354,7 +352,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_SetMediaDrmSession() *cobra.Command {
 		Use:   "set-media-drm-session",
 		Short: "Call SetMediaDrmSession(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -386,11 +384,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_SetMediaDrmSession() *cobra.Command {
 
 			err = svcProxy.SetMediaDrmSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.SetMediaDrmSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -408,7 +406,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_SetSharedBufferBase() *cobra.Command 
 		Use:   "set-shared-buffer-base",
 		Short: "Call SetSharedBufferBase(base SharedBuffer)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -454,11 +452,11 @@ func newCmdAndroidHardwareDrmICryptoPlugin_SetSharedBufferBase() *cobra.Command 
 
 			err = svcProxy.SetSharedBufferBase(ctx, flagBase)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.ICryptoPlugin.SetSharedBufferBase: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -492,7 +490,7 @@ func newCmdAndroidHardwareDrmIDrmFactory_CreateDrmPlugin() *cobra.Command {
 		Use:   "create-drm-plugin",
 		Short: "Call CreateDrmPlugin(uuid Uuid, appPackageName string) -> IDrmPlugin",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -529,11 +527,11 @@ func newCmdAndroidHardwareDrmIDrmFactory_CreateDrmPlugin() *cobra.Command {
 
 			result, err := svcProxy.CreateDrmPlugin(ctx, flagUuid, flagAppPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmFactory.CreateDrmPlugin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -552,7 +550,7 @@ func newCmdAndroidHardwareDrmIDrmFactory_CreateCryptoPlugin() *cobra.Command {
 		Use:   "create-crypto-plugin",
 		Short: "Call CreateCryptoPlugin(uuid Uuid, initData []byte) -> ICryptoPlugin",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -593,11 +591,11 @@ func newCmdAndroidHardwareDrmIDrmFactory_CreateCryptoPlugin() *cobra.Command {
 
 			result, err := svcProxy.CreateCryptoPlugin(ctx, flagUuid, flagInitData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmFactory.CreateCryptoPlugin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -616,7 +614,7 @@ func newCmdAndroidHardwareDrmIDrmFactory_GetSupportedCryptoSchemes() *cobra.Comm
 		Use:   "get-supported-crypto-schemes",
 		Short: "Call GetSupportedCryptoSchemes() -> CryptoSchemes",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -639,11 +637,11 @@ func newCmdAndroidHardwareDrmIDrmFactory_GetSupportedCryptoSchemes() *cobra.Comm
 
 			result, err := svcProxy.GetSupportedCryptoSchemes(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmFactory.GetSupportedCryptoSchemes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -708,7 +706,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_CloseSession() *cobra.Command {
 		Use:   "close-session",
 		Short: "Call CloseSession(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -740,11 +738,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_CloseSession() *cobra.Command {
 
 			err = svcProxy.CloseSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.CloseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -762,7 +760,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Decrypt() *cobra.Command {
 		Use:   "decrypt",
 		Short: "Call Decrypt(sessionId []byte, keyId []byte, input []byte, iv []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -821,11 +819,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Decrypt() *cobra.Command {
 
 			result, err := svcProxy.Decrypt(ctx, flagSessionId, flagKeyId, flagInput, flagIv)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.Decrypt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -849,7 +847,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Encrypt() *cobra.Command {
 		Use:   "encrypt",
 		Short: "Call Encrypt(sessionId []byte, keyId []byte, input []byte, iv []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -908,11 +906,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Encrypt() *cobra.Command {
 
 			result, err := svcProxy.Encrypt(ctx, flagSessionId, flagKeyId, flagInput, flagIv)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.Encrypt: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -936,7 +934,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetHdcpLevels() *cobra.Command {
 		Use:   "get-hdcp-levels",
 		Short: "Call GetHdcpLevels() -> HdcpLevels",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -959,11 +957,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetHdcpLevels() *cobra.Command {
 
 			result, err := svcProxy.GetHdcpLevels(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetHdcpLevels: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -979,7 +977,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetKeyRequest() *cobra.Command {
 		Use:   "get-key-request",
 		Short: "Call GetKeyRequest(scope []byte, initData []byte, mimeType string, keyType KeyType, optionalParameters []KeyValue) -> KeyRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1042,11 +1040,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetKeyRequest() *cobra.Command {
 
 			result, err := svcProxy.GetKeyRequest(ctx, flagScope, flagInitData, flagMimeType, flagKeyType, flagOptionalParameters)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetKeyRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1072,7 +1070,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetLogMessages() *cobra.Command {
 		Use:   "get-log-messages",
 		Short: "Call GetLogMessages() -> []LogMessage",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1095,11 +1093,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetLogMessages() *cobra.Command {
 
 			result, err := svcProxy.GetLogMessages(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetLogMessages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1115,7 +1113,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetMetrics() *cobra.Command {
 		Use:   "get-metrics",
 		Short: "Call GetMetrics() -> []DrmMetricGroup",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1138,11 +1136,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetMetrics() *cobra.Command {
 
 			result, err := svcProxy.GetMetrics(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetMetrics: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1158,7 +1156,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetNumberOfSessions() *cobra.Command {
 		Use:   "get-number-of-sessions",
 		Short: "Call GetNumberOfSessions() -> NumberOfSessions",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1181,11 +1179,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetNumberOfSessions() *cobra.Command {
 
 			result, err := svcProxy.GetNumberOfSessions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetNumberOfSessions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1201,7 +1199,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetOfflineLicenseKeySetIds() *cobra.Comm
 		Use:   "get-offline-license-key-set-ids",
 		Short: "Call GetOfflineLicenseKeySetIds() -> []KeySetId",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1224,11 +1222,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetOfflineLicenseKeySetIds() *cobra.Comm
 
 			result, err := svcProxy.GetOfflineLicenseKeySetIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetOfflineLicenseKeySetIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1244,7 +1242,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetOfflineLicenseState() *cobra.Command 
 		Use:   "get-offline-license-state",
 		Short: "Call GetOfflineLicenseState(keySetId KeySetId) -> OfflineLicenseState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1276,11 +1274,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetOfflineLicenseState() *cobra.Command 
 
 			result, err := svcProxy.GetOfflineLicenseState(ctx, flagKeySetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetOfflineLicenseState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1297,7 +1295,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetPropertyByteArray() *cobra.Command {
 		Use:   "get-property-byte-array",
 		Short: "Call GetPropertyByteArray(propertyName string) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1325,11 +1323,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetPropertyByteArray() *cobra.Command {
 
 			result, err := svcProxy.GetPropertyByteArray(ctx, flagPropertyName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetPropertyByteArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1347,7 +1345,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetPropertyString() *cobra.Command {
 		Use:   "get-property-string",
 		Short: "Call GetPropertyString(propertyName string) -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1375,11 +1373,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetPropertyString() *cobra.Command {
 
 			result, err := svcProxy.GetPropertyString(ctx, flagPropertyName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetPropertyString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1397,7 +1395,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetProvisionRequest() *cobra.Command {
 		Use:   "get-provision-request",
 		Short: "Call GetProvisionRequest(certificateType string, certificateAuthority string) -> ProvisionRequest",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1430,11 +1428,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetProvisionRequest() *cobra.Command {
 
 			result, err := svcProxy.GetProvisionRequest(ctx, flagCertificateType, flagCertificateAuthority)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetProvisionRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1454,7 +1452,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStop() *cobra.Command {
 		Use:   "get-secure-stop",
 		Short: "Call GetSecureStop(secureStopId SecureStopId) -> SecureStop",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1486,11 +1484,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStop() *cobra.Command {
 
 			result, err := svcProxy.GetSecureStop(ctx, flagSecureStopId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetSecureStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1507,7 +1505,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStopIds() *cobra.Command {
 		Use:   "get-secure-stop-ids",
 		Short: "Call GetSecureStopIds() -> []SecureStopId",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1530,11 +1528,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStopIds() *cobra.Command {
 
 			result, err := svcProxy.GetSecureStopIds(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetSecureStopIds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1550,7 +1548,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStops() *cobra.Command {
 		Use:   "get-secure-stops",
 		Short: "Call GetSecureStops() -> []SecureStop",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1573,11 +1571,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecureStops() *cobra.Command {
 
 			result, err := svcProxy.GetSecureStops(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetSecureStops: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1593,7 +1591,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecurityLevel() *cobra.Command {
 		Use:   "get-security-level",
 		Short: "Call GetSecurityLevel(sessionId []byte) -> SecurityLevel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1625,11 +1623,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_GetSecurityLevel() *cobra.Command {
 
 			result, err := svcProxy.GetSecurityLevel(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.GetSecurityLevel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1647,7 +1645,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(securityLevel SecurityLevel) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1676,11 +1674,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx, flagSecurityLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1698,7 +1696,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ProvideKeyResponse() *cobra.Command {
 		Use:   "provide-key-response",
 		Short: "Call ProvideKeyResponse(scope []byte, response []byte) -> KeySetId",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1739,11 +1737,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ProvideKeyResponse() *cobra.Command {
 
 			result, err := svcProxy.ProvideKeyResponse(ctx, flagScope, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.ProvideKeyResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1763,7 +1761,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ProvideProvisionResponse() *cobra.Comman
 		Use:   "provide-provision-response",
 		Short: "Call ProvideProvisionResponse(response []byte) -> ProvideProvisionResponseResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1795,11 +1793,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ProvideProvisionResponse() *cobra.Comman
 
 			result, err := svcProxy.ProvideProvisionResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.ProvideProvisionResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1817,7 +1815,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_QueryKeyStatus() *cobra.Command {
 		Use:   "query-key-status",
 		Short: "Call QueryKeyStatus(sessionId []byte) -> []KeyValue",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1849,11 +1847,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_QueryKeyStatus() *cobra.Command {
 
 			result, err := svcProxy.QueryKeyStatus(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.QueryKeyStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1871,7 +1869,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseAllSecureStops() *cobra.Command {
 		Use:   "release-all-secure-stops",
 		Short: "Call ReleaseAllSecureStops()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1894,11 +1892,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseAllSecureStops() *cobra.Command {
 
 			err = svcProxy.ReleaseAllSecureStops(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.ReleaseAllSecureStops: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1914,7 +1912,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseSecureStop() *cobra.Command {
 		Use:   "release-secure-stop",
 		Short: "Call ReleaseSecureStop(secureStopId SecureStopId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1946,11 +1944,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseSecureStop() *cobra.Command {
 
 			err = svcProxy.ReleaseSecureStop(ctx, flagSecureStopId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.ReleaseSecureStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1967,7 +1965,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseSecureStops() *cobra.Command {
 		Use:   "release-secure-stops",
 		Short: "Call ReleaseSecureStops(ssRelease OpaqueData)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1999,11 +1997,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_ReleaseSecureStops() *cobra.Command {
 
 			err = svcProxy.ReleaseSecureStops(ctx, flagSsRelease)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.ReleaseSecureStops: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2020,7 +2018,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveAllSecureStops() *cobra.Command {
 		Use:   "remove-all-secure-stops",
 		Short: "Call RemoveAllSecureStops()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2043,11 +2041,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveAllSecureStops() *cobra.Command {
 
 			err = svcProxy.RemoveAllSecureStops(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RemoveAllSecureStops: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2063,7 +2061,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveKeys() *cobra.Command {
 		Use:   "remove-keys",
 		Short: "Call RemoveKeys(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2095,11 +2093,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveKeys() *cobra.Command {
 
 			err = svcProxy.RemoveKeys(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RemoveKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2117,7 +2115,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveOfflineLicense() *cobra.Command {
 		Use:   "remove-offline-license",
 		Short: "Call RemoveOfflineLicense(keySetId KeySetId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2149,11 +2147,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveOfflineLicense() *cobra.Command {
 
 			err = svcProxy.RemoveOfflineLicense(ctx, flagKeySetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RemoveOfflineLicense: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2170,7 +2168,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveSecureStop() *cobra.Command {
 		Use:   "remove-secure-stop",
 		Short: "Call RemoveSecureStop(secureStopId SecureStopId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2202,11 +2200,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RemoveSecureStop() *cobra.Command {
 
 			err = svcProxy.RemoveSecureStop(ctx, flagSecureStopId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RemoveSecureStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2223,7 +2221,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RequiresSecureDecoder() *cobra.Command {
 		Use:   "requires-secure-decoder",
 		Short: "Call RequiresSecureDecoder(mime string, level SecurityLevel) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2257,11 +2255,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RequiresSecureDecoder() *cobra.Command {
 
 			result, err := svcProxy.RequiresSecureDecoder(ctx, flagMime, flagLevel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RequiresSecureDecoder: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2281,7 +2279,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RestoreKeys() *cobra.Command {
 		Use:   "restore-keys",
 		Short: "Call RestoreKeys(sessionId []byte, keySetId KeySetId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2322,11 +2320,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_RestoreKeys() *cobra.Command {
 
 			err = svcProxy.RestoreKeys(ctx, flagSessionId, flagKeySetId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.RestoreKeys: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2345,7 +2343,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetCipherAlgorithm() *cobra.Command {
 		Use:   "set-cipher-algorithm",
 		Short: "Call SetCipherAlgorithm(sessionId []byte, algorithm string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2382,11 +2380,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetCipherAlgorithm() *cobra.Command {
 
 			err = svcProxy.SetCipherAlgorithm(ctx, flagSessionId, flagAlgorithm)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetCipherAlgorithm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2406,7 +2404,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetListener() *cobra.Command {
 		Use:   "set-listener",
 		Short: "Call SetListener(listener IDrmPluginListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2439,11 +2437,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetListener() *cobra.Command {
 
 			err = svcProxy.SetListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2461,7 +2459,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetMacAlgorithm() *cobra.Command {
 		Use:   "set-mac-algorithm",
 		Short: "Call SetMacAlgorithm(sessionId []byte, algorithm string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2498,11 +2496,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetMacAlgorithm() *cobra.Command {
 
 			err = svcProxy.SetMacAlgorithm(ctx, flagSessionId, flagAlgorithm)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetMacAlgorithm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2522,7 +2520,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPlaybackId() *cobra.Command {
 		Use:   "set-playback-id",
 		Short: "Call SetPlaybackId(sessionId []byte, playbackId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2559,11 +2557,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPlaybackId() *cobra.Command {
 
 			err = svcProxy.SetPlaybackId(ctx, flagSessionId, flagPlaybackId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetPlaybackId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2583,7 +2581,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPropertyByteArray() *cobra.Command {
 		Use:   "set-property-byte-array",
 		Short: "Call SetPropertyByteArray(propertyName string, value []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2620,11 +2618,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPropertyByteArray() *cobra.Command {
 
 			err = svcProxy.SetPropertyByteArray(ctx, flagPropertyName, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetPropertyByteArray: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2644,7 +2642,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPropertyString() *cobra.Command {
 		Use:   "set-property-string",
 		Short: "Call SetPropertyString(propertyName string, value string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2677,11 +2675,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SetPropertyString() *cobra.Command {
 
 			err = svcProxy.SetPropertyString(ctx, flagPropertyName, flagValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SetPropertyString: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2701,7 +2699,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Sign() *cobra.Command {
 		Use:   "sign",
 		Short: "Call Sign(sessionId []byte, keyId []byte, message []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2751,11 +2749,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Sign() *cobra.Command {
 
 			result, err := svcProxy.Sign(ctx, flagSessionId, flagKeyId, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.Sign: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2777,7 +2775,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SignRSA() *cobra.Command {
 		Use:   "sign-r-s-a",
 		Short: "Call SignRSA(sessionId []byte, algorithm string, message []byte, wrappedkey []byte) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2832,11 +2830,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_SignRSA() *cobra.Command {
 
 			result, err := svcProxy.SignRSA(ctx, flagSessionId, flagAlgorithm, flagMessage, flagWrappedkey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.SignRSA: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2860,7 +2858,7 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Verify() *cobra.Command {
 		Use:   "verify",
 		Short: "Call Verify(sessionId []byte, keyId []byte, message []byte, signature []byte) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2919,11 +2917,11 @@ func newCmdAndroidHardwareDrmIDrmPlugin_Verify() *cobra.Command {
 
 			result, err := svcProxy.Verify(ctx, flagSessionId, flagKeyId, flagMessage, flagSignature)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPlugin.Verify: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2961,7 +2959,7 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnEvent() *cobra.Command {
 		Use:   "on-event",
 		Short: "Call OnEvent(eventType EventType, sessionId []byte, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3008,11 +3006,11 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnEvent() *cobra.Command {
 
 			err = svcProxy.OnEvent(ctx, flagEventType, flagSessionId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPluginListener.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3034,7 +3032,7 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnExpirationUpdate() *cobra.Comm
 		Use:   "on-expiration-update",
 		Short: "Call OnExpirationUpdate(sessionId []byte, expiryTimeInMS int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3071,11 +3069,11 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnExpirationUpdate() *cobra.Comm
 
 			err = svcProxy.OnExpirationUpdate(ctx, flagSessionId, flagExpiryTimeInMS)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPluginListener.OnExpirationUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3095,7 +3093,7 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnKeysChange() *cobra.Command {
 		Use:   "on-keys-change",
 		Short: "Call OnKeysChange(sessionId []byte, keyStatusList []KeyStatus, hasNewUsableKey bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3143,11 +3141,11 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnKeysChange() *cobra.Command {
 
 			err = svcProxy.OnKeysChange(ctx, flagSessionId, flagKeyStatusList, flagHasNewUsableKey)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPluginListener.OnKeysChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3169,7 +3167,7 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnSessionLostState() *cobra.Comm
 		Use:   "on-session-lost-state",
 		Short: "Call OnSessionLostState(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3201,11 +3199,11 @@ func newCmdAndroidHardwareDrmIDrmPluginListener_OnSessionLostState() *cobra.Comm
 
 			err = svcProxy.OnSessionLostState(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.drm.IDrmPluginListener.OnSessionLostState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

@@ -5,8 +5,7 @@
 package android_app_pinner
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdAndroidAppPinnerIPinnerService_GetPinnerStats() *cobra.Command {
 		Use:   "get-pinner-stats",
 		Short: "Call GetPinnerStats() -> []PinnedFileStat",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdAndroidAppPinnerIPinnerService_GetPinnerStats() *cobra.Command {
 
 			result, err := svcProxy.GetPinnerStats(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.pinner.IPinnerService.GetPinnerStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

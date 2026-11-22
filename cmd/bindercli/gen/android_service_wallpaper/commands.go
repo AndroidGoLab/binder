@@ -5,10 +5,8 @@
 package android_service_wallpaper
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_AttachEngine() *cobra.Com
 		Use:   "attach-engine",
 		Short: "Call AttachEngine(engine IWallpaperEngine, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_AttachEngine() *cobra.Com
 
 			err = svcProxy.AttachEngine(ctx, flagEngine, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperConnection.AttachEngine: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -112,7 +110,7 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_EngineShown() *cobra.Comm
 		Use:   "engine-shown",
 		Short: "Call EngineShown(engine IWallpaperEngine)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -145,11 +143,11 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_EngineShown() *cobra.Comm
 
 			err = svcProxy.EngineShown(ctx, flagEngine)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperConnection.EngineShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -167,7 +165,7 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_SetWallpaper() *cobra.Com
 		Use:   "set-wallpaper",
 		Short: "Call SetWallpaper(name string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -195,11 +193,11 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_SetWallpaper() *cobra.Com
 
 			result, err := svcProxy.SetWallpaper(ctx, flagName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperConnection.SetWallpaper: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -217,7 +215,7 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_OnWallpaperColorsChanged(
 		Use:   "on-wallpaper-colors-changed",
 		Short: "Call OnWallpaperColorsChanged(colors WallpaperColors, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -247,11 +245,11 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_OnWallpaperColorsChanged(
 
 			err = svcProxy.OnWallpaperColorsChanged(ctx, flagColors, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperConnection.OnWallpaperColorsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -269,7 +267,7 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_OnLocalWallpaperColorsCha
 		Use:   "on-local-wallpaper-colors-changed",
 		Short: "Call OnLocalWallpaperColorsChanged(area RectF, colors WallpaperColors, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -301,11 +299,11 @@ func newCmdAndroidServiceWallpaperIWallpaperConnection_OnLocalWallpaperColorsCha
 
 			err = svcProxy.OnLocalWallpaperColorsChanged(ctx, flagArea, flagColors, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperConnection.OnLocalWallpaperColorsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -350,7 +348,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetDesiredSize() *cobra.Comma
 		Use:   "set-desired-size",
 		Short: "Call SetDesiredSize(width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -383,11 +381,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetDesiredSize() *cobra.Comma
 
 			err = svcProxy.SetDesiredSize(ctx, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetDesiredSize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -407,7 +405,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetDisplayPadding() *cobra.Co
 		Use:   "set-display-padding",
 		Short: "Call SetDisplayPadding(padding Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -432,11 +430,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetDisplayPadding() *cobra.Co
 
 			err = svcProxy.SetDisplayPadding(ctx, flagPadding)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetDisplayPadding: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -452,7 +450,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetVisibility() *cobra.Comman
 		Use:   "set-visibility",
 		Short: "Call SetVisibility(visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -480,11 +478,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetVisibility() *cobra.Comman
 
 			err = svcProxy.SetVisibility(ctx, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -502,7 +500,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_OnScreenTurningOn() *cobra.Co
 		Use:   "on-screen-turning-on",
 		Short: "Call OnScreenTurningOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -525,11 +523,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_OnScreenTurningOn() *cobra.Co
 
 			err = svcProxy.OnScreenTurningOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.OnScreenTurningOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -545,7 +543,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_OnScreenTurnedOn() *cobra.Com
 		Use:   "on-screen-turned-on",
 		Short: "Call OnScreenTurnedOn()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -568,11 +566,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_OnScreenTurnedOn() *cobra.Com
 
 			err = svcProxy.OnScreenTurnedOn(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.OnScreenTurnedOn: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetInAmbientMode() *cobra.Com
 		Use:   "set-in-ambient-mode",
 		Short: "Call SetInAmbientMode(inAmbientDisplay bool, animationDuration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -621,11 +619,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetInAmbientMode() *cobra.Com
 
 			err = svcProxy.SetInAmbientMode(ctx, flagInAmbientDisplay, flagAnimationDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetInAmbientMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_DispatchPointer() *cobra.Comm
 		Use:   "dispatch-pointer",
 		Short: "Call DispatchPointer(event MotionEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -670,11 +668,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_DispatchPointer() *cobra.Comm
 
 			err = svcProxy.DispatchPointer(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.DispatchPointer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -690,7 +688,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_DispatchWallpaperCommand() *c
 		Use:   "dispatch-wallpaper-command",
 		Short: "Call DispatchWallpaperCommand(action string, x int32, y int32, z int32, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -735,11 +733,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_DispatchWallpaperCommand() *c
 
 			err = svcProxy.DispatchWallpaperCommand(ctx, flagAction, flagX, flagY, flagZ, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.DispatchWallpaperCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -763,7 +761,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_RequestWallpaperColors() *cob
 		Use:   "request-wallpaper-colors",
 		Short: "Call RequestWallpaperColors()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -786,11 +784,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_RequestWallpaperColors() *cob
 
 			err = svcProxy.RequestWallpaperColors(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.RequestWallpaperColors: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -806,7 +804,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_Destroy() *cobra.Command {
 		Use:   "destroy",
 		Short: "Call Destroy()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -829,11 +827,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_Destroy() *cobra.Command {
 
 			err = svcProxy.Destroy(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.Destroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -849,7 +847,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetZoomOut() *cobra.Command {
 		Use:   "set-zoom-out",
 		Short: "Call SetZoomOut(scale float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -877,11 +875,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetZoomOut() *cobra.Command {
 
 			err = svcProxy.SetZoomOut(ctx, flagScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetZoomOut: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -899,7 +897,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_ResizePreview() *cobra.Comman
 		Use:   "resize-preview",
 		Short: "Call ResizePreview(positionInWindow Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -924,11 +922,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_ResizePreview() *cobra.Comman
 
 			err = svcProxy.ResizePreview(ctx, flagPositionInWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.ResizePreview: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -944,7 +942,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_RemoveLocalColorsAreas() *cob
 		Use:   "remove-local-colors-areas",
 		Short: "Call RemoveLocalColorsAreas(regions []RectF)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -978,11 +976,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_RemoveLocalColorsAreas() *cob
 
 			err = svcProxy.RemoveLocalColorsAreas(ctx, flagRegions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.RemoveLocalColorsAreas: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1000,7 +998,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_AddLocalColorsAreas() *cobra.
 		Use:   "add-local-colors-areas",
 		Short: "Call AddLocalColorsAreas(regions []RectF)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1034,11 +1032,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_AddLocalColorsAreas() *cobra.
 
 			err = svcProxy.AddLocalColorsAreas(ctx, flagRegions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.AddLocalColorsAreas: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1056,7 +1054,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_MirrorSurfaceControl() *cobra
 		Use:   "mirror-surface-control",
 		Short: "Call MirrorSurfaceControl() -> SurfaceControl",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1079,11 +1077,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_MirrorSurfaceControl() *cobra
 
 			result, err := svcProxy.MirrorSurfaceControl(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.MirrorSurfaceControl: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1099,7 +1097,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_ApplyDimming() *cobra.Command
 		Use:   "apply-dimming",
 		Short: "Call ApplyDimming(dimAmount float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1127,11 +1125,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_ApplyDimming() *cobra.Command
 
 			err = svcProxy.ApplyDimming(ctx, flagDimAmount)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.ApplyDimming: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1149,7 +1147,7 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetWallpaperFlags() *cobra.Co
 		Use:   "set-wallpaper-flags",
 		Short: "Call SetWallpaperFlags(which int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1177,11 +1175,11 @@ func newCmdAndroidServiceWallpaperIWallpaperEngine_SetWallpaperFlags() *cobra.Co
 
 			err = svcProxy.SetWallpaperFlags(ctx, flagWhich)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperEngine.SetWallpaperFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1211,7 +1209,7 @@ func newCmdAndroidServiceWallpaperIWallpaperService_Attach() *cobra.Command {
 		Use:   "attach",
 		Short: "Call Attach(connection IWallpaperConnection, windowToken binder.IBinder, windowType int32, isPreview bool, reqWidth int32, reqHeight int32, padding Rect, displayId int32, which int32, info WallpaperInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1287,11 +1285,11 @@ func newCmdAndroidServiceWallpaperIWallpaperService_Attach() *cobra.Command {
 
 			err = svcProxy.Attach(ctx, flagConnection, flagWindowToken, flagWindowType, flagIsPreview, flagReqWidth, flagReqHeight, flagPadding, flagDisplayId, flagWhich, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperService.Attach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1323,7 +1321,7 @@ func newCmdAndroidServiceWallpaperIWallpaperService_Detach() *cobra.Command {
 		Use:   "detach",
 		Short: "Call Detach(windowToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1355,11 +1353,11 @@ func newCmdAndroidServiceWallpaperIWallpaperService_Detach() *cobra.Command {
 
 			err = svcProxy.Detach(ctx, flagWindowToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.wallpaper.IWallpaperService.Detach: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

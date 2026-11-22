@@ -5,9 +5,7 @@
 package android_hardware_light
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidHardwareLightILights_SetLightState() *cobra.Command {
 		Use:   "set-light-state",
 		Short: "Call SetLightState(id int32, state HwLightState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -77,11 +75,11 @@ func newCmdAndroidHardwareLightILights_SetLightState() *cobra.Command {
 
 			err = svcProxy.SetLightState(ctx, flagId, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.light.ILights.SetLightState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -104,7 +102,7 @@ func newCmdAndroidHardwareLightILights_GetLights() *cobra.Command {
 		Use:   "get-lights",
 		Short: "Call GetLights() -> []HwLight",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -127,11 +125,11 @@ func newCmdAndroidHardwareLightILights_GetLights() *cobra.Command {
 
 			result, err := svcProxy.GetLights(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.light.ILights.GetLights: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

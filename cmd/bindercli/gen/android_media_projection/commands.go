@@ -5,9 +5,7 @@
 package android_media_projection
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -55,7 +53,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_Start() *cobra.Command {
 		Use:   "start",
 		Short: "Call Start(callback IMediaProjectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -88,11 +86,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_Start() *cobra.Command {
 
 			err = svcProxy.Start(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.Start: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -110,7 +108,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_Stop() *cobra.Command {
 		Use:   "stop",
 		Short: "Call Stop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -133,11 +131,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_Stop() *cobra.Command {
 
 			err = svcProxy.Stop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.Stop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -153,7 +151,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectAudio() *cobra.Comma
 		Use:   "can-project-audio",
 		Short: "Call CanProjectAudio() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -176,11 +174,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectAudio() *cobra.Comma
 
 			result, err := svcProxy.CanProjectAudio(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.CanProjectAudio: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -196,7 +194,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectVideo() *cobra.Comma
 		Use:   "can-project-video",
 		Short: "Call CanProjectVideo() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectVideo() *cobra.Comma
 
 			result, err := svcProxy.CanProjectVideo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.CanProjectVideo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -239,7 +237,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectSecureVideo() *cobra
 		Use:   "can-project-secure-video",
 		Short: "Call CanProjectSecureVideo() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -262,11 +260,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_CanProjectSecureVideo() *cobra
 
 			result, err := svcProxy.CanProjectSecureVideo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.CanProjectSecureVideo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -282,7 +280,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_ApplyVirtualDisplayFlags() *co
 		Use:   "apply-virtual-display-flags",
 		Short: "Call ApplyVirtualDisplayFlags(flags int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_ApplyVirtualDisplayFlags() *co
 
 			result, err := svcProxy.ApplyVirtualDisplayFlags(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.ApplyVirtualDisplayFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_RegisterCallback() *cobra.Comm
 		Use:   "register-callback",
 		Short: "Call RegisterCallback(callback IMediaProjectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -365,11 +363,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_RegisterCallback() *cobra.Comm
 
 			err = svcProxy.RegisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.RegisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -387,7 +385,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_UnregisterCallback() *cobra.Co
 		Use:   "unregister-callback",
 		Short: "Call UnregisterCallback(callback IMediaProjectionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -420,11 +418,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_UnregisterCallback() *cobra.Co
 
 			err = svcProxy.UnregisterCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.UnregisterCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -442,7 +440,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_GetLaunchCookie() *cobra.Comma
 		Use:   "get-launch-cookie",
 		Short: "Call GetLaunchCookie() -> ActivityOptionsLaunchCookie",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -465,11 +463,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_GetLaunchCookie() *cobra.Comma
 
 			result, err := svcProxy.GetLaunchCookie(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.GetLaunchCookie: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -485,7 +483,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_SetLaunchCookie() *cobra.Comma
 		Use:   "set-launch-cookie",
 		Short: "Call SetLaunchCookie(launchCookie ActivityOptionsLaunchCookie)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -510,11 +508,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_SetLaunchCookie() *cobra.Comma
 
 			err = svcProxy.SetLaunchCookie(ctx, flagLaunchCookie)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.SetLaunchCookie: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -530,7 +528,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_IsValid() *cobra.Command {
 		Use:   "is-valid",
 		Short: "Call IsValid() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -553,11 +551,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_IsValid() *cobra.Command {
 
 			result, err := svcProxy.IsValid(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.IsValid: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -573,7 +571,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_NotifyVirtualDisplayCreated() 
 		Use:   "notify-virtual-display-created",
 		Short: "Call NotifyVirtualDisplayCreated(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -601,11 +599,11 @@ func newCmdAndroidMediaProjectionIMediaProjection_NotifyVirtualDisplayCreated() 
 
 			err = svcProxy.NotifyVirtualDisplayCreated(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjection.NotifyVirtualDisplayCreated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -636,7 +634,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnStop() *cobra.Comman
 		Use:   "on-stop",
 		Short: "Call OnStop()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -659,11 +657,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnStop() *cobra.Comman
 
 			err = svcProxy.OnStop(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionCallback.OnStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -679,7 +677,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnCapturedContentResiz
 		Use:   "on-captured-content-resize",
 		Short: "Call OnCapturedContentResize(width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -712,11 +710,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnCapturedContentResiz
 
 			err = svcProxy.OnCapturedContentResize(ctx, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionCallback.OnCapturedContentResize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -736,7 +734,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnCapturedContentVisib
 		Use:   "on-captured-content-visibility-changed",
 		Short: "Call OnCapturedContentVisibilityChanged(isVisible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -764,11 +762,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionCallback_OnCapturedContentVisib
 
 			err = svcProxy.OnCapturedContentVisibilityChanged(ctx, flagIsVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionCallback.OnCapturedContentVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -814,7 +812,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_HasProjectionPermission
 		Use:   "has-projection-permission",
 		Short: "Call HasProjectionPermission(processUid int32, packageName string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -847,11 +845,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_HasProjectionPermission
 
 			result, err := svcProxy.HasProjectionPermission(ctx, flagProcessUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.HasProjectionPermission: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -871,7 +869,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_CreateProjection() *cob
 		Use:   "create-projection",
 		Short: "Call CreateProjection(processUid int32, packageName string, type_ int32, permanentGrant bool) -> IMediaProjection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -914,11 +912,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_CreateProjection() *cob
 
 			result, err := svcProxy.CreateProjection(ctx, flagProcessUid, flagPackageName, flagType_, flagPermanentGrant)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.CreateProjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -942,7 +940,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_GetProjection() *cobra.
 		Use:   "get-projection",
 		Short: "Call GetProjection(processUid int32, packageName string) -> IMediaProjection",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -975,11 +973,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_GetProjection() *cobra.
 
 			result, err := svcProxy.GetProjection(ctx, flagProcessUid, flagPackageName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.GetProjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -999,7 +997,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_IsCurrentProjection() *
 		Use:   "is-current-projection",
 		Short: "Call IsCurrentProjection(projection IMediaProjection) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1032,11 +1030,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_IsCurrentProjection() *
 
 			result, err := svcProxy.IsCurrentProjection(ctx, flagProjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.IsCurrentProjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1054,7 +1052,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_RequestConsentForInvali
 		Use:   "request-consent-for-invalid-projection",
 		Short: "Call RequestConsentForInvalidProjection(projection IMediaProjection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1087,11 +1085,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_RequestConsentForInvali
 
 			err = svcProxy.RequestConsentForInvalidProjection(ctx, flagProjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.RequestConsentForInvalidProjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1109,7 +1107,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_GetActiveProjectionInfo
 		Use:   "get-active-projection-info",
 		Short: "Call GetActiveProjectionInfo() -> MediaProjectionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1132,11 +1130,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_GetActiveProjectionInfo
 
 			result, err := svcProxy.GetActiveProjectionInfo(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.GetActiveProjectionInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1152,7 +1150,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_StopActiveProjection() 
 		Use:   "stop-active-projection",
 		Short: "Call StopActiveProjection()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1175,11 +1173,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_StopActiveProjection() 
 
 			err = svcProxy.StopActiveProjection(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.StopActiveProjection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1195,7 +1193,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyActiveProjectionC
 		Use:   "notify-active-projection-captured-content-resized",
 		Short: "Call NotifyActiveProjectionCapturedContentResized(width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1228,11 +1226,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyActiveProjectionC
 
 			err = svcProxy.NotifyActiveProjectionCapturedContentResized(ctx, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyActiveProjectionCapturedContentResized: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1252,7 +1250,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyActiveProjectionC
 		Use:   "notify-active-projection-captured-content-visibility-changed",
 		Short: "Call NotifyActiveProjectionCapturedContentVisibilityChanged(isVisible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1280,11 +1278,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyActiveProjectionC
 
 			err = svcProxy.NotifyActiveProjectionCapturedContentVisibilityChanged(ctx, flagIsVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyActiveProjectionCapturedContentVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1302,7 +1300,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_AddCallback() *cobra.Co
 		Use:   "add-callback",
 		Short: "Call AddCallback(callback IMediaProjectionWatcherCallback) -> MediaProjectionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1335,11 +1333,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_AddCallback() *cobra.Co
 
 			result, err := svcProxy.AddCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.AddCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1357,7 +1355,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_RemoveCallback() *cobra
 		Use:   "remove-callback",
 		Short: "Call RemoveCallback(callback IMediaProjectionWatcherCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1390,11 +1388,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_RemoveCallback() *cobra
 
 			err = svcProxy.RemoveCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.RemoveCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1412,7 +1410,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_SetContentRecordingSess
 		Use:   "set-content-recording-session",
 		Short: "Call SetContentRecordingSession(incomingSession ContentRecordingSession, projection IMediaProjection) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1447,11 +1445,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_SetContentRecordingSess
 
 			result, err := svcProxy.SetContentRecordingSession(ctx, flagIncomingSession, flagProjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.SetContentRecordingSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1469,7 +1467,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_SetUserReviewGrantedCon
 		Use:   "set-user-review-granted-consent-result",
 		Short: "Call SetUserReviewGrantedConsentResult(consentResult ReviewGrantedConsentResult, projection *IMediaProjection)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1508,11 +1506,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_SetUserReviewGrantedCon
 
 			err = svcProxy.SetUserReviewGrantedConsentResult(ctx, flagConsentResult, flagProjection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.SetUserReviewGrantedConsentResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1532,7 +1530,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 		Use:   "notify-permission-request-initiated",
 		Short: "Call NotifyPermissionRequestInitiated(hostProcessUid int32, sessionCreationSource int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1565,11 +1563,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 
 			err = svcProxy.NotifyPermissionRequestInitiated(ctx, flagHostProcessUid, flagSessionCreationSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyPermissionRequestInitiated: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1589,7 +1587,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 		Use:   "notify-permission-request-displayed",
 		Short: "Call NotifyPermissionRequestDisplayed(hostProcessUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1617,11 +1615,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 
 			err = svcProxy.NotifyPermissionRequestDisplayed(ctx, flagHostProcessUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyPermissionRequestDisplayed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1639,7 +1637,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 		Use:   "notify-permission-request-cancelled",
 		Short: "Call NotifyPermissionRequestCancelled(hostProcessUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1667,11 +1665,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyPermissionRequest
 
 			err = svcProxy.NotifyPermissionRequestCancelled(ctx, flagHostProcessUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyPermissionRequestCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1689,7 +1687,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyAppSelectorDispla
 		Use:   "notify-app-selector-displayed",
 		Short: "Call NotifyAppSelectorDisplayed(hostProcessUid int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1717,11 +1715,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyAppSelectorDispla
 
 			err = svcProxy.NotifyAppSelectorDisplayed(ctx, flagHostProcessUid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyAppSelectorDisplayed: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1739,7 +1737,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyWindowingModeChan
 		Use:   "notify-windowing-mode-changed",
 		Short: "Call NotifyWindowingModeChanged(contentToRecord int32, targetProcessUid int32, windowingMode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1777,11 +1775,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionManager_NotifyWindowingModeChan
 
 			err = svcProxy.NotifyWindowingModeChanged(ctx, flagContentToRecord, flagTargetProcessUid, flagWindowingMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionManager.NotifyWindowingModeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1816,7 +1814,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnStart() *cobr
 		Use:   "on-start",
 		Short: "Call OnStart(info MediaProjectionInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1841,11 +1839,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnStart() *cobr
 
 			err = svcProxy.OnStart(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionWatcherCallback.OnStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1861,7 +1859,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnStop() *cobra
 		Use:   "on-stop",
 		Short: "Call OnStop(info MediaProjectionInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1886,11 +1884,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnStop() *cobra
 
 			err = svcProxy.OnStop(ctx, flagInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionWatcherCallback.OnStop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1906,7 +1904,7 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnRecordingSess
 		Use:   "on-recording-session-set",
 		Short: "Call OnRecordingSessionSet(info MediaProjectionInfo, session *ContentRecordingSession)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1934,11 +1932,11 @@ func newCmdAndroidMediaProjectionIMediaProjectionWatcherCallback_OnRecordingSess
 
 			err = svcProxy.OnRecordingSessionSet(ctx, flagInfo, flagSession)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.projection.IMediaProjectionWatcherCallback.OnRecordingSessionSet: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

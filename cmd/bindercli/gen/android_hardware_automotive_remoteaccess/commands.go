@@ -5,10 +5,8 @@
 package android_hardware_automotive_remoteaccess
 
 import (
-	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -53,7 +51,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetVehicleId() *co
 		Use:   "get-vehicle-id",
 		Short: "Call GetVehicleId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -76,11 +74,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetVehicleId() *co
 
 			result, err := svcProxy.GetVehicleId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.GetVehicleId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -96,7 +94,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetWakeupServiceNa
 		Use:   "get-wakeup-service-name",
 		Short: "Call GetWakeupServiceName() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -119,11 +117,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetWakeupServiceNa
 
 			result, err := svcProxy.GetWakeupServiceName(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.GetWakeupServiceName: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -139,7 +137,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetProcessorId() *
 		Use:   "get-processor-id",
 		Short: "Call GetProcessorId() -> string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -162,11 +160,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetProcessorId() *
 
 			result, err := svcProxy.GetProcessorId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.GetProcessorId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -182,7 +180,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_SetRemoteTaskCallb
 		Use:   "set-remote-task-callback",
 		Short: "Call SetRemoteTaskCallback(callback IRemoteTaskCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -215,11 +213,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_SetRemoteTaskCallb
 
 			err = svcProxy.SetRemoteTaskCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.SetRemoteTaskCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -237,7 +235,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_ClearRemoteTaskCal
 		Use:   "clear-remote-task-callback",
 		Short: "Call ClearRemoteTaskCallback()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -260,11 +258,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_ClearRemoteTaskCal
 
 			err = svcProxy.ClearRemoteTaskCallback(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.ClearRemoteTaskCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -280,7 +278,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_NotifyApStateChang
 		Use:   "notify-ap-state-change",
 		Short: "Call NotifyApStateChange(state ApState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -307,11 +305,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_NotifyApStateChang
 
 			err = svcProxy.NotifyApStateChange(ctx, flagState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.NotifyApStateChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -329,7 +327,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_IsTaskScheduleSupp
 		Use:   "is-task-schedule-supported",
 		Short: "Call IsTaskScheduleSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -352,11 +350,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_IsTaskScheduleSupp
 
 			result, err := svcProxy.IsTaskScheduleSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.IsTaskScheduleSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -372,7 +370,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetSupportedTaskTy
 		Use:   "get-supported-task-types-for-scheduling",
 		Short: "Call GetSupportedTaskTypesForScheduling() -> []TaskType",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -395,11 +393,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetSupportedTaskTy
 
 			result, err := svcProxy.GetSupportedTaskTypesForScheduling(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.GetSupportedTaskTypesForScheduling: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -415,7 +413,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_ScheduleTask() *co
 		Use:   "schedule-task",
 		Short: "Call ScheduleTask(scheduleInfo ScheduleInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -454,11 +452,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_ScheduleTask() *co
 
 			err = svcProxy.ScheduleTask(ctx, flagScheduleInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.ScheduleTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -481,7 +479,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_UnscheduleTask() *
 		Use:   "unschedule-task",
 		Short: "Call UnscheduleTask(clientId string, scheduleId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -514,11 +512,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_UnscheduleTask() *
 
 			err = svcProxy.UnscheduleTask(ctx, flagClientId, flagScheduleId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.UnscheduleTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -538,7 +536,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_UnscheduleAllTasks
 		Use:   "unschedule-all-tasks",
 		Short: "Call UnscheduleAllTasks(clientId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -566,11 +564,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_UnscheduleAllTasks
 
 			err = svcProxy.UnscheduleAllTasks(ctx, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.UnscheduleAllTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -588,7 +586,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_IsTaskScheduled() 
 		Use:   "is-task-scheduled",
 		Short: "Call IsTaskScheduled(clientId string, scheduleId string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -621,11 +619,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_IsTaskScheduled() 
 
 			result, err := svcProxy.IsTaskScheduled(ctx, flagClientId, flagScheduleId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.IsTaskScheduled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -645,7 +643,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetAllPendingSched
 		Use:   "get-all-pending-scheduled-tasks",
 		Short: "Call GetAllPendingScheduledTasks(clientId string) -> []ScheduleInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -673,11 +671,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteAccess_GetAllPendingSched
 
 			result, err := svcProxy.GetAllPendingScheduledTasks(ctx, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteAccess.GetAllPendingScheduledTasks: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -706,7 +704,7 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteTaskCallback_OnRemoteTask
 		Use:   "on-remote-task-requested",
 		Short: "Call OnRemoteTaskRequested(clientId string, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -743,11 +741,11 @@ func newCmdAndroidHardwareAutomotiveRemoteaccessIRemoteTaskCallback_OnRemoteTask
 
 			err = svcProxy.OnRemoteTaskRequested(ctx, flagClientId, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.automotive.remoteaccess.IRemoteTaskCallback.OnRemoteTaskRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

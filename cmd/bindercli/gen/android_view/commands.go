@@ -5,10 +5,8 @@
 package android_view
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -89,7 +87,7 @@ func newCmdAndroidViewIAppTransitionAnimationSpecsFuture_Get() *cobra.Command {
 		Use:   "get",
 		Short: "Call Get() -> []AppTransitionAnimationSpec",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -112,11 +110,11 @@ func newCmdAndroidViewIAppTransitionAnimationSpecsFuture_Get() *cobra.Command {
 
 			result, err := svcProxy.Get(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IAppTransitionAnimationSpecsFuture.Get: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -143,7 +141,7 @@ func newCmdAndroidViewICrossWindowBlurEnabledListener_OnCrossWindowBlurEnabledCh
 		Use:   "on-cross-window-blur-enabled-changed",
 		Short: "Call OnCrossWindowBlurEnabledChanged(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -171,11 +169,11 @@ func newCmdAndroidViewICrossWindowBlurEnabledListener_OnCrossWindowBlurEnabledCh
 
 			err = svcProxy.OnCrossWindowBlurEnabledChanged(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ICrossWindowBlurEnabledListener.OnCrossWindowBlurEnabledChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -204,7 +202,7 @@ func newCmdAndroidViewIDecorViewGestureListener_OnInterceptionChanged() *cobra.C
 		Use:   "on-interception-changed",
 		Short: "Call OnInterceptionChanged(windowToken binder.IBinder, intercepted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -241,11 +239,11 @@ func newCmdAndroidViewIDecorViewGestureListener_OnInterceptionChanged() *cobra.C
 
 			err = svcProxy.OnInterceptionChanged(ctx, flagWindowToken, flagIntercepted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDecorViewGestureListener.OnInterceptionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -276,7 +274,7 @@ func newCmdAndroidViewIDisplayChangeWindowCallback_ContinueDisplayChange() *cobr
 		Use:   "continue-display-change",
 		Short: "Call ContinueDisplayChange(t WindowContainerTransaction)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -301,11 +299,11 @@ func newCmdAndroidViewIDisplayChangeWindowCallback_ContinueDisplayChange() *cobr
 
 			err = svcProxy.ContinueDisplayChange(ctx, flagT)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayChangeWindowCallback.ContinueDisplayChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidViewIDisplayChangeWindowController_OnDisplayChange() *cobra.Co
 		Use:   "on-display-change",
 		Short: "Call OnDisplayChange(displayId int32, fromRotation int32, toRotation int32, newDisplayAreaInfo DisplayAreaInfo, callback IDisplayChangeWindowCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -382,11 +380,11 @@ func newCmdAndroidViewIDisplayChangeWindowController_OnDisplayChange() *cobra.Co
 
 			err = svcProxy.OnDisplayChange(ctx, flagDisplayId, flagFromRotation, flagToRotation, flagNewDisplayAreaInfo, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayChangeWindowController.OnDisplayChange: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -421,7 +419,7 @@ func newCmdAndroidViewIDisplayFoldListener_OnDisplayFoldChanged() *cobra.Command
 		Use:   "on-display-fold-changed",
 		Short: "Call OnDisplayFoldChanged(displayId int32, folded bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -454,11 +452,11 @@ func newCmdAndroidViewIDisplayFoldListener_OnDisplayFoldChanged() *cobra.Command
 
 			err = svcProxy.OnDisplayFoldChanged(ctx, flagDisplayId, flagFolded)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayFoldListener.OnDisplayFoldChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -493,7 +491,7 @@ func newCmdAndroidViewIDisplayWindowInsetsController_TopFocusedWindowChanged() *
 		Use:   "top-focused-window-changed",
 		Short: "Call TopFocusedWindowChanged(component ComponentName, requestedVisibleTypes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -523,11 +521,11 @@ func newCmdAndroidViewIDisplayWindowInsetsController_TopFocusedWindowChanged() *
 
 			err = svcProxy.TopFocusedWindowChanged(ctx, flagComponent, flagRequestedVisibleTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowInsetsController.TopFocusedWindowChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -545,7 +543,7 @@ func newCmdAndroidViewIDisplayWindowInsetsController_InsetsChanged() *cobra.Comm
 		Use:   "insets-changed",
 		Short: "Call InsetsChanged(insetsState InsetsState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -570,11 +568,11 @@ func newCmdAndroidViewIDisplayWindowInsetsController_InsetsChanged() *cobra.Comm
 
 			err = svcProxy.InsetsChanged(ctx, flagInsetsState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowInsetsController.InsetsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -590,7 +588,7 @@ func newCmdAndroidViewIDisplayWindowInsetsController_InsetsControlChanged() *cob
 		Use:   "insets-control-changed",
 		Short: "Call InsetsControlChanged(insetsState InsetsState, activeControls []InsetsSourceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -626,11 +624,11 @@ func newCmdAndroidViewIDisplayWindowInsetsController_InsetsControlChanged() *cob
 
 			err = svcProxy.InsetsControlChanged(ctx, flagInsetsState, flagActiveControls)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowInsetsController.InsetsControlChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -648,7 +646,7 @@ func newCmdAndroidViewIDisplayWindowInsetsController_ShowInsets() *cobra.Command
 		Use:   "show-insets",
 		Short: "Call ShowInsets(types int32, fromIme bool, statsToken *ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -684,11 +682,11 @@ func newCmdAndroidViewIDisplayWindowInsetsController_ShowInsets() *cobra.Command
 
 			err = svcProxy.ShowInsets(ctx, flagTypes, flagFromIme, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowInsetsController.ShowInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -708,7 +706,7 @@ func newCmdAndroidViewIDisplayWindowInsetsController_HideInsets() *cobra.Command
 		Use:   "hide-insets",
 		Short: "Call HideInsets(types int32, fromIme bool, statsToken *ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -744,11 +742,11 @@ func newCmdAndroidViewIDisplayWindowInsetsController_HideInsets() *cobra.Command
 
 			err = svcProxy.HideInsets(ctx, flagTypes, flagFromIme, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowInsetsController.HideInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -784,7 +782,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayAdded() *cobra.Command {
 		Use:   "on-display-added",
 		Short: "Call OnDisplayAdded(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -812,11 +810,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayAdded() *cobra.Command {
 
 			err = svcProxy.OnDisplayAdded(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnDisplayAdded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -834,7 +832,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayConfigurationChanged() *co
 		Use:   "on-display-configuration-changed",
 		Short: "Call OnDisplayConfigurationChanged(displayId int32, newConfig Configuration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -864,11 +862,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayConfigurationChanged() *co
 
 			err = svcProxy.OnDisplayConfigurationChanged(ctx, flagDisplayId, flagNewConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnDisplayConfigurationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -886,7 +884,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayRemoved() *cobra.Command {
 		Use:   "on-display-removed",
 		Short: "Call OnDisplayRemoved(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -914,11 +912,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnDisplayRemoved() *cobra.Command {
 
 			err = svcProxy.OnDisplayRemoved(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnDisplayRemoved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -936,7 +934,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnFixedRotationStarted() *cobra.Com
 		Use:   "on-fixed-rotation-started",
 		Short: "Call OnFixedRotationStarted(displayId int32, newRotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -969,11 +967,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnFixedRotationStarted() *cobra.Com
 
 			err = svcProxy.OnFixedRotationStarted(ctx, flagDisplayId, flagNewRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnFixedRotationStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -993,7 +991,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnFixedRotationFinished() *cobra.Co
 		Use:   "on-fixed-rotation-finished",
 		Short: "Call OnFixedRotationFinished(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1021,11 +1019,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnFixedRotationFinished() *cobra.Co
 
 			err = svcProxy.OnFixedRotationFinished(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnFixedRotationFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1043,7 +1041,7 @@ func newCmdAndroidViewIDisplayWindowListener_OnKeepClearAreasChanged() *cobra.Co
 		Use:   "on-keep-clear-areas-changed",
 		Short: "Call OnKeepClearAreasChanged(displayId int32, restricted []Rect, unrestricted []Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1093,11 +1091,11 @@ func newCmdAndroidViewIDisplayWindowListener_OnKeepClearAreasChanged() *cobra.Co
 
 			err = svcProxy.OnKeepClearAreasChanged(ctx, flagDisplayId, flagRestricted, flagUnrestricted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDisplayWindowListener.OnKeepClearAreasChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1134,7 +1132,7 @@ func newCmdAndroidViewIDockedStackListener_OnDividerVisibilityChanged() *cobra.C
 		Use:   "on-divider-visibility-changed",
 		Short: "Call OnDividerVisibilityChanged(visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1162,11 +1160,11 @@ func newCmdAndroidViewIDockedStackListener_OnDividerVisibilityChanged() *cobra.C
 
 			err = svcProxy.OnDividerVisibilityChanged(ctx, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDockedStackListener.OnDividerVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1184,7 +1182,7 @@ func newCmdAndroidViewIDockedStackListener_OnDockedStackExistsChanged() *cobra.C
 		Use:   "on-docked-stack-exists-changed",
 		Short: "Call OnDockedStackExistsChanged(exists bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1212,11 +1210,11 @@ func newCmdAndroidViewIDockedStackListener_OnDockedStackExistsChanged() *cobra.C
 
 			err = svcProxy.OnDockedStackExistsChanged(ctx, flagExists)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDockedStackListener.OnDockedStackExistsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1234,7 +1232,7 @@ func newCmdAndroidViewIDockedStackListener_OnDockedStackMinimizedChanged() *cobr
 		Use:   "on-docked-stack-minimized-changed",
 		Short: "Call OnDockedStackMinimizedChanged(minimized bool, animDuration int64, isHomeStackResizable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1272,11 +1270,11 @@ func newCmdAndroidViewIDockedStackListener_OnDockedStackMinimizedChanged() *cobr
 
 			err = svcProxy.OnDockedStackMinimizedChanged(ctx, flagMinimized, flagAnimDuration, flagIsHomeStackResizable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDockedStackListener.OnDockedStackMinimizedChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1298,7 +1296,7 @@ func newCmdAndroidViewIDockedStackListener_OnAdjustedForImeChanged() *cobra.Comm
 		Use:   "on-adjusted-for-ime-changed",
 		Short: "Call OnAdjustedForImeChanged(adjustedForIme bool, animDuration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1331,11 +1329,11 @@ func newCmdAndroidViewIDockedStackListener_OnAdjustedForImeChanged() *cobra.Comm
 
 			err = svcProxy.OnAdjustedForImeChanged(ctx, flagAdjustedForIme, flagAnimDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDockedStackListener.OnAdjustedForImeChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1355,7 +1353,7 @@ func newCmdAndroidViewIDockedStackListener_OnDockSideChanged() *cobra.Command {
 		Use:   "on-dock-side-changed",
 		Short: "Call OnDockSideChanged(newDockSide int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1383,11 +1381,11 @@ func newCmdAndroidViewIDockedStackListener_OnDockSideChanged() *cobra.Command {
 
 			err = svcProxy.OnDockSideChanged(ctx, flagNewDockSide)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IDockedStackListener.OnDockSideChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1416,7 +1414,7 @@ func newCmdAndroidViewIGraphicsStats_RequestBufferForProcess() *cobra.Command {
 		Use:   "request-buffer-for-process",
 		Short: "Call RequestBufferForProcess(packageName string, callback IGraphicsStatsCallback) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1454,11 +1452,11 @@ func newCmdAndroidViewIGraphicsStats_RequestBufferForProcess() *cobra.Command {
 
 			result, err := svcProxy.RequestBufferForProcess(ctx, flagPackageName, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IGraphicsStats.RequestBufferForProcess: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1489,7 +1487,7 @@ func newCmdAndroidViewIGraphicsStatsCallback_OnRotateGraphicsStatsBuffer() *cobr
 		Use:   "on-rotate-graphics-stats-buffer",
 		Short: "Call OnRotateGraphicsStatsBuffer()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1512,11 +1510,11 @@ func newCmdAndroidViewIGraphicsStatsCallback_OnRotateGraphicsStatsBuffer() *cobr
 
 			err = svcProxy.OnRotateGraphicsStatsBuffer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IGraphicsStatsCallback.OnRotateGraphicsStatsBuffer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1545,7 +1543,7 @@ func newCmdAndroidViewIInputFilter_Install() *cobra.Command {
 		Use:   "install",
 		Short: "Call Install(host IInputFilterHost)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1578,11 +1576,11 @@ func newCmdAndroidViewIInputFilter_Install() *cobra.Command {
 
 			err = svcProxy.Install(ctx, flagHost)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputFilter.Install: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1600,7 +1598,7 @@ func newCmdAndroidViewIInputFilter_Uninstall() *cobra.Command {
 		Use:   "uninstall",
 		Short: "Call Uninstall()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1623,11 +1621,11 @@ func newCmdAndroidViewIInputFilter_Uninstall() *cobra.Command {
 
 			err = svcProxy.Uninstall(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputFilter.Uninstall: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1643,7 +1641,7 @@ func newCmdAndroidViewIInputFilter_FilterInputEvent() *cobra.Command {
 		Use:   "filter-input-event",
 		Short: "Call FilterInputEvent(event InputEvent, policyFlags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1673,11 +1671,11 @@ func newCmdAndroidViewIInputFilter_FilterInputEvent() *cobra.Command {
 
 			err = svcProxy.FilterInputEvent(ctx, flagEvent, flagPolicyFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputFilter.FilterInputEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1706,7 +1704,7 @@ func newCmdAndroidViewIInputFilterHost_SendInputEvent() *cobra.Command {
 		Use:   "send-input-event",
 		Short: "Call SendInputEvent(event InputEvent, policyFlags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1736,11 +1734,11 @@ func newCmdAndroidViewIInputFilterHost_SendInputEvent() *cobra.Command {
 
 			err = svcProxy.SendInputEvent(ctx, flagEvent, flagPolicyFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputFilterHost.SendInputEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1770,7 +1768,7 @@ func newCmdAndroidViewIInputMonitorHost_PilferPointers() *cobra.Command {
 		Use:   "pilfer-pointers",
 		Short: "Call PilferPointers()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1793,11 +1791,11 @@ func newCmdAndroidViewIInputMonitorHost_PilferPointers() *cobra.Command {
 
 			err = svcProxy.PilferPointers(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputMonitorHost.PilferPointers: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1813,7 +1811,7 @@ func newCmdAndroidViewIInputMonitorHost_Dispose() *cobra.Command {
 		Use:   "dispose",
 		Short: "Call Dispose()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1836,11 +1834,11 @@ func newCmdAndroidViewIInputMonitorHost_Dispose() *cobra.Command {
 
 			err = svcProxy.Dispose(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IInputMonitorHost.Dispose: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1867,7 +1865,7 @@ func newCmdAndroidViewIOnKeyguardExitResult_OnKeyguardExitResult() *cobra.Comman
 		Use:   "on-keyguard-exit-result",
 		Short: "Call OnKeyguardExitResult(success bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1895,11 +1893,11 @@ func newCmdAndroidViewIOnKeyguardExitResult_OnKeyguardExitResult() *cobra.Comman
 
 			err = svcProxy.OnKeyguardExitResult(ctx, flagSuccess)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IOnKeyguardExitResult.OnKeyguardExitResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1930,7 +1928,7 @@ func newCmdAndroidViewIPinnedTaskListener_OnMovementBoundsChanged() *cobra.Comma
 		Use:   "on-movement-bounds-changed",
 		Short: "Call OnMovementBoundsChanged(fromImeAdjustment bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1958,11 +1956,11 @@ func newCmdAndroidViewIPinnedTaskListener_OnMovementBoundsChanged() *cobra.Comma
 
 			err = svcProxy.OnMovementBoundsChanged(ctx, flagFromImeAdjustment)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IPinnedTaskListener.OnMovementBoundsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1980,7 +1978,7 @@ func newCmdAndroidViewIPinnedTaskListener_OnImeVisibilityChanged() *cobra.Comman
 		Use:   "on-ime-visibility-changed",
 		Short: "Call OnImeVisibilityChanged(imeVisible bool, imeHeight int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2013,11 +2011,11 @@ func newCmdAndroidViewIPinnedTaskListener_OnImeVisibilityChanged() *cobra.Comman
 
 			err = svcProxy.OnImeVisibilityChanged(ctx, flagImeVisible, flagImeHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IPinnedTaskListener.OnImeVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2037,7 +2035,7 @@ func newCmdAndroidViewIPinnedTaskListener_OnActivityHidden() *cobra.Command {
 		Use:   "on-activity-hidden",
 		Short: "Call OnActivityHidden(componentName ComponentName)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2062,11 +2060,11 @@ func newCmdAndroidViewIPinnedTaskListener_OnActivityHidden() *cobra.Command {
 
 			err = svcProxy.OnActivityHidden(ctx, flagComponentName)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IPinnedTaskListener.OnActivityHidden: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2103,7 +2101,7 @@ func newCmdAndroidViewIRecentsAnimationController_ScreenshotTask() *cobra.Comman
 		Use:   "screenshot-task",
 		Short: "Call ScreenshotTask(taskId int32) -> TaskSnapshot",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2131,11 +2129,11 @@ func newCmdAndroidViewIRecentsAnimationController_ScreenshotTask() *cobra.Comman
 
 			result, err := svcProxy.ScreenshotTask(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.ScreenshotTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2153,7 +2151,7 @@ func newCmdAndroidViewIRecentsAnimationController_SetFinishTaskTransaction() *co
 		Use:   "set-finish-task-transaction",
 		Short: "Call SetFinishTaskTransaction(taskId int32, finishTransaction PictureInPictureSurfaceTransaction, overlay SurfaceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2185,11 +2183,11 @@ func newCmdAndroidViewIRecentsAnimationController_SetFinishTaskTransaction() *co
 
 			err = svcProxy.SetFinishTaskTransaction(ctx, flagTaskId, flagFinishTransaction, flagOverlay)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.SetFinishTaskTransaction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2207,7 +2205,7 @@ func newCmdAndroidViewIRecentsAnimationController_Finish() *cobra.Command {
 		Use:   "finish",
 		Short: "Call Finish(moveHomeToTop bool, sendUserLeaveHint bool, finishCb IResultReceiver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2250,11 +2248,11 @@ func newCmdAndroidViewIRecentsAnimationController_Finish() *cobra.Command {
 
 			err = svcProxy.Finish(ctx, flagMoveHomeToTop, flagSendUserLeaveHint, flagFinishCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.Finish: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2276,7 +2274,7 @@ func newCmdAndroidViewIRecentsAnimationController_SetInputConsumerEnabled() *cob
 		Use:   "set-input-consumer-enabled",
 		Short: "Call SetInputConsumerEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2304,11 +2302,11 @@ func newCmdAndroidViewIRecentsAnimationController_SetInputConsumerEnabled() *cob
 
 			err = svcProxy.SetInputConsumerEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.SetInputConsumerEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2326,7 +2324,7 @@ func newCmdAndroidViewIRecentsAnimationController_SetAnimationTargetsBehindSyste
 		Use:   "set-animation-targets-behind-system-bars",
 		Short: "Call SetAnimationTargetsBehindSystemBars(behindSystemBars bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2354,11 +2352,11 @@ func newCmdAndroidViewIRecentsAnimationController_SetAnimationTargetsBehindSyste
 
 			err = svcProxy.SetAnimationTargetsBehindSystemBars(ctx, flagBehindSystemBars)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.SetAnimationTargetsBehindSystemBars: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2376,7 +2374,7 @@ func newCmdAndroidViewIRecentsAnimationController_CleanupScreenshot() *cobra.Com
 		Use:   "cleanup-screenshot",
 		Short: "Call CleanupScreenshot()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2399,11 +2397,11 @@ func newCmdAndroidViewIRecentsAnimationController_CleanupScreenshot() *cobra.Com
 
 			err = svcProxy.CleanupScreenshot(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.CleanupScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2419,7 +2417,7 @@ func newCmdAndroidViewIRecentsAnimationController_SetDeferCancelUntilNextTransit
 		Use:   "set-defer-cancel-until-next-transition",
 		Short: "Call SetDeferCancelUntilNextTransition(defer_ bool, screenshot bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2452,11 +2450,11 @@ func newCmdAndroidViewIRecentsAnimationController_SetDeferCancelUntilNextTransit
 
 			err = svcProxy.SetDeferCancelUntilNextTransition(ctx, flagDefer_, flagScreenshot)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.SetDeferCancelUntilNextTransition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2476,7 +2474,7 @@ func newCmdAndroidViewIRecentsAnimationController_SetWillFinishToHome() *cobra.C
 		Use:   "set-will-finish-to-home",
 		Short: "Call SetWillFinishToHome(willFinishToHome bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2504,11 +2502,11 @@ func newCmdAndroidViewIRecentsAnimationController_SetWillFinishToHome() *cobra.C
 
 			err = svcProxy.SetWillFinishToHome(ctx, flagWillFinishToHome)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.SetWillFinishToHome: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2526,7 +2524,7 @@ func newCmdAndroidViewIRecentsAnimationController_RemoveTask() *cobra.Command {
 		Use:   "remove-task",
 		Short: "Call RemoveTask(taskId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2554,11 +2552,11 @@ func newCmdAndroidViewIRecentsAnimationController_RemoveTask() *cobra.Command {
 
 			result, err := svcProxy.RemoveTask(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.RemoveTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -2576,7 +2574,7 @@ func newCmdAndroidViewIRecentsAnimationController_DetachNavigationBarFromApp() *
 		Use:   "detach-navigation-bar-from-app",
 		Short: "Call DetachNavigationBarFromApp(moveHomeToTop bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2604,11 +2602,11 @@ func newCmdAndroidViewIRecentsAnimationController_DetachNavigationBarFromApp() *
 
 			err = svcProxy.DetachNavigationBarFromApp(ctx, flagMoveHomeToTop)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.DetachNavigationBarFromApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2626,7 +2624,7 @@ func newCmdAndroidViewIRecentsAnimationController_AnimateNavigationBarToApp() *c
 		Use:   "animate-navigation-bar-to-app",
 		Short: "Call AnimateNavigationBarToApp(duration int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2654,11 +2652,11 @@ func newCmdAndroidViewIRecentsAnimationController_AnimateNavigationBarToApp() *c
 
 			err = svcProxy.AnimateNavigationBarToApp(ctx, flagDuration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationController.AnimateNavigationBarToApp: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2689,7 +2687,7 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationCanceled() *cobra.Comma
 		Use:   "on-animation-canceled",
 		Short: "Call OnAnimationCanceled(taskIds []int32, taskSnapshots []TaskSnapshot)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2738,11 +2736,11 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationCanceled() *cobra.Comma
 
 			err = svcProxy.OnAnimationCanceled(ctx, flagTaskIds, flagTaskSnapshots)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationRunner.OnAnimationCanceled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2762,7 +2760,7 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationStart() *cobra.Command 
 		Use:   "on-animation-start",
 		Short: "Call OnAnimationStart(controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets Rect, minimizedHomeBounds Rect, extras Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2823,11 +2821,11 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnAnimationStart() *cobra.Command 
 
 			err = svcProxy.OnAnimationStart(ctx, flagController, flagApps, flagWallpapers, flagHomeContentInsets, flagMinimizedHomeBounds, flagExtras)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationRunner.OnAnimationStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2849,7 +2847,7 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnTasksAppeared() *cobra.Command {
 		Use:   "on-tasks-appeared",
 		Short: "Call OnTasksAppeared(app []RemoteAnimationTarget)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2883,11 +2881,11 @@ func newCmdAndroidViewIRecentsAnimationRunner_OnTasksAppeared() *cobra.Command {
 
 			err = svcProxy.OnTasksAppeared(ctx, flagApp)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRecentsAnimationRunner.OnTasksAppeared: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2916,7 +2914,7 @@ func newCmdAndroidViewIRemoteAnimationFinishedCallback_OnAnimationFinished() *co
 		Use:   "on-animation-finished",
 		Short: "Call OnAnimationFinished()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -2939,11 +2937,11 @@ func newCmdAndroidViewIRemoteAnimationFinishedCallback_OnAnimationFinished() *co
 
 			err = svcProxy.OnAnimationFinished(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRemoteAnimationFinishedCallback.OnAnimationFinished: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -2971,7 +2969,7 @@ func newCmdAndroidViewIRemoteAnimationRunner_OnAnimationStart() *cobra.Command {
 		Use:   "on-animation-start",
 		Short: "Call OnAnimationStart(transit int32, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, nonApps []RemoteAnimationTarget, finishedCallback IRemoteAnimationFinishedCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3042,11 +3040,11 @@ func newCmdAndroidViewIRemoteAnimationRunner_OnAnimationStart() *cobra.Command {
 
 			err = svcProxy.OnAnimationStart(ctx, flagTransit, flagApps, flagWallpapers, flagNonApps, flagFinishedCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRemoteAnimationRunner.OnAnimationStart: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3072,7 +3070,7 @@ func newCmdAndroidViewIRemoteAnimationRunner_OnAnimationCancelled() *cobra.Comma
 		Use:   "on-animation-cancelled",
 		Short: "Call OnAnimationCancelled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3095,11 +3093,11 @@ func newCmdAndroidViewIRemoteAnimationRunner_OnAnimationCancelled() *cobra.Comma
 
 			err = svcProxy.OnAnimationCancelled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRemoteAnimationRunner.OnAnimationCancelled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3126,7 +3124,7 @@ func newCmdAndroidViewIRotationWatcher_OnRotationChanged() *cobra.Command {
 		Use:   "on-rotation-changed",
 		Short: "Call OnRotationChanged(rotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3154,11 +3152,11 @@ func newCmdAndroidViewIRotationWatcher_OnRotationChanged() *cobra.Command {
 
 			err = svcProxy.OnRotationChanged(ctx, flagRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IRotationWatcher.OnRotationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3189,7 +3187,7 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnCaptureStarted() *cobra.Command 
 		Use:   "on-capture-started",
 		Short: "Call OnCaptureStarted()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3212,11 +3210,11 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnCaptureStarted() *cobra.Command 
 
 			err = svcProxy.OnCaptureStarted(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureCallbacks.OnCaptureStarted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3232,7 +3230,7 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnImageRequestCompleted() *cobra.C
 		Use:   "on-image-request-completed",
 		Short: "Call OnImageRequestCompleted(flags int32, capturedArea Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3262,11 +3260,11 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnImageRequestCompleted() *cobra.C
 
 			err = svcProxy.OnImageRequestCompleted(ctx, flagFlags, flagCapturedArea)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureCallbacks.OnImageRequestCompleted: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3284,7 +3282,7 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnCaptureEnded() *cobra.Command {
 		Use:   "on-capture-ended",
 		Short: "Call OnCaptureEnded()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3307,11 +3305,11 @@ func newCmdAndroidViewIScrollCaptureCallbacks_OnCaptureEnded() *cobra.Command {
 
 			err = svcProxy.OnCaptureEnded(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureCallbacks.OnCaptureEnded: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3341,7 +3339,7 @@ func newCmdAndroidViewIScrollCaptureConnection_StartCapture() *cobra.Command {
 		Use:   "start-capture",
 		Short: "Call StartCapture(surface Surface, callbacks IScrollCaptureCallbacks) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3376,11 +3374,11 @@ func newCmdAndroidViewIScrollCaptureConnection_StartCapture() *cobra.Command {
 
 			result, err := svcProxy.StartCapture(ctx, flagSurface, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureConnection.StartCapture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3398,7 +3396,7 @@ func newCmdAndroidViewIScrollCaptureConnection_RequestImage() *cobra.Command {
 		Use:   "request-image",
 		Short: "Call RequestImage(captureArea Rect) -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3423,11 +3421,11 @@ func newCmdAndroidViewIScrollCaptureConnection_RequestImage() *cobra.Command {
 
 			result, err := svcProxy.RequestImage(ctx, flagCaptureArea)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureConnection.RequestImage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3443,7 +3441,7 @@ func newCmdAndroidViewIScrollCaptureConnection_EndCapture() *cobra.Command {
 		Use:   "end-capture",
 		Short: "Call EndCapture() -> ICancellationSignal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3466,11 +3464,11 @@ func newCmdAndroidViewIScrollCaptureConnection_EndCapture() *cobra.Command {
 
 			result, err := svcProxy.EndCapture(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureConnection.EndCapture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3486,7 +3484,7 @@ func newCmdAndroidViewIScrollCaptureConnection_Close() *cobra.Command {
 		Use:   "close",
 		Short: "Call Close()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3509,11 +3507,11 @@ func newCmdAndroidViewIScrollCaptureConnection_Close() *cobra.Command {
 
 			err = svcProxy.Close(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureConnection.Close: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3540,7 +3538,7 @@ func newCmdAndroidViewIScrollCaptureResponseListener_OnScrollCaptureResponse() *
 		Use:   "on-scroll-capture-response",
 		Short: "Call OnScrollCaptureResponse(response ScrollCaptureResponse)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3565,11 +3563,11 @@ func newCmdAndroidViewIScrollCaptureResponseListener_OnScrollCaptureResponse() *
 
 			err = svcProxy.OnScrollCaptureResponse(ctx, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IScrollCaptureResponseListener.OnScrollCaptureResponse: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3596,7 +3594,7 @@ func newCmdAndroidViewISensitiveContentProtectionManager_SetSensitiveContentProt
 		Use:   "set-sensitive-content-protection",
 		Short: "Call SetSensitiveContentProtection(windowToken binder.IBinder, packageName string, isShowingSensitiveContent bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3638,11 +3636,11 @@ func newCmdAndroidViewISensitiveContentProtectionManager_SetSensitiveContentProt
 
 			err = svcProxy.SetSensitiveContentProtection(ctx, flagWindowToken, flagPackageName, flagIsShowingSensitiveContent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISensitiveContentProtectionManager.SetSensitiveContentProtection: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3679,7 +3677,7 @@ func newCmdAndroidViewISurfaceControlViewHost_OnConfigurationChanged() *cobra.Co
 		Use:   "on-configuration-changed",
 		Short: "Call OnConfigurationChanged(newConfig Configuration)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3704,11 +3702,11 @@ func newCmdAndroidViewISurfaceControlViewHost_OnConfigurationChanged() *cobra.Co
 
 			err = svcProxy.OnConfigurationChanged(ctx, flagNewConfig)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHost.OnConfigurationChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3724,7 +3722,7 @@ func newCmdAndroidViewISurfaceControlViewHost_OnDispatchDetachedFromWindow() *co
 		Use:   "on-dispatch-detached-from-window",
 		Short: "Call OnDispatchDetachedFromWindow()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3747,11 +3745,11 @@ func newCmdAndroidViewISurfaceControlViewHost_OnDispatchDetachedFromWindow() *co
 
 			err = svcProxy.OnDispatchDetachedFromWindow(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHost.OnDispatchDetachedFromWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3767,7 +3765,7 @@ func newCmdAndroidViewISurfaceControlViewHost_OnInsetsChanged() *cobra.Command {
 		Use:   "on-insets-changed",
 		Short: "Call OnInsetsChanged(state InsetsState, insetFrame Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3794,11 +3792,11 @@ func newCmdAndroidViewISurfaceControlViewHost_OnInsetsChanged() *cobra.Command {
 
 			err = svcProxy.OnInsetsChanged(ctx, flagState, flagInsetFrame)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHost.OnInsetsChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3814,7 +3812,7 @@ func newCmdAndroidViewISurfaceControlViewHost_GetSurfaceSyncGroup() *cobra.Comma
 		Use:   "get-surface-sync-group",
 		Short: "Call GetSurfaceSyncGroup() -> ISurfaceSyncGroup",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3837,11 +3835,11 @@ func newCmdAndroidViewISurfaceControlViewHost_GetSurfaceSyncGroup() *cobra.Comma
 
 			result, err := svcProxy.GetSurfaceSyncGroup(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHost.GetSurfaceSyncGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -3857,7 +3855,7 @@ func newCmdAndroidViewISurfaceControlViewHost_AttachParentInterface() *cobra.Com
 		Use:   "attach-parent-interface",
 		Short: "Call AttachParentInterface(parentInterface *ISurfaceControlViewHostParent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3890,11 +3888,11 @@ func newCmdAndroidViewISurfaceControlViewHost_AttachParentInterface() *cobra.Com
 
 			err = svcProxy.AttachParentInterface(ctx, flagParentInterface)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHost.AttachParentInterface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3924,7 +3922,7 @@ func newCmdAndroidViewISurfaceControlViewHostParent_UpdateParams() *cobra.Comman
 		Use:   "update-params",
 		Short: "Call UpdateParams(childAttrs []WindowManagerLayoutParams)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -3958,11 +3956,11 @@ func newCmdAndroidViewISurfaceControlViewHostParent_UpdateParams() *cobra.Comman
 
 			err = svcProxy.UpdateParams(ctx, flagChildAttrs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHostParent.UpdateParams: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -3980,7 +3978,7 @@ func newCmdAndroidViewISurfaceControlViewHostParent_ForwardBackKeyToParent() *co
 		Use:   "forward-back-key-to-parent",
 		Short: "Call ForwardBackKeyToParent(keyEvent KeyEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4005,11 +4003,11 @@ func newCmdAndroidViewISurfaceControlViewHostParent_ForwardBackKeyToParent() *co
 
 			err = svcProxy.ForwardBackKeyToParent(ctx, flagKeyEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISurfaceControlViewHostParent.ForwardBackKeyToParent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4036,7 +4034,7 @@ func newCmdAndroidViewISystemGestureExclusionListener_OnSystemGestureExclusionCh
 		Use:   "on-system-gesture-exclusion-changed",
 		Short: "Call OnSystemGestureExclusionChanged(displayId int32, systemGestureExclusion Region, systemGestureExclusionUnrestricted Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4068,11 +4066,11 @@ func newCmdAndroidViewISystemGestureExclusionListener_OnSystemGestureExclusionCh
 
 			err = svcProxy.OnSystemGestureExclusionChanged(ctx, flagDisplayId, flagSystemGestureExclusion, flagSystemGestureExclusionUnrestricted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.ISystemGestureExclusionListener.OnSystemGestureExclusionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4101,7 +4099,7 @@ func newCmdAndroidViewIWallpaperVisibilityListener_OnWallpaperVisibilityChanged(
 		Use:   "on-wallpaper-visibility-changed",
 		Short: "Call OnWallpaperVisibilityChanged(visible bool, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4134,11 +4132,11 @@ func newCmdAndroidViewIWallpaperVisibilityListener_OnWallpaperVisibilityChanged(
 
 			err = svcProxy.OnWallpaperVisibilityChanged(ctx, flagVisible, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWallpaperVisibilityListener.OnWallpaperVisibilityChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4184,7 +4182,7 @@ func newCmdAndroidViewIWindow_ExecuteCommand() *cobra.Command {
 		Use:   "execute-command",
 		Short: "Call ExecuteCommand(command string, parameters string, descriptor int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4222,11 +4220,11 @@ func newCmdAndroidViewIWindow_ExecuteCommand() *cobra.Command {
 
 			err = svcProxy.ExecuteCommand(ctx, flagCommand, flagParameters, flagDescriptor)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.ExecuteCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4248,7 +4246,7 @@ func newCmdAndroidViewIWindow_Resized() *cobra.Command {
 		Use:   "resized",
 		Short: "Call Resized(frames ClientWindowFrames, reportDraw bool, newMergedConfiguration MergedConfiguration, insetsState InsetsState, forceLayout bool, alwaysConsumeSystemBars bool, displayId int32, syncSeqId int32, dragResizing bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4307,11 +4305,11 @@ func newCmdAndroidViewIWindow_Resized() *cobra.Command {
 
 			err = svcProxy.Resized(ctx, flagFrames, flagReportDraw, flagNewMergedConfiguration, flagInsetsState, flagForceLayout, flagAlwaysConsumeSystemBars, flagDisplayId, flagSyncSeqId, flagDragResizing)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.Resized: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4339,7 +4337,7 @@ func newCmdAndroidViewIWindow_InsetsControlChanged() *cobra.Command {
 		Use:   "insets-control-changed",
 		Short: "Call InsetsControlChanged(insetsState InsetsState, activeControls []InsetsSourceControl)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4375,11 +4373,11 @@ func newCmdAndroidViewIWindow_InsetsControlChanged() *cobra.Command {
 
 			err = svcProxy.InsetsControlChanged(ctx, flagInsetsState, flagActiveControls)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.InsetsControlChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4397,7 +4395,7 @@ func newCmdAndroidViewIWindow_ShowInsets() *cobra.Command {
 		Use:   "show-insets",
 		Short: "Call ShowInsets(types int32, fromIme bool, statsToken *ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4433,11 +4431,11 @@ func newCmdAndroidViewIWindow_ShowInsets() *cobra.Command {
 
 			err = svcProxy.ShowInsets(ctx, flagTypes, flagFromIme, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.ShowInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4457,7 +4455,7 @@ func newCmdAndroidViewIWindow_HideInsets() *cobra.Command {
 		Use:   "hide-insets",
 		Short: "Call HideInsets(types int32, fromIme bool, statsToken *ImeTrackerToken)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4493,11 +4491,11 @@ func newCmdAndroidViewIWindow_HideInsets() *cobra.Command {
 
 			err = svcProxy.HideInsets(ctx, flagTypes, flagFromIme, flagStatsToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.HideInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4517,7 +4515,7 @@ func newCmdAndroidViewIWindow_Moved() *cobra.Command {
 		Use:   "moved",
 		Short: "Call Moved(newX int32, newY int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4550,11 +4548,11 @@ func newCmdAndroidViewIWindow_Moved() *cobra.Command {
 
 			err = svcProxy.Moved(ctx, flagNewX, flagNewY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.Moved: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4574,7 +4572,7 @@ func newCmdAndroidViewIWindow_DispatchAppVisibility() *cobra.Command {
 		Use:   "dispatch-app-visibility",
 		Short: "Call DispatchAppVisibility(visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4602,11 +4600,11 @@ func newCmdAndroidViewIWindow_DispatchAppVisibility() *cobra.Command {
 
 			err = svcProxy.DispatchAppVisibility(ctx, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchAppVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4624,7 +4622,7 @@ func newCmdAndroidViewIWindow_DispatchGetNewSurface() *cobra.Command {
 		Use:   "dispatch-get-new-surface",
 		Short: "Call DispatchGetNewSurface()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4647,11 +4645,11 @@ func newCmdAndroidViewIWindow_DispatchGetNewSurface() *cobra.Command {
 
 			err = svcProxy.DispatchGetNewSurface(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchGetNewSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4667,7 +4665,7 @@ func newCmdAndroidViewIWindow_CloseSystemDialogs() *cobra.Command {
 		Use:   "close-system-dialogs",
 		Short: "Call CloseSystemDialogs(reason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4695,11 +4693,11 @@ func newCmdAndroidViewIWindow_CloseSystemDialogs() *cobra.Command {
 
 			err = svcProxy.CloseSystemDialogs(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.CloseSystemDialogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4717,7 +4715,7 @@ func newCmdAndroidViewIWindow_DispatchWallpaperOffsets() *cobra.Command {
 		Use:   "dispatch-wallpaper-offsets",
 		Short: "Call DispatchWallpaperOffsets(x float32, y float32, xStep float32, yStep float32, zoom float32, sync bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4770,11 +4768,11 @@ func newCmdAndroidViewIWindow_DispatchWallpaperOffsets() *cobra.Command {
 
 			err = svcProxy.DispatchWallpaperOffsets(ctx, flagX, flagY, flagXStep, flagYStep, flagZoom, flagSync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchWallpaperOffsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4802,7 +4800,7 @@ func newCmdAndroidViewIWindow_DispatchWallpaperCommand() *cobra.Command {
 		Use:   "dispatch-wallpaper-command",
 		Short: "Call DispatchWallpaperCommand(action string, x int32, y int32, z int32, extras Bundle, sync bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4852,11 +4850,11 @@ func newCmdAndroidViewIWindow_DispatchWallpaperCommand() *cobra.Command {
 
 			err = svcProxy.DispatchWallpaperCommand(ctx, flagAction, flagX, flagY, flagZ, flagExtras, flagSync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchWallpaperCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4882,7 +4880,7 @@ func newCmdAndroidViewIWindow_DispatchDragEvent() *cobra.Command {
 		Use:   "dispatch-drag-event",
 		Short: "Call DispatchDragEvent(event DragEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4907,11 +4905,11 @@ func newCmdAndroidViewIWindow_DispatchDragEvent() *cobra.Command {
 
 			err = svcProxy.DispatchDragEvent(ctx, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchDragEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4927,7 +4925,7 @@ func newCmdAndroidViewIWindow_UpdatePointerIcon() *cobra.Command {
 		Use:   "update-pointer-icon",
 		Short: "Call UpdatePointerIcon(x float32, y float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -4960,11 +4958,11 @@ func newCmdAndroidViewIWindow_UpdatePointerIcon() *cobra.Command {
 
 			err = svcProxy.UpdatePointerIcon(ctx, flagX, flagY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.UpdatePointerIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -4984,7 +4982,7 @@ func newCmdAndroidViewIWindow_DispatchWindowShown() *cobra.Command {
 		Use:   "dispatch-window-shown",
 		Short: "Call DispatchWindowShown()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5007,11 +5005,11 @@ func newCmdAndroidViewIWindow_DispatchWindowShown() *cobra.Command {
 
 			err = svcProxy.DispatchWindowShown(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.DispatchWindowShown: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5027,7 +5025,7 @@ func newCmdAndroidViewIWindow_RequestAppKeyboardShortcuts() *cobra.Command {
 		Use:   "request-app-keyboard-shortcuts",
 		Short: "Call RequestAppKeyboardShortcuts(receiver IResultReceiver, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5065,11 +5063,11 @@ func newCmdAndroidViewIWindow_RequestAppKeyboardShortcuts() *cobra.Command {
 
 			err = svcProxy.RequestAppKeyboardShortcuts(ctx, flagReceiver, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.RequestAppKeyboardShortcuts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5089,7 +5087,7 @@ func newCmdAndroidViewIWindow_RequestScrollCapture() *cobra.Command {
 		Use:   "request-scroll-capture",
 		Short: "Call RequestScrollCapture(callbacks IScrollCaptureResponseListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5122,11 +5120,11 @@ func newCmdAndroidViewIWindow_RequestScrollCapture() *cobra.Command {
 
 			err = svcProxy.RequestScrollCapture(ctx, flagCallbacks)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindow.RequestScrollCapture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5156,7 +5154,7 @@ func newCmdAndroidViewIWindowFocusObserver_FocusGained() *cobra.Command {
 		Use:   "focus-gained",
 		Short: "Call FocusGained(inputToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5188,11 +5186,11 @@ func newCmdAndroidViewIWindowFocusObserver_FocusGained() *cobra.Command {
 
 			err = svcProxy.FocusGained(ctx, flagInputToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowFocusObserver.FocusGained: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5210,7 +5208,7 @@ func newCmdAndroidViewIWindowFocusObserver_FocusLost() *cobra.Command {
 		Use:   "focus-lost",
 		Short: "Call FocusLost(inputToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5242,11 +5240,11 @@ func newCmdAndroidViewIWindowFocusObserver_FocusLost() *cobra.Command {
 
 			err = svcProxy.FocusLost(ctx, flagInputToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowFocusObserver.FocusLost: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5277,7 +5275,7 @@ func newCmdAndroidViewIWindowId_RegisterFocusObserver() *cobra.Command {
 		Use:   "register-focus-observer",
 		Short: "Call RegisterFocusObserver(observer IWindowFocusObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5310,11 +5308,11 @@ func newCmdAndroidViewIWindowId_RegisterFocusObserver() *cobra.Command {
 
 			err = svcProxy.RegisterFocusObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowId.RegisterFocusObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5332,7 +5330,7 @@ func newCmdAndroidViewIWindowId_UnregisterFocusObserver() *cobra.Command {
 		Use:   "unregister-focus-observer",
 		Short: "Call UnregisterFocusObserver(observer IWindowFocusObserver)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5365,11 +5363,11 @@ func newCmdAndroidViewIWindowId_UnregisterFocusObserver() *cobra.Command {
 
 			err = svcProxy.UnregisterFocusObserver(ctx, flagObserver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowId.UnregisterFocusObserver: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5387,7 +5385,7 @@ func newCmdAndroidViewIWindowId_IsFocused() *cobra.Command {
 		Use:   "is-focused",
 		Short: "Call IsFocused() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5410,11 +5408,11 @@ func newCmdAndroidViewIWindowId_IsFocused() *cobra.Command {
 
 			result, err := svcProxy.IsFocused(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowId.IsFocused: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5593,7 +5591,7 @@ func newCmdAndroidViewIWindowManager_StartViewServer() *cobra.Command {
 		Use:   "start-view-server",
 		Short: "Call StartViewServer(port int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5621,11 +5619,11 @@ func newCmdAndroidViewIWindowManager_StartViewServer() *cobra.Command {
 
 			result, err := svcProxy.StartViewServer(ctx, flagPort)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StartViewServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5643,7 +5641,7 @@ func newCmdAndroidViewIWindowManager_StopViewServer() *cobra.Command {
 		Use:   "stop-view-server",
 		Short: "Call StopViewServer() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5666,11 +5664,11 @@ func newCmdAndroidViewIWindowManager_StopViewServer() *cobra.Command {
 
 			result, err := svcProxy.StopViewServer(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StopViewServer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5686,7 +5684,7 @@ func newCmdAndroidViewIWindowManager_IsViewServerRunning() *cobra.Command {
 		Use:   "is-view-server-running",
 		Short: "Call IsViewServerRunning() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5709,11 +5707,11 @@ func newCmdAndroidViewIWindowManager_IsViewServerRunning() *cobra.Command {
 
 			result, err := svcProxy.IsViewServerRunning(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsViewServerRunning: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5729,7 +5727,7 @@ func newCmdAndroidViewIWindowManager_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(callback IWindowSessionCallback) -> IWindowSession",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5762,11 +5760,11 @@ func newCmdAndroidViewIWindowManager_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -5784,7 +5782,7 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplaySize() *cobra.Command {
 		Use:   "get-initial-display-size",
 		Short: "Call GetInitialDisplaySize(displayId int32, size Point)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5813,11 +5811,11 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplaySize() *cobra.Command {
 			var flagSize graphics.Point
 			err = svcProxy.GetInitialDisplaySize(ctx, flagDisplayId, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetInitialDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5835,7 +5833,7 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplaySize() *cobra.Command {
 		Use:   "get-base-display-size",
 		Short: "Call GetBaseDisplaySize(displayId int32, size Point)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5864,11 +5862,11 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplaySize() *cobra.Command {
 			var flagSize graphics.Point
 			err = svcProxy.GetBaseDisplaySize(ctx, flagDisplayId, flagSize)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetBaseDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5886,7 +5884,7 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplaySize() *cobra.Command {
 		Use:   "set-forced-display-size",
 		Short: "Call SetForcedDisplaySize(displayId int32, width int32, height int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5924,11 +5922,11 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplaySize() *cobra.Command {
 
 			err = svcProxy.SetForcedDisplaySize(ctx, flagDisplayId, flagWidth, flagHeight)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetForcedDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -5950,7 +5948,7 @@ func newCmdAndroidViewIWindowManager_ClearForcedDisplaySize() *cobra.Command {
 		Use:   "clear-forced-display-size",
 		Short: "Call ClearForcedDisplaySize(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -5978,11 +5976,11 @@ func newCmdAndroidViewIWindowManager_ClearForcedDisplaySize() *cobra.Command {
 
 			err = svcProxy.ClearForcedDisplaySize(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ClearForcedDisplaySize: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6000,7 +5998,7 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplayDensity() *cobra.Command {
 		Use:   "get-initial-display-density",
 		Short: "Call GetInitialDisplayDensity(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6028,11 +6026,11 @@ func newCmdAndroidViewIWindowManager_GetInitialDisplayDensity() *cobra.Command {
 
 			result, err := svcProxy.GetInitialDisplayDensity(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetInitialDisplayDensity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6050,7 +6048,7 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplayDensity() *cobra.Command {
 		Use:   "get-base-display-density",
 		Short: "Call GetBaseDisplayDensity(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6078,11 +6076,11 @@ func newCmdAndroidViewIWindowManager_GetBaseDisplayDensity() *cobra.Command {
 
 			result, err := svcProxy.GetBaseDisplayDensity(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetBaseDisplayDensity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6100,7 +6098,7 @@ func newCmdAndroidViewIWindowManager_GetDisplayIdByUniqueId() *cobra.Command {
 		Use:   "get-display-id-by-unique-id",
 		Short: "Call GetDisplayIdByUniqueId(uniqueId string) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6128,11 +6126,11 @@ func newCmdAndroidViewIWindowManager_GetDisplayIdByUniqueId() *cobra.Command {
 
 			result, err := svcProxy.GetDisplayIdByUniqueId(ctx, flagUniqueId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetDisplayIdByUniqueId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6150,7 +6148,7 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplayDensityForUser() *cobra.Com
 		Use:   "set-forced-display-density-for-user",
 		Short: "Call SetForcedDisplayDensityForUser(displayId int32, density int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6183,11 +6181,11 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplayDensityForUser() *cobra.Com
 
 			err = svcProxy.SetForcedDisplayDensityForUser(ctx, flagDisplayId, flagDensity)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetForcedDisplayDensityForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6207,7 +6205,7 @@ func newCmdAndroidViewIWindowManager_ClearForcedDisplayDensityForUser() *cobra.C
 		Use:   "clear-forced-display-density-for-user",
 		Short: "Call ClearForcedDisplayDensityForUser(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6235,11 +6233,11 @@ func newCmdAndroidViewIWindowManager_ClearForcedDisplayDensityForUser() *cobra.C
 
 			err = svcProxy.ClearForcedDisplayDensityForUser(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ClearForcedDisplayDensityForUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6257,7 +6255,7 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplayScalingMode() *cobra.Comman
 		Use:   "set-forced-display-scaling-mode",
 		Short: "Call SetForcedDisplayScalingMode(displayId int32, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6290,11 +6288,11 @@ func newCmdAndroidViewIWindowManager_SetForcedDisplayScalingMode() *cobra.Comman
 
 			err = svcProxy.SetForcedDisplayScalingMode(ctx, flagDisplayId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetForcedDisplayScalingMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6314,7 +6312,7 @@ func newCmdAndroidViewIWindowManager_SetEventDispatching() *cobra.Command {
 		Use:   "set-event-dispatching",
 		Short: "Call SetEventDispatching(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6342,11 +6340,11 @@ func newCmdAndroidViewIWindowManager_SetEventDispatching() *cobra.Command {
 
 			err = svcProxy.SetEventDispatching(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetEventDispatching: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6364,7 +6362,7 @@ func newCmdAndroidViewIWindowManager_IsWindowToken() *cobra.Command {
 		Use:   "is-window-token",
 		Short: "Call IsWindowToken(binder_ binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6396,11 +6394,11 @@ func newCmdAndroidViewIWindowManager_IsWindowToken() *cobra.Command {
 
 			result, err := svcProxy.IsWindowToken(ctx, flagBinder_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsWindowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6418,7 +6416,7 @@ func newCmdAndroidViewIWindowManager_AddWindowToken() *cobra.Command {
 		Use:   "add-window-token",
 		Short: "Call AddWindowToken(token binder.IBinder, type_ int32, displayId int32, options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6462,11 +6460,11 @@ func newCmdAndroidViewIWindowManager_AddWindowToken() *cobra.Command {
 
 			err = svcProxy.AddWindowToken(ctx, flagToken, flagType_, flagDisplayId, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AddWindowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6488,7 +6486,7 @@ func newCmdAndroidViewIWindowManager_RemoveWindowToken() *cobra.Command {
 		Use:   "remove-window-token",
 		Short: "Call RemoveWindowToken(token binder.IBinder, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6525,11 +6523,11 @@ func newCmdAndroidViewIWindowManager_RemoveWindowToken() *cobra.Command {
 
 			err = svcProxy.RemoveWindowToken(ctx, flagToken, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RemoveWindowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6549,7 +6547,7 @@ func newCmdAndroidViewIWindowManager_SetDisplayChangeWindowController() *cobra.C
 		Use:   "set-display-change-window-controller",
 		Short: "Call SetDisplayChangeWindowController(controller IDisplayChangeWindowController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6582,11 +6580,11 @@ func newCmdAndroidViewIWindowManager_SetDisplayChangeWindowController() *cobra.C
 
 			err = svcProxy.SetDisplayChangeWindowController(ctx, flagController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetDisplayChangeWindowController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6604,7 +6602,7 @@ func newCmdAndroidViewIWindowManager_AddShellRoot() *cobra.Command {
 		Use:   "add-shell-root",
 		Short: "Call AddShellRoot(displayId int32, client IWindow, shellRootLayer int32) -> SurfaceControl",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6647,11 +6645,11 @@ func newCmdAndroidViewIWindowManager_AddShellRoot() *cobra.Command {
 
 			result, err := svcProxy.AddShellRoot(ctx, flagDisplayId, flagClient, flagShellRootLayer)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AddShellRoot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -6673,7 +6671,7 @@ func newCmdAndroidViewIWindowManager_SetShellRootAccessibilityWindow() *cobra.Co
 		Use:   "set-shell-root-accessibility-window",
 		Short: "Call SetShellRootAccessibilityWindow(displayId int32, shellRootLayer int32, target IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6716,11 +6714,11 @@ func newCmdAndroidViewIWindowManager_SetShellRootAccessibilityWindow() *cobra.Co
 
 			err = svcProxy.SetShellRootAccessibilityWindow(ctx, flagDisplayId, flagShellRootLayer, flagTarget)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetShellRootAccessibilityWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6742,7 +6740,7 @@ func newCmdAndroidViewIWindowManager_OverridePendingAppTransitionMultiThumbFutur
 		Use:   "override-pending-app-transition-multi-thumb-future",
 		Short: "Call OverridePendingAppTransitionMultiThumbFuture(specsFuture IAppTransitionAnimationSpecsFuture, startedCallback IRemoteCallback, scaleUp bool, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6795,11 +6793,11 @@ func newCmdAndroidViewIWindowManager_OverridePendingAppTransitionMultiThumbFutur
 
 			err = svcProxy.OverridePendingAppTransitionMultiThumbFuture(ctx, flagSpecsFuture, flagStartedCallback, flagScaleUp, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.OverridePendingAppTransitionMultiThumbFuture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6823,7 +6821,7 @@ func newCmdAndroidViewIWindowManager_OverridePendingAppTransitionRemote() *cobra
 		Use:   "override-pending-app-transition-remote",
 		Short: "Call OverridePendingAppTransitionRemote(remoteAnimationAdapter RemoteAnimationAdapter, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6853,11 +6851,11 @@ func newCmdAndroidViewIWindowManager_OverridePendingAppTransitionRemote() *cobra
 
 			err = svcProxy.OverridePendingAppTransitionRemote(ctx, flagRemoteAnimationAdapter, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.OverridePendingAppTransitionRemote: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6875,7 +6873,7 @@ func newCmdAndroidViewIWindowManager_EndProlongedAnimations() *cobra.Command {
 		Use:   "end-prolonged-animations",
 		Short: "Call EndProlongedAnimations()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6898,11 +6896,11 @@ func newCmdAndroidViewIWindowManager_EndProlongedAnimations() *cobra.Command {
 
 			err = svcProxy.EndProlongedAnimations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.EndProlongedAnimations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6918,7 +6916,7 @@ func newCmdAndroidViewIWindowManager_StartFreezingScreen() *cobra.Command {
 		Use:   "start-freezing-screen",
 		Short: "Call StartFreezingScreen(exitAnim int32, enterAnim int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6951,11 +6949,11 @@ func newCmdAndroidViewIWindowManager_StartFreezingScreen() *cobra.Command {
 
 			err = svcProxy.StartFreezingScreen(ctx, flagExitAnim, flagEnterAnim)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StartFreezingScreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -6975,7 +6973,7 @@ func newCmdAndroidViewIWindowManager_StopFreezingScreen() *cobra.Command {
 		Use:   "stop-freezing-screen",
 		Short: "Call StopFreezingScreen()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -6998,11 +6996,11 @@ func newCmdAndroidViewIWindowManager_StopFreezingScreen() *cobra.Command {
 
 			err = svcProxy.StopFreezingScreen(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StopFreezingScreen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7018,7 +7016,7 @@ func newCmdAndroidViewIWindowManager_DisableKeyguard() *cobra.Command {
 		Use:   "disable-keyguard",
 		Short: "Call DisableKeyguard(token binder.IBinder, tag string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7055,11 +7053,11 @@ func newCmdAndroidViewIWindowManager_DisableKeyguard() *cobra.Command {
 
 			err = svcProxy.DisableKeyguard(ctx, flagToken, flagTag)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.DisableKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7079,7 +7077,7 @@ func newCmdAndroidViewIWindowManager_ReenableKeyguard() *cobra.Command {
 		Use:   "reenable-keyguard",
 		Short: "Call ReenableKeyguard(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7111,11 +7109,11 @@ func newCmdAndroidViewIWindowManager_ReenableKeyguard() *cobra.Command {
 
 			err = svcProxy.ReenableKeyguard(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ReenableKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7133,7 +7131,7 @@ func newCmdAndroidViewIWindowManager_ExitKeyguardSecurely() *cobra.Command {
 		Use:   "exit-keyguard-securely",
 		Short: "Call ExitKeyguardSecurely(callback IOnKeyguardExitResult)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7166,11 +7164,11 @@ func newCmdAndroidViewIWindowManager_ExitKeyguardSecurely() *cobra.Command {
 
 			err = svcProxy.ExitKeyguardSecurely(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ExitKeyguardSecurely: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7188,7 +7186,7 @@ func newCmdAndroidViewIWindowManager_IsKeyguardLocked() *cobra.Command {
 		Use:   "is-keyguard-locked",
 		Short: "Call IsKeyguardLocked() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7211,11 +7209,11 @@ func newCmdAndroidViewIWindowManager_IsKeyguardLocked() *cobra.Command {
 
 			result, err := svcProxy.IsKeyguardLocked(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsKeyguardLocked: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7231,7 +7229,7 @@ func newCmdAndroidViewIWindowManager_IsKeyguardSecure() *cobra.Command {
 		Use:   "is-keyguard-secure",
 		Short: "Call IsKeyguardSecure() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7254,11 +7252,11 @@ func newCmdAndroidViewIWindowManager_IsKeyguardSecure() *cobra.Command {
 
 			result, err := svcProxy.IsKeyguardSecure(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsKeyguardSecure: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7274,7 +7272,7 @@ func newCmdAndroidViewIWindowManager_DismissKeyguard() *cobra.Command {
 		Use:   "dismiss-keyguard",
 		Short: "Call DismissKeyguard(callback IKeyguardDismissCallback, message string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7312,11 +7310,11 @@ func newCmdAndroidViewIWindowManager_DismissKeyguard() *cobra.Command {
 
 			err = svcProxy.DismissKeyguard(ctx, flagCallback, flagMessage)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.DismissKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7336,7 +7334,7 @@ func newCmdAndroidViewIWindowManager_AddKeyguardLockedStateListener() *cobra.Com
 		Use:   "add-keyguard-locked-state-listener",
 		Short: "Call AddKeyguardLockedStateListener(listener IKeyguardLockedStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7369,11 +7367,11 @@ func newCmdAndroidViewIWindowManager_AddKeyguardLockedStateListener() *cobra.Com
 
 			err = svcProxy.AddKeyguardLockedStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AddKeyguardLockedStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7391,7 +7389,7 @@ func newCmdAndroidViewIWindowManager_RemoveKeyguardLockedStateListener() *cobra.
 		Use:   "remove-keyguard-locked-state-listener",
 		Short: "Call RemoveKeyguardLockedStateListener(listener IKeyguardLockedStateListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7424,11 +7422,11 @@ func newCmdAndroidViewIWindowManager_RemoveKeyguardLockedStateListener() *cobra.
 
 			err = svcProxy.RemoveKeyguardLockedStateListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RemoveKeyguardLockedStateListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7446,7 +7444,7 @@ func newCmdAndroidViewIWindowManager_SetSwitchingUser() *cobra.Command {
 		Use:   "set-switching-user",
 		Short: "Call SetSwitchingUser(switching bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7474,11 +7472,11 @@ func newCmdAndroidViewIWindowManager_SetSwitchingUser() *cobra.Command {
 
 			err = svcProxy.SetSwitchingUser(ctx, flagSwitching)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetSwitchingUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7496,7 +7494,7 @@ func newCmdAndroidViewIWindowManager_CloseSystemDialogs() *cobra.Command {
 		Use:   "close-system-dialogs",
 		Short: "Call CloseSystemDialogs(reason string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7524,11 +7522,11 @@ func newCmdAndroidViewIWindowManager_CloseSystemDialogs() *cobra.Command {
 
 			err = svcProxy.CloseSystemDialogs(ctx, flagReason)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.CloseSystemDialogs: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7546,7 +7544,7 @@ func newCmdAndroidViewIWindowManager_GetAnimationScale() *cobra.Command {
 		Use:   "get-animation-scale",
 		Short: "Call GetAnimationScale(which int32) -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7574,11 +7572,11 @@ func newCmdAndroidViewIWindowManager_GetAnimationScale() *cobra.Command {
 
 			result, err := svcProxy.GetAnimationScale(ctx, flagWhich)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetAnimationScale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7596,7 +7594,7 @@ func newCmdAndroidViewIWindowManager_GetAnimationScales() *cobra.Command {
 		Use:   "get-animation-scales",
 		Short: "Call GetAnimationScales() -> []float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7619,11 +7617,11 @@ func newCmdAndroidViewIWindowManager_GetAnimationScales() *cobra.Command {
 
 			result, err := svcProxy.GetAnimationScales(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetAnimationScales: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7639,7 +7637,7 @@ func newCmdAndroidViewIWindowManager_SetAnimationScale() *cobra.Command {
 		Use:   "set-animation-scale",
 		Short: "Call SetAnimationScale(which int32, scale float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7672,11 +7670,11 @@ func newCmdAndroidViewIWindowManager_SetAnimationScale() *cobra.Command {
 
 			err = svcProxy.SetAnimationScale(ctx, flagWhich, flagScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetAnimationScale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7696,7 +7694,7 @@ func newCmdAndroidViewIWindowManager_SetAnimationScales() *cobra.Command {
 		Use:   "set-animation-scales",
 		Short: "Call SetAnimationScales(scales []float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7734,11 +7732,11 @@ func newCmdAndroidViewIWindowManager_SetAnimationScales() *cobra.Command {
 
 			err = svcProxy.SetAnimationScales(ctx, flagScales)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetAnimationScales: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7756,7 +7754,7 @@ func newCmdAndroidViewIWindowManager_GetCurrentAnimatorScale() *cobra.Command {
 		Use:   "get-current-animator-scale",
 		Short: "Call GetCurrentAnimatorScale() -> float32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7779,11 +7777,11 @@ func newCmdAndroidViewIWindowManager_GetCurrentAnimatorScale() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentAnimatorScale(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetCurrentAnimatorScale: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7799,7 +7797,7 @@ func newCmdAndroidViewIWindowManager_SetInTouchMode() *cobra.Command {
 		Use:   "set-in-touch-mode",
 		Short: "Call SetInTouchMode(inTouch bool, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7832,11 +7830,11 @@ func newCmdAndroidViewIWindowManager_SetInTouchMode() *cobra.Command {
 
 			err = svcProxy.SetInTouchMode(ctx, flagInTouch, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetInTouchMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7856,7 +7854,7 @@ func newCmdAndroidViewIWindowManager_SetInTouchModeOnAllDisplays() *cobra.Comman
 		Use:   "set-in-touch-mode-on-all-displays",
 		Short: "Call SetInTouchModeOnAllDisplays(inTouch bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7884,11 +7882,11 @@ func newCmdAndroidViewIWindowManager_SetInTouchModeOnAllDisplays() *cobra.Comman
 
 			err = svcProxy.SetInTouchModeOnAllDisplays(ctx, flagInTouch)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetInTouchModeOnAllDisplays: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -7906,7 +7904,7 @@ func newCmdAndroidViewIWindowManager_IsInTouchMode() *cobra.Command {
 		Use:   "is-in-touch-mode",
 		Short: "Call IsInTouchMode(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7934,11 +7932,11 @@ func newCmdAndroidViewIWindowManager_IsInTouchMode() *cobra.Command {
 
 			result, err := svcProxy.IsInTouchMode(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsInTouchMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -7956,7 +7954,7 @@ func newCmdAndroidViewIWindowManager_ShowStrictModeViolation() *cobra.Command {
 		Use:   "show-strict-mode-violation",
 		Short: "Call ShowStrictModeViolation(on bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -7984,11 +7982,11 @@ func newCmdAndroidViewIWindowManager_ShowStrictModeViolation() *cobra.Command {
 
 			err = svcProxy.ShowStrictModeViolation(ctx, flagOn)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ShowStrictModeViolation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8006,7 +8004,7 @@ func newCmdAndroidViewIWindowManager_SetStrictModeVisualIndicatorPreference() *c
 		Use:   "set-strict-mode-visual-indicator-preference",
 		Short: "Call SetStrictModeVisualIndicatorPreference(enabled string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8034,11 +8032,11 @@ func newCmdAndroidViewIWindowManager_SetStrictModeVisualIndicatorPreference() *c
 
 			err = svcProxy.SetStrictModeVisualIndicatorPreference(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetStrictModeVisualIndicatorPreference: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8056,7 +8054,7 @@ func newCmdAndroidViewIWindowManager_RefreshScreenCaptureDisabled() *cobra.Comma
 		Use:   "refresh-screen-capture-disabled",
 		Short: "Call RefreshScreenCaptureDisabled()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8079,11 +8077,11 @@ func newCmdAndroidViewIWindowManager_RefreshScreenCaptureDisabled() *cobra.Comma
 
 			err = svcProxy.RefreshScreenCaptureDisabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RefreshScreenCaptureDisabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8099,7 +8097,7 @@ func newCmdAndroidViewIWindowManager_GetDefaultDisplayRotation() *cobra.Command 
 		Use:   "get-default-display-rotation",
 		Short: "Call GetDefaultDisplayRotation() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8122,11 +8120,11 @@ func newCmdAndroidViewIWindowManager_GetDefaultDisplayRotation() *cobra.Command 
 
 			result, err := svcProxy.GetDefaultDisplayRotation(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetDefaultDisplayRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8142,7 +8140,7 @@ func newCmdAndroidViewIWindowManager_WatchRotation() *cobra.Command {
 		Use:   "watch-rotation",
 		Short: "Call WatchRotation(watcher IRotationWatcher, displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8180,11 +8178,11 @@ func newCmdAndroidViewIWindowManager_WatchRotation() *cobra.Command {
 
 			result, err := svcProxy.WatchRotation(ctx, flagWatcher, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.WatchRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8204,7 +8202,7 @@ func newCmdAndroidViewIWindowManager_RemoveRotationWatcher() *cobra.Command {
 		Use:   "remove-rotation-watcher",
 		Short: "Call RemoveRotationWatcher(watcher IRotationWatcher)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8237,11 +8235,11 @@ func newCmdAndroidViewIWindowManager_RemoveRotationWatcher() *cobra.Command {
 
 			err = svcProxy.RemoveRotationWatcher(ctx, flagWatcher)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RemoveRotationWatcher: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8259,7 +8257,7 @@ func newCmdAndroidViewIWindowManager_RegisterProposedRotationListener() *cobra.C
 		Use:   "register-proposed-rotation-listener",
 		Short: "Call RegisterProposedRotationListener(contextToken binder.IBinder, listener IRotationWatcher) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8301,11 +8299,11 @@ func newCmdAndroidViewIWindowManager_RegisterProposedRotationListener() *cobra.C
 
 			result, err := svcProxy.RegisterProposedRotationListener(ctx, flagContextToken, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterProposedRotationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8325,7 +8323,7 @@ func newCmdAndroidViewIWindowManager_GetPreferredOptionsPanelGravity() *cobra.Co
 		Use:   "get-preferred-options-panel-gravity",
 		Short: "Call GetPreferredOptionsPanelGravity(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8353,11 +8351,11 @@ func newCmdAndroidViewIWindowManager_GetPreferredOptionsPanelGravity() *cobra.Co
 
 			result, err := svcProxy.GetPreferredOptionsPanelGravity(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetPreferredOptionsPanelGravity: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8375,7 +8373,7 @@ func newCmdAndroidViewIWindowManager_FreezeRotation() *cobra.Command {
 		Use:   "freeze-rotation",
 		Short: "Call FreezeRotation(rotation int32, caller string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8408,11 +8406,11 @@ func newCmdAndroidViewIWindowManager_FreezeRotation() *cobra.Command {
 
 			err = svcProxy.FreezeRotation(ctx, flagRotation, flagCaller)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.FreezeRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8432,7 +8430,7 @@ func newCmdAndroidViewIWindowManager_ThawRotation() *cobra.Command {
 		Use:   "thaw-rotation",
 		Short: "Call ThawRotation(caller string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8460,11 +8458,11 @@ func newCmdAndroidViewIWindowManager_ThawRotation() *cobra.Command {
 
 			err = svcProxy.ThawRotation(ctx, flagCaller)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ThawRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8482,7 +8480,7 @@ func newCmdAndroidViewIWindowManager_IsRotationFrozen() *cobra.Command {
 		Use:   "is-rotation-frozen",
 		Short: "Call IsRotationFrozen() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8505,11 +8503,11 @@ func newCmdAndroidViewIWindowManager_IsRotationFrozen() *cobra.Command {
 
 			result, err := svcProxy.IsRotationFrozen(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsRotationFrozen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8525,7 +8523,7 @@ func newCmdAndroidViewIWindowManager_FreezeDisplayRotation() *cobra.Command {
 		Use:   "freeze-display-rotation",
 		Short: "Call FreezeDisplayRotation(displayId int32, rotation int32, caller string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8563,11 +8561,11 @@ func newCmdAndroidViewIWindowManager_FreezeDisplayRotation() *cobra.Command {
 
 			err = svcProxy.FreezeDisplayRotation(ctx, flagDisplayId, flagRotation, flagCaller)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.FreezeDisplayRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8589,7 +8587,7 @@ func newCmdAndroidViewIWindowManager_ThawDisplayRotation() *cobra.Command {
 		Use:   "thaw-display-rotation",
 		Short: "Call ThawDisplayRotation(displayId int32, caller string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8622,11 +8620,11 @@ func newCmdAndroidViewIWindowManager_ThawDisplayRotation() *cobra.Command {
 
 			err = svcProxy.ThawDisplayRotation(ctx, flagDisplayId, flagCaller)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ThawDisplayRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8646,7 +8644,7 @@ func newCmdAndroidViewIWindowManager_IsDisplayRotationFrozen() *cobra.Command {
 		Use:   "is-display-rotation-frozen",
 		Short: "Call IsDisplayRotationFrozen(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8674,11 +8672,11 @@ func newCmdAndroidViewIWindowManager_IsDisplayRotationFrozen() *cobra.Command {
 
 			result, err := svcProxy.IsDisplayRotationFrozen(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsDisplayRotationFrozen: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8696,7 +8694,7 @@ func newCmdAndroidViewIWindowManager_SetFixedToUserRotation() *cobra.Command {
 		Use:   "set-fixed-to-user-rotation",
 		Short: "Call SetFixedToUserRotation(displayId int32, fixedToUserRotation int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8729,11 +8727,11 @@ func newCmdAndroidViewIWindowManager_SetFixedToUserRotation() *cobra.Command {
 
 			err = svcProxy.SetFixedToUserRotation(ctx, flagDisplayId, flagFixedToUserRotation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetFixedToUserRotation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8753,7 +8751,7 @@ func newCmdAndroidViewIWindowManager_SetIgnoreOrientationRequest() *cobra.Comman
 		Use:   "set-ignore-orientation-request",
 		Short: "Call SetIgnoreOrientationRequest(displayId int32, ignoreOrientationRequest bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8786,11 +8784,11 @@ func newCmdAndroidViewIWindowManager_SetIgnoreOrientationRequest() *cobra.Comman
 
 			err = svcProxy.SetIgnoreOrientationRequest(ctx, flagDisplayId, flagIgnoreOrientationRequest)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetIgnoreOrientationRequest: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -8810,7 +8808,7 @@ func newCmdAndroidViewIWindowManager_ScreenshotWallpaper() *cobra.Command {
 		Use:   "screenshot-wallpaper",
 		Short: "Call ScreenshotWallpaper() -> Bitmap",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8833,11 +8831,11 @@ func newCmdAndroidViewIWindowManager_ScreenshotWallpaper() *cobra.Command {
 
 			result, err := svcProxy.ScreenshotWallpaper(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ScreenshotWallpaper: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8853,7 +8851,7 @@ func newCmdAndroidViewIWindowManager_MirrorWallpaperSurface() *cobra.Command {
 		Use:   "mirror-wallpaper-surface",
 		Short: "Call MirrorWallpaperSurface(displayId int32) -> SurfaceControl",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8881,11 +8879,11 @@ func newCmdAndroidViewIWindowManager_MirrorWallpaperSurface() *cobra.Command {
 
 			result, err := svcProxy.MirrorWallpaperSurface(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.MirrorWallpaperSurface: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8903,7 +8901,7 @@ func newCmdAndroidViewIWindowManager_RegisterWallpaperVisibilityListener() *cobr
 		Use:   "register-wallpaper-visibility-listener",
 		Short: "Call RegisterWallpaperVisibilityListener(listener IWallpaperVisibilityListener, displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -8941,11 +8939,11 @@ func newCmdAndroidViewIWindowManager_RegisterWallpaperVisibilityListener() *cobr
 
 			result, err := svcProxy.RegisterWallpaperVisibilityListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterWallpaperVisibilityListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -8965,7 +8963,7 @@ func newCmdAndroidViewIWindowManager_UnregisterWallpaperVisibilityListener() *co
 		Use:   "unregister-wallpaper-visibility-listener",
 		Short: "Call UnregisterWallpaperVisibilityListener(listener IWallpaperVisibilityListener, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9003,11 +9001,11 @@ func newCmdAndroidViewIWindowManager_UnregisterWallpaperVisibilityListener() *co
 
 			err = svcProxy.UnregisterWallpaperVisibilityListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterWallpaperVisibilityListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9027,7 +9025,7 @@ func newCmdAndroidViewIWindowManager_RegisterSystemGestureExclusionListener() *c
 		Use:   "register-system-gesture-exclusion-listener",
 		Short: "Call RegisterSystemGestureExclusionListener(listener ISystemGestureExclusionListener, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9065,11 +9063,11 @@ func newCmdAndroidViewIWindowManager_RegisterSystemGestureExclusionListener() *c
 
 			err = svcProxy.RegisterSystemGestureExclusionListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterSystemGestureExclusionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9089,7 +9087,7 @@ func newCmdAndroidViewIWindowManager_UnregisterSystemGestureExclusionListener() 
 		Use:   "unregister-system-gesture-exclusion-listener",
 		Short: "Call UnregisterSystemGestureExclusionListener(listener ISystemGestureExclusionListener, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9127,11 +9125,11 @@ func newCmdAndroidViewIWindowManager_UnregisterSystemGestureExclusionListener() 
 
 			err = svcProxy.UnregisterSystemGestureExclusionListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterSystemGestureExclusionListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9151,7 +9149,7 @@ func newCmdAndroidViewIWindowManager_RequestAssistScreenshot() *cobra.Command {
 		Use:   "request-assist-screenshot",
 		Short: "Call RequestAssistScreenshot(receiver IAssistDataReceiver) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9184,11 +9182,11 @@ func newCmdAndroidViewIWindowManager_RequestAssistScreenshot() *cobra.Command {
 
 			result, err := svcProxy.RequestAssistScreenshot(ctx, flagReceiver)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RequestAssistScreenshot: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9206,7 +9204,7 @@ func newCmdAndroidViewIWindowManager_HideTransientBars() *cobra.Command {
 		Use:   "hide-transient-bars",
 		Short: "Call HideTransientBars(displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9234,11 +9232,11 @@ func newCmdAndroidViewIWindowManager_HideTransientBars() *cobra.Command {
 
 			err = svcProxy.HideTransientBars(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.HideTransientBars: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9256,7 +9254,7 @@ func newCmdAndroidViewIWindowManager_SetRecentsVisibility() *cobra.Command {
 		Use:   "set-recents-visibility",
 		Short: "Call SetRecentsVisibility(visible bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9284,11 +9282,11 @@ func newCmdAndroidViewIWindowManager_SetRecentsVisibility() *cobra.Command {
 
 			err = svcProxy.SetRecentsVisibility(ctx, flagVisible)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetRecentsVisibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9306,7 +9304,7 @@ func newCmdAndroidViewIWindowManager_UpdateStaticPrivacyIndicatorBounds() *cobra
 		Use:   "update-static-privacy-indicator-bounds",
 		Short: "Call UpdateStaticPrivacyIndicatorBounds(displayId int32, staticBounds []Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9345,11 +9343,11 @@ func newCmdAndroidViewIWindowManager_UpdateStaticPrivacyIndicatorBounds() *cobra
 
 			err = svcProxy.UpdateStaticPrivacyIndicatorBounds(ctx, flagDisplayId, flagStaticBounds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UpdateStaticPrivacyIndicatorBounds: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9369,7 +9367,7 @@ func newCmdAndroidViewIWindowManager_SetNavBarVirtualKeyHapticFeedbackEnabled() 
 		Use:   "set-nav-bar-virtual-key-haptic-feedback-enabled",
 		Short: "Call SetNavBarVirtualKeyHapticFeedbackEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9397,11 +9395,11 @@ func newCmdAndroidViewIWindowManager_SetNavBarVirtualKeyHapticFeedbackEnabled() 
 
 			err = svcProxy.SetNavBarVirtualKeyHapticFeedbackEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetNavBarVirtualKeyHapticFeedbackEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9419,7 +9417,7 @@ func newCmdAndroidViewIWindowManager_HasNavigationBar() *cobra.Command {
 		Use:   "has-navigation-bar",
 		Short: "Call HasNavigationBar(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9447,11 +9445,11 @@ func newCmdAndroidViewIWindowManager_HasNavigationBar() *cobra.Command {
 
 			result, err := svcProxy.HasNavigationBar(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.HasNavigationBar: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9469,7 +9467,7 @@ func newCmdAndroidViewIWindowManager_LockNow() *cobra.Command {
 		Use:   "lock-now",
 		Short: "Call LockNow(options Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9494,11 +9492,11 @@ func newCmdAndroidViewIWindowManager_LockNow() *cobra.Command {
 
 			err = svcProxy.LockNow(ctx, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.LockNow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9514,7 +9512,7 @@ func newCmdAndroidViewIWindowManager_IsSafeModeEnabled() *cobra.Command {
 		Use:   "is-safe-mode-enabled",
 		Short: "Call IsSafeModeEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9537,11 +9535,11 @@ func newCmdAndroidViewIWindowManager_IsSafeModeEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsSafeModeEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsSafeModeEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9557,7 +9555,7 @@ func newCmdAndroidViewIWindowManager_ClearWindowContentFrameStats() *cobra.Comma
 		Use:   "clear-window-content-frame-stats",
 		Short: "Call ClearWindowContentFrameStats(token binder.IBinder) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9589,11 +9587,11 @@ func newCmdAndroidViewIWindowManager_ClearWindowContentFrameStats() *cobra.Comma
 
 			result, err := svcProxy.ClearWindowContentFrameStats(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ClearWindowContentFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9611,7 +9609,7 @@ func newCmdAndroidViewIWindowManager_GetWindowContentFrameStats() *cobra.Command
 		Use:   "get-window-content-frame-stats",
 		Short: "Call GetWindowContentFrameStats(token binder.IBinder) -> WindowContentFrameStats",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9643,11 +9641,11 @@ func newCmdAndroidViewIWindowManager_GetWindowContentFrameStats() *cobra.Command
 
 			result, err := svcProxy.GetWindowContentFrameStats(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetWindowContentFrameStats: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9665,7 +9663,7 @@ func newCmdAndroidViewIWindowManager_GetDockedStackSide() *cobra.Command {
 		Use:   "get-docked-stack-side",
 		Short: "Call GetDockedStackSide() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9688,11 +9686,11 @@ func newCmdAndroidViewIWindowManager_GetDockedStackSide() *cobra.Command {
 
 			result, err := svcProxy.GetDockedStackSide(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetDockedStackSide: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -9708,7 +9706,7 @@ func newCmdAndroidViewIWindowManager_RegisterPinnedTaskListener() *cobra.Command
 		Use:   "register-pinned-task-listener",
 		Short: "Call RegisterPinnedTaskListener(displayId int32, listener IPinnedTaskListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9746,11 +9744,11 @@ func newCmdAndroidViewIWindowManager_RegisterPinnedTaskListener() *cobra.Command
 
 			err = svcProxy.RegisterPinnedTaskListener(ctx, flagDisplayId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterPinnedTaskListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9770,7 +9768,7 @@ func newCmdAndroidViewIWindowManager_RequestAppKeyboardShortcuts() *cobra.Comman
 		Use:   "request-app-keyboard-shortcuts",
 		Short: "Call RequestAppKeyboardShortcuts(receiver IResultReceiver, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9808,11 +9806,11 @@ func newCmdAndroidViewIWindowManager_RequestAppKeyboardShortcuts() *cobra.Comman
 
 			err = svcProxy.RequestAppKeyboardShortcuts(ctx, flagReceiver, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RequestAppKeyboardShortcuts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9832,7 +9830,7 @@ func newCmdAndroidViewIWindowManager_RequestImeKeyboardShortcuts() *cobra.Comman
 		Use:   "request-ime-keyboard-shortcuts",
 		Short: "Call RequestImeKeyboardShortcuts(receiver IResultReceiver, deviceId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9870,11 +9868,11 @@ func newCmdAndroidViewIWindowManager_RequestImeKeyboardShortcuts() *cobra.Comman
 
 			err = svcProxy.RequestImeKeyboardShortcuts(ctx, flagReceiver, flagDeviceId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RequestImeKeyboardShortcuts: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9894,7 +9892,7 @@ func newCmdAndroidViewIWindowManager_GetStableInsets() *cobra.Command {
 		Use:   "get-stable-insets",
 		Short: "Call GetStableInsets(displayId int32, outInsets Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9923,11 +9921,11 @@ func newCmdAndroidViewIWindowManager_GetStableInsets() *cobra.Command {
 			var flagOutInsets graphics.Rect
 			err = svcProxy.GetStableInsets(ctx, flagDisplayId, flagOutInsets)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetStableInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -9945,7 +9943,7 @@ func newCmdAndroidViewIWindowManager_RegisterShortcutKey() *cobra.Command {
 		Use:   "register-shortcut-key",
 		Short: "Call RegisterShortcutKey(shortcutCode int64, keySubscriber IShortcutService)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -9983,11 +9981,11 @@ func newCmdAndroidViewIWindowManager_RegisterShortcutKey() *cobra.Command {
 
 			err = svcProxy.RegisterShortcutKey(ctx, flagShortcutCode, flagKeySubscriber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterShortcutKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10007,7 +10005,7 @@ func newCmdAndroidViewIWindowManager_CreateInputConsumer() *cobra.Command {
 		Use:   "create-input-consumer",
 		Short: "Call CreateInputConsumer(token binder.IBinder, name string, displayId int32, inputChannel InputChannel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10050,11 +10048,11 @@ func newCmdAndroidViewIWindowManager_CreateInputConsumer() *cobra.Command {
 			var flagInputChannel view.InputChannel
 			err = svcProxy.CreateInputConsumer(ctx, flagToken, flagName, flagDisplayId, flagInputChannel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.CreateInputConsumer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10076,7 +10074,7 @@ func newCmdAndroidViewIWindowManager_DestroyInputConsumer() *cobra.Command {
 		Use:   "destroy-input-consumer",
 		Short: "Call DestroyInputConsumer(token binder.IBinder, displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10113,11 +10111,11 @@ func newCmdAndroidViewIWindowManager_DestroyInputConsumer() *cobra.Command {
 
 			result, err := svcProxy.DestroyInputConsumer(ctx, flagToken, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.DestroyInputConsumer: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10137,7 +10135,7 @@ func newCmdAndroidViewIWindowManager_GetCurrentImeTouchRegion() *cobra.Command {
 		Use:   "get-current-ime-touch-region",
 		Short: "Call GetCurrentImeTouchRegion() -> Region",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10160,11 +10158,11 @@ func newCmdAndroidViewIWindowManager_GetCurrentImeTouchRegion() *cobra.Command {
 
 			result, err := svcProxy.GetCurrentImeTouchRegion(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetCurrentImeTouchRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10180,7 +10178,7 @@ func newCmdAndroidViewIWindowManager_RegisterDisplayFoldListener() *cobra.Comman
 		Use:   "register-display-fold-listener",
 		Short: "Call RegisterDisplayFoldListener(listener IDisplayFoldListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10213,11 +10211,11 @@ func newCmdAndroidViewIWindowManager_RegisterDisplayFoldListener() *cobra.Comman
 
 			err = svcProxy.RegisterDisplayFoldListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterDisplayFoldListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10235,7 +10233,7 @@ func newCmdAndroidViewIWindowManager_UnregisterDisplayFoldListener() *cobra.Comm
 		Use:   "unregister-display-fold-listener",
 		Short: "Call UnregisterDisplayFoldListener(listener IDisplayFoldListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10268,11 +10266,11 @@ func newCmdAndroidViewIWindowManager_UnregisterDisplayFoldListener() *cobra.Comm
 
 			err = svcProxy.UnregisterDisplayFoldListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterDisplayFoldListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10290,7 +10288,7 @@ func newCmdAndroidViewIWindowManager_RegisterDisplayWindowListener() *cobra.Comm
 		Use:   "register-display-window-listener",
 		Short: "Call RegisterDisplayWindowListener(listener IDisplayWindowListener) -> []int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10323,11 +10321,11 @@ func newCmdAndroidViewIWindowManager_RegisterDisplayWindowListener() *cobra.Comm
 
 			result, err := svcProxy.RegisterDisplayWindowListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterDisplayWindowListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10345,7 +10343,7 @@ func newCmdAndroidViewIWindowManager_UnregisterDisplayWindowListener() *cobra.Co
 		Use:   "unregister-display-window-listener",
 		Short: "Call UnregisterDisplayWindowListener(listener IDisplayWindowListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10378,11 +10376,11 @@ func newCmdAndroidViewIWindowManager_UnregisterDisplayWindowListener() *cobra.Co
 
 			err = svcProxy.UnregisterDisplayWindowListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterDisplayWindowListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10400,7 +10398,7 @@ func newCmdAndroidViewIWindowManager_StartWindowTrace() *cobra.Command {
 		Use:   "start-window-trace",
 		Short: "Call StartWindowTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10423,11 +10421,11 @@ func newCmdAndroidViewIWindowManager_StartWindowTrace() *cobra.Command {
 
 			err = svcProxy.StartWindowTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StartWindowTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10443,7 +10441,7 @@ func newCmdAndroidViewIWindowManager_StopWindowTrace() *cobra.Command {
 		Use:   "stop-window-trace",
 		Short: "Call StopWindowTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10466,11 +10464,11 @@ func newCmdAndroidViewIWindowManager_StopWindowTrace() *cobra.Command {
 
 			err = svcProxy.StopWindowTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StopWindowTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10486,7 +10484,7 @@ func newCmdAndroidViewIWindowManager_SaveWindowTraceToFile() *cobra.Command {
 		Use:   "save-window-trace-to-file",
 		Short: "Call SaveWindowTraceToFile()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10509,11 +10507,11 @@ func newCmdAndroidViewIWindowManager_SaveWindowTraceToFile() *cobra.Command {
 
 			err = svcProxy.SaveWindowTraceToFile(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SaveWindowTraceToFile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10529,7 +10527,7 @@ func newCmdAndroidViewIWindowManager_IsWindowTraceEnabled() *cobra.Command {
 		Use:   "is-window-trace-enabled",
 		Short: "Call IsWindowTraceEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10552,11 +10550,11 @@ func newCmdAndroidViewIWindowManager_IsWindowTraceEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsWindowTraceEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsWindowTraceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10572,7 +10570,7 @@ func newCmdAndroidViewIWindowManager_StartTransitionTrace() *cobra.Command {
 		Use:   "start-transition-trace",
 		Short: "Call StartTransitionTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10595,11 +10593,11 @@ func newCmdAndroidViewIWindowManager_StartTransitionTrace() *cobra.Command {
 
 			err = svcProxy.StartTransitionTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StartTransitionTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10615,7 +10613,7 @@ func newCmdAndroidViewIWindowManager_StopTransitionTrace() *cobra.Command {
 		Use:   "stop-transition-trace",
 		Short: "Call StopTransitionTrace()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10638,11 +10636,11 @@ func newCmdAndroidViewIWindowManager_StopTransitionTrace() *cobra.Command {
 
 			err = svcProxy.StopTransitionTrace(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.StopTransitionTrace: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10658,7 +10656,7 @@ func newCmdAndroidViewIWindowManager_IsTransitionTraceEnabled() *cobra.Command {
 		Use:   "is-transition-trace-enabled",
 		Short: "Call IsTransitionTraceEnabled() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10681,11 +10679,11 @@ func newCmdAndroidViewIWindowManager_IsTransitionTraceEnabled() *cobra.Command {
 
 			result, err := svcProxy.IsTransitionTraceEnabled(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsTransitionTraceEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10701,7 +10699,7 @@ func newCmdAndroidViewIWindowManager_GetWindowingMode() *cobra.Command {
 		Use:   "get-windowing-mode",
 		Short: "Call GetWindowingMode(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10729,11 +10727,11 @@ func newCmdAndroidViewIWindowManager_GetWindowingMode() *cobra.Command {
 
 			result, err := svcProxy.GetWindowingMode(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetWindowingMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10751,7 +10749,7 @@ func newCmdAndroidViewIWindowManager_SetWindowingMode() *cobra.Command {
 		Use:   "set-windowing-mode",
 		Short: "Call SetWindowingMode(displayId int32, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10784,11 +10782,11 @@ func newCmdAndroidViewIWindowManager_SetWindowingMode() *cobra.Command {
 
 			err = svcProxy.SetWindowingMode(ctx, flagDisplayId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetWindowingMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10808,7 +10806,7 @@ func newCmdAndroidViewIWindowManager_GetRemoveContentMode() *cobra.Command {
 		Use:   "get-remove-content-mode",
 		Short: "Call GetRemoveContentMode(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10836,11 +10834,11 @@ func newCmdAndroidViewIWindowManager_GetRemoveContentMode() *cobra.Command {
 
 			result, err := svcProxy.GetRemoveContentMode(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetRemoveContentMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10858,7 +10856,7 @@ func newCmdAndroidViewIWindowManager_SetRemoveContentMode() *cobra.Command {
 		Use:   "set-remove-content-mode",
 		Short: "Call SetRemoveContentMode(displayId int32, mode int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10891,11 +10889,11 @@ func newCmdAndroidViewIWindowManager_SetRemoveContentMode() *cobra.Command {
 
 			err = svcProxy.SetRemoveContentMode(ctx, flagDisplayId, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetRemoveContentMode: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -10915,7 +10913,7 @@ func newCmdAndroidViewIWindowManager_ShouldShowWithInsecureKeyguard() *cobra.Com
 		Use:   "should-show-with-insecure-keyguard",
 		Short: "Call ShouldShowWithInsecureKeyguard(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10943,11 +10941,11 @@ func newCmdAndroidViewIWindowManager_ShouldShowWithInsecureKeyguard() *cobra.Com
 
 			result, err := svcProxy.ShouldShowWithInsecureKeyguard(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ShouldShowWithInsecureKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -10965,7 +10963,7 @@ func newCmdAndroidViewIWindowManager_SetShouldShowWithInsecureKeyguard() *cobra.
 		Use:   "set-should-show-with-insecure-keyguard",
 		Short: "Call SetShouldShowWithInsecureKeyguard(displayId int32, shouldShow bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -10998,11 +10996,11 @@ func newCmdAndroidViewIWindowManager_SetShouldShowWithInsecureKeyguard() *cobra.
 
 			err = svcProxy.SetShouldShowWithInsecureKeyguard(ctx, flagDisplayId, flagShouldShow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetShouldShowWithInsecureKeyguard: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11022,7 +11020,7 @@ func newCmdAndroidViewIWindowManager_ShouldShowSystemDecors() *cobra.Command {
 		Use:   "should-show-system-decors",
 		Short: "Call ShouldShowSystemDecors(displayId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11050,11 +11048,11 @@ func newCmdAndroidViewIWindowManager_ShouldShowSystemDecors() *cobra.Command {
 
 			result, err := svcProxy.ShouldShowSystemDecors(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ShouldShowSystemDecors: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11072,7 +11070,7 @@ func newCmdAndroidViewIWindowManager_SetShouldShowSystemDecors() *cobra.Command 
 		Use:   "set-should-show-system-decors",
 		Short: "Call SetShouldShowSystemDecors(displayId int32, shouldShow bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11105,11 +11103,11 @@ func newCmdAndroidViewIWindowManager_SetShouldShowSystemDecors() *cobra.Command 
 
 			err = svcProxy.SetShouldShowSystemDecors(ctx, flagDisplayId, flagShouldShow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetShouldShowSystemDecors: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11129,7 +11127,7 @@ func newCmdAndroidViewIWindowManager_GetDisplayImePolicy() *cobra.Command {
 		Use:   "get-display-ime-policy",
 		Short: "Call GetDisplayImePolicy(displayId int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11157,11 +11155,11 @@ func newCmdAndroidViewIWindowManager_GetDisplayImePolicy() *cobra.Command {
 
 			result, err := svcProxy.GetDisplayImePolicy(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetDisplayImePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11179,7 +11177,7 @@ func newCmdAndroidViewIWindowManager_SetDisplayImePolicy() *cobra.Command {
 		Use:   "set-display-ime-policy",
 		Short: "Call SetDisplayImePolicy(displayId int32, imePolicy int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11212,11 +11210,11 @@ func newCmdAndroidViewIWindowManager_SetDisplayImePolicy() *cobra.Command {
 
 			err = svcProxy.SetDisplayImePolicy(ctx, flagDisplayId, flagImePolicy)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetDisplayImePolicy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11236,7 +11234,7 @@ func newCmdAndroidViewIWindowManager_SyncInputTransactions() *cobra.Command {
 		Use:   "sync-input-transactions",
 		Short: "Call SyncInputTransactions(waitForAnimations bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11264,11 +11262,11 @@ func newCmdAndroidViewIWindowManager_SyncInputTransactions() *cobra.Command {
 
 			err = svcProxy.SyncInputTransactions(ctx, flagWaitForAnimations)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SyncInputTransactions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11286,7 +11284,7 @@ func newCmdAndroidViewIWindowManager_IsLayerTracing() *cobra.Command {
 		Use:   "is-layer-tracing",
 		Short: "Call IsLayerTracing() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11309,11 +11307,11 @@ func newCmdAndroidViewIWindowManager_IsLayerTracing() *cobra.Command {
 
 			result, err := svcProxy.IsLayerTracing(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsLayerTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11329,7 +11327,7 @@ func newCmdAndroidViewIWindowManager_SetLayerTracing() *cobra.Command {
 		Use:   "set-layer-tracing",
 		Short: "Call SetLayerTracing(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11357,11 +11355,11 @@ func newCmdAndroidViewIWindowManager_SetLayerTracing() *cobra.Command {
 
 			err = svcProxy.SetLayerTracing(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetLayerTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11379,7 +11377,7 @@ func newCmdAndroidViewIWindowManager_MirrorDisplay() *cobra.Command {
 		Use:   "mirror-display",
 		Short: "Call MirrorDisplay(displayId int32, outSurfaceControl SurfaceControl) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11408,11 +11406,11 @@ func newCmdAndroidViewIWindowManager_MirrorDisplay() *cobra.Command {
 			var flagOutSurfaceControl view.SurfaceControl
 			result, err := svcProxy.MirrorDisplay(ctx, flagDisplayId, flagOutSurfaceControl)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.MirrorDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11430,7 +11428,7 @@ func newCmdAndroidViewIWindowManager_SetDisplayWindowInsetsController() *cobra.C
 		Use:   "set-display-window-insets-controller",
 		Short: "Call SetDisplayWindowInsetsController(displayId int32, displayWindowInsetsController IDisplayWindowInsetsController)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11468,11 +11466,11 @@ func newCmdAndroidViewIWindowManager_SetDisplayWindowInsetsController() *cobra.C
 
 			err = svcProxy.SetDisplayWindowInsetsController(ctx, flagDisplayId, flagDisplayWindowInsetsController)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetDisplayWindowInsetsController: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11492,7 +11490,7 @@ func newCmdAndroidViewIWindowManager_UpdateDisplayWindowRequestedVisibleTypes() 
 		Use:   "update-display-window-requested-visible-types",
 		Short: "Call UpdateDisplayWindowRequestedVisibleTypes(displayId int32, requestedVisibleTypes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11525,11 +11523,11 @@ func newCmdAndroidViewIWindowManager_UpdateDisplayWindowRequestedVisibleTypes() 
 
 			err = svcProxy.UpdateDisplayWindowRequestedVisibleTypes(ctx, flagDisplayId, flagRequestedVisibleTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UpdateDisplayWindowRequestedVisibleTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11549,7 +11547,7 @@ func newCmdAndroidViewIWindowManager_GetWindowInsets() *cobra.Command {
 		Use:   "get-window-insets",
 		Short: "Call GetWindowInsets(displayId int32, token binder.IBinder, outInsetsState InsetsState) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11587,11 +11585,11 @@ func newCmdAndroidViewIWindowManager_GetWindowInsets() *cobra.Command {
 			var flagOutInsetsState view.InsetsState
 			result, err := svcProxy.GetWindowInsets(ctx, flagDisplayId, flagToken, flagOutInsetsState)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetWindowInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11611,7 +11609,7 @@ func newCmdAndroidViewIWindowManager_GetPossibleDisplayInfo() *cobra.Command {
 		Use:   "get-possible-display-info",
 		Short: "Call GetPossibleDisplayInfo(displayId int32) -> []DisplayInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11639,11 +11637,11 @@ func newCmdAndroidViewIWindowManager_GetPossibleDisplayInfo() *cobra.Command {
 
 			result, err := svcProxy.GetPossibleDisplayInfo(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetPossibleDisplayInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11661,7 +11659,7 @@ func newCmdAndroidViewIWindowManager_ShowGlobalActions() *cobra.Command {
 		Use:   "show-global-actions",
 		Short: "Call ShowGlobalActions()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11684,11 +11682,11 @@ func newCmdAndroidViewIWindowManager_ShowGlobalActions() *cobra.Command {
 
 			err = svcProxy.ShowGlobalActions(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ShowGlobalActions: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11704,7 +11702,7 @@ func newCmdAndroidViewIWindowManager_SetLayerTracingFlags() *cobra.Command {
 		Use:   "set-layer-tracing-flags",
 		Short: "Call SetLayerTracingFlags(flags int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11732,11 +11730,11 @@ func newCmdAndroidViewIWindowManager_SetLayerTracingFlags() *cobra.Command {
 
 			err = svcProxy.SetLayerTracingFlags(ctx, flagFlags)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetLayerTracingFlags: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11754,7 +11752,7 @@ func newCmdAndroidViewIWindowManager_SetActiveTransactionTracing() *cobra.Comman
 		Use:   "set-active-transaction-tracing",
 		Short: "Call SetActiveTransactionTracing(active bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11782,11 +11780,11 @@ func newCmdAndroidViewIWindowManager_SetActiveTransactionTracing() *cobra.Comman
 
 			err = svcProxy.SetActiveTransactionTracing(ctx, flagActive)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetActiveTransactionTracing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11804,7 +11802,7 @@ func newCmdAndroidViewIWindowManager_RequestScrollCapture() *cobra.Command {
 		Use:   "request-scroll-capture",
 		Short: "Call RequestScrollCapture(displayId int32, behindClient binder.IBinder, taskId int32, listener IScrollCaptureResponseListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11856,11 +11854,11 @@ func newCmdAndroidViewIWindowManager_RequestScrollCapture() *cobra.Command {
 
 			err = svcProxy.RequestScrollCapture(ctx, flagDisplayId, flagBehindClient, flagTaskId, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RequestScrollCapture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11884,7 +11882,7 @@ func newCmdAndroidViewIWindowManager_HoldLock() *cobra.Command {
 		Use:   "hold-lock",
 		Short: "Call HoldLock(token binder.IBinder, durationMs int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11921,11 +11919,11 @@ func newCmdAndroidViewIWindowManager_HoldLock() *cobra.Command {
 
 			err = svcProxy.HoldLock(ctx, flagToken, flagDurationMs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.HoldLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -11945,7 +11943,7 @@ func newCmdAndroidViewIWindowManager_GetSupportedDisplayHashAlgorithms() *cobra.
 		Use:   "get-supported-display-hash-algorithms",
 		Short: "Call GetSupportedDisplayHashAlgorithms() -> []string",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -11968,11 +11966,11 @@ func newCmdAndroidViewIWindowManager_GetSupportedDisplayHashAlgorithms() *cobra.
 
 			result, err := svcProxy.GetSupportedDisplayHashAlgorithms(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetSupportedDisplayHashAlgorithms: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -11988,7 +11986,7 @@ func newCmdAndroidViewIWindowManager_VerifyDisplayHash() *cobra.Command {
 		Use:   "verify-display-hash",
 		Short: "Call VerifyDisplayHash(displayHash DisplayHash) -> VerifiedDisplayHash",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12013,11 +12011,11 @@ func newCmdAndroidViewIWindowManager_VerifyDisplayHash() *cobra.Command {
 
 			result, err := svcProxy.VerifyDisplayHash(ctx, flagDisplayHash)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.VerifyDisplayHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12033,7 +12031,7 @@ func newCmdAndroidViewIWindowManager_SetDisplayHashThrottlingEnabled() *cobra.Co
 		Use:   "set-display-hash-throttling-enabled",
 		Short: "Call SetDisplayHashThrottlingEnabled(enable bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12061,11 +12059,11 @@ func newCmdAndroidViewIWindowManager_SetDisplayHashThrottlingEnabled() *cobra.Co
 
 			err = svcProxy.SetDisplayHashThrottlingEnabled(ctx, flagEnable)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetDisplayHashThrottlingEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12083,7 +12081,7 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayArea() *cobra.C
 		Use:   "attach-window-context-to-display-area",
 		Short: "Call AttachWindowContextToDisplayArea(appThread IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *Bundle) -> WindowContextInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12138,11 +12136,11 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayArea() *cobra.C
 
 			result, err := svcProxy.AttachWindowContextToDisplayArea(ctx, flagAppThread, flagClientToken, flagType_, flagDisplayId, flagOptions)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AttachWindowContextToDisplayArea: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12166,7 +12164,7 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToWindowToken() *cobra.C
 		Use:   "attach-window-context-to-window-token",
 		Short: "Call AttachWindowContextToWindowToken(appThread IApplicationThread, clientToken binder.IBinder, token binder.IBinder) -> WindowContextInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12217,11 +12215,11 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToWindowToken() *cobra.C
 
 			result, err := svcProxy.AttachWindowContextToWindowToken(ctx, flagAppThread, flagClientToken, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AttachWindowContextToWindowToken: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12243,7 +12241,7 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayContent() *cobr
 		Use:   "attach-window-context-to-display-content",
 		Short: "Call AttachWindowContextToDisplayContent(appThread IApplicationThread, clientToken binder.IBinder, displayId int32) -> WindowContextInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12290,11 +12288,11 @@ func newCmdAndroidViewIWindowManager_AttachWindowContextToDisplayContent() *cobr
 
 			result, err := svcProxy.AttachWindowContextToDisplayContent(ctx, flagAppThread, flagClientToken, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AttachWindowContextToDisplayContent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12316,7 +12314,7 @@ func newCmdAndroidViewIWindowManager_DetachWindowContext() *cobra.Command {
 		Use:   "detach-window-context",
 		Short: "Call DetachWindowContext(clientToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12348,11 +12346,11 @@ func newCmdAndroidViewIWindowManager_DetachWindowContext() *cobra.Command {
 
 			err = svcProxy.DetachWindowContext(ctx, flagClientToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.DetachWindowContext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12370,7 +12368,7 @@ func newCmdAndroidViewIWindowManager_RegisterCrossWindowBlurEnabledListener() *c
 		Use:   "register-cross-window-blur-enabled-listener",
 		Short: "Call RegisterCrossWindowBlurEnabledListener(listener ICrossWindowBlurEnabledListener) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12403,11 +12401,11 @@ func newCmdAndroidViewIWindowManager_RegisterCrossWindowBlurEnabledListener() *c
 
 			result, err := svcProxy.RegisterCrossWindowBlurEnabledListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterCrossWindowBlurEnabledListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12425,7 +12423,7 @@ func newCmdAndroidViewIWindowManager_UnregisterCrossWindowBlurEnabledListener() 
 		Use:   "unregister-cross-window-blur-enabled-listener",
 		Short: "Call UnregisterCrossWindowBlurEnabledListener(listener ICrossWindowBlurEnabledListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12458,11 +12456,11 @@ func newCmdAndroidViewIWindowManager_UnregisterCrossWindowBlurEnabledListener() 
 
 			err = svcProxy.UnregisterCrossWindowBlurEnabledListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterCrossWindowBlurEnabledListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12480,7 +12478,7 @@ func newCmdAndroidViewIWindowManager_IsTaskSnapshotSupported() *cobra.Command {
 		Use:   "is-task-snapshot-supported",
 		Short: "Call IsTaskSnapshotSupported() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12503,11 +12501,11 @@ func newCmdAndroidViewIWindowManager_IsTaskSnapshotSupported() *cobra.Command {
 
 			result, err := svcProxy.IsTaskSnapshotSupported(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsTaskSnapshotSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12523,7 +12521,7 @@ func newCmdAndroidViewIWindowManager_GetImeDisplayId() *cobra.Command {
 		Use:   "get-ime-display-id",
 		Short: "Call GetImeDisplayId() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12546,11 +12544,11 @@ func newCmdAndroidViewIWindowManager_GetImeDisplayId() *cobra.Command {
 
 			result, err := svcProxy.GetImeDisplayId(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetImeDisplayId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12566,7 +12564,7 @@ func newCmdAndroidViewIWindowManager_SetTaskSnapshotEnabled() *cobra.Command {
 		Use:   "set-task-snapshot-enabled",
 		Short: "Call SetTaskSnapshotEnabled(enabled bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12594,11 +12592,11 @@ func newCmdAndroidViewIWindowManager_SetTaskSnapshotEnabled() *cobra.Command {
 
 			err = svcProxy.SetTaskSnapshotEnabled(ctx, flagEnabled)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetTaskSnapshotEnabled: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12616,7 +12614,7 @@ func newCmdAndroidViewIWindowManager_SetTaskTransitionSpec() *cobra.Command {
 		Use:   "set-task-transition-spec",
 		Short: "Call SetTaskTransitionSpec(spec TaskTransitionSpec)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12641,11 +12639,11 @@ func newCmdAndroidViewIWindowManager_SetTaskTransitionSpec() *cobra.Command {
 
 			err = svcProxy.SetTaskTransitionSpec(ctx, flagSpec)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetTaskTransitionSpec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12661,7 +12659,7 @@ func newCmdAndroidViewIWindowManager_ClearTaskTransitionSpec() *cobra.Command {
 		Use:   "clear-task-transition-spec",
 		Short: "Call ClearTaskTransitionSpec()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12684,11 +12682,11 @@ func newCmdAndroidViewIWindowManager_ClearTaskTransitionSpec() *cobra.Command {
 
 			err = svcProxy.ClearTaskTransitionSpec(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ClearTaskTransitionSpec: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12704,7 +12702,7 @@ func newCmdAndroidViewIWindowManager_RegisterTaskFpsCallback() *cobra.Command {
 		Use:   "register-task-fps-callback",
 		Short: "Call RegisterTaskFpsCallback(taskId int32, callback ITaskFpsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12742,11 +12740,11 @@ func newCmdAndroidViewIWindowManager_RegisterTaskFpsCallback() *cobra.Command {
 
 			err = svcProxy.RegisterTaskFpsCallback(ctx, flagTaskId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterTaskFpsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12766,7 +12764,7 @@ func newCmdAndroidViewIWindowManager_UnregisterTaskFpsCallback() *cobra.Command 
 		Use:   "unregister-task-fps-callback",
 		Short: "Call UnregisterTaskFpsCallback(listener ITaskFpsCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12799,11 +12797,11 @@ func newCmdAndroidViewIWindowManager_UnregisterTaskFpsCallback() *cobra.Command 
 
 			err = svcProxy.UnregisterTaskFpsCallback(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterTaskFpsCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12821,7 +12819,7 @@ func newCmdAndroidViewIWindowManager_SnapshotTaskForRecents() *cobra.Command {
 		Use:   "snapshot-task-for-recents",
 		Short: "Call SnapshotTaskForRecents(taskId int32) -> Bitmap",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12849,11 +12847,11 @@ func newCmdAndroidViewIWindowManager_SnapshotTaskForRecents() *cobra.Command {
 
 			result, err := svcProxy.SnapshotTaskForRecents(ctx, flagTaskId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SnapshotTaskForRecents: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12871,7 +12869,7 @@ func newCmdAndroidViewIWindowManager_SetRecentsAppBehindSystemBars() *cobra.Comm
 		Use:   "set-recents-app-behind-system-bars",
 		Short: "Call SetRecentsAppBehindSystemBars(behindSystemBars bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12899,11 +12897,11 @@ func newCmdAndroidViewIWindowManager_SetRecentsAppBehindSystemBars() *cobra.Comm
 
 			err = svcProxy.SetRecentsAppBehindSystemBars(ctx, flagBehindSystemBars)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetRecentsAppBehindSystemBars: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -12921,7 +12919,7 @@ func newCmdAndroidViewIWindowManager_GetLetterboxBackgroundColorInArgb() *cobra.
 		Use:   "get-letterbox-background-color-in-argb",
 		Short: "Call GetLetterboxBackgroundColorInArgb() -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12944,11 +12942,11 @@ func newCmdAndroidViewIWindowManager_GetLetterboxBackgroundColorInArgb() *cobra.
 
 			result, err := svcProxy.GetLetterboxBackgroundColorInArgb(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.GetLetterboxBackgroundColorInArgb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -12964,7 +12962,7 @@ func newCmdAndroidViewIWindowManager_IsLetterboxBackgroundMultiColored() *cobra.
 		Use:   "is-letterbox-background-multi-colored",
 		Short: "Call IsLetterboxBackgroundMultiColored() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -12987,11 +12985,11 @@ func newCmdAndroidViewIWindowManager_IsLetterboxBackgroundMultiColored() *cobra.
 
 			result, err := svcProxy.IsLetterboxBackgroundMultiColored(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsLetterboxBackgroundMultiColored: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13007,7 +13005,7 @@ func newCmdAndroidViewIWindowManager_CaptureDisplay() *cobra.Command {
 		Use:   "capture-display",
 		Short: "Call CaptureDisplay(displayId int32, captureArgs *ScreenCaptureCaptureArgs, listener ScreenCaptureScreenCaptureListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13040,11 +13038,11 @@ func newCmdAndroidViewIWindowManager_CaptureDisplay() *cobra.Command {
 
 			err = svcProxy.CaptureDisplay(ctx, flagDisplayId, flagCaptureArgs, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.CaptureDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13062,7 +13060,7 @@ func newCmdAndroidViewIWindowManager_IsGlobalKey() *cobra.Command {
 		Use:   "is-global-key",
 		Short: "Call IsGlobalKey(keyCode int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13090,11 +13088,11 @@ func newCmdAndroidViewIWindowManager_IsGlobalKey() *cobra.Command {
 
 			result, err := svcProxy.IsGlobalKey(ctx, flagKeyCode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.IsGlobalKey: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13112,7 +13110,7 @@ func newCmdAndroidViewIWindowManager_AddToSurfaceSyncGroup() *cobra.Command {
 		Use:   "add-to-surface-sync-group",
 		Short: "Call AddToSurfaceSyncGroup(syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener *ISurfaceSyncGroupCompletedListener, addToSurfaceSyncGroupResult AddToSurfaceSyncGroupResult) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13160,11 +13158,11 @@ func newCmdAndroidViewIWindowManager_AddToSurfaceSyncGroup() *cobra.Command {
 			var flagAddToSurfaceSyncGroupResult window.AddToSurfaceSyncGroupResult
 			result, err := svcProxy.AddToSurfaceSyncGroup(ctx, flagSyncGroupToken, flagParentSyncGroupMerge, flagCompletedListener, flagAddToSurfaceSyncGroupResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.AddToSurfaceSyncGroup: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13186,7 +13184,7 @@ func newCmdAndroidViewIWindowManager_MarkSurfaceSyncGroupReady() *cobra.Command 
 		Use:   "mark-surface-sync-group-ready",
 		Short: "Call MarkSurfaceSyncGroupReady(syncGroupToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13218,11 +13216,11 @@ func newCmdAndroidViewIWindowManager_MarkSurfaceSyncGroupReady() *cobra.Command 
 
 			err = svcProxy.MarkSurfaceSyncGroupReady(ctx, flagSyncGroupToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.MarkSurfaceSyncGroupReady: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13240,7 +13238,7 @@ func newCmdAndroidViewIWindowManager_NotifyScreenshotListeners() *cobra.Command 
 		Use:   "notify-screenshot-listeners",
 		Short: "Call NotifyScreenshotListeners(displayId int32) -> []ComponentName",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13268,11 +13266,11 @@ func newCmdAndroidViewIWindowManager_NotifyScreenshotListeners() *cobra.Command 
 
 			result, err := svcProxy.NotifyScreenshotListeners(ctx, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.NotifyScreenshotListeners: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13290,7 +13288,7 @@ func newCmdAndroidViewIWindowManager_ReplaceContentOnDisplay() *cobra.Command {
 		Use:   "replace-content-on-display",
 		Short: "Call ReplaceContentOnDisplay(displayId int32, sc SurfaceControl) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13320,11 +13318,11 @@ func newCmdAndroidViewIWindowManager_ReplaceContentOnDisplay() *cobra.Command {
 
 			result, err := svcProxy.ReplaceContentOnDisplay(ctx, flagDisplayId, flagSc)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.ReplaceContentOnDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13342,7 +13340,7 @@ func newCmdAndroidViewIWindowManager_RegisterDecorViewGestureListener() *cobra.C
 		Use:   "register-decor-view-gesture-listener",
 		Short: "Call RegisterDecorViewGestureListener(listener IDecorViewGestureListener, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13380,11 +13378,11 @@ func newCmdAndroidViewIWindowManager_RegisterDecorViewGestureListener() *cobra.C
 
 			err = svcProxy.RegisterDecorViewGestureListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterDecorViewGestureListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13404,7 +13402,7 @@ func newCmdAndroidViewIWindowManager_UnregisterDecorViewGestureListener() *cobra
 		Use:   "unregister-decor-view-gesture-listener",
 		Short: "Call UnregisterDecorViewGestureListener(listener IDecorViewGestureListener, displayId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13442,11 +13440,11 @@ func newCmdAndroidViewIWindowManager_UnregisterDecorViewGestureListener() *cobra
 
 			err = svcProxy.UnregisterDecorViewGestureListener(ctx, flagListener, flagDisplayId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterDecorViewGestureListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13466,7 +13464,7 @@ func newCmdAndroidViewIWindowManager_RegisterTrustedPresentationListener() *cobr
 		Use:   "register-trusted-presentation-listener",
 		Short: "Call RegisterTrustedPresentationListener(window binder.IBinder, listener ITrustedPresentationListener, thresholds TrustedPresentationThresholds, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13515,11 +13513,11 @@ func newCmdAndroidViewIWindowManager_RegisterTrustedPresentationListener() *cobr
 
 			err = svcProxy.RegisterTrustedPresentationListener(ctx, flagWindow, flagListener, flagThresholds, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterTrustedPresentationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13541,7 +13539,7 @@ func newCmdAndroidViewIWindowManager_UnregisterTrustedPresentationListener() *co
 		Use:   "unregister-trusted-presentation-listener",
 		Short: "Call UnregisterTrustedPresentationListener(listener ITrustedPresentationListener, id int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13579,11 +13577,11 @@ func newCmdAndroidViewIWindowManager_UnregisterTrustedPresentationListener() *co
 
 			err = svcProxy.UnregisterTrustedPresentationListener(ctx, flagListener, flagId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterTrustedPresentationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13603,7 +13601,7 @@ func newCmdAndroidViewIWindowManager_RegisterScreenRecordingCallback() *cobra.Co
 		Use:   "register-screen-recording-callback",
 		Short: "Call RegisterScreenRecordingCallback(callback IScreenRecordingCallback) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13636,11 +13634,11 @@ func newCmdAndroidViewIWindowManager_RegisterScreenRecordingCallback() *cobra.Co
 
 			result, err := svcProxy.RegisterScreenRecordingCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.RegisterScreenRecordingCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13658,7 +13656,7 @@ func newCmdAndroidViewIWindowManager_UnregisterScreenRecordingCallback() *cobra.
 		Use:   "unregister-screen-recording-callback",
 		Short: "Call UnregisterScreenRecordingCallback(callback IScreenRecordingCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13691,11 +13689,11 @@ func newCmdAndroidViewIWindowManager_UnregisterScreenRecordingCallback() *cobra.
 
 			err = svcProxy.UnregisterScreenRecordingCallback(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.UnregisterScreenRecordingCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13713,7 +13711,7 @@ func newCmdAndroidViewIWindowManager_SetGlobalDragListener() *cobra.Command {
 		Use:   "set-global-drag-listener",
 		Short: "Call SetGlobalDragListener(listener IGlobalDragListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13746,11 +13744,11 @@ func newCmdAndroidViewIWindowManager_SetGlobalDragListener() *cobra.Command {
 
 			err = svcProxy.SetGlobalDragListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.SetGlobalDragListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -13768,7 +13766,7 @@ func newCmdAndroidViewIWindowManager_TransferTouchGesture() *cobra.Command {
 		Use:   "transfer-touch-gesture",
 		Short: "Call TransferTouchGesture(transferFromToken InputTransferToken, transferToToken InputTransferToken) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13795,11 +13793,11 @@ func newCmdAndroidViewIWindowManager_TransferTouchGesture() *cobra.Command {
 
 			result, err := svcProxy.TransferTouchGesture(ctx, flagTransferFromToken, flagTransferToToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowManager.TransferTouchGesture: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13868,7 +13866,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 		Use:   "add-to-display",
 		Short: "Call AddToDisplay(window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame Rect, sizeCompatScale []float32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -13923,11 +13921,11 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 			var flagSizeCompatScale []float32
 			result, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.AddToDisplay: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -13951,7 +13949,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 		Use:   "add-to-display-as-user",
 		Short: "Call AddToDisplayAsUser(window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, requestedVisibleTypes int32, outInputChannel InputChannel, insetsState InsetsState, activeControls InsetsSourceControlArray, attachedFrame Rect, sizeCompatScale []float32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14006,11 +14004,11 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 			var flagSizeCompatScale []float32
 			result, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, flagOutInputChannel, flagInsetsState, flagActiveControls, flagAttachedFrame, flagSizeCompatScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.AddToDisplayAsUser: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14034,7 +14032,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 		Use:   "add-to-display-without-input-channel",
 		Short: "Call AddToDisplayWithoutInputChannel(window IWindow, attrs WindowManagerLayoutParams, viewVisibility int32, layerStackId int32, insetsState InsetsState, attachedFrame Rect, sizeCompatScale []float32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14082,11 +14080,11 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 			var flagSizeCompatScale []float32
 			result, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagInsetsState, flagAttachedFrame, flagSizeCompatScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.AddToDisplayWithoutInputChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14108,7 +14106,7 @@ func newCmdAndroidViewIWindowSession_Remove() *cobra.Command {
 		Use:   "remove",
 		Short: "Call Remove(clientToken binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14140,11 +14138,11 @@ func newCmdAndroidViewIWindowSession_Remove() *cobra.Command {
 
 			err = svcProxy.Remove(ctx, flagClientToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.Remove: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14162,7 +14160,7 @@ func newCmdAndroidViewIWindowSession_Relayout() *cobra.Command {
 		Use:   "relayout",
 		Short: "Call Relayout(window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32, outFrames ClientWindowFrames, outMergedConfiguration MergedConfiguration, outSurfaceControl SurfaceControl, insetsState InsetsState, activeControls InsetsSourceControlArray, bundle Bundle) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14233,11 +14231,11 @@ func newCmdAndroidViewIWindowSession_Relayout() *cobra.Command {
 			var flagBundle types2.Bundle
 			result, err := svcProxy.Relayout(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId, flagOutFrames, flagOutMergedConfiguration, flagOutSurfaceControl, flagInsetsState, flagActiveControls, flagBundle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.Relayout: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14267,7 +14265,7 @@ func newCmdAndroidViewIWindowSession_RelayoutAsync() *cobra.Command {
 		Use:   "relayout-async",
 		Short: "Call RelayoutAsync(window IWindow, attrs WindowManagerLayoutParams, requestedWidth int32, requestedHeight int32, viewVisibility int32, flags int32, seq int32, lastSyncSeqId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14332,11 +14330,11 @@ func newCmdAndroidViewIWindowSession_RelayoutAsync() *cobra.Command {
 
 			err = svcProxy.RelayoutAsync(ctx, flagWindow, flagAttrs, flagRequestedWidth, flagRequestedHeight, flagViewVisibility, flagFlags, flagSeq, flagLastSyncSeqId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.RelayoutAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14366,7 +14364,7 @@ func newCmdAndroidViewIWindowSession_OutOfMemory() *cobra.Command {
 		Use:   "out-of-memory",
 		Short: "Call OutOfMemory(window IWindow) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14399,11 +14397,11 @@ func newCmdAndroidViewIWindowSession_OutOfMemory() *cobra.Command {
 
 			result, err := svcProxy.OutOfMemory(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.OutOfMemory: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14421,7 +14419,7 @@ func newCmdAndroidViewIWindowSession_SetInsets() *cobra.Command {
 		Use:   "set-insets",
 		Short: "Call SetInsets(window IWindow, touchableInsets int32, contentInsets Rect, visibleInsets Rect, touchableRegion Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14465,11 +14463,11 @@ func newCmdAndroidViewIWindowSession_SetInsets() *cobra.Command {
 
 			err = svcProxy.SetInsets(ctx, flagWindow, flagTouchableInsets, flagContentInsets, flagVisibleInsets, flagTouchableRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetInsets: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14489,7 +14487,7 @@ func newCmdAndroidViewIWindowSession_FinishDrawing() *cobra.Command {
 		Use:   "finish-drawing",
 		Short: "Call FinishDrawing(window IWindow, postDrawTransaction SurfaceControlTransaction, seqId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14529,11 +14527,11 @@ func newCmdAndroidViewIWindowSession_FinishDrawing() *cobra.Command {
 
 			err = svcProxy.FinishDrawing(ctx, flagWindow, flagPostDrawTransaction, flagSeqId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.FinishDrawing: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14553,7 +14551,7 @@ func newCmdAndroidViewIWindowSession_PerformHapticFeedback() *cobra.Command {
 		Use:   "perform-haptic-feedback",
 		Short: "Call PerformHapticFeedback(effectId int32, always bool, fromIme bool) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14591,11 +14589,11 @@ func newCmdAndroidViewIWindowSession_PerformHapticFeedback() *cobra.Command {
 
 			result, err := svcProxy.PerformHapticFeedback(ctx, flagEffectId, flagAlways, flagFromIme)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.PerformHapticFeedback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14617,7 +14615,7 @@ func newCmdAndroidViewIWindowSession_PerformHapticFeedbackAsync() *cobra.Command
 		Use:   "perform-haptic-feedback-async",
 		Short: "Call PerformHapticFeedbackAsync(effectId int32, always bool, fromIme bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14655,11 +14653,11 @@ func newCmdAndroidViewIWindowSession_PerformHapticFeedbackAsync() *cobra.Command
 
 			err = svcProxy.PerformHapticFeedbackAsync(ctx, flagEffectId, flagAlways, flagFromIme)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.PerformHapticFeedbackAsync: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14681,7 +14679,7 @@ func newCmdAndroidViewIWindowSession_PerformDrag() *cobra.Command {
 		Use:   "perform-drag",
 		Short: "Call PerformDrag(window IWindow, flags int32, surface SurfaceControl, touchSource int32, touchDeviceId int32, touchPointerId int32, touchX float32, touchY float32, thumbCenterX float32, thumbCenterY float32, data ClipData) -> binder.IBinder",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14758,11 +14756,11 @@ func newCmdAndroidViewIWindowSession_PerformDrag() *cobra.Command {
 
 			result, err := svcProxy.PerformDrag(ctx, flagWindow, flagFlags, flagSurface, flagTouchSource, flagTouchDeviceId, flagTouchPointerId, flagTouchX, flagTouchY, flagThumbCenterX, flagThumbCenterY, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.PerformDrag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14796,7 +14794,7 @@ func newCmdAndroidViewIWindowSession_DropForAccessibility() *cobra.Command {
 		Use:   "drop-for-accessibility",
 		Short: "Call DropForAccessibility(window IWindow, x int32, y int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14839,11 +14837,11 @@ func newCmdAndroidViewIWindowSession_DropForAccessibility() *cobra.Command {
 
 			result, err := svcProxy.DropForAccessibility(ctx, flagWindow, flagX, flagY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.DropForAccessibility: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -14865,7 +14863,7 @@ func newCmdAndroidViewIWindowSession_ReportDropResult() *cobra.Command {
 		Use:   "report-drop-result",
 		Short: "Call ReportDropResult(window IWindow, consumed bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14903,11 +14901,11 @@ func newCmdAndroidViewIWindowSession_ReportDropResult() *cobra.Command {
 
 			err = svcProxy.ReportDropResult(ctx, flagWindow, flagConsumed)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.ReportDropResult: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14927,7 +14925,7 @@ func newCmdAndroidViewIWindowSession_CancelDragAndDrop() *cobra.Command {
 		Use:   "cancel-drag-and-drop",
 		Short: "Call CancelDragAndDrop(dragToken binder.IBinder, skipAnimation bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -14964,11 +14962,11 @@ func newCmdAndroidViewIWindowSession_CancelDragAndDrop() *cobra.Command {
 
 			err = svcProxy.CancelDragAndDrop(ctx, flagDragToken, flagSkipAnimation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.CancelDragAndDrop: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -14988,7 +14986,7 @@ func newCmdAndroidViewIWindowSession_DragRecipientEntered() *cobra.Command {
 		Use:   "drag-recipient-entered",
 		Short: "Call DragRecipientEntered(window IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15021,11 +15019,11 @@ func newCmdAndroidViewIWindowSession_DragRecipientEntered() *cobra.Command {
 
 			err = svcProxy.DragRecipientEntered(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.DragRecipientEntered: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15043,7 +15041,7 @@ func newCmdAndroidViewIWindowSession_DragRecipientExited() *cobra.Command {
 		Use:   "drag-recipient-exited",
 		Short: "Call DragRecipientExited(window IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15076,11 +15074,11 @@ func newCmdAndroidViewIWindowSession_DragRecipientExited() *cobra.Command {
 
 			err = svcProxy.DragRecipientExited(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.DragRecipientExited: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15098,7 +15096,7 @@ func newCmdAndroidViewIWindowSession_SetWallpaperPosition() *cobra.Command {
 		Use:   "set-wallpaper-position",
 		Short: "Call SetWallpaperPosition(windowToken binder.IBinder, x float32, y float32, xstep float32, ystep float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15150,11 +15148,11 @@ func newCmdAndroidViewIWindowSession_SetWallpaperPosition() *cobra.Command {
 
 			err = svcProxy.SetWallpaperPosition(ctx, flagWindowToken, flagX, flagY, flagXstep, flagYstep)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetWallpaperPosition: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15180,7 +15178,7 @@ func newCmdAndroidViewIWindowSession_SetWallpaperZoomOut() *cobra.Command {
 		Use:   "set-wallpaper-zoom-out",
 		Short: "Call SetWallpaperZoomOut(windowToken binder.IBinder, scale float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15217,11 +15215,11 @@ func newCmdAndroidViewIWindowSession_SetWallpaperZoomOut() *cobra.Command {
 
 			err = svcProxy.SetWallpaperZoomOut(ctx, flagWindowToken, flagScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetWallpaperZoomOut: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15241,7 +15239,7 @@ func newCmdAndroidViewIWindowSession_SetShouldZoomOutWallpaper() *cobra.Command 
 		Use:   "set-should-zoom-out-wallpaper",
 		Short: "Call SetShouldZoomOutWallpaper(windowToken binder.IBinder, shouldZoom bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15278,11 +15276,11 @@ func newCmdAndroidViewIWindowSession_SetShouldZoomOutWallpaper() *cobra.Command 
 
 			err = svcProxy.SetShouldZoomOutWallpaper(ctx, flagWindowToken, flagShouldZoom)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetShouldZoomOutWallpaper: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15302,7 +15300,7 @@ func newCmdAndroidViewIWindowSession_WallpaperOffsetsComplete() *cobra.Command {
 		Use:   "wallpaper-offsets-complete",
 		Short: "Call WallpaperOffsetsComplete(window binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15334,11 +15332,11 @@ func newCmdAndroidViewIWindowSession_WallpaperOffsetsComplete() *cobra.Command {
 
 			err = svcProxy.WallpaperOffsetsComplete(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.WallpaperOffsetsComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15356,7 +15354,7 @@ func newCmdAndroidViewIWindowSession_SetWallpaperDisplayOffset() *cobra.Command 
 		Use:   "set-wallpaper-display-offset",
 		Short: "Call SetWallpaperDisplayOffset(windowToken binder.IBinder, x int32, y int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15398,11 +15396,11 @@ func newCmdAndroidViewIWindowSession_SetWallpaperDisplayOffset() *cobra.Command 
 
 			err = svcProxy.SetWallpaperDisplayOffset(ctx, flagWindowToken, flagX, flagY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetWallpaperDisplayOffset: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15424,7 +15422,7 @@ func newCmdAndroidViewIWindowSession_SendWallpaperCommand() *cobra.Command {
 		Use:   "send-wallpaper-command",
 		Short: "Call SendWallpaperCommand(window binder.IBinder, action string, x int32, y int32, z int32, extras Bundle, sync bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15483,11 +15481,11 @@ func newCmdAndroidViewIWindowSession_SendWallpaperCommand() *cobra.Command {
 
 			err = svcProxy.SendWallpaperCommand(ctx, flagWindow, flagAction, flagX, flagY, flagZ, flagExtras, flagSync)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SendWallpaperCommand: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15515,7 +15513,7 @@ func newCmdAndroidViewIWindowSession_WallpaperCommandComplete() *cobra.Command {
 		Use:   "wallpaper-command-complete",
 		Short: "Call WallpaperCommandComplete(window binder.IBinder, result Bundle)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15549,11 +15547,11 @@ func newCmdAndroidViewIWindowSession_WallpaperCommandComplete() *cobra.Command {
 
 			err = svcProxy.WallpaperCommandComplete(ctx, flagWindow, flagResult)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.WallpaperCommandComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15571,7 +15569,7 @@ func newCmdAndroidViewIWindowSession_OnRectangleOnScreenRequested() *cobra.Comma
 		Use:   "on-rectangle-on-screen-requested",
 		Short: "Call OnRectangleOnScreenRequested(token binder.IBinder, rectangle Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15605,11 +15603,11 @@ func newCmdAndroidViewIWindowSession_OnRectangleOnScreenRequested() *cobra.Comma
 
 			err = svcProxy.OnRectangleOnScreenRequested(ctx, flagToken, flagRectangle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.OnRectangleOnScreenRequested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15627,7 +15625,7 @@ func newCmdAndroidViewIWindowSession_GetWindowId() *cobra.Command {
 		Use:   "get-window-id",
 		Short: "Call GetWindowId(window binder.IBinder) -> IWindowId",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15659,11 +15657,11 @@ func newCmdAndroidViewIWindowSession_GetWindowId() *cobra.Command {
 
 			result, err := svcProxy.GetWindowId(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.GetWindowId: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15681,7 +15679,7 @@ func newCmdAndroidViewIWindowSession_PokeDrawLock() *cobra.Command {
 		Use:   "poke-draw-lock",
 		Short: "Call PokeDrawLock(window binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15713,11 +15711,11 @@ func newCmdAndroidViewIWindowSession_PokeDrawLock() *cobra.Command {
 
 			err = svcProxy.PokeDrawLock(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.PokeDrawLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15735,7 +15733,7 @@ func newCmdAndroidViewIWindowSession_StartMovingTask() *cobra.Command {
 		Use:   "start-moving-task",
 		Short: "Call StartMovingTask(window IWindow, startX float32, startY float32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15778,11 +15776,11 @@ func newCmdAndroidViewIWindowSession_StartMovingTask() *cobra.Command {
 
 			result, err := svcProxy.StartMovingTask(ctx, flagWindow, flagStartX, flagStartY)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.StartMovingTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -15804,7 +15802,7 @@ func newCmdAndroidViewIWindowSession_FinishMovingTask() *cobra.Command {
 		Use:   "finish-moving-task",
 		Short: "Call FinishMovingTask(window IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15837,11 +15835,11 @@ func newCmdAndroidViewIWindowSession_FinishMovingTask() *cobra.Command {
 
 			err = svcProxy.FinishMovingTask(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.FinishMovingTask: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15859,7 +15857,7 @@ func newCmdAndroidViewIWindowSession_UpdatePointerIcon() *cobra.Command {
 		Use:   "update-pointer-icon",
 		Short: "Call UpdatePointerIcon(window IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15892,11 +15890,11 @@ func newCmdAndroidViewIWindowSession_UpdatePointerIcon() *cobra.Command {
 
 			err = svcProxy.UpdatePointerIcon(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.UpdatePointerIcon: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15914,7 +15912,7 @@ func newCmdAndroidViewIWindowSession_UpdateTapExcludeRegion() *cobra.Command {
 		Use:   "update-tap-exclude-region",
 		Short: "Call UpdateTapExcludeRegion(window IWindow, region Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -15949,11 +15947,11 @@ func newCmdAndroidViewIWindowSession_UpdateTapExcludeRegion() *cobra.Command {
 
 			err = svcProxy.UpdateTapExcludeRegion(ctx, flagWindow, flagRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.UpdateTapExcludeRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -15971,7 +15969,7 @@ func newCmdAndroidViewIWindowSession_UpdateRequestedVisibleTypes() *cobra.Comman
 		Use:   "update-requested-visible-types",
 		Short: "Call UpdateRequestedVisibleTypes(window IWindow, requestedVisibleTypes int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16009,11 +16007,11 @@ func newCmdAndroidViewIWindowSession_UpdateRequestedVisibleTypes() *cobra.Comman
 
 			err = svcProxy.UpdateRequestedVisibleTypes(ctx, flagWindow, flagRequestedVisibleTypes)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.UpdateRequestedVisibleTypes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16033,7 +16031,7 @@ func newCmdAndroidViewIWindowSession_ReportSystemGestureExclusionChanged() *cobr
 		Use:   "report-system-gesture-exclusion-changed",
 		Short: "Call ReportSystemGestureExclusionChanged(window IWindow, exclusionRects []Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16077,11 +16075,11 @@ func newCmdAndroidViewIWindowSession_ReportSystemGestureExclusionChanged() *cobr
 
 			err = svcProxy.ReportSystemGestureExclusionChanged(ctx, flagWindow, flagExclusionRects)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.ReportSystemGestureExclusionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16101,7 +16099,7 @@ func newCmdAndroidViewIWindowSession_ReportDecorViewGestureInterceptionChanged()
 		Use:   "report-decor-view-gesture-interception-changed",
 		Short: "Call ReportDecorViewGestureInterceptionChanged(window IWindow, intercepted bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16139,11 +16137,11 @@ func newCmdAndroidViewIWindowSession_ReportDecorViewGestureInterceptionChanged()
 
 			err = svcProxy.ReportDecorViewGestureInterceptionChanged(ctx, flagWindow, flagIntercepted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.ReportDecorViewGestureInterceptionChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16163,7 +16161,7 @@ func newCmdAndroidViewIWindowSession_ReportKeepClearAreasChanged() *cobra.Comman
 		Use:   "report-keep-clear-areas-changed",
 		Short: "Call ReportKeepClearAreasChanged(window IWindow, restricted []Rect, unrestricted []Rect)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16218,11 +16216,11 @@ func newCmdAndroidViewIWindowSession_ReportKeepClearAreasChanged() *cobra.Comman
 
 			err = svcProxy.ReportKeepClearAreasChanged(ctx, flagWindow, flagRestricted, flagUnrestricted)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.ReportKeepClearAreasChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16244,7 +16242,7 @@ func newCmdAndroidViewIWindowSession_GrantInputChannel() *cobra.Command {
 		Use:   "grant-input-channel",
 		Short: "Call GrantInputChannel(displayId int32, surface SurfaceControl, clientToken binder.IBinder, hostInputTransferToken *InputTransferToken, flags int32, privateFlags int32, inputFeatures int32, type_ int32, windowToken binder.IBinder, embeddedInputTransferToken InputTransferToken, inputHandleName string, outInputChannel InputChannel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16323,11 +16321,11 @@ func newCmdAndroidViewIWindowSession_GrantInputChannel() *cobra.Command {
 			var flagOutInputChannel view.InputChannel
 			err = svcProxy.GrantInputChannel(ctx, flagDisplayId, flagSurface, flagClientToken, flagHostInputTransferToken, flagFlags, flagPrivateFlags, flagInputFeatures, flagType_, flagWindowToken, flagEmbeddedInputTransferToken, flagInputHandleName, flagOutInputChannel)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.GrantInputChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16359,7 +16357,7 @@ func newCmdAndroidViewIWindowSession_UpdateInputChannel() *cobra.Command {
 		Use:   "update-input-channel",
 		Short: "Call UpdateInputChannel(channelToken binder.IBinder, displayId int32, surface SurfaceControl, flags int32, privateFlags int32, inputFeatures int32, region Region)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16415,11 +16413,11 @@ func newCmdAndroidViewIWindowSession_UpdateInputChannel() *cobra.Command {
 
 			err = svcProxy.UpdateInputChannel(ctx, flagChannelToken, flagDisplayId, flagSurface, flagFlags, flagPrivateFlags, flagInputFeatures, flagRegion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.UpdateInputChannel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16445,7 +16443,7 @@ func newCmdAndroidViewIWindowSession_GrantEmbeddedWindowFocus() *cobra.Command {
 		Use:   "grant-embedded-window-focus",
 		Short: "Call GrantEmbeddedWindowFocus(window IWindow, inputToken InputTransferToken, grantFocus bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16485,11 +16483,11 @@ func newCmdAndroidViewIWindowSession_GrantEmbeddedWindowFocus() *cobra.Command {
 
 			err = svcProxy.GrantEmbeddedWindowFocus(ctx, flagWindow, flagInputToken, flagGrantFocus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.GrantEmbeddedWindowFocus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16509,7 +16507,7 @@ func newCmdAndroidViewIWindowSession_GenerateDisplayHash() *cobra.Command {
 		Use:   "generate-display-hash",
 		Short: "Call GenerateDisplayHash(window IWindow, boundsInWindow Rect, hashAlgorithm string, callback RemoteCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16551,11 +16549,11 @@ func newCmdAndroidViewIWindowSession_GenerateDisplayHash() *cobra.Command {
 
 			err = svcProxy.GenerateDisplayHash(ctx, flagWindow, flagBoundsInWindow, flagHashAlgorithm, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.GenerateDisplayHash: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16575,7 +16573,7 @@ func newCmdAndroidViewIWindowSession_SetOnBackInvokedCallbackInfo() *cobra.Comma
 		Use:   "set-on-back-invoked-callback-info",
 		Short: "Call SetOnBackInvokedCallbackInfo(window IWindow, callbackInfo OnBackInvokedCallbackInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16610,11 +16608,11 @@ func newCmdAndroidViewIWindowSession_SetOnBackInvokedCallbackInfo() *cobra.Comma
 
 			err = svcProxy.SetOnBackInvokedCallbackInfo(ctx, flagWindow, flagCallbackInfo)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.SetOnBackInvokedCallbackInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16632,7 +16630,7 @@ func newCmdAndroidViewIWindowSession_ClearTouchableRegion() *cobra.Command {
 		Use:   "clear-touchable-region",
 		Short: "Call ClearTouchableRegion(window IWindow)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16665,11 +16663,11 @@ func newCmdAndroidViewIWindowSession_ClearTouchableRegion() *cobra.Command {
 
 			err = svcProxy.ClearTouchableRegion(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.ClearTouchableRegion: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -16687,7 +16685,7 @@ func newCmdAndroidViewIWindowSession_CancelDraw() *cobra.Command {
 		Use:   "cancel-draw",
 		Short: "Call CancelDraw(window IWindow) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16720,11 +16718,11 @@ func newCmdAndroidViewIWindowSession_CancelDraw() *cobra.Command {
 
 			result, err := svcProxy.CancelDraw(ctx, flagWindow)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.CancelDraw: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16742,7 +16740,7 @@ func newCmdAndroidViewIWindowSession_MoveFocusToAdjacentWindow() *cobra.Command 
 		Use:   "move-focus-to-adjacent-window",
 		Short: "Call MoveFocusToAdjacentWindow(fromWindow IWindow, direction int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16780,11 +16778,11 @@ func newCmdAndroidViewIWindowSession_MoveFocusToAdjacentWindow() *cobra.Command 
 
 			result, err := svcProxy.MoveFocusToAdjacentWindow(ctx, flagFromWindow, flagDirection)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSession.MoveFocusToAdjacentWindow: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -16815,7 +16813,7 @@ func newCmdAndroidViewIWindowSessionCallback_OnAnimatorScaleChanged() *cobra.Com
 		Use:   "on-animator-scale-changed",
 		Short: "Call OnAnimatorScaleChanged(scale float32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -16843,11 +16841,11 @@ func newCmdAndroidViewIWindowSessionCallback_OnAnimatorScaleChanged() *cobra.Com
 
 			err = svcProxy.OnAnimatorScaleChanged(ctx, flagScale)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.view.IWindowSessionCallback.OnAnimatorScaleChanged: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

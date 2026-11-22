@@ -5,9 +5,7 @@
 package android_app_people
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -40,7 +38,7 @@ func newCmdAndroidAppPeopleIConversationListener_OnConversationUpdate() *cobra.C
 		Use:   "on-conversation-update",
 		Short: "Call OnConversationUpdate(conversation ConversationChannel)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -65,11 +63,11 @@ func newCmdAndroidAppPeopleIConversationListener_OnConversationUpdate() *cobra.C
 
 			err = svcProxy.OnConversationUpdate(ctx, flagConversation)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IConversationListener.OnConversationUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -107,7 +105,7 @@ func newCmdAndroidAppPeopleIPeopleManager_GetConversation() *cobra.Command {
 		Use:   "get-conversation",
 		Short: "Call GetConversation(packageName string, shortcutId string) -> ConversationChannel",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -140,11 +138,11 @@ func newCmdAndroidAppPeopleIPeopleManager_GetConversation() *cobra.Command {
 
 			result, err := svcProxy.GetConversation(ctx, flagPackageName, flagShortcutId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.GetConversation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -164,7 +162,7 @@ func newCmdAndroidAppPeopleIPeopleManager_GetRecentConversations() *cobra.Comman
 		Use:   "get-recent-conversations",
 		Short: "Call GetRecentConversations() -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -187,11 +185,11 @@ func newCmdAndroidAppPeopleIPeopleManager_GetRecentConversations() *cobra.Comman
 
 			result, err := svcProxy.GetRecentConversations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.GetRecentConversations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -207,7 +205,7 @@ func newCmdAndroidAppPeopleIPeopleManager_RemoveRecentConversation() *cobra.Comm
 		Use:   "remove-recent-conversation",
 		Short: "Call RemoveRecentConversation(packageName string, shortcutId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -240,11 +238,11 @@ func newCmdAndroidAppPeopleIPeopleManager_RemoveRecentConversation() *cobra.Comm
 
 			err = svcProxy.RemoveRecentConversation(ctx, flagPackageName, flagShortcutId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.RemoveRecentConversation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -264,7 +262,7 @@ func newCmdAndroidAppPeopleIPeopleManager_RemoveAllRecentConversations() *cobra.
 		Use:   "remove-all-recent-conversations",
 		Short: "Call RemoveAllRecentConversations()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -287,11 +285,11 @@ func newCmdAndroidAppPeopleIPeopleManager_RemoveAllRecentConversations() *cobra.
 
 			err = svcProxy.RemoveAllRecentConversations(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.RemoveAllRecentConversations: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -307,7 +305,7 @@ func newCmdAndroidAppPeopleIPeopleManager_IsConversation() *cobra.Command {
 		Use:   "is-conversation",
 		Short: "Call IsConversation(packageName string, shortcutId string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -340,11 +338,11 @@ func newCmdAndroidAppPeopleIPeopleManager_IsConversation() *cobra.Command {
 
 			result, err := svcProxy.IsConversation(ctx, flagPackageName, flagShortcutId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.IsConversation: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -364,7 +362,7 @@ func newCmdAndroidAppPeopleIPeopleManager_GetLastInteraction() *cobra.Command {
 		Use:   "get-last-interaction",
 		Short: "Call GetLastInteraction(packageName string, shortcutId string) -> int64",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -397,11 +395,11 @@ func newCmdAndroidAppPeopleIPeopleManager_GetLastInteraction() *cobra.Command {
 
 			result, err := svcProxy.GetLastInteraction(ctx, flagPackageName, flagShortcutId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.GetLastInteraction: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -421,7 +419,7 @@ func newCmdAndroidAppPeopleIPeopleManager_AddOrUpdateStatus() *cobra.Command {
 		Use:   "add-or-update-status",
 		Short: "Call AddOrUpdateStatus(packageName string, conversationId string, status ConversationStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -456,11 +454,11 @@ func newCmdAndroidAppPeopleIPeopleManager_AddOrUpdateStatus() *cobra.Command {
 
 			err = svcProxy.AddOrUpdateStatus(ctx, flagPackageName, flagConversationId, flagStatus)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.AddOrUpdateStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -480,7 +478,7 @@ func newCmdAndroidAppPeopleIPeopleManager_ClearStatus() *cobra.Command {
 		Use:   "clear-status",
 		Short: "Call ClearStatus(packageName string, conversationId string, statusId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -518,11 +516,11 @@ func newCmdAndroidAppPeopleIPeopleManager_ClearStatus() *cobra.Command {
 
 			err = svcProxy.ClearStatus(ctx, flagPackageName, flagConversationId, flagStatusId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.ClearStatus: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -544,7 +542,7 @@ func newCmdAndroidAppPeopleIPeopleManager_ClearStatuses() *cobra.Command {
 		Use:   "clear-statuses",
 		Short: "Call ClearStatuses(packageName string, conversationId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -577,11 +575,11 @@ func newCmdAndroidAppPeopleIPeopleManager_ClearStatuses() *cobra.Command {
 
 			err = svcProxy.ClearStatuses(ctx, flagPackageName, flagConversationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.ClearStatuses: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -601,7 +599,7 @@ func newCmdAndroidAppPeopleIPeopleManager_GetStatuses() *cobra.Command {
 		Use:   "get-statuses",
 		Short: "Call GetStatuses(packageName string, conversationId string) -> ParceledListSlice",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -634,11 +632,11 @@ func newCmdAndroidAppPeopleIPeopleManager_GetStatuses() *cobra.Command {
 
 			result, err := svcProxy.GetStatuses(ctx, flagPackageName, flagConversationId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.GetStatuses: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -658,7 +656,7 @@ func newCmdAndroidAppPeopleIPeopleManager_RegisterConversationListener() *cobra.
 		Use:   "register-conversation-listener",
 		Short: "Call RegisterConversationListener(packageName string, shortcutId string, callback IConversationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -701,11 +699,11 @@ func newCmdAndroidAppPeopleIPeopleManager_RegisterConversationListener() *cobra.
 
 			err = svcProxy.RegisterConversationListener(ctx, flagPackageName, flagShortcutId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.RegisterConversationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -727,7 +725,7 @@ func newCmdAndroidAppPeopleIPeopleManager_UnregisterConversationListener() *cobr
 		Use:   "unregister-conversation-listener",
 		Short: "Call UnregisterConversationListener(callback IConversationListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -760,11 +758,11 @@ func newCmdAndroidAppPeopleIPeopleManager_UnregisterConversationListener() *cobr
 
 			err = svcProxy.UnregisterConversationListener(ctx, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.people.IPeopleManager.UnregisterConversationListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

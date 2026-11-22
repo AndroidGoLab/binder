@@ -5,9 +5,7 @@
 package android_app_timedetector
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -50,7 +48,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetCapabilitiesAndConfig()
 		Use:   "get-capabilities-and-config",
 		Short: "Call GetCapabilitiesAndConfig() -> TimeCapabilitiesAndConfig",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -73,11 +71,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetCapabilitiesAndConfig()
 
 			result, err := svcProxy.GetCapabilitiesAndConfig(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.GetCapabilitiesAndConfig: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -93,7 +91,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_AddListener() *cobra.Comma
 		Use:   "add-listener",
 		Short: "Call AddListener(listener ITimeDetectorListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -126,11 +124,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_AddListener() *cobra.Comma
 
 			err = svcProxy.AddListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.AddListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -148,7 +146,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_RemoveListener() *cobra.Co
 		Use:   "remove-listener",
 		Short: "Call RemoveListener(listener ITimeDetectorListener)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -181,11 +179,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_RemoveListener() *cobra.Co
 
 			err = svcProxy.RemoveListener(ctx, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.RemoveListener: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -203,7 +201,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_UpdateConfiguration() *cob
 		Use:   "update-configuration",
 		Short: "Call UpdateConfiguration(timeConfiguration TimeConfiguration) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -228,11 +226,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_UpdateConfiguration() *cob
 
 			result, err := svcProxy.UpdateConfiguration(ctx, flagTimeConfiguration)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.UpdateConfiguration: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -248,7 +246,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetTimeState() *cobra.Comm
 		Use:   "get-time-state",
 		Short: "Call GetTimeState() -> TimeState",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -271,11 +269,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetTimeState() *cobra.Comm
 
 			result, err := svcProxy.GetTimeState(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.GetTimeState: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -291,7 +289,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_ConfirmTime() *cobra.Comma
 		Use:   "confirm-time",
 		Short: "Call ConfirmTime(time UnixEpochTime) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -316,11 +314,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_ConfirmTime() *cobra.Comma
 
 			result, err := svcProxy.ConfirmTime(ctx, flagTime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.ConfirmTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -336,7 +334,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SetManualTime() *cobra.Com
 		Use:   "set-manual-time",
 		Short: "Call SetManualTime(timeZoneSuggestion ManualTimeSuggestion) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -361,11 +359,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SetManualTime() *cobra.Com
 
 			result, err := svcProxy.SetManualTime(ctx, flagTimeZoneSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.SetManualTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -381,7 +379,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestExternalTime() *cob
 		Use:   "suggest-external-time",
 		Short: "Call SuggestExternalTime(timeSuggestion ExternalTimeSuggestion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -406,11 +404,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestExternalTime() *cob
 
 			err = svcProxy.SuggestExternalTime(ctx, flagTimeSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.SuggestExternalTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -426,7 +424,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestManualTime() *cobra
 		Use:   "suggest-manual-time",
 		Short: "Call SuggestManualTime(timeSuggestion ManualTimeSuggestion) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -451,11 +449,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestManualTime() *cobra
 
 			result, err := svcProxy.SuggestManualTime(ctx, flagTimeSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.SuggestManualTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -471,7 +469,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestTelephonyTime() *co
 		Use:   "suggest-telephony-time",
 		Short: "Call SuggestTelephonyTime(timeSuggestion TelephonyTimeSuggestion)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -496,11 +494,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestTelephonyTime() *co
 
 			err = svcProxy.SuggestTelephonyTime(ctx, flagTimeSuggestion)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.SuggestTelephonyTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -516,7 +514,7 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_LatestNetworkTime() *cobra
 		Use:   "latest-network-time",
 		Short: "Call LatestNetworkTime() -> UnixEpochTime",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -539,11 +537,11 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_LatestNetworkTime() *cobra
 
 			result, err := svcProxy.LatestNetworkTime(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.app.timedetector.ITimeDetectorService.LatestNetworkTime: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

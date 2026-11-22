@@ -5,10 +5,8 @@
 package android_media_tv_tunerresourcemanager
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -43,7 +41,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerIResourcesReclaimListener_OnReclaim
 		Use:   "on-reclaim-resources",
 		Short: "Call OnReclaimResources()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -66,11 +64,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerIResourcesReclaimListener_OnReclaim
 
 			err = svcProxy.OnReclaimResources(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.IResourcesReclaimListener.OnReclaimResources: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -129,7 +127,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RegisterClien
 		Use:   "register-client-profile",
 		Short: "Call RegisterClientProfile(profile ResourceClientProfile, listener IResourcesReclaimListener, clientId []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -167,11 +165,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RegisterClien
 			var flagClientId []int32
 			err = svcProxy.RegisterClientProfile(ctx, flagProfile, flagListener, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RegisterClientProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -191,7 +189,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UnregisterCli
 		Use:   "unregister-client-profile",
 		Short: "Call UnregisterClientProfile(clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -219,11 +217,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UnregisterCli
 
 			err = svcProxy.UnregisterClientProfile(ctx, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.UnregisterClientProfile: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -241,7 +239,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UpdateClientP
 		Use:   "update-client-priority",
 		Short: "Call UpdateClientPriority(clientId int32, priority int32, niceValue int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -279,11 +277,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UpdateClientP
 
 			result, err := svcProxy.UpdateClientPriority(ctx, flagClientId, flagPriority, flagNiceValue)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.UpdateClientPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -305,7 +303,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_HasUnusedFron
 		Use:   "has-unused-frontend",
 		Short: "Call HasUnusedFrontend(frontendType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -333,11 +331,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_HasUnusedFron
 
 			result, err := svcProxy.HasUnusedFrontend(ctx, flagFrontendType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.HasUnusedFrontend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -355,7 +353,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_IsLowestPrior
 		Use:   "is-lowest-priority",
 		Short: "Call IsLowestPriority(clientId int32, frontendType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -388,11 +386,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_IsLowestPrior
 
 			result, err := svcProxy.IsLowestPriority(ctx, flagClientId, flagFrontendType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.IsLowestPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -412,7 +410,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetFrontendIn
 		Use:   "set-frontend-info-list",
 		Short: "Call SetFrontendInfoList(infos []TunerFrontendInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -446,11 +444,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetFrontendIn
 
 			err = svcProxy.SetFrontendInfoList(ctx, flagInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.SetFrontendInfoList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -468,7 +466,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UpdateCasInfo
 		Use:   "update-cas-info",
 		Short: "Call UpdateCasInfo(casSystemId int32, maxSessionNum int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -501,11 +499,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_UpdateCasInfo
 
 			err = svcProxy.UpdateCasInfo(ctx, flagCasSystemId, flagMaxSessionNum)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.UpdateCasInfo: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -525,7 +523,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetDemuxInfoL
 		Use:   "set-demux-info-list",
 		Short: "Call SetDemuxInfoList(infos []TunerDemuxInfo)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -559,11 +557,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetDemuxInfoL
 
 			err = svcProxy.SetDemuxInfoList(ctx, flagInfos)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.SetDemuxInfoList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -581,7 +579,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetLnbInfoLis
 		Use:   "set-lnb-info-list",
 		Short: "Call SetLnbInfoList(lnbIds []int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -619,11 +617,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetLnbInfoLis
 
 			err = svcProxy.SetLnbInfoList(ctx, flagLnbIds)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.SetLnbInfoList: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -641,7 +639,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestFronte
 		Use:   "request-frontend",
 		Short: "Call RequestFrontend(request TunerFrontendRequest, frontendHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -670,11 +668,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestFronte
 			var flagFrontendHandle []int32
 			result, err := svcProxy.RequestFrontend(ctx, flagRequest, flagFrontendHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestFrontend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -693,7 +691,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetMaxNumberO
 		Use:   "set-max-number-of-frontends",
 		Short: "Call SetMaxNumberOfFrontends(frontendType int32, maxNum int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -726,11 +724,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_SetMaxNumberO
 
 			result, err := svcProxy.SetMaxNumberOfFrontends(ctx, flagFrontendType, flagMaxNum)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.SetMaxNumberOfFrontends: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -750,7 +748,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetMaxNumberO
 		Use:   "get-max-number-of-frontends",
 		Short: "Call GetMaxNumberOfFrontends(frontendType int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -778,11 +776,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetMaxNumberO
 
 			result, err := svcProxy.GetMaxNumberOfFrontends(ctx, flagFrontendType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.GetMaxNumberOfFrontends: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -800,7 +798,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ShareFrontend
 		Use:   "share-frontend",
 		Short: "Call ShareFrontend(selfClientId int32, targetClientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -833,11 +831,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ShareFrontend
 
 			err = svcProxy.ShareFrontend(ctx, flagSelfClientId, flagTargetClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ShareFrontend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -857,7 +855,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_TransferOwner
 		Use:   "transfer-owner",
 		Short: "Call TransferOwner(resourceType int32, currentOwnerId int32, newOwnerId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -895,11 +893,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_TransferOwner
 
 			result, err := svcProxy.TransferOwner(ctx, flagResourceType, flagCurrentOwnerId, flagNewOwnerId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.TransferOwner: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -921,7 +919,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDemux(
 		Use:   "request-demux",
 		Short: "Call RequestDemux(request TunerDemuxRequest, demuxHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -949,11 +947,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDemux(
 			var flagDemuxHandle []int32
 			result, err := svcProxy.RequestDemux(ctx, flagRequest, flagDemuxHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDemux: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -971,7 +969,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDescra
 		Use:   "request-descrambler",
 		Short: "Call RequestDescrambler(request TunerDescramblerRequest, descramblerHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -998,11 +996,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestDescra
 			var flagDescramblerHandle []int32
 			result, err := svcProxy.RequestDescrambler(ctx, flagRequest, flagDescramblerHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestDescrambler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1019,7 +1017,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCasSes
 		Use:   "request-cas-session",
 		Short: "Call RequestCasSession(request CasSessionRequest, casSessionHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1047,11 +1045,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCasSes
 			var flagCasSessionHandle []int32
 			result, err := svcProxy.RequestCasSession(ctx, flagRequest, flagCasSessionHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCasSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1069,7 +1067,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCiCam(
 		Use:   "request-ci-cam",
 		Short: "Call RequestCiCam(request TunerCiCamRequest, ciCamHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1097,11 +1095,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestCiCam(
 			var flagCiCamHandle []int32
 			result, err := svcProxy.RequestCiCam(ctx, flagRequest, flagCiCamHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1119,7 +1117,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestLnb() 
 		Use:   "request-lnb",
 		Short: "Call RequestLnb(request TunerLnbRequest, lnbHandle []int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1146,11 +1144,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RequestLnb() 
 			var flagLnbHandle []int32
 			result, err := svcProxy.RequestLnb(ctx, flagRequest, flagLnbHandle)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RequestLnb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1167,7 +1165,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseFronte
 		Use:   "release-frontend",
 		Short: "Call ReleaseFrontend(frontendHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1200,11 +1198,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseFronte
 
 			err = svcProxy.ReleaseFrontend(ctx, flagFrontendHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseFrontend: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1224,7 +1222,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseDemux(
 		Use:   "release-demux",
 		Short: "Call ReleaseDemux(demuxHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1257,11 +1255,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseDemux(
 
 			err = svcProxy.ReleaseDemux(ctx, flagDemuxHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseDemux: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1281,7 +1279,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseDescra
 		Use:   "release-descrambler",
 		Short: "Call ReleaseDescrambler(descramblerHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1314,11 +1312,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseDescra
 
 			err = svcProxy.ReleaseDescrambler(ctx, flagDescramblerHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseDescrambler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1338,7 +1336,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseCasSes
 		Use:   "release-cas-session",
 		Short: "Call ReleaseCasSession(casSessionHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1371,11 +1369,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseCasSes
 
 			err = svcProxy.ReleaseCasSession(ctx, flagCasSessionHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseCasSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1395,7 +1393,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseCiCam(
 		Use:   "release-ci-cam",
 		Short: "Call ReleaseCiCam(ciCamHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1428,11 +1426,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseCiCam(
 
 			err = svcProxy.ReleaseCiCam(ctx, flagCiCamHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseCiCam: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1452,7 +1450,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseLnb() 
 		Use:   "release-lnb",
 		Short: "Call ReleaseLnb(lnbHandle int32, clientId int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1485,11 +1483,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseLnb() 
 
 			err = svcProxy.ReleaseLnb(ctx, flagLnbHandle, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseLnb: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1509,7 +1507,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_IsHigherPrior
 		Use:   "is-higher-priority",
 		Short: "Call IsHigherPriority(challengerProfile ResourceClientProfile, holderProfile ResourceClientProfile) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1540,11 +1538,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_IsHigherPrior
 
 			result, err := svcProxy.IsHigherPriority(ctx, flagChallengerProfile, flagHolderProfile)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.IsHigherPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1564,7 +1562,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_StoreResource
 		Use:   "store-resource-map",
 		Short: "Call StoreResourceMap(resourceType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1592,11 +1590,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_StoreResource
 
 			err = svcProxy.StoreResourceMap(ctx, flagResourceType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.StoreResourceMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1614,7 +1612,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ClearResource
 		Use:   "clear-resource-map",
 		Short: "Call ClearResourceMap(resourceType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1642,11 +1640,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ClearResource
 
 			err = svcProxy.ClearResourceMap(ctx, flagResourceType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ClearResourceMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1664,7 +1662,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RestoreResour
 		Use:   "restore-resource-map",
 		Short: "Call RestoreResourceMap(resourceType int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1692,11 +1690,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_RestoreResour
 
 			err = svcProxy.RestoreResourceMap(ctx, flagResourceType)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.RestoreResourceMap: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1714,7 +1712,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_AcquireLock()
 		Use:   "acquire-lock",
 		Short: "Call AcquireLock(clientId int32, clientThreadId int64) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1747,11 +1745,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_AcquireLock()
 
 			result, err := svcProxy.AcquireLock(ctx, flagClientId, flagClientThreadId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.AcquireLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1771,7 +1769,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseLock()
 		Use:   "release-lock",
 		Short: "Call ReleaseLock(clientId int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1799,11 +1797,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_ReleaseLock()
 
 			result, err := svcProxy.ReleaseLock(ctx, flagClientId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.ReleaseLock: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1821,7 +1819,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetClientPrio
 		Use:   "get-client-priority",
 		Short: "Call GetClientPriority(useCase int32, pid int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1854,11 +1852,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetClientPrio
 
 			result, err := svcProxy.GetClientPriority(ctx, flagUseCase, flagPid)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.GetClientPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1878,7 +1876,7 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetConfigPrio
 		Use:   "get-config-priority",
 		Short: "Call GetConfigPriority(useCase int32, isForeground bool) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1911,11 +1909,11 @@ func newCmdAndroidMediaTvTunerresourcemanagerITunerResourceManager_GetConfigPrio
 
 			result, err := svcProxy.GetConfigPriority(ctx, flagUseCase, flagIsForeground)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.media.tv.tunerresourcemanager.ITunerResourceManager.GetConfigPriority: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

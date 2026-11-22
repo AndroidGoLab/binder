@@ -5,9 +5,7 @@
 package android_service_controls
 
 import (
-	"context"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -44,7 +42,7 @@ func newCmdAndroidServiceControlsIControlsActionCallback_Accept() *cobra.Command
 		Use:   "accept",
 		Short: "Call Accept(token binder.IBinder, controlId string, response int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -86,11 +84,11 @@ func newCmdAndroidServiceControlsIControlsActionCallback_Accept() *cobra.Command
 
 			err = svcProxy.Accept(ctx, flagToken, flagControlId, flagResponse)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsActionCallback.Accept: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -126,7 +124,7 @@ func newCmdAndroidServiceControlsIControlsProvider_Load() *cobra.Command {
 		Use:   "load",
 		Short: "Call Load(subscriber IControlsSubscriber)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -159,11 +157,11 @@ func newCmdAndroidServiceControlsIControlsProvider_Load() *cobra.Command {
 
 			err = svcProxy.Load(ctx, flagSubscriber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsProvider.Load: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -181,7 +179,7 @@ func newCmdAndroidServiceControlsIControlsProvider_LoadSuggested() *cobra.Comman
 		Use:   "load-suggested",
 		Short: "Call LoadSuggested(subscriber IControlsSubscriber)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -214,11 +212,11 @@ func newCmdAndroidServiceControlsIControlsProvider_LoadSuggested() *cobra.Comman
 
 			err = svcProxy.LoadSuggested(ctx, flagSubscriber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsProvider.LoadSuggested: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -236,7 +234,7 @@ func newCmdAndroidServiceControlsIControlsProvider_Subscribe() *cobra.Command {
 		Use:   "subscribe",
 		Short: "Call Subscribe(controlIds []string, subscriber IControlsSubscriber)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -278,11 +276,11 @@ func newCmdAndroidServiceControlsIControlsProvider_Subscribe() *cobra.Command {
 
 			err = svcProxy.Subscribe(ctx, flagControlIds, flagSubscriber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsProvider.Subscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -302,7 +300,7 @@ func newCmdAndroidServiceControlsIControlsProvider_Action() *cobra.Command {
 		Use:   "action",
 		Short: "Call Action(controlId string, action ControlActionWrapper, cb IControlsActionCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -342,11 +340,11 @@ func newCmdAndroidServiceControlsIControlsProvider_Action() *cobra.Command {
 
 			err = svcProxy.Action(ctx, flagControlId, flagAction, flagCb)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsProvider.Action: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -380,7 +378,7 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnSubscribe() *cobra.Comman
 		Use:   "on-subscribe",
 		Short: "Call OnSubscribe(token binder.IBinder, cs IControlsSubscription)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -422,11 +420,11 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnSubscribe() *cobra.Comman
 
 			err = svcProxy.OnSubscribe(ctx, flagToken, flagCs)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscriber.OnSubscribe: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -446,7 +444,7 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnNext() *cobra.Command {
 		Use:   "on-next",
 		Short: "Call OnNext(token binder.IBinder, c Control)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -480,11 +478,11 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnNext() *cobra.Command {
 
 			err = svcProxy.OnNext(ctx, flagToken, flagC)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscriber.OnNext: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -502,7 +500,7 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnError() *cobra.Command {
 		Use:   "on-error",
 		Short: "Call OnError(token binder.IBinder, s_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -539,11 +537,11 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnError() *cobra.Command {
 
 			err = svcProxy.OnError(ctx, flagToken, flagS_)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscriber.OnError: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -563,7 +561,7 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnComplete() *cobra.Command
 		Use:   "on-complete",
 		Short: "Call OnComplete(token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -595,11 +593,11 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnComplete() *cobra.Command
 
 			err = svcProxy.OnComplete(ctx, flagToken)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscriber.OnComplete: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -629,7 +627,7 @@ func newCmdAndroidServiceControlsIControlsSubscription_Request() *cobra.Command 
 		Use:   "request",
 		Short: "Call Request(n int64)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -657,11 +655,11 @@ func newCmdAndroidServiceControlsIControlsSubscription_Request() *cobra.Command 
 
 			err = svcProxy.Request(ctx, flagN)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscription.Request: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -679,7 +677,7 @@ func newCmdAndroidServiceControlsIControlsSubscription_Cancel() *cobra.Command {
 		Use:   "cancel",
 		Short: "Call Cancel()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -702,11 +700,11 @@ func newCmdAndroidServiceControlsIControlsSubscription_Cancel() *cobra.Command {
 
 			err = svcProxy.Cancel(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.controls.IControlsSubscription.Cancel: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

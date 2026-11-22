@@ -5,8 +5,7 @@
 package com_android_wm_shell_draganddrop
 
 import (
-	"context"
-	"os"
+	"fmt"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -38,7 +37,7 @@ func newCmdComAndroidWmShellDraganddropIDragAndDrop_IsReadyToHandleDrag() *cobra
 		Use:   "is-ready-to-handle-drag",
 		Short: "Call IsReadyToHandleDrag() -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -61,11 +60,11 @@ func newCmdComAndroidWmShellDraganddropIDragAndDrop_IsReadyToHandleDrag() *cobra
 
 			result, err := svcProxy.IsReadyToHandleDrag(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.wm.shell.draganddrop.IDragAndDrop.IsReadyToHandleDrag: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

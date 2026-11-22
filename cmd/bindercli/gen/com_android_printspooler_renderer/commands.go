@@ -5,10 +5,8 @@
 package com_android_printspooler_renderer
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -46,7 +44,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_OpenDocument() *cobra.Comman
 		Use:   "open-document",
 		Short: "Call OpenDocument(source int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -74,11 +72,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_OpenDocument() *cobra.Comman
 
 			result, err := svcProxy.OpenDocument(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfEditor.OpenDocument: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -96,7 +94,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_RemovePages() *cobra.Command
 		Use:   "remove-pages",
 		Short: "Call RemovePages(pages []PageRange)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -130,11 +128,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_RemovePages() *cobra.Command
 
 			err = svcProxy.RemovePages(ctx, flagPages)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfEditor.RemovePages: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -152,7 +150,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_ApplyPrintAttributes() *cobr
 		Use:   "apply-print-attributes",
 		Short: "Call ApplyPrintAttributes(attributes PrintAttributes)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -177,11 +175,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_ApplyPrintAttributes() *cobr
 
 			err = svcProxy.ApplyPrintAttributes(ctx, flagAttributes)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfEditor.ApplyPrintAttributes: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -197,7 +195,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_Write() *cobra.Command {
 		Use:   "write",
 		Short: "Call Write(destination int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -225,11 +223,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_Write() *cobra.Command {
 
 			err = svcProxy.Write(ctx, flagDestination)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfEditor.Write: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -247,7 +245,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_CloseDocument() *cobra.Comma
 		Use:   "close-document",
 		Short: "Call CloseDocument()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -270,11 +268,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfEditor_CloseDocument() *cobra.Comma
 
 			err = svcProxy.CloseDocument(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfEditor.CloseDocument: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -303,7 +301,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_OpenDocument() *cobra.Comm
 		Use:   "open-document",
 		Short: "Call OpenDocument(source int32) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -331,11 +329,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_OpenDocument() *cobra.Comm
 
 			result, err := svcProxy.OpenDocument(ctx, flagSource)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfRenderer.OpenDocument: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -353,7 +351,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_RenderPage() *cobra.Comman
 		Use:   "render-page",
 		Short: "Call RenderPage(pageIndex int32, bitmapWidth int32, bitmapHeight int32, attributes PrintAttributes, destination int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -398,11 +396,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_RenderPage() *cobra.Comman
 
 			err = svcProxy.RenderPage(ctx, flagPageIndex, flagBitmapWidth, flagBitmapHeight, flagAttributes, flagDestination)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfRenderer.RenderPage: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -426,7 +424,7 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_CloseDocument() *cobra.Com
 		Use:   "close-document",
 		Short: "Call CloseDocument()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -449,11 +447,11 @@ func newCmdComAndroidPrintspoolerRendererIPdfRenderer_CloseDocument() *cobra.Com
 
 			err = svcProxy.CloseDocument(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("com.android.printspooler.renderer.IPdfRenderer.CloseDocument: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},

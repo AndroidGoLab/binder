@@ -5,11 +5,9 @@
 package android_hardware_cas
 
 import (
-	"context"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -57,7 +55,7 @@ func newCmdAndroidHardwareCasICas_CloseSession() *cobra.Command {
 		Use:   "close-session",
 		Short: "Call CloseSession(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -89,11 +87,11 @@ func newCmdAndroidHardwareCasICas_CloseSession() *cobra.Command {
 
 			err = svcProxy.CloseSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.CloseSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -111,7 +109,7 @@ func newCmdAndroidHardwareCasICas_OpenSessionDefault() *cobra.Command {
 		Use:   "open-session-default",
 		Short: "Call OpenSessionDefault() -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -134,11 +132,11 @@ func newCmdAndroidHardwareCasICas_OpenSessionDefault() *cobra.Command {
 
 			result, err := svcProxy.OpenSessionDefault(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.OpenSessionDefault: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -154,7 +152,7 @@ func newCmdAndroidHardwareCasICas_OpenSession() *cobra.Command {
 		Use:   "open-session",
 		Short: "Call OpenSession(intent SessionIntent, mode ScramblingMode) -> []byte",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -189,11 +187,11 @@ func newCmdAndroidHardwareCasICas_OpenSession() *cobra.Command {
 
 			result, err := svcProxy.OpenSession(ctx, flagIntent, flagMode)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.OpenSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -213,7 +211,7 @@ func newCmdAndroidHardwareCasICas_ProcessEcm() *cobra.Command {
 		Use:   "process-ecm",
 		Short: "Call ProcessEcm(sessionId []byte, ecm []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -254,11 +252,11 @@ func newCmdAndroidHardwareCasICas_ProcessEcm() *cobra.Command {
 
 			err = svcProxy.ProcessEcm(ctx, flagSessionId, flagEcm)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.ProcessEcm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -278,7 +276,7 @@ func newCmdAndroidHardwareCasICas_ProcessEmm() *cobra.Command {
 		Use:   "process-emm",
 		Short: "Call ProcessEmm(emm []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -310,11 +308,11 @@ func newCmdAndroidHardwareCasICas_ProcessEmm() *cobra.Command {
 
 			err = svcProxy.ProcessEmm(ctx, flagEmm)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.ProcessEmm: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -332,7 +330,7 @@ func newCmdAndroidHardwareCasICas_Provision() *cobra.Command {
 		Use:   "provision",
 		Short: "Call Provision(provisionString string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -360,11 +358,11 @@ func newCmdAndroidHardwareCasICas_Provision() *cobra.Command {
 
 			err = svcProxy.Provision(ctx, flagProvisionString)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.Provision: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -382,7 +380,7 @@ func newCmdAndroidHardwareCasICas_RefreshEntitlements() *cobra.Command {
 		Use:   "refresh-entitlements",
 		Short: "Call RefreshEntitlements(refreshType int32, refreshData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -419,11 +417,11 @@ func newCmdAndroidHardwareCasICas_RefreshEntitlements() *cobra.Command {
 
 			err = svcProxy.RefreshEntitlements(ctx, flagRefreshType, flagRefreshData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.RefreshEntitlements: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -443,7 +441,7 @@ func newCmdAndroidHardwareCasICas_Release() *cobra.Command {
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -466,11 +464,11 @@ func newCmdAndroidHardwareCasICas_Release() *cobra.Command {
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -486,7 +484,7 @@ func newCmdAndroidHardwareCasICas_SendEvent() *cobra.Command {
 		Use:   "send-event",
 		Short: "Call SendEvent(event int32, arg int32, eventData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -528,11 +526,11 @@ func newCmdAndroidHardwareCasICas_SendEvent() *cobra.Command {
 
 			err = svcProxy.SendEvent(ctx, flagEvent, flagArg, flagEventData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.SendEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -554,7 +552,7 @@ func newCmdAndroidHardwareCasICas_SendSessionEvent() *cobra.Command {
 		Use:   "send-session-event",
 		Short: "Call SendSessionEvent(sessionId []byte, event int32, arg int32, eventData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -605,11 +603,11 @@ func newCmdAndroidHardwareCasICas_SendSessionEvent() *cobra.Command {
 
 			err = svcProxy.SendSessionEvent(ctx, flagSessionId, flagEvent, flagArg, flagEventData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.SendSessionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -633,7 +631,7 @@ func newCmdAndroidHardwareCasICas_SetPrivateData() *cobra.Command {
 		Use:   "set-private-data",
 		Short: "Call SetPrivateData(pvtData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -665,11 +663,11 @@ func newCmdAndroidHardwareCasICas_SetPrivateData() *cobra.Command {
 
 			err = svcProxy.SetPrivateData(ctx, flagPvtData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.SetPrivateData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -687,7 +685,7 @@ func newCmdAndroidHardwareCasICas_SetSessionPrivateData() *cobra.Command {
 		Use:   "set-session-private-data",
 		Short: "Call SetSessionPrivateData(sessionId []byte, pvtData []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -728,11 +726,11 @@ func newCmdAndroidHardwareCasICas_SetSessionPrivateData() *cobra.Command {
 
 			err = svcProxy.SetSessionPrivateData(ctx, flagSessionId, flagPvtData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICas.SetSessionPrivateData: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -765,7 +763,7 @@ func newCmdAndroidHardwareCasICasListener_OnEvent() *cobra.Command {
 		Use:   "on-event",
 		Short: "Call OnEvent(event int32, arg int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -807,11 +805,11 @@ func newCmdAndroidHardwareCasICasListener_OnEvent() *cobra.Command {
 
 			err = svcProxy.OnEvent(ctx, flagEvent, flagArg, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICasListener.OnEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -833,7 +831,7 @@ func newCmdAndroidHardwareCasICasListener_OnSessionEvent() *cobra.Command {
 		Use:   "on-session-event",
 		Short: "Call OnSessionEvent(sessionId []byte, event int32, arg int32, data []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -884,11 +882,11 @@ func newCmdAndroidHardwareCasICasListener_OnSessionEvent() *cobra.Command {
 
 			err = svcProxy.OnSessionEvent(ctx, flagSessionId, flagEvent, flagArg, flagData)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICasListener.OnSessionEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -912,7 +910,7 @@ func newCmdAndroidHardwareCasICasListener_OnStatusUpdate() *cobra.Command {
 		Use:   "on-status-update",
 		Short: "Call OnStatusUpdate(event StatusEvent, number int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -946,11 +944,11 @@ func newCmdAndroidHardwareCasICasListener_OnStatusUpdate() *cobra.Command {
 
 			err = svcProxy.OnStatusUpdate(ctx, flagEvent, flagNumber)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.ICasListener.OnStatusUpdate: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -984,7 +982,7 @@ func newCmdAndroidHardwareCasIDescrambler_Descramble() *cobra.Command {
 		Use:   "descramble",
 		Short: "Call Descramble(scramblingControl ScramblingControl, subSamples []SubSample, srcBuffer SharedBuffer, srcOffset int64, dstBuffer DestinationBuffer, dstOffset int64) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1066,11 +1064,11 @@ func newCmdAndroidHardwareCasIDescrambler_Descramble() *cobra.Command {
 
 			result, err := svcProxy.Descramble(ctx, flagScramblingControl, flagSubSamples, flagSrcBuffer, flagSrcOffset, flagDstBuffer, flagDstOffset)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IDescrambler.Descramble: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1105,7 +1103,7 @@ func newCmdAndroidHardwareCasIDescrambler_Release() *cobra.Command {
 		Use:   "release",
 		Short: "Call Release()",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1128,11 +1126,11 @@ func newCmdAndroidHardwareCasIDescrambler_Release() *cobra.Command {
 
 			err = svcProxy.Release(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IDescrambler.Release: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1148,7 +1146,7 @@ func newCmdAndroidHardwareCasIDescrambler_RequiresSecureDecoderComponent() *cobr
 		Use:   "requires-secure-decoder-component",
 		Short: "Call RequiresSecureDecoderComponent(mime string) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1176,11 +1174,11 @@ func newCmdAndroidHardwareCasIDescrambler_RequiresSecureDecoderComponent() *cobr
 
 			result, err := svcProxy.RequiresSecureDecoderComponent(ctx, flagMime)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IDescrambler.RequiresSecureDecoderComponent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1198,7 +1196,7 @@ func newCmdAndroidHardwareCasIDescrambler_SetMediaCasSession() *cobra.Command {
 		Use:   "set-media-cas-session",
 		Short: "Call SetMediaCasSession(sessionId []byte)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1230,11 +1228,11 @@ func newCmdAndroidHardwareCasIDescrambler_SetMediaCasSession() *cobra.Command {
 
 			err = svcProxy.SetMediaCasSession(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IDescrambler.SetMediaCasSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -1267,7 +1265,7 @@ func newCmdAndroidHardwareCasIMediaCasService_CreateDescrambler() *cobra.Command
 		Use:   "create-descrambler",
 		Short: "Call CreateDescrambler(CA_system_id int32) -> IDescrambler",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1295,11 +1293,11 @@ func newCmdAndroidHardwareCasIMediaCasService_CreateDescrambler() *cobra.Command
 
 			result, err := svcProxy.CreateDescrambler(ctx, flagCA_system_id)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IMediaCasService.CreateDescrambler: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1317,7 +1315,7 @@ func newCmdAndroidHardwareCasIMediaCasService_CreatePlugin() *cobra.Command {
 		Use:   "create-plugin",
 		Short: "Call CreatePlugin(CA_system_id int32, listener ICasListener) -> ICas",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1355,11 +1353,11 @@ func newCmdAndroidHardwareCasIMediaCasService_CreatePlugin() *cobra.Command {
 
 			result, err := svcProxy.CreatePlugin(ctx, flagCA_system_id, flagListener)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IMediaCasService.CreatePlugin: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1379,7 +1377,7 @@ func newCmdAndroidHardwareCasIMediaCasService_EnumeratePlugins() *cobra.Command 
 		Use:   "enumerate-plugins",
 		Short: "Call EnumeratePlugins() -> []AidlCasPluginDescriptor",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1402,11 +1400,11 @@ func newCmdAndroidHardwareCasIMediaCasService_EnumeratePlugins() *cobra.Command 
 
 			result, err := svcProxy.EnumeratePlugins(ctx)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IMediaCasService.EnumeratePlugins: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1422,7 +1420,7 @@ func newCmdAndroidHardwareCasIMediaCasService_IsDescramblerSupported() *cobra.Co
 		Use:   "is-descrambler-supported",
 		Short: "Call IsDescramblerSupported(CA_system_id int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1450,11 +1448,11 @@ func newCmdAndroidHardwareCasIMediaCasService_IsDescramblerSupported() *cobra.Co
 
 			result, err := svcProxy.IsDescramblerSupported(ctx, flagCA_system_id)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IMediaCasService.IsDescramblerSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},
@@ -1472,7 +1470,7 @@ func newCmdAndroidHardwareCasIMediaCasService_IsSystemIdSupported() *cobra.Comma
 		Use:   "is-system-id-supported",
 		Short: "Call IsSystemIdSupported(CA_system_id int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -1500,11 +1498,11 @@ func newCmdAndroidHardwareCasIMediaCasService_IsSystemIdSupported() *cobra.Comma
 
 			result, err := svcProxy.IsSystemIdSupported(ctx, flagCA_system_id)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.hardware.cas.IMediaCasService.IsSystemIdSupported: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("result", result)
 			return nil
 		},

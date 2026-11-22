@@ -5,9 +5,7 @@
 package android_service_search
 
 import (
-	"context"
 	"fmt"
-	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -45,7 +43,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnCreateSearchSession() *cobra.C
 		Use:   "on-create-search-session",
 		Short: "Call OnCreateSearchSession(context_ SearchContext, sessionId SearchSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -72,11 +70,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnCreateSearchSession() *cobra.C
 
 			err = svcProxy.OnCreateSearchSession(ctx, flagContext_, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnCreateSearchSession: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -92,7 +90,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnQuery() *cobra.Command {
 		Use:   "on-query",
 		Short: "Call OnQuery(sessionId SearchSessionId, input Query, callback ISearchCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -129,11 +127,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnQuery() *cobra.Command {
 
 			err = svcProxy.OnQuery(ctx, flagSessionId, flagInput, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnQuery: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -151,7 +149,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnNotifyEvent() *cobra.Command {
 		Use:   "on-notify-event",
 		Short: "Call OnNotifyEvent(sessionId SearchSessionId, input Query, event SearchTargetEvent)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -180,11 +178,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnNotifyEvent() *cobra.Command {
 
 			err = svcProxy.OnNotifyEvent(ctx, flagSessionId, flagInput, flagEvent)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnNotifyEvent: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -200,7 +198,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnRegisterEmptyQueryResultUpdate
 		Use:   "on-register-empty-query-result-update-callback",
 		Short: "Call OnRegisterEmptyQueryResultUpdateCallback(sessionId SearchSessionId, callback ISearchCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -235,11 +233,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnRegisterEmptyQueryResultUpdate
 
 			err = svcProxy.OnRegisterEmptyQueryResultUpdateCallback(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnRegisterEmptyQueryResultUpdateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -257,7 +255,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnUnregisterEmptyQueryResultUpda
 		Use:   "on-unregister-empty-query-result-update-callback",
 		Short: "Call OnUnregisterEmptyQueryResultUpdateCallback(sessionId SearchSessionId, callback ISearchCallback)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -292,11 +290,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnUnregisterEmptyQueryResultUpda
 
 			err = svcProxy.OnUnregisterEmptyQueryResultUpdateCallback(ctx, flagSessionId, flagCallback)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnUnregisterEmptyQueryResultUpdateCallback: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
@@ -314,7 +312,7 @@ func newCmdAndroidServiceSearchISearchUiService_OnDestroy() *cobra.Command {
 		Use:   "on-destroy",
 		Short: "Call OnDestroy(sessionId SearchSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			ctx := context.Background()
+			ctx := cmd.Context()
 
 			conn, err := conn.Open(ctx, cmd)
 			if err != nil {
@@ -339,11 +337,11 @@ func newCmdAndroidServiceSearchISearchUiService_OnDestroy() *cobra.Command {
 
 			err = svcProxy.OnDestroy(ctx, flagSessionId)
 			if err != nil {
-				return err
+				return fmt.Errorf("android.service.search.ISearchUiService.OnDestroy: %w", err)
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
-			f := output.NewFormatter(mode, os.Stdout)
+			f := output.NewFormatter(mode, cmd.OutOrStdout())
 			f.Value("status", "ok")
 			return nil
 		},
