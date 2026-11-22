@@ -9,6 +9,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"github.com/AndroidGoLab/binder/tools/pkg/codegen"
+	"github.com/AndroidGoLab/binder/tools/pkg/parcelspec"
 	"github.com/AndroidGoLab/binder/tools/pkg/spec"
 )
 
@@ -44,4 +46,35 @@ func TestCodecConfinementRequiresExactSourceAndLayout(t *testing.T) {
 	winner.Path = filepath.Join(root, "test/Network.java")
 	require.Error(t, applyCodecConfinement(root, record, winner, &target))
 	require.False(t, target.ConfinedJavaCodec)
+}
+
+// TestOriginalJavaEffectsBlockCodecEnrollment checks effects before projection.
+//
+// Example: fetch(dest).mId still projects a field but cannot prove its wire codec.
+func TestOriginalJavaEffectsBlockCodecEnrollment(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		body  string
+		ready bool
+	}{
+		{"dest.writeInt(mId);", true},
+		{"int ignored = helper(dest); dest.writeInt(mId);", false},
+		{"other.writeInt(mId);", false},
+		{"dest.writeInt(fetch(dest).mId);", false},
+		{"try { dest.writeInt(mId); } finally { helper(dest); }", false},
+		{"synchronized (monitor(dest)) { dest.writeInt(mId); }", false},
+	} {
+		source := "package android.example; class Value { void writeToParcel(Parcel dest, int flags) { " + tc.body + " } }"
+		layouts := parcelspec.NewJavaExtractor().ExtractSpecsWithNotes(source)
+		require.Len(t, layouts, 1, tc.body)
+		require.Len(t, layouts[0].Fields, 1, tc.body)
+		decl := spec.ParcelableSpec{
+			Name: "Value", ConfinedJavaCodec: true,
+			JavaWireFormat: convertFieldSpecs(layouts[0].Fields),
+			JavaWireNotes:  layouts[0].Notes,
+		}
+		require.Equal(t, tc.ready, codegen.CompleteJavaParcelables([]*spec.PackageSpec{{
+			AIDLPackage: "android.example", Parcelables: []spec.ParcelableSpec{decl},
+		}})["android.example.Value"], tc.body)
+	}
 }

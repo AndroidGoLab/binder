@@ -113,8 +113,10 @@ func (*scannerSettingsTransport) ResolveCode(
 	method string,
 ) (binder.TransactionCode, error) {
 	switch descriptor + "." + method {
-	case "android.os.IServiceManager.checkService", nl80211.DescriptorIWificond + ".GetClientInterfaces":
+	case "android.os.IServiceManager.checkService":
 		return 1, nil
+	case nl80211.DescriptorIWificond + ".GetClientInterfaces":
+		return binder.FirstCallTransaction + 5, nil
 	case nl80211.DescriptorIClientInterface + ".getInterfaceName":
 		return 4, nil
 	case nl80211.DescriptorIClientInterface + ".getWifiScannerImpl", nl80211.DescriptorIWifiScannerImpl + ".scanRequest":
@@ -161,6 +163,7 @@ func (f *scannerSettingsTransport) Transact(
 		reply.WriteStrongBinder(1)
 	case 1:
 		require.Equal(f.t, nl80211.DescriptorIWificond, descriptor)
+		require.Equal(f.t, binder.FirstCallTransaction+5, code)
 		reply.WriteInt32(1)
 		reply.WriteStrongBinder(2)
 	case 2:

@@ -87,10 +87,16 @@ func run(
 	// Create a resolver wrapping the pre-populated registry.
 	r := newRegistryResolver(registry)
 
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir)
+	if err != nil {
+		return err
+	}
+
 	// Generate Go code.
 	fmt.Fprintf(os.Stderr, "Generating Go code into %s...\n", outputDir)
 	gen := codegen.NewGenerator(r, outputDir)
-	gen.IncompleteCodecs = codegen.IncompleteParcelables(packages)
+	gen.IncompleteCodecs = codegen.IncompleteParcelables(packages, scannerInputs)
+	gen.NativeScannerInputs = scannerInputs
 	gen.NativeImplsDir = nativeImplsDir
 	gen.SetSkipErrors(true)
 	if err := gen.GenerateAll(); err != nil {

@@ -30,8 +30,9 @@ type Generator struct {
 	// sub-packages during codegen to break import cycles. Populated during
 	// GenerateAll and used to generate the sub-package files afterward.
 	// Maps qualified AIDL name → types sub-package AIDL name.
-	CycleTypes       map[string]string
-	IncompleteCodecs map[string]bool
+	CycleTypes          map[string]string
+	IncompleteCodecs    map[string]bool
+	NativeScannerInputs NativeScannerInputs
 }
 
 // NewGenerator creates a Generator that writes output to outputDir.
@@ -257,7 +258,7 @@ func (g *Generator) GenerateAll() (_err error) {
 			outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(typesPkg))
 			fileName := strings.ToLower(goTypeName) + ".go"
 
-			src, err := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback)
+			src, err := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback, nil, nil)
 			if err != nil {
 				return fmt.Errorf("generating cycle copy %s: %w", qualifiedName, err)
 			}
@@ -284,6 +285,7 @@ func (g *Generator) GenerateAll() (_err error) {
 	// The first pass establishes actual package edges without optional Java redirects.
 	// Re-emit in stable order so each accepted redirect is visible to the next one.
 	copies := g.expandCycleTypes(registry)
+	splitOwners := resolvedCycleOwners(registry, copies)
 	names := make([]string, 0, len(copies))
 	for name := range copies {
 		names = append(names, name)
@@ -291,7 +293,7 @@ func (g *Generator) GenerateAll() (_err error) {
 	sort.Strings(names)
 	for _, name := range names {
 		typesPkg := copies[name]
-		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports)
+		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports, splitOwners)
 		if err != nil {
 			return fmt.Errorf("generating cycle copy %s: %w", name, err)
 		}
@@ -459,7 +461,8 @@ func (g *Generator) generateCycleTypeSource(
 	registry *resolver.TypeRegistry,
 	importGraph *ImportGraph,
 	cycleTypeCallback func(string, string),
-	projected ...*ImportGraph,
+	projected *ImportGraph,
+	splitOwners map[string]string,
 ) ([]byte, error) {
 	def, ok := registry.Lookup(qualifiedName)
 	if !ok {
@@ -481,10 +484,10 @@ func (g *Generator) generateCycleTypeSource(
 	// sub-package is a node. Use a "strict" graph that treats all
 	// intra-SCC edges as cycle-causing.
 	strictGraph := importGraph.StrictForSCC(origPkg)
-	if len(projected) != 0 {
+	if projected != nil {
 		copy := *strictGraph
 		strictGraph = &copy
-		strictGraph.SplitImports = projected[0]
+		strictGraph.SplitImports = projected
 		strictGraph.SplitSource = AIDLToGoPackage(typesPkg)
 		strictGraph.SplitTargets = g.CycleTypes
 	}
@@ -494,16 +497,42 @@ func (g *Generator) generateCycleTypeSource(
 		WithImportGraph(strictGraph),
 		WithCycleTypeCallback(cycleTypeCallback),
 	)
-	if err == nil && len(projected) != 0 {
+	if err == nil && projected != nil {
 		if _, ok := def.(*parser.ParcelableDecl); ok {
 			canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph))
 			if canonicalErr != nil {
 				return nil, canonicalErr
 			}
-			err = verifyCycleParity(canonical, src)
+			err = verifyCycleParity(canonical, src, splitOwners)
 		}
 	}
 	return src, err
+}
+
+// resolvedCycleOwners maps only symbols actually emitted in the split plan.
+//
+// Example: a split IIntentReceiver and its proxy constructor retain canonical identity.
+func resolvedCycleOwners(registry *resolver.TypeRegistry, copies map[string]string) map[string]string {
+	owners := make(map[string]string, len(copies))
+	for identity, splitPkg := range copies {
+		def, ok := registry.Lookup(identity)
+		if !ok {
+			continue
+		}
+		ownerPkg, relative := definitionParts(registry, identity, def)
+		owner := goModulePath + "/" + AIDLToGoPackage(ownerPkg)
+		prefix := goModulePath + "/" + AIDLToGoPackage(splitPkg) + "."
+		name := AIDLToGoName(relative)
+		owners[prefix+name] = owner
+		if _, ok := def.(*parser.InterfaceDecl); ok {
+			proxyName := name
+			if len(name) >= 2 && name[0] == 'I' && name[1] >= 'A' && name[1] <= 'Z' {
+				proxyName = name[1:]
+			}
+			owners[prefix+"New"+proxyName+"Proxy"] = owner
+		}
+	}
+	return owners
 }
 
 // recordSplitImports records imports from the conservative emission pass.
@@ -735,7 +764,7 @@ func (g *Generator) generateDefinition(
 	qualifiedName string,
 	extraOptions ...GenOption,
 ) ([]byte, error) {
-	if qualifiedName == windowConfigurationIdentity && goPackage != "windowconfiguration" {
+	if qualifiedName == windowConfigurationIdentity && goPackage != "windowconfiguration" && applyGenOptions(extraOptions).ImportGraph != nil {
 		return windowConfigurationAlias(goPackage)
 	}
 	registry := g.Resolver.Registry
@@ -746,6 +775,8 @@ func (g *Generator) generateDefinition(
 	//
 	// Example: a proxy and its request parcelable agree on nominal identities.
 	baseOpts = append(baseOpts, func(opts *GenOptions) { opts.IncompleteCodecs = g.IncompleteCodecs })
+	// Example: emit the scanner envelope only for validated native input positions.
+	baseOpts = append(baseOpts, func(opts *GenOptions) { opts.NativeScannerInputs = g.NativeScannerInputs })
 	switch d := def.(type) {
 	case *parser.InterfaceDecl:
 		copy := *d

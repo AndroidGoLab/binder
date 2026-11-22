@@ -12,11 +12,13 @@ import (
 
 // GenOptions holds optional parameters for code generation functions.
 type GenOptions struct {
-	Registry         *resolver.TypeRegistry
-	CurrentPkg       string // AIDL package of the type being generated
-	CurrentDef       string // fully qualified name of the definition being generated (for nested type resolution)
-	ImportGraph      *ImportGraph
-	IncompleteCodecs map[string]bool
+	Registry            *resolver.TypeRegistry
+	CurrentPkg          string // AIDL package of the type being generated
+	CurrentDef          string // fully qualified name of the definition being generated (for nested type resolution)
+	ImportGraph         *ImportGraph
+	IncompleteCodecs    map[string]bool
+	NativeScannerInputs NativeScannerInputs
+	scannerInput        *parser.TypeSpecifier
 	// CycleTypeCallback is called when a type is redirected to a "types"
 	// sub-package to break an import cycle. The callback receives the
 	// qualified AIDL name and the types sub-package AIDL name.

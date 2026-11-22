@@ -44,3 +44,16 @@ func (s *Value) MarshalParcel(p *wire.Parcel) error {
 	require.Error(t, verifyCycleParity([]byte(owner), []byte(moved)))
 	require.ErrorContains(t, verifyCycleParity([]byte(owner), []byte("not Go")), "cycle copy")
 }
+
+// TestCycleParityOnlyNormalizesResolvedSplitOwner checks exact split identity.
+//
+// Example: an unrelated /types import is not interchangeable with its parent.
+func TestCycleParityOnlyNormalizesResolvedSplitOwner(t *testing.T) {
+	t.Parallel()
+	canonical := []byte("package app\nimport x \"example.org/net\"\ntype Value struct { Field x.Uri }\n")
+	split := []byte("package types\nimport y \"example.org/net/types\"\ntype Value struct { Field y.Uri }\n")
+	require.Error(t, verifyCycleParity(canonical, split))
+	require.NoError(t, verifyCycleParity(canonical, split, map[string]string{
+		"example.org/net/types.Uri": "example.org/net",
+	}))
+}

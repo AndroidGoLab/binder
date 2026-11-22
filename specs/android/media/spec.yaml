@@ -13428,6 +13428,7 @@ parcelables:
           write_method: binder
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument evaluation mIController.asBinder()
         - expression-derived field AsBinder()
     - name: CreateEffectRequest
       fields:
@@ -14542,6 +14543,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mSessionLink,flags)
+        - unproved argument evaluation mComponentName==null?"":mComponentName.flattenToString()
         - ternary mComponentName==null?"":mComponentName.flattenToString()
     - name: SharedFileRegion
       fields:

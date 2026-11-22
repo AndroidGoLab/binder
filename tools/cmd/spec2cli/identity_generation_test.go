@@ -20,7 +20,7 @@ import (
 // Example: both two.IChild and other.IChild retain their commands.
 func TestReturnedInterfaceIdentityControlsCommands(t *testing.T) {
 	if os.Getenv("BINDER_CLI_IDENTITY_CHILD") == "1" {
-		require.NoError(t, run("specs", "output"))
+		require.NoError(t, run("specs", "output", ""))
 		return
 	}
 	t.Parallel()

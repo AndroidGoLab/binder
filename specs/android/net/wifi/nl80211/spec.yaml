@@ -784,6 +784,7 @@ parcelables:
           write_method: byte_array
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument evaluation mMacAddress.toByteArray()
         - expression-derived field ToByteArray()
     - name: PnoNetwork
       java_wire_format:
@@ -832,10 +833,12 @@ parcelables:
           condition: vendorIes==null
       confined_java_codec: true
       java_wire_notes:
+        - unproved condition evaluation !isValidScanType(scanType)
         - skipped Log.wtf(TAG,"Invalid scan type "+scanType);
         - skipped if(!isValidScanType(scanType)){Log.wtf(TAG,"Invalid scan type "+scanType);}
         - uncertain out.writeTypedList(channelSettings)
         - uncertain out.writeTypedList(hiddenNetworks)
+        - unproved argument evaluation newbyte[0]
       native_parcelable: true
     - name: ChannelSettings
       java_wire_format:

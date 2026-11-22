@@ -3,6 +3,8 @@ package codegen
 import (
 	"go/parser"
 	"go/token"
+	"os"
+	"os/exec"
 	"path/filepath"
 	"testing"
 
@@ -39,4 +41,45 @@ func TestGenerateFileRejectsAmbiguousImports(t *testing.T) {
 	r.SetSkipUnresolved(true)
 	err = NewGenerator(r, t.TempDir()).GenerateFile(doc)
 	require.ErrorContains(t, err, "conflicting imports")
+}
+
+// TestWindowConfigurationStandaloneAndAggregateOwnership tests the two generation plans.
+//
+// Example: a standalone codec runs from its generated file without an installed shared body.
+func TestWindowConfigurationStandaloneAndAggregateOwnership(t *testing.T) {
+	t.Parallel()
+	doc, err := aidlparser.Parse("WindowConfiguration.aidl", []byte("package android.app; parcelable WindowConfiguration;"))
+	require.NoError(t, err)
+	decl := doc.Definitions[0].(*aidlparser.ParcelableDecl)
+	decl.Fields = []*aidlparser.FieldDecl{{FieldName: "State", Type: &aidlparser.TypeSpecifier{Name: "int"}}}
+	decl.JavaWireFormat = []aidlparser.JavaWireField{{Name: "State", WriteMethod: "int32"}}
+	r := resolver.New(nil)
+	root := t.TempDir()
+	g := NewGenerator(r, root)
+	require.NoError(t, g.GenerateFile(doc))
+	pkg := filepath.Join(root, "android", "app")
+	body := filepath.Join(pkg, "windowconfiguration.go")
+	test := filepath.Join(pkg, "body_test.go")
+	require.NoError(t, os.WriteFile(test, []byte(`package app
+import ("testing"; "github.com/AndroidGoLab/binder/parcel")
+// TestLocalBody runs the standalone codec.
+//
+// Example: State is written as one scalar.
+func TestLocalBody(t *testing.T) {
+	t.Parallel()
+	p := parcel.New()
+	v := WindowConfiguration{State: 42}
+	if err := v.MarshalParcel(t.Context(),p); err != nil || p.Len() != 4 {
+		t.Fatalf("marshal: %v (%d bytes)",err,p.Len())
+	}
+}
+`), 0o644))
+	cmd := exec.CommandContext(t.Context(), "go", "test", "-p=1", body, test)
+	cmd.Env = append(os.Environ(), "GOGC=50")
+	output, err := cmd.CombinedOutput()
+	require.NoError(t, err, "%s", output)
+
+	require.NoError(t, g.GenerateAll())
+	require.FileExists(t, filepath.Join(root, windowConfigurationGoPackage, "windowconfiguration.go"))
+	require.FileExists(t, filepath.Join(pkg, "types", "windowconfiguration.go"))
 }

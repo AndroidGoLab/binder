@@ -4,7 +4,7 @@
 //
 // Usage:
 //
-//	spec2cli -specs specs/ -output cmd/bindercli/
+//	spec2cli -specs specs/ -output cmd/bindercli/ -native-impls native_impls/
 package main
 
 import (
@@ -88,10 +88,11 @@ type methodInfo struct {
 }
 
 type paramInfo struct {
-	Name  string
-	Type  string
-	Ref   *spec.TypeRef
-	IsOut bool // true for "out" params — passed as zero values, no CLI flag
+	Name                    string
+	Type                    string
+	Ref                     *spec.TypeRef
+	IsOut                   bool // true for "out" params — passed as zero values, no CLI flag
+	RequiredScannerSettings bool
 }
 
 // structField describes one field inside a known struct type.
@@ -259,9 +260,10 @@ var typeByShortName map[string]string
 func main() {
 	specsDir := flag.String("specs", "specs/", "Directory containing spec YAML files")
 	outputDir := flag.String("output", "cmd/bindercli/", "Output directory for generated files")
+	nativeImplsDir := flag.String("native-impls", "", "Directory containing hand-written native parcelable implementations")
 	flag.Parse()
 
-	if err := run(*specsDir, *outputDir); err != nil {
+	if err := run(*specsDir, *outputDir, *nativeImplsDir); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)
 	}
@@ -581,20 +583,25 @@ func containsAnyType(s string) bool {
 func run(
 	specsDir string,
 	outputDir string,
+	nativeImplsDir string,
 ) error {
 	fmt.Fprintf(os.Stderr, "Reading specs from %s...\n", specsDir)
 	specs, err := spec.ReadAllSpecs(specsDir)
 	if err != nil {
 		return fmt.Errorf("reading specs: %w", err)
 	}
-	if err := normalizeCLITypeBindings(specs); err != nil {
-		return fmt.Errorf("normalizing spec identities: %w", err)
-	}
 	packages := make([]*spec.PackageSpec, 0, len(specs))
 	for _, pkg := range specs {
 		packages = append(packages, pkg)
 	}
-	incompleteCLIParcelables = codegen.IncompleteParcelables(packages)
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir)
+	if err != nil {
+		return err
+	}
+	if err := normalizeCLITypeBindings(specs); err != nil {
+		return fmt.Errorf("normalizing spec identities: %w", err)
+	}
+	incompleteCLIParcelables = codegen.IncompleteParcelables(packages, scannerInputs)
 	fmt.Fprintf(os.Stderr, "Read %d package specs\n", len(specs))
 
 	// Detect module root and scan existing Go proxy methods.
@@ -681,7 +688,7 @@ func run(
 		pkgName := filepath.Base(ps.GoPackage)
 
 		for _, iface := range ps.Interfaces {
-			ii := convertInterfaceSpec(iface, ps.AIDLPackage, importPath, pkgName)
+			ii := convertInterfaceSpec(iface, ps.AIDLPackage, importPath, pkgName, scannerInputs)
 			interfaces = append(interfaces, ii)
 			knownInterfaces[ii.Descriptor] = ii
 
@@ -1071,7 +1078,7 @@ func typeRefToGoType(
 		if tr.IsArray {
 			return "[]" + name
 		}
-		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] || isRequiredScannerCLI(&tr) || isOptionalDisplayModeCLI(&tr) {
+		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] || isOptionalDisplayModeCLI(&tr) {
 			return "*" + name
 		}
 		return name
@@ -1154,6 +1161,7 @@ func convertInterfaceSpec(
 	aidlPackage string,
 	importPath string,
 	pkgName string,
+	scannerInputs codegen.NativeScannerInputs,
 ) *interfaceInfo {
 	// The Go type name for the interface (e.g., "IActivityManager").
 	goName := codegen.AIDLToGoName(iface.Name)
@@ -1177,6 +1185,7 @@ func convertInterfaceSpec(
 
 	for _, m := range iface.Methods {
 		mi := convertMethodSpec(m, aidlPackage)
+		bindScannerCLIInput(&mi, aidlPackage+"."+iface.Name, m.Name, scannerInputs)
 		bindProxyParamPackages(&mi, ii)
 		ii.Methods = append(ii.Methods, mi)
 	}
@@ -2683,7 +2692,7 @@ func writeMethodCmd(
 
 	buf.WriteString("\t\t\tserviceName, _ := cmd.Flags().GetString(\"service-name\")\n")
 	buf.WriteString("\t\t\tvar svc binder.IBinder\n")
-	if iface.Descriptor == scannerDescriptor {
+	if iface.Descriptor == codegen.NativeScannerDescriptor {
 		buf.WriteString("\t\t\tinterfaceName, _ := cmd.Flags().GetString(\"interface\")\n")
 		buf.WriteString("\t\t\tsvc, err = discovery.FindWifiScanner(ctx, conn, serviceName, interfaceName)\n")
 	} else {
@@ -2738,7 +2747,7 @@ func writeMethodCmd(
 	buf.WriteString("\t\t},\n")
 	buf.WriteString("\t}\n\n")
 
-	if iface.Descriptor == scannerDescriptor {
+	if iface.Descriptor == codegen.NativeScannerDescriptor {
 		buf.WriteString("\tcmd.Flags().String(\"service-name\", \"\", \"ServiceManager name of wificond (default wifinl80211)\")\n")
 		buf.WriteString("\tcmd.Flags().String(\"interface\", \"\", \"Existing wificond client interface; required when more than one exists\")\n")
 	} else {
@@ -2763,7 +2772,7 @@ func writeParamFlag(
 	p paramInfo,
 	gc *genContext,
 ) {
-	if isRequiredScannerCLI(p.Ref) {
+	if p.RequiredScannerSettings {
 		flagName := camelToKebab(p.Name)
 		fmt.Fprintf(buf, "\tcmd.Flags().String(%q, \"\", %q)\n", flagName, p.Name+" (required JSON object; byte arrays are base64)")
 		fmt.Fprintf(buf, "\t_ = cmd.MarkFlagRequired(%q)\n", flagName)
@@ -2910,7 +2919,7 @@ func writeParamExtraction(
 	p paramInfo,
 	gc *genContext,
 ) {
-	if isRequiredScannerCLI(p.Ref) {
+	if p.RequiredScannerSettings {
 		varName := paramVarName(p)
 		flagName := camelToKebab(p.Name)
 		writeJSONExtraction(buf, p.Type, flagName, varName, gc, p.Ref)

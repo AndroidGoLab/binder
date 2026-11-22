@@ -9,13 +9,12 @@ import (
 	"go/token"
 	"path"
 	"strconv"
-	"strings"
 )
 
 // cycleParityShape compares the ordered declaration bodies by resolved import identity.
 //
 // Example: netTypes.Uri and types.Uri normalize alike when their imports match.
-func cycleParityShape(src []byte) (string, error) {
+func cycleParityShape(src []byte, splitOwners map[string]string) (string, error) {
 	files := token.NewFileSet()
 	file, err := goparser.ParseFile(files, "", src, 0)
 	if err != nil {
@@ -31,7 +30,7 @@ func cycleParityShape(src []byte) (string, error) {
 		if spec.Name != nil {
 			alias = spec.Name.Name
 		}
-		aliases[alias] = strings.TrimSuffix(importPath, "/types")
+		aliases[alias] = importPath
 	}
 	var result bytes.Buffer
 	for _, decl := range file.Decls {
@@ -49,7 +48,11 @@ func cycleParityShape(src []byte) (string, error) {
 				}
 				ident, ok := selector.X.(*ast.Ident)
 				if ok && ident.Obj == nil && aliases[ident.Name] != "" {
-					ident.Name = aliases[ident.Name]
+					importPath := aliases[ident.Name]
+					if owner := splitOwners[importPath+"."+selector.Sel.Name]; owner != "" {
+						importPath = owner
+					}
+					ident.Name = importPath
 				}
 				return true
 			})
@@ -64,12 +67,16 @@ func cycleParityShape(src []byte) (string, error) {
 // verifyCycleParity rejects every unexplained declaration or codec difference.
 //
 // Example: moving a guard past a wire slot fails generation.
-func verifyCycleParity(canonical, copy []byte) error {
-	a, err := cycleParityShape(canonical)
+func verifyCycleParity(canonical, copy []byte, splitOwners ...map[string]string) error {
+	var owners map[string]string
+	if len(splitOwners) != 0 {
+		owners = splitOwners[0]
+	}
+	a, err := cycleParityShape(canonical, owners)
 	if err != nil {
 		return fmt.Errorf("canonical: %w", err)
 	}
-	b, err := cycleParityShape(copy)
+	b, err := cycleParityShape(copy, owners)
 	if err != nil {
 		return fmt.Errorf("cycle copy: %w", err)
 	}

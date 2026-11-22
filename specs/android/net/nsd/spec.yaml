@@ -562,6 +562,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mServiceInfo,flags)
+        - unproved argument evaluation mTtl==null?-1:mTtl.getSeconds()
         - ternary mTtl==null?-1:mTtl.getSeconds()
     - name: DiscoveryRequest
       annotations:
@@ -604,12 +605,16 @@ parcelables:
           write_method: bool
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument evaluation newArrayList<>(mSubtypes)
         - expression-derived field NewArrayList<>(mSubtypes)
+        - unproved argument evaluation mTxtRecord.size()
         - expression-derived field Size()
         - skipped for(Stringkey:mTxtRecord.keySet()){byte[]value=mTxtRecord.get(key);if(value!=null){dest.writeInt(1);dest.writeInt(value.length);dest.writeByteArray(value);}else{dest.writeInt(0);}dest.writeString(key);}
         - uncertain dest.writeParcelable(mNetwork,0)
+        - unproved argument evaluation mHostAddresses.size()
         - expression-derived field Size()
         - skipped for(InetAddressaddress:mHostAddresses){InetAddressUtils.parcelInetAddress(dest,address,flags);}
+        - unproved argument evaluation mExpirationTime!=null?mExpirationTime.getEpochSecond():-1
         - ternary mExpirationTime!=null?mExpirationTime.getEpochSecond():-1
     - name: OffloadServiceInfo
       annotations:

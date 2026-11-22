@@ -19,5 +19,5 @@ func TestIncompleteParcelablesConfinesUnsupportedWireKinds(t *testing.T) {
 		{Name: "HotspotNetwork", ConfinedJavaCodec: true, JavaWireFormat: []spec.JavaWireField{{Name: "Extras", WriteMethod: "bundle"}}},
 		{Name: "Legacy", JavaWireFormat: []spec.JavaWireField{{Name: "Extras", WriteMethod: "bundle"}}},
 	}}
-	require.Equal(t, map[string]bool{"android.net.LinkAddress": true, "android.net.HotspotNetwork": true}, IncompleteParcelables([]*spec.PackageSpec{pkg}))
+	require.Equal(t, map[string]bool{"android.net.LinkAddress": true, "android.net.HotspotNetwork": true}, IncompleteParcelables([]*spec.PackageSpec{pkg}, NativeScannerInputs{}))
 }

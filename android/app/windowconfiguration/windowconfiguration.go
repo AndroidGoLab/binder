@@ -23,6 +23,9 @@ type WindowConfiguration struct {
 	MaxBounds            graphics.Rect
 }
 
+// Verify that WindowConfiguration implements the Android parcel body contract.
+//
+// Example: Configuration can delegate to this shared codec.
 var _ parcel.Parcelable = (*WindowConfiguration)(nil)
 
 // MarshalParcel writes the Android Parcelable body without a size header.
@@ -75,6 +78,8 @@ func (s *WindowConfiguration) UnmarshalParcel(
 			if _err = s.AppBounds.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.AppBounds = nil
 		}
 	}
 	if _err := s.MaxBounds.UnmarshalParcel(p); _err != nil {

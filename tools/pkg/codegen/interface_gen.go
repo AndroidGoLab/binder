@@ -246,6 +246,7 @@ func writeStubConstructor(
 
 	// Delegate each method to the impl.
 	for _, m := range decl.Methods {
+		methodOpts := scannerInputOptions(opts, m)
 		goName := AIDLToGoName(m.MethodName)
 		hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 		regular, _ := classifyParams(m.Params)
@@ -255,7 +256,7 @@ func writeStubConstructor(
 		f.P("func (w *%s) %s(", wrapperName, goName)
 		f.P("\tctx context.Context,")
 		for _, param := range regular {
-			goType := interfaceWireType(typeRef, param.Type, opts)
+			goType := interfaceWireType(typeRef, param.Type, methodOpts)
 			f.P("\t%s %s,", wrapNameMap[param], goType)
 		}
 		if hasReturn {
@@ -316,6 +317,7 @@ func writeStubCase(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
+	opts = scannerInputOptions(opts, m)
 	goName := AIDLToGoName(m.MethodName)
 	constName := "Transaction" + interfaceName + goName
 	isOneway := m.Oneway || interfaceOneway
@@ -1185,6 +1187,7 @@ func writeProxyMethod(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
+	opts = scannerInputOptions(opts, m)
 	goName := AIDLToGoName(m.MethodName)
 	isOneway := m.Oneway || interfaceOneway
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
@@ -2592,6 +2595,7 @@ func methodSignature(
 	if len(options) != 0 {
 		opts = options[0]
 	}
+	opts = scannerInputOptions(opts, m)
 	goName := AIDLToGoName(m.MethodName)
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 

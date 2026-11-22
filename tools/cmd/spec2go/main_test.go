@@ -178,7 +178,7 @@ parcelables:
 func TestCompleteClipItemRequiresTypedProjection(t *testing.T) {
 	t.Parallel()
 	specs := t.TempDir()
-	require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(`package: android.content
+	const fixture = `package: android.content
 go_package: android/content
 parcelables:
   - name: Intent
@@ -192,7 +192,22 @@ parcelables:
         elements:
           - name: Intent
             write_method: typed_object
-`), 0o644))
-	err := run(specs, t.TempDir(), "", false, "", 36)
-	require.ErrorContains(t, err, "repeated field Items element Intent")
+`
+	for _, tc := range []struct {
+		extra string
+		ready bool
+	}{
+		{"", false},
+		{"    confined_java_codec: true\n", true},
+		{"    confined_java_codec: true\n    java_wire_notes: [unproved initializer]\n", false},
+	} {
+		src := strings.Replace(fixture, "  - name: Intent\n", "  - name: Intent\n"+tc.extra, 1)
+		require.NoError(t, os.WriteFile(filepath.Join(specs, "spec.yaml"), []byte(src), 0o644))
+		err := run(specs, t.TempDir(), "", false, "", 36)
+		if tc.ready {
+			require.ErrorContains(t, err, "repeated field Items element Intent")
+		} else {
+			require.NoError(t, err)
+		}
+	}
 }

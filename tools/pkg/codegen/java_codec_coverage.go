@@ -5,15 +5,15 @@ import "github.com/AndroidGoLab/binder/tools/pkg/spec"
 // IncompleteParcelables classifies only source-verified selected layouts.
 //
 // Example: a selected LinkAddress is nominal, but a legacy unselected codec is untouched.
-func IncompleteParcelables(packages []*spec.PackageSpec) map[string]bool {
+func IncompleteParcelables(
+	packages []*spec.PackageSpec,
+	scannerInputs NativeScannerInputs,
+) map[string]bool {
 	result := make(map[string]bool)
 	for _, pkg := range packages {
 		for _, decl := range pkg.Parcelables {
 			identity := pkg.AIDLPackage + "." + decl.Name
-			if hasNativeScannerCodec(identity) {
-				if !decl.NativeParcelable {
-					result[identity] = true
-				}
+			if scannerInputs.hasBody(pkg.AIDLPackage, decl.Name) {
 				continue
 			}
 			if decl.ConfinedJavaCodec && !completeJavaLayout(pkg.AIDLPackage, decl) {
@@ -31,7 +31,7 @@ func CompleteJavaParcelables(packages []*spec.PackageSpec) map[string]bool {
 	result := make(map[string]bool)
 	for _, pkg := range packages {
 		for _, decl := range pkg.Parcelables {
-			if completeJavaLayout(pkg.AIDLPackage, decl) {
+			if decl.ConfinedJavaCodec && completeJavaLayout(pkg.AIDLPackage, decl) {
 				result[pkg.AIDLPackage+"."+decl.Name] = true
 			}
 		}

@@ -39,7 +39,7 @@ generate: specs
 
 # Generate bindercli commands from specs.
 cli: specs
-	go run ./tools/cmd/spec2cli -specs specs/ -output cmd/bindercli/
+	go run ./tools/cmd/spec2cli -specs specs/ -output cmd/bindercli/ -native-impls native_impls/
 
 # Generate README from specs.
 readme: specs

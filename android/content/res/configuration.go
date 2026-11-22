@@ -2,6 +2,7 @@ package res
 
 import (
 	"context"
+	"fmt"
 	windowconfiguration "github.com/AndroidGoLab/binder/android/app/windowconfiguration"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -54,13 +55,13 @@ func (s *Configuration) MarshalParcel(
 	p.WriteFloat32(s.FontScale)
 	p.WriteInt32(s.Mcc)
 	p.WriteInt32(s.Mnc)
-	if s.LocaleList != nil {
-		p.WriteInt32(1)
+	p.WriteInt32(1)
+	if s.LocaleList == nil {
+		p.WriteString("")
+	} else {
 		if _err := s.LocaleList.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
-	} else {
-		p.WriteInt32(0)
 	}
 	p.WriteBool(s.UserSetLocale)
 	p.WriteInt32(s.Touchscreen)
@@ -113,6 +114,9 @@ func (s *Configuration) UnmarshalParcel(
 		_flag, _err := p.ReadInt32()
 		if _err != nil {
 			return _err
+		}
+		if _flag == 0 {
+			return fmt.Errorf("Configuration.LocaleList: %w", parcel.ErrIncompleteCodec)
 		}
 		if _flag != 0 {
 			s.LocaleList = &types.LocaleList{}

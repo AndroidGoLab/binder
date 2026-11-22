@@ -202,6 +202,11 @@ func GenerateParcelable(
 	}
 
 	// Parcelable interface compliance.
+	if opts.CurrentDef == windowConfigurationIdentity {
+		f.P("// Verify that WindowConfiguration implements the Android parcel body contract.")
+		f.P("//")
+		f.P("// Example: Configuration can delegate to this shared codec.")
+	}
 	f.P("var _ parcel.Parcelable = (*%s)(nil)", structName)
 	f.P("")
 
@@ -1069,7 +1074,7 @@ func nullableStringSuffix(field parser.JavaWireField) string {
 // Example: Configuration has an unsized body followed by outer callback arguments.
 func isRepairedJavaWireBody(identity string) bool {
 	switch identity {
-	case windowConfigurationIdentity, "android.content.res.Configuration", "android.view.Display.Mode":
+	case windowConfigurationIdentity, "android.content.res.Configuration", "android.view.Display.Mode", "android.net.Network":
 		return true
 	default:
 		return false
@@ -1152,6 +1157,15 @@ func writeJavaWireMarshalParcel(
 			goName := AIDLToGoName(wf.Name)
 			if opts.IncompleteCodecs[wf.GoType] {
 				emitNominalFieldWrite(f, "p", "s."+goName, wf.GoType+" "+structName+"."+goName)
+				continue
+			}
+			if opts.CurrentDef == "android.content.res.Configuration" && goName == "LocaleList" {
+				f.P("\tp.WriteInt32(1)")
+				f.P("\tif s.LocaleList == nil {")
+				f.P("\t\tp.WriteString(\"\")")
+				f.P("\t} else {")
+				f.P("\t\tif _err := s.LocaleList.MarshalParcel(ctx, p); _err != nil { return _err }")
+				f.P("\t}")
 				continue
 			}
 			f.P("\tif s.%s != nil {", goName)
@@ -1438,11 +1452,19 @@ fieldLoop:
 			f.P("\t\tif _err != nil {")
 			f.P("\t\t\treturn _err")
 			f.P("\t\t}")
+			if opts.CurrentDef == "android.content.res.Configuration" && goName == "LocaleList" {
+				f.AddImport("fmt", "")
+				f.P("\t\tif _flag == 0 { return fmt.Errorf(\"Configuration.LocaleList: %%w\", parcel.ErrIncompleteCodec) }")
+			}
 			f.P("\t\tif _flag != 0 {")
 			f.P("\t\t\ts.%s = &%s{}", goName, goType)
 			f.P("\t\t\tif _err = s.%s.UnmarshalParcel(p); _err != nil {", goName)
 			f.P("\t\t\t\treturn _err")
 			f.P("\t\t\t}")
+			if opts.CurrentDef == windowConfigurationIdentity && goName == "AppBounds" {
+				f.P("\t\t} else {")
+				f.P("\t\t\ts.AppBounds = nil")
+			}
 			f.P("\t\t}")
 			f.P("\t}")
 			continue
@@ -1784,7 +1806,7 @@ func resolveJavaWireGoType(
 	aidlQualifiedName string,
 ) string {
 	if typeRef != nil {
-		if aidlQualifiedName == windowConfigurationIdentity {
+		if aidlQualifiedName == windowConfigurationIdentity && typeRef.ImportGraph != nil {
 			return typeRef.ensureImport("android.app.windowconfiguration") + ".WindowConfiguration"
 		}
 		// Check whether importing the target package would create a

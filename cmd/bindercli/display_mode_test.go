@@ -66,7 +66,7 @@ func (f *displayCLITransport) Transact(_ context.Context, handle uint32, _ binde
 func TestDisplayModeCLIUsesDecodedPresence(t *testing.T) {
 	t.Parallel()
 	for _, getter := range []string{"get-user-preferred-display-mode", "get-system-preferred-display-mode"} {
-		for _, body := range []string{"null", "full", "truncated", "remote-error"} {
+		for _, body := range []string{"null", "full", "marker-only", "truncated", "remote-error"} {
 			reply := parcel.New()
 			if body == "remote-error" {
 				binder.WriteStatus(reply, parcel.ErrIncompleteCodec)
@@ -78,14 +78,18 @@ func TestDisplayModeCLIUsesDecodedPresence(t *testing.T) {
 			} else {
 				reply.WriteInt32(1)
 			}
-			if body == "full" {
+			if body == "full" || body == "truncated" {
 				for _, n := range []int32{9, 1920, 1080} {
 					reply.WriteInt32(n)
 				}
 				reply.WriteFloat32(60)
 				reply.WriteFloat32(60)
-				reply.WriteInt32(0)
-				reply.WriteInt32(0)
+				reply.WriteInt32(1)
+				reply.WriteFloat32(30)
+				reply.WriteInt32(1)
+				if body == "full" {
+					reply.WriteInt32(2)
+				}
 			}
 			var out bytes.Buffer
 			root := &cobra.Command{Use: "bindercli", SilenceErrors: true, SilenceUsage: true}
@@ -188,4 +192,21 @@ func TestDisplayModeCLIClearWritesNull(t *testing.T) {
 	require.NoError(t, root.ExecuteContext(conn.WithTransport(t.Context(), transport)))
 	require.GreaterOrEqual(t, len(transport.request), 8)
 	require.Equal(t, []byte{7, 0, 0, 0, 0, 0, 0, 0}, transport.request[len(transport.request)-8:])
+}
+
+// TestCLIRejectsInvalidUnionTagBeforeTransact checks the generated Cobra route.
+//
+// Example: an unknown CAN arm cannot send a partially encoded request.
+func TestCLIRejectsInvalidUnionTagBeforeTransact(t *testing.T) {
+	t.Parallel()
+	transport := &displayCLITransport{}
+	root := &cobra.Command{Use: "bindercli", SilenceErrors: true, SilenceUsage: true}
+	root.PersistentFlags().String("format", "json", "")
+	var out bytes.Buffer
+	root.SetOut(&out)
+	cancli.Register(root)
+	root.SetArgs([]string{"android.hardware.automotive.can.ICanController", "up-bus", "--service-name=can", "--config-interface-id-tag=999"})
+	require.Error(t, root.ExecuteContext(conn.WithTransport(t.Context(), transport)))
+	require.Empty(t, transport.request)
+	require.Empty(t, out.String())
 }

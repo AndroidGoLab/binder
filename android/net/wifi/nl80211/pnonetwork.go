@@ -1,11 +1,6 @@
 package nl80211
 
-import (
-	"fmt"
-	"math"
-
-	"github.com/AndroidGoLab/binder/parcel"
-)
+import "github.com/AndroidGoLab/binder/parcel"
 
 // PnoNetwork is the native network body in wificond/scanning/pno_network.cpp.
 //
@@ -24,11 +19,7 @@ func (s *PnoNetwork) MarshalParcel(p *parcel.Parcel) error {
 	if err := writeScannerByteVector(p, s.Ssid); err != nil {
 		return err
 	}
-	if len(s.Frequencies) > math.MaxInt32 {
-		return fmt.Errorf("too many PNO frequencies: %d", len(s.Frequencies))
-	}
-	p.WriteRequiredIntArray(s.Frequencies)
-	return nil
+	return p.WriteRequiredIntArray(s.Frequencies)
 }
 
 // UnmarshalParcel reads the network body and replaces the receiver on success.

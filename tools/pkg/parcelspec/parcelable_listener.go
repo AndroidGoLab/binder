@@ -6,6 +6,7 @@ import (
 	"unicode"
 
 	"github.com/AndroidGoLab/binder/tools/pkg/javaparser"
+	"github.com/antlr4-go/antlr/v4"
 )
 
 // parcelableListener walks a Java AST and extracts ParcelableSpec
@@ -245,7 +246,7 @@ func (l *parcelableListener) extractFieldsFromBlock(
 			if info, ok := extractSizeVarDecl(lvd); ok {
 				sizeVars[info.varName] = info
 			}
-			if strings.Contains(lvd.GetText(), "=") {
+			if javaExpressionMayHaveEffects(lvd) {
 				l.notes = append(l.notes, "unproved initializer "+lvd.GetText())
 			}
 			continue
@@ -429,6 +430,7 @@ func (l *parcelableListener) extractFieldsFromStatement(
 	// Check for try block: try { ... } catch/finally { ... }
 	// Recurse into the try body to extract write calls.
 	if stmt.TRY() != nil {
+		l.notes = append(l.notes, "unproved try effects "+stmt.GetText())
 		blk := stmt.Block()
 		if blk != nil {
 			return l.extractFieldsFromBlock(blk, condition)
@@ -439,6 +441,7 @@ func (l *parcelableListener) extractFieldsFromStatement(
 	// Check for synchronized block: synchronized(expr) { ... }
 	// Recurse into the body to extract write calls.
 	if stmt.SYNCHRONIZED() != nil {
+		l.notes = append(l.notes, "unproved synchronization effects "+stmt.GetText())
 		blk := stmt.Block()
 		if blk != nil {
 			return l.extractFieldsFromBlock(blk, condition)
@@ -473,6 +476,9 @@ func (l *parcelableListener) extractFieldsFromIfStatement(
 	}
 
 	condExpr := exprs[0]
+	if javaExpressionMayHaveEffects(condExpr) {
+		l.notes = append(l.notes, "unproved condition evaluation "+condExpr.GetText())
+	}
 	condition := l.resolveCondition(condExpr, parentCondition)
 
 	stmts := stmt.AllStatement()
@@ -564,6 +570,17 @@ func (l *parcelableListener) extractFieldFromExpression(
 			argCount = len(args.ExpressionList().AllExpression())
 		}
 
+		if javaExpressionMayHaveEffects(memberRef.Expression()) {
+			l.notes = append(l.notes, "unproved delegate receiver evaluation "+receiverText)
+		}
+		if argCount != 0 {
+			for _, arg := range args.ExpressionList().AllExpression() {
+				if javaExpressionMayHaveEffects(arg) {
+					l.notes = append(l.notes, "unproved delegate argument evaluation "+arg.GetText())
+				}
+			}
+		}
+
 		destinationIndex := 0
 		staticHelper := argCount >= 3 && len(receiverText) > 0 && unicode.IsUpper(rune(receiverText[0]))
 		if staticHelper {
@@ -633,6 +650,12 @@ func (l *parcelableListener) extractFieldFromExpression(
 	allExprs := exprList.AllExpression()
 	if len(allExprs) == 0 {
 		return nil
+	}
+
+	for _, arg := range allExprs {
+		if javaExpressionMayHaveEffects(arg) {
+			l.notes = append(l.notes, "unproved argument evaluation "+arg.GetText())
+		}
 	}
 
 	argText := allExprs[0].GetText()
@@ -819,4 +842,33 @@ func extractSimpleTypeName(text string) string {
 		text = text[idx+1:]
 	}
 	return text
+}
+
+// javaExpressionMayHaveEffects detects evaluation not proven by the wire extractor.
+//
+// Example: fetch(dest).mId contains a method call even though the field is mId.
+func javaExpressionMayHaveEffects(node antlr.Tree) bool {
+	switch n := node.(type) {
+	case *javaparser.MethodCallContext, *javaparser.ObjectCreationExpressionContext,
+		*javaparser.PostIncrementDecrementOperatorExpressionContext:
+		return true
+	case *javaparser.UnaryOperatorExpressionContext:
+		if op := n.GetPrefix(); op != nil && (op.GetText() == "++" || op.GetText() == "--") {
+			return true
+		}
+	case *javaparser.BinaryOperatorExpressionContext:
+		if op := n.GetBop(); op != nil && strings.HasSuffix(op.GetText(), "=") {
+			switch op.GetText() {
+			case "==", "!=", "<=", ">=":
+			default:
+				return true
+			}
+		}
+	}
+	for i := range node.GetChildCount() {
+		if javaExpressionMayHaveEffects(node.GetChild(i)) {
+			return true
+		}
+	}
+	return false
 }
