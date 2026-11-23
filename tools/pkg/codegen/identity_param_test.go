@@ -1,6 +1,10 @@
 package codegen
 
 import (
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"go/types"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -186,6 +190,54 @@ func TestClassifyParams_NoIdentity(t *testing.T) {
 	assert.Empty(t, identity)
 }
 
+// requireProxyMethodSignature checks the callable proxy signature, not local result identifiers.
+//
+// Example: error-only methods may name their error without exposing auto-filled identity parameters.
+func requireProxyMethodSignature(
+	t *testing.T,
+	src []byte,
+	proxy string,
+	method string,
+	params []string,
+	results []string,
+) {
+	t.Helper()
+	file, err := parser.ParseFile(token.NewFileSet(), "generated.go", src, parser.AllErrors|parser.SkipObjectResolution)
+	require.NoError(t, err)
+
+	for _, decl := range file.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Name.Name != method || fn.Recv == nil || len(fn.Recv.List) != 1 {
+			continue
+		}
+		if types.ExprString(fn.Recv.List[0].Type) != "*"+proxy {
+			continue
+		}
+
+		var gotParams []string
+		for _, field := range fn.Type.Params.List {
+			paramType := types.ExprString(field.Type)
+			for _, name := range field.Names {
+				gotParams = append(gotParams, name.Name+" "+paramType)
+			}
+			require.NotEmpty(t, field.Names, "proxy parameter must be named")
+		}
+
+		require.NotNil(t, fn.Type.Results)
+		var gotResults []string
+		for _, field := range fn.Type.Results.List {
+			resultType := types.ExprString(field.Type)
+			for range max(1, len(field.Names)) {
+				gotResults = append(gotResults, resultType)
+			}
+		}
+		require.Equal(t, params, gotParams)
+		require.Equal(t, results, gotResults)
+		return
+	}
+	require.FailNowf(t, "generated proxy method not found", "%s.%s", proxy, method)
+}
+
 func TestGenerateInterface_IdentityParamAutoFilled(t *testing.T) {
 	doc := parseAIDL(t, `
 		package test;
@@ -205,7 +257,6 @@ func TestGenerateInterface_IdentityParamAutoFilled(t *testing.T) {
 	src, err := GenerateInterface(decl, "test", "test.ILocationManager")
 	require.NoError(t, err)
 
-	assertValidGo(t, src)
 	assertFormattedGo(t, src)
 
 	srcStr := string(src)
@@ -216,7 +267,8 @@ func TestGenerateInterface_IdentityParamAutoFilled(t *testing.T) {
 
 	// The proxy method signature should omit identity params but keep
 	// regular params. Check the proxy func declaration specifically.
-	assert.Contains(t, srcStr, "func (p *LocationManagerProxy) RegisterListener(\n\tctx context.Context,\n\tprovider string,\n\tlistenerId string,\n) error {")
+	requireProxyMethodSignature(t, src, "LocationManagerProxy", "RegisterListener",
+		[]string{"ctx context.Context", "provider string", "listenerId string"}, []string{"error"})
 
 	// Identity should be fetched from the binder.
 	assert.Contains(t, srcStr, "_identity := p.Remote.Identity()")
@@ -240,13 +292,13 @@ func TestGenerateInterface_IdentityParamIntType(t *testing.T) {
 	src, err := GenerateInterface(decl, "test", "test.IService")
 	require.NoError(t, err)
 
-	assertValidGo(t, src)
 	assertFormattedGo(t, src)
 
 	srcStr := string(src)
 
 	// The proxy method signature should only have the regular param.
-	assert.Contains(t, srcStr, "func (p *ServiceProxy) DoWork(\n\tctx context.Context,\n\tname string,\n) error {")
+	requireProxyMethodSignature(t, src, "ServiceProxy", "DoWork",
+		[]string{"ctx context.Context", "name string"}, []string{"error"})
 
 	// The interface should omit identity params, matching the proxy.
 	assert.Contains(t, srcStr, "DoWork(ctx context.Context, name string) error")
@@ -299,14 +351,14 @@ func TestGenerateInterface_AmbiguousPackageNameNotAutoFilled(t *testing.T) {
 	src, err := GenerateInterface(decl, "test", "test.IInstaller")
 	require.NoError(t, err)
 
-	assertValidGo(t, src)
 	assertFormattedGo(t, src)
 
 	srcStr := string(src)
 
 	// The proxy signature should keep "packageName" (ambiguous) but
 	// omit "callingPackage" (unambiguous identity param).
-	assert.Contains(t, srcStr, "func (p *InstallerProxy) Install(\n\tctx context.Context,\n\tpackageName string,\n) error {")
+	requireProxyMethodSignature(t, src, "InstallerProxy", "Install",
+		[]string{"ctx context.Context", "packageName string"}, []string{"error"})
 
 	// "callingPackage" should be auto-filled from identity.
 	assert.Contains(t, srcStr, "_identity.PackageName")
@@ -326,13 +378,13 @@ func TestGenerateInterface_IdentityParamWithReturn(t *testing.T) {
 	src, err := GenerateInterface(decl, "test", "test.IService")
 	require.NoError(t, err)
 
-	assertValidGo(t, src)
 	assertFormattedGo(t, src)
 
 	srcStr := string(src)
 
 	// The proxy signature should omit opPackageName and return (int32, error).
-	assert.Contains(t, srcStr, "func (p *ServiceProxy) GetCount(\n\tctx context.Context,\n\tname string,\n) (int32, error) {")
+	requireProxyMethodSignature(t, src, "ServiceProxy", "GetCount",
+		[]string{"ctx context.Context", "name string"}, []string{"int32", "error"})
 
 	// The interface should omit identity params, matching the proxy.
 	assert.Contains(t, srcStr, "GetCount(ctx context.Context, name string) (int32, error)")

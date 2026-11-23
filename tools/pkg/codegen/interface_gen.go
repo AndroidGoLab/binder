@@ -1191,6 +1191,8 @@ func writeProxyMethod(
 	goName := AIDLToGoName(m.MethodName)
 	isOneway := m.Oneway || interfaceOneway
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
+	methodConst := "Method" + interfaceName + goName
+	operation := descriptorConst + ` + "." + ` + methodConst
 
 	// Classify parameters: some are auto-filled from CallerIdentity
 	// and omitted from the proxy method signature.
@@ -1205,16 +1207,12 @@ func writeProxyMethod(
 		goType := interfaceWireType(typeRef, param.Type, opts)
 		f.P("\t%s %s,", nameMap[param], goType)
 	}
+	// Name the results so deferred cleanup can preserve or augment the returned error.
 	if hasReturn {
 		goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
-		f.P(") (%s, error) {", goRetType)
+		f.P(") (_result %s, _err error) {", goRetType)
 	} else {
-		f.P(") error {")
-	}
-
-	// Declare _result early so it is available in error paths.
-	if hasReturn {
-		f.P("\tvar _result %s", interfaceWireType(typeRef, m.ReturnType, opts))
+		f.P(") (_err error) {")
 	}
 	for _, param := range regularParams {
 		if param.Direction == parser.DirectionOut {
@@ -1233,6 +1231,7 @@ func writeProxyMethod(
 
 	// Build and write data parcel.
 	f.P("\t_data := parcel.New()")
+	writeProxyParcelCleanup(f, "\t", "_data", operation, "request")
 	needsContext := methodNeedsNativeContext(m, opts)
 	if needsContext {
 		f.P("\t_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)")
@@ -1240,7 +1239,6 @@ func writeProxyMethod(
 		f.P("\t_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)")
 		f.P("\t_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))")
 	}
-	f.P("\tdefer _data.Recycle()")
 	f.P("\t_data.WriteInterfaceToken(%s)", descriptorConst)
 
 	// Collect "wire params" — input parameters that are serialized
@@ -1287,7 +1285,6 @@ func writeProxyMethod(
 	// Use ResolveCode so the proxy asks the transport for the correct
 	// transaction code. The proxy returns an error if the method cannot
 	// be resolved, instead of silently falling back to a compiled constant.
-	methodConst := "Method" + interfaceName + AIDLToGoName(m.MethodName)
 	f.AddImport("fmt", "")
 	f.P("")
 	f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
@@ -1299,26 +1296,23 @@ func writeProxyMethod(
 	}
 	f.P("\t}")
 	f.P("")
+	// The transport borrows the request. Any distinct reply is ours even on failure.
+	f.P("\t_reply, _err := p.Remote.Transact(ctx, _code, %s, _data)", flags)
+	f.P("\t_replyOwned := _reply != nil && _reply != _data")
+	f.P("\tif _replyOwned {")
+	writeProxyParcelCleanup(f, "\t\t", "_reply", operation, "reply")
+	f.P("\t}")
 	if isOneway {
-		// Oneway methods do not receive a reply from the kernel.
-		f.P("\t_, _err = p.Remote.Transact(ctx, _code, %s, _data)", flags)
-		if hasReturn {
-			f.P("\treturn _result, _err")
-		} else {
-			f.P("\treturn _err")
-		}
+		// A one-way transaction can return an empty or unexpected distinct parcel.
+		// Dispose it without reading any status or changing a committed send.
+		f.P("\t%s", errReturnStr(hasReturn))
 	} else {
-		f.P("\t_reply, _err := p.Remote.Transact(ctx, _code, %s, _data)", flags)
-		if hasReturn {
-			f.P("\tif _err != nil {")
-			f.P("\t\treturn _result, _err")
-			f.P("\t}")
-		} else {
-			f.P("\tif _err != nil {")
-			f.P("\t\treturn _err")
-			f.P("\t}")
-		}
-		f.P("\tdefer _reply.Recycle()")
+		f.P("\tif _err != nil {")
+		f.P("\t\t%s", errReturnStr(hasReturn))
+		f.P("\t}")
+		f.P("\tif !_replyOwned {")
+		f.P("\t\treturn %sfmt.Errorf(\"%%s: expected a non-nil reply distinct from the request\", %s)", codecErrorPrefix(hasReturn), operation)
+		f.P("\t}")
 		if needsContext {
 			f.P("\t_reply.SetTargetAPILevel(_data.TargetAPILevel())")
 			f.P("\tif _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {")
@@ -1330,11 +1324,7 @@ func writeProxyMethod(
 		// Read status.
 		f.P("")
 		f.P("\tif _err = binder.ReadStatus(_reply); _err != nil {")
-		if hasReturn {
-			f.P("\t\treturn _result, _err")
-		} else {
-			f.P("\t\treturn _err")
-		}
+		f.P("\t\t%s", errReturnStr(hasReturn))
 		f.P("\t}")
 
 		// AIDL writes the return value before out/inout arguments.
@@ -1362,6 +1352,23 @@ func writeProxyMethod(
 
 	f.P("}")
 	f.P("")
+}
+
+// writeProxyParcelCleanup emits delayed recycling for a parcel owned by the generated method.
+//
+// Example: register request cleanup before marshaling and reply cleanup before checking the transport error.
+func writeProxyParcelCleanup(
+	f *GoFile,
+	indent string,
+	parcelVar string,
+	operation string,
+	role string,
+) {
+	f.P("%sdefer func() {", indent)
+	f.P("%s\tif _cleanupErr := %s.Recycle(); _cleanupErr != nil {", indent, parcelVar)
+	f.P("%s\t\tbinder.ReportParcelRecycleError(ctx, &_err, %s, %q, _cleanupErr)", indent, operation, role)
+	f.P("%s\t}", indent)
+	f.P("%s}()", indent)
 }
 
 // writeAllParamsNormally writes all wire params to the parcel in compiled

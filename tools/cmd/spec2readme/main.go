@@ -747,10 +747,13 @@ func NewActivityManagerProxy(remote binder.IBinder) *ActivityManagerProxy {
     return &ActivityManagerProxy{Remote: remote}
 }
 
-func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, error) {
-    var _result int32
+func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (_result int32, _err error) {
     _data := parcel.New()
-    defer _data.Recycle()
+    defer func() {
+        if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
+            binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "request", _cleanupErr)
+        }
+    }()
     _data.WriteInterfaceToken(DescriptorIActivityManager)
 
     _code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetProcessLimit)
@@ -759,10 +762,20 @@ func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, erro
     }
 
     _reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+    _replyOwned := _reply != nil && _reply != _data
+    if _replyOwned {
+        defer func() {
+            if _cleanupErr := _reply.Recycle(); _cleanupErr != nil {
+                binder.ReportParcelRecycleError(ctx, &_err, DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit, "reply", _cleanupErr)
+            }
+        }()
+    }
     if _err != nil {
         return _result, _err
     }
-    defer _reply.Recycle()
+    if !_replyOwned {
+        return _result, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIActivityManager+"."+MethodIActivityManagerGetProcessLimit)
+    }
 
     if _err = binder.ReadStatus(_reply); _err != nil {
         return _result, _err
@@ -775,6 +788,10 @@ func (p *ActivityManagerProxy) GetProcessLimit(ctx context.Context) (int32, erro
     return _result, nil
 }
 ` + "```" + `
+
+The proxy owns its request and any distinct reply, even when the transport returns an error.
+One-way calls discard such replies without decoding them. A cleanup failure is joined to an
+existing error or logged without changing a successful call's outcome.
 `
 }
 
