@@ -235,7 +235,12 @@ func TestAndroid14PhysicalDisplayInfo(t *testing.T) {
 // Example: decode a physical display configuration returned by SurfaceFlinger.
 func TestAndroid10DisplayInfo(t *testing.T) {
 	p := parcel.New()
-	defer p.Recycle()
+	t.Cleanup(
+		// Check disposal after the test has finished reading the legacy parcel.
+		//
+		// Example: fail the fixture if parcel cleanup fails.
+		func() { require.NoError(t, p.Recycle()) },
+	)
 	p.WriteUint32(1080)
 	p.WriteUint32(2400)
 	p.WriteFloat32(420)
@@ -259,7 +264,12 @@ func TestAndroid10DisplayInfo(t *testing.T) {
 // Example: select the active mode from a dynamic display info reply.
 func TestAndroid14DisplayModes(t *testing.T) {
 	p := parcel.New()
-	defer p.Recycle()
+	t.Cleanup(
+		// Check disposal after the test has exercised both reads of the modes parcel.
+		//
+		// Example: do not reset the parcel before testing the malformed second read.
+		func() { require.NoError(t, p.Recycle()) },
+	)
 	outer := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1)
 	p.WriteInt32(1)

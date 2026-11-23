@@ -2,7 +2,6 @@ package camera
 
 import (
 	"context"
-	"errors"
 	"fmt"
 
 	fwkDevice "github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device"
@@ -26,12 +25,12 @@ func CreateStreamWithSurface(
 	data.SetTargetAPILevel(capabilities.APILevel)
 	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
 	defer
-		// Recycle the request to release its local producer registration lease.
-		//
-		// Example: allow producer unregistration after stream creation fails.
-		func() {
-			_err = errors.Join(_err, data.Recycle())
-		}()
+	// Recycle the request to release its local producer registration lease.
+	//
+	// Example: allow producer unregistration after stream creation fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "CreateStreamWithSurface", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 
 	data.WriteInt32(1) // non-null OutputConfiguration
@@ -69,10 +68,21 @@ func CreateStreamWithSurface(
 		0,
 		data,
 	)
+	if reply != nil && reply != data {
+		defer
+		// Release the owned stream creation reply.
+		//
+		// Example: close unread descriptors even when creation failed.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "CreateStreamWithSurface", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return 0, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return 0, fmt.Errorf("create stream: missing or aliased reply")
+	}
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return 0, fmt.Errorf("status: %w", err)
@@ -90,8 +100,15 @@ func CreateDefaultRequest(
 	ctx context.Context,
 	deviceUser fwkDevice.ICameraDeviceUser,
 	templateId fwkDevice.TemplateId,
-) ([]byte, error) {
+) (_ []byte, _err error) {
 	data := parcel.New()
+	defer
+	// Release the owned metadata request.
+	//
+	// Example: keep successfully decoded metadata on cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "CreateDefaultRequest", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(int32(templateId))
 
@@ -101,10 +118,21 @@ func CreateDefaultRequest(
 		0,
 		data,
 	)
+	if reply != nil && reply != data {
+		defer
+		// Release the metadata reply after decode or transport failure.
+		//
+		// Example: dispose of a failed reply without reading metadata.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "CreateDefaultRequest", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return nil, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return nil, fmt.Errorf("create default request: missing or aliased reply")
+	}
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("status: %w", err)
@@ -138,10 +166,17 @@ func SubmitRequest(
 	deviceUser fwkDevice.ICameraDeviceUser,
 	captureReq fwkDevice.CaptureRequest,
 	isRepeating bool,
-) (fwkDevice.SubmitInfo, error) {
+) (_ fwkDevice.SubmitInfo, _err error) {
 	var result fwkDevice.SubmitInfo
 
 	data := parcel.New()
+	defer
+	// Release the capture request, including leases acquired before a marshal error.
+	//
+	// Example: a successfully submitted request stays committed on cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "SubmitRequest", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // requestList: array of 1
 	data.WriteInt32(1) // non-null indicator
@@ -156,10 +191,21 @@ func SubmitRequest(
 		0,
 		data,
 	)
+	if reply != nil && reply != data {
+		defer
+		// Release the capture reply after decode or transport failure.
+		//
+		// Example: close unread descriptors without discarding a valid submission result.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "SubmitRequest", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return result, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return result, fmt.Errorf("submit request: missing or aliased reply")
+	}
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return result, fmt.Errorf("status: %w", err)

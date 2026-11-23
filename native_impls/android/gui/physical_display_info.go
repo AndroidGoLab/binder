@@ -99,7 +99,7 @@ func PhysicalDisplayIDs(
 	ctx context.Context,
 	remote binder.IBinder,
 	api int,
-) ([]uint64, error) {
+) (_ []uint64, _err error) {
 	if remote == nil {
 		return nil, fmt.Errorf("missing SurfaceFlinger service")
 	}
@@ -118,13 +118,30 @@ func PhysicalDisplayIDs(
 		return nil, fmt.Errorf("unsupported SurfaceFlinger API %d", api)
 	}
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Release the physical ID request after its reply.
+	//
+	// Example: preserve the decoded identifiers on cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "PhysicalDisplayIDs", "request", p.Recycle())
+	}()
 	p.WriteInterfaceToken(android10ComposerDescriptor)
 	r, err := remote.Transact(ctx, android10GetPhysicalDisplayIDs, 0, p)
+	if r != nil && r != p {
+		defer
+		// Release the distinct ID reply even on transport failure.
+		//
+		// Example: close unread descriptors without decoding a failed reply.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "PhysicalDisplayIDs", "reply", r.Recycle())
+		}()
+	}
 	if err != nil {
 		return nil, err
 	}
-	defer r.Recycle()
+	if r == nil || r == p {
+		return nil, fmt.Errorf("physical display IDs: missing or aliased reply")
+	}
 	count, err := r.ReadInt32()
 	if err != nil {
 		return nil, err
@@ -150,7 +167,7 @@ func GetPhysicalDisplayInfo(
 	remote binder.IBinder,
 	api int,
 	id uint64,
-) (PhysicalDisplayInfo, error) {
+) (_ PhysicalDisplayInfo, _err error) {
 	var info PhysicalDisplayInfo
 	if remote == nil {
 		return info, fmt.Errorf("missing SurfaceFlinger service")
@@ -170,15 +187,32 @@ func GetPhysicalDisplayInfo(
 			return info, fmt.Errorf("display state: %w", err)
 		}
 		p := parcel.New()
-		defer p.Recycle()
+		defer
+		// Release the dynamic display info request after its reply.
+		//
+		// Example: keep the resulting mode and density on cleanup-only failure.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "GetDynamicDisplayInfoFromId", "request", p.Recycle())
+		}()
 		p.WriteInterfaceToken(DescriptorISurfaceComposer)
 		p.WriteUint64(id)
 		code := binder.TransactionCode(TransactionISurfaceComposerGetDynamicDisplayInfoFromId)
 		r, err := remote.Transact(ctx, code, 0, p)
+		if r != nil && r != p {
+			defer
+			// Release the distinct dynamic display reply.
+			//
+			// Example: dispose of an error reply without reading its status.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "GetDynamicDisplayInfoFromId", "reply", r.Recycle())
+			}()
+		}
 		if err != nil {
 			return info, err
 		}
-		defer r.Recycle()
+		if r == nil || r == p {
+			return info, fmt.Errorf("dynamic display info: missing or aliased reply")
+		}
 		if err = binder.ReadStatus(r); err != nil {
 			return info, err
 		}
@@ -202,47 +236,88 @@ func GetPhysicalDisplayInfo(
 	if api != android10API {
 		return info, fmt.Errorf("unsupported SurfaceFlinger API %d", api)
 	}
-	p := parcel.New()
-	defer p.Recycle()
-	p.WriteInterfaceToken(android10ComposerDescriptor)
-	p.WriteUint64(id)
-	r, err := remote.Transact(ctx, android10GetPhysicalDisplayToken, 0, p)
+	tokenRequest := parcel.New()
+	defer
+	// Release the request for the legacy display token.
+	//
+	// Example: retain a resolved display despite a cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "get physical display token", "request", tokenRequest.Recycle())
+	}()
+	tokenRequest.WriteInterfaceToken(android10ComposerDescriptor)
+	tokenRequest.WriteUint64(id)
+	r, err := remote.Transact(ctx, android10GetPhysicalDisplayToken, 0, tokenRequest)
 	if err != nil {
+		if r != nil && r != tokenRequest {
+			binder.ReportParcelRecycleError(ctx, &err, "get physical display token", "reply", r.Recycle())
+		}
 		return info, err
+	}
+	if r == nil || r == tokenRequest {
+		return info, fmt.Errorf("get physical display token: missing or aliased reply")
 	}
 	token, present, err := r.ReadNullableStrongBinderLegacy()
-	r.Recycle()
+	if err == nil && !present {
+		err = fmt.Errorf("display %d not found", id)
+	}
+	binder.ReportParcelRecycleError(ctx, &err, "get physical display token", "reply", r.Recycle())
 	if err != nil {
 		return info, err
 	}
-	if !present {
-		return info, fmt.Errorf("display %d not found", id)
-	}
-	p = parcel.New()
-	defer p.Recycle()
-	p.WriteInterfaceToken(android10ComposerDescriptor)
-	p.WriteStrongBinderLegacy(token)
-	r, err = remote.Transact(ctx, android10GetActiveConfig, 0, p)
+	activeRequest := parcel.New()
+	defer
+	// Release the request for the active legacy mode.
+	//
+	// Example: keep the selected mode when only disposal fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "get active display config", "request", activeRequest.Recycle())
+	}()
+	activeRequest.WriteInterfaceToken(android10ComposerDescriptor)
+	activeRequest.WriteStrongBinderLegacy(token)
+	r, err = remote.Transact(ctx, android10GetActiveConfig, 0, activeRequest)
 	if err != nil {
+		if r != nil && r != activeRequest && r != tokenRequest {
+			binder.ReportParcelRecycleError(ctx, &err, "get active display config", "reply", r.Recycle())
+		}
 		return info, err
+	}
+	if r == nil || r == activeRequest || r == tokenRequest {
+		return info, fmt.Errorf("get active display config: missing or aliased reply")
 	}
 	active, err := r.ReadInt32()
-	r.Recycle()
+	if err == nil && active < 0 {
+		err = fmt.Errorf("get active display config: %d", active)
+	}
+	binder.ReportParcelRecycleError(ctx, &err, "get active display config", "reply", r.Recycle())
 	if err != nil {
 		return info, err
 	}
-	if active < 0 {
-		return info, fmt.Errorf("get active display config: %d", active)
+	configRequest := parcel.New()
+	defer
+	// Release the legacy configuration-list request after its reply.
+	//
+	// Example: return valid physical display metadata despite a cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "get display configs", "request", configRequest.Recycle())
+	}()
+	configRequest.WriteInterfaceToken(android10ComposerDescriptor)
+	configRequest.WriteStrongBinderLegacy(token)
+	r, err = remote.Transact(ctx, android10GetDisplayConfigs, 0, configRequest)
+	if r != nil && r != configRequest && r != activeRequest && r != tokenRequest {
+		defer
+		// Release the distinct configuration-list reply.
+		//
+		// Example: dispose of unread reply resources when Transport failed.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "get display configs", "reply", r.Recycle())
+		}()
 	}
-	p = parcel.New()
-	defer p.Recycle()
-	p.WriteInterfaceToken(android10ComposerDescriptor)
-	p.WriteStrongBinderLegacy(token)
-	r, err = remote.Transact(ctx, android10GetDisplayConfigs, 0, p)
 	if err != nil {
 		return info, err
 	}
-	defer r.Recycle()
+	if r == nil || r == configRequest || r == activeRequest || r == tokenRequest {
+		return info, fmt.Errorf("get display configs: missing or aliased reply")
+	}
 	status, err := r.ReadInt32()
 	if err != nil {
 		return info, err
