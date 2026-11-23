@@ -38,7 +38,13 @@ func (ci *ComponentInterface) GetConfigurable(
 	if err != nil {
 		return nil, fmt.Errorf("getConfigurable transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after obtaining its configurable handle.
+	//
+	// Example: return a valid Configurable even when unrelated cleanup fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ComponentInterface.GetConfigurable", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 28 {

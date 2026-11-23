@@ -98,7 +98,7 @@ func (sm *ServiceManager) lookupService(
 	name ServiceName,
 	method string,
 	legacyCode binder.TransactionCode,
-) (binder.IBinder, error) {
+) (_ binder.IBinder, _err error) {
 	transport, err := sm.transport()
 	if err != nil {
 		return nil, err
@@ -114,20 +114,46 @@ func (sm *ServiceManager) lookupService(
 		}
 	}
 
-	data := parcel.New()
-	defer data.Recycle()
-	data.WriteInterfaceToken(serviceManagerDescriptor)
+	canonical := parcel.New()
+	defer
+	// Finish the original lookup request after any adapted request.
+	//
+	// Example: preserve a successfully decoded service handle.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, method, "request", canonical.Recycle())
+	}()
+	canonical.WriteInterfaceToken(serviceManagerDescriptor)
+	data := canonical
 	if legacy {
-		data = data.Android10Request()
-		defer data.Recycle()
+		data = canonical.Android10Request()
+		if data != canonical {
+			defer
+			// Release the distinct Android 10 request before its original.
+			//
+			// Example: dispose of the handwritten lookup envelope.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, method, "adapted request", data.Recycle())
+			}()
+		}
 	}
 	data.WriteString16(string(name))
 
 	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	if reply != nil && reply != data && reply != canonical {
+		defer
+		// Release the owned lookup reply after decoding or transport failure.
+		//
+		// Example: discard unread descriptors when the transport rejects a lookup.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, method, "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return nil, err
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data || reply == canonical {
+		return nil, fmt.Errorf("%s: missing or aliased reply", method)
+	}
 
 	// The Android 10 service manager returns a single zero word when absent.
 	if legacy && reply.Len() == legacyMissingReplySize {
@@ -205,15 +231,32 @@ func (sm *ServiceManager) ListServices(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the list request after its reply.
+	//
+	// Example: retain the decoded list despite a cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ListServices", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
 	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	if reply != nil && reply != data {
+		defer
+		// Release the owned list reply even on transport failure.
+		//
+		// Example: close unread reply descriptors without parsing a failed transaction.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "ListServices", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return nil, fmt.Errorf("servicemanager: ListServices: %w", err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return nil, fmt.Errorf("servicemanager: ListServices: missing or aliased reply")
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("servicemanager: ListServices: %w", err)
@@ -253,13 +296,12 @@ func (sm *ServiceManager) listServicesAndroid10(
 ) ([]ServiceName, error) {
 	services := make([]ServiceName, 0)
 	for index := int32(0); ; index++ {
-		name, err := sm.listServiceAndroid10(ctx, index)
+		name, present, err := sm.listServiceAndroid10(ctx, index)
 		if err != nil {
-			var status *aidlerrors.TransactionStatusError
-			if errors.As(err, &status) && status.Code == legacyListEndStatus {
-				return services, nil
-			}
 			return nil, fmt.Errorf("servicemanager: ListServices: service %d: %w", index, err)
+		}
+		if !present {
+			return services, nil
 		}
 		// Probe the terminal index before rejecting another successful entry.
 		if index == maxServiceCount {
@@ -269,33 +311,62 @@ func (sm *ServiceManager) listServicesAndroid10(
 	}
 }
 
-// listServiceAndroid10 requests a single native service name at index.
+// listServiceAndroid10 requests one native service name, or reports the end.
 //
 // Example: decode a raw String16 reply without an AIDL status or vector header.
 func (sm *ServiceManager) listServiceAndroid10(
 	ctx context.Context,
 	index int32,
-) (ServiceName, error) {
+) (_ ServiceName, _ bool, _err error) {
 	if err := ctx.Err(); err != nil {
-		return "", err
+		return "", false, err
 	}
 	canonical := parcel.New()
-	defer canonical.Recycle()
+	defer
+	// Release the canonical request after its derived request and reply.
+	//
+	// Example: keep the native list termination and the checked cleanup separate.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ListServices Android 10", "request", canonical.Recycle())
+	}()
 	canonical.WriteInterfaceToken(serviceManagerDescriptor)
 	data := canonical.Android10Request()
-	defer data.Recycle()
+	if data != canonical {
+		defer
+		// Dispose of the legacy request for this index.
+		//
+		// Example: release all request parcels before probing the next index.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "ListServices Android 10", "adapted request", data.Recycle())
+		}()
+	}
 	data.WriteInt32(index)
 	data.WriteInt32(dumpFlagPriorityAll)
 	reply, err := sm.remote.Transact(ctx, legacyListServicesTransaction, 0, data)
-	if err != nil {
-		return "", err
+	if reply != nil && reply != data && reply != canonical {
+		defer
+		// Dispose of this index's reply even on the native end status.
+		//
+		// Example: log cleanup failure without turning list completion into failure.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "ListServices Android 10", "reply", reply.Recycle())
+		}()
 	}
-	defer reply.Recycle()
+	if err != nil {
+		var status *aidlerrors.TransactionStatusError
+		if errors.As(err, &status) && status.Code == legacyListEndStatus {
+			return "", false, nil
+		}
+		return "", false, err
+	}
+	if reply == nil || reply == data || reply == canonical {
+		return "", false, fmt.Errorf("missing or aliased reply")
+	}
 	name, err := reply.ReadString16()
 	if err != nil {
-		return "", fmt.Errorf("reading service %d: %w", index, err)
+		return "", false, fmt.Errorf("reading service %d: %w", index, err)
 	}
-	return ServiceName(name), nil
+	return ServiceName(name), true, nil
 }
 
 // IsDeclared checks whether a service is declared in the VINTF manifest.
@@ -312,15 +383,32 @@ func (sm *ServiceManager) IsDeclared(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request after its reply.
+	//
+	// Example: retain a valid declaration result despite cleanup failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "IsDeclared", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 
 	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	if reply != nil && reply != data {
+		defer
+		// Release any owned declaration reply.
+		//
+		// Example: discard a distinct reply accompanying a transport error.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "IsDeclared", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return false, fmt.Errorf("servicemanager: IsDeclared(%q): %w", name, err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return false, fmt.Errorf("servicemanager: IsDeclared: missing or aliased reply")
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return false, fmt.Errorf("servicemanager: IsDeclared(%q): %w", name, err)
@@ -363,7 +451,13 @@ func (sm *ServiceManager) AddService(
 	capabilities := binder.ProtocolCapabilitiesFromBinder(sm.remote)
 	data.SetTargetAPILevel(capabilities.APILevel)
 	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
-	defer data.Recycle()
+	defer
+	// Release the request and its registration leases.
+	//
+	// Example: do not report a committed service publication as failed.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "AddService", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 	if err := binder.WriteBinderToParcel(ctx, data, stub, transport); err != nil {
@@ -378,10 +472,21 @@ func (sm *ServiceManager) AddService(
 	data.WriteInt32(dumpPriority)
 
 	reply, err := sm.remote.Transact(ctx, code, 0, data)
+	if reply != nil && reply != data {
+		defer
+		// Release any owned publication reply.
+		//
+		// Example: close unread descriptors even if the transaction failed.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "AddService", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return fmt.Errorf("servicemanager: AddService(%q): missing or aliased reply", name)
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return fmt.Errorf("servicemanager: AddService(%q): %w", name, err)

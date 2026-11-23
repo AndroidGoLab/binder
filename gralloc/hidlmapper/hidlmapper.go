@@ -110,7 +110,13 @@ func (m *Mapper) ImportBuffer(
 	if err != nil {
 		return 0, fmt.Errorf("importBuffer transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after decoding the imported token.
+	//
+	// Example: retain a successfully imported token despite an unrelated cleanup failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Mapper.ImportBuffer", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 16 {
@@ -156,7 +162,13 @@ func (m *Mapper) FreeBuffer(
 	if err != nil {
 		return fmt.Errorf("freeBuffer transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after testing the free status.
+	//
+	// Example: do not report an already freed buffer as still live.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Mapper.FreeBuffer", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 4 {
@@ -219,7 +231,13 @@ func (m *Mapper) Lock(
 	if err != nil {
 		return fmt.Errorf("lock transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after checking the lock status.
+	//
+	// Example: report a cleanup failure without invalidating a successful lock.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Mapper.Lock", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 4 {
@@ -273,7 +291,13 @@ func (m *Mapper) LockYCbCr(
 	if err != nil {
 		return fmt.Errorf("lockYCbCr transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after checking the YCbCr lock status.
+	//
+	// Example: keep the original status error when disposal succeeds.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Mapper.LockYCbCr", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 4 {
@@ -314,7 +338,13 @@ func (m *Mapper) Unlock(
 	if err != nil {
 		return fmt.Errorf("unlock transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after validating the unlock.
+	//
+	// Example: report a release fence close failure without retrying the unlock.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Mapper.Unlock", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 4 {

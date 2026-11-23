@@ -89,7 +89,13 @@ func (s *ComponentStore) ListComponents(
 	if err != nil {
 		return nil, fmt.Errorf("listComponents transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after decoding its codec traits.
+	//
+	// Example: preserve the completed component inventory on disposal failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ComponentStore.ListComponents", "reply", reply.Recycle())
+	}()
 
 	return parseListComponentsResponse(reply.Data())
 }
@@ -352,7 +358,13 @@ func (s *ComponentStore) CreateComponent(
 	if err != nil {
 		return nil, fmt.Errorf("createComponent transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after obtaining its component handle.
+	//
+	// Example: do not retry creation of a successfully returned component.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ComponentStore.CreateComponent", "reply", reply.Recycle())
+	}()
 
 	return parseCreateComponentResponse(s.transport, reply.Data())
 }

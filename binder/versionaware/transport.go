@@ -1008,14 +1008,21 @@ func probeRevision(
 		data := parcel.New()
 		data.WriteInterfaceToken(activityManagerDescriptor)
 		reply, err := inner.Transact(ctx, activityHandle, code, 0, data)
-		data.Recycle()
+		var replyLen int
+		switch {
+		case reply != nil && reply != data:
+			if err == nil {
+				replyLen = reply.Len()
+			}
+			binder.ReportParcelRecycleError(ctx, &err, "probeRevision", "reply", reply.Recycle())
+		case err == nil:
+			err = fmt.Errorf("probeRevision: missing or aliased reply")
+		}
+		binder.ReportParcelRecycleError(ctx, &err, "probeRevision", "request", data.Recycle())
 		if err != nil {
 			logger.Debugf(ctx, "probeRevision: %s code %d: transact error: %v", rev, code, err)
 			continue
 		}
-
-		replyLen := reply.Len()
-		reply.Recycle()
 
 		// isUserAMonkey returns: exception code (int32) + bool (int32) = 8 bytes.
 		if replyLen == 8 {
@@ -1077,17 +1084,34 @@ func tryCheckService(
 	inner binder.Transport,
 	code binder.TransactionCode,
 	serviceName string,
-) (uint32, error) {
+) (_ uint32, _err error) {
 	data := parcel.New()
+	defer
+	// Recycle the owned request after the reply.
+	//
+	// Example: a valid service handle is not discarded on cleanup failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "CheckService", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(serviceName)
 
 	reply, err := inner.Transact(ctx, serviceManagerHandle, code, 0, data)
-	data.Recycle()
+	if reply != nil && reply != data {
+		defer
+		// Release the owned reply even when the transport failed.
+		//
+		// Example: dispose of a rejected candidate before trying its successor.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "CheckService", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return 0, fmt.Errorf("CheckService(%q): transact: %w", serviceName, err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return 0, fmt.Errorf("CheckService(%q): missing or aliased reply", serviceName)
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return 0, fmt.Errorf("CheckService(%q): status: %w", serviceName, err)
@@ -1119,15 +1143,32 @@ func (t *Transport) Transact(
 	code binder.TransactionCode,
 	flags binder.TransactionFlags,
 	data *parcel.Parcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _err error) {
+	request := data
 	if t.apiLevel == binder.APILevelAndroid10 && data != nil {
-		adapted := data.Android10Request()
-		if adapted != data {
-			defer adapted.Recycle()
+		request = data.Android10Request()
+		if request != data {
+			defer
+			// Dispose only of the adapter's private clone after the inner call.
+			//
+			// Example: preserve the caller's original request, including its leases.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "versionaware.Transact", "adapted request", request.Recycle())
+			}()
 		}
-		data = adapted
 	}
-	reply, err := t.inner.Transact(ctx, handle, code, flags, data)
+	reply, err := t.inner.Transact(ctx, handle, code, flags, request)
+	if reply != nil && (reply == data || reply == request) {
+		switch {
+		case err != nil:
+			return nil, err
+		case flags&binder.FlagOneway != 0:
+			logger.Warnf(ctx, "versionaware.Transact: one-way reply aliases the request (handle %d, code %d)", handle, code)
+			return nil, nil
+		default:
+			return nil, fmt.Errorf("versionaware.Transact: reply aliases the request (handle %d, code %d)", handle, code)
+		}
+	}
 	if reply != nil {
 		caps := t.ProtocolCapabilities()
 		reply.SetTargetAPILevel(caps.APILevel)

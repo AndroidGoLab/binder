@@ -2,9 +2,35 @@ package binder
 
 import (
 	"context"
+	"errors"
+	"fmt"
 
+	"github.com/AndroidGoLab/binder/logger"
 	"github.com/AndroidGoLab/binder/parcel"
 )
+
+// ReportParcelRecycleError joins a failed parcel disposal to a primary error,
+// or logs it when the operation has already succeeded or cannot return an error.
+// The caller retains ownership of the parcel and decides when to recycle it.
+//
+// Example: in deferred request cleanup, pass the named return error and the
+// result of recycling the caller-owned request.
+func ReportParcelRecycleError(
+	ctx context.Context,
+	primary *error,
+	operation string,
+	role string,
+	recycleErr error,
+) {
+	if recycleErr == nil {
+		return
+	}
+	if primary != nil && *primary != nil {
+		*primary = errors.Join(*primary, fmt.Errorf("%s: recycle %s parcel: %w", operation, role, recycleErr))
+		return
+	}
+	logger.Warnf(ctx, "%s: recycle %s parcel: %v", operation, role, recycleErr)
+}
 
 // ReceiverUnregisterer removes a receiver and reports cleanup errors.
 //

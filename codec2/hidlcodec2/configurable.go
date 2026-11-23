@@ -37,7 +37,13 @@ func (cfg *Configurable) GetName(
 	if err != nil {
 		return "", fmt.Errorf("getName transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after decoding its name.
+	//
+	// Example: return a decoded name despite an unrelated close error.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Configurable.GetName", "reply", reply.Recycle())
+	}()
 
 	return parseGetNameResponse(reply.Data())
 }
@@ -115,7 +121,13 @@ func (cfg *Configurable) Config(
 	if err != nil {
 		return StatusCorrupted, nil, fmt.Errorf("config transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after decoding the configuration result.
+	//
+	// Example: report cleanup separately from the committed result.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Configurable.Config", "reply", reply.Recycle())
+	}()
 
 	return parseConfigResponse(reply.Data())
 }
@@ -160,7 +172,13 @@ func (cfg *Configurable) GetId(
 	if err != nil {
 		return 0, fmt.Errorf("getId transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reply after reading its ID.
+	//
+	// Example: keep a decoded ID even if cleanup fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Configurable.GetId", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 8 {

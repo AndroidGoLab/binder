@@ -81,15 +81,19 @@ func (b *ProxyBinder) UnlinkToDeath(
 // IsAlive checks whether the remote Binder object is still alive via a ping transaction.
 func (b *ProxyBinder) IsAlive(ctx context.Context) bool {
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without changing the ping outcome.
+	//
+	// Example: a live remote remains alive if parcel disposal fails.
+	func() {
+		ReportParcelRecycleError(ctx, nil, "ProxyBinder.IsAlive ping", "request", data.Recycle())
+	}()
 
 	reply, err := b.transport.Transact(ctx, b.handle, PingTransaction, 0, data)
-	if err != nil {
-		return false
+	if reply != nil && reply != data {
+		ReportParcelRecycleError(ctx, nil, "ProxyBinder.IsAlive ping", "reply", reply.Recycle())
 	}
-
-	reply.Recycle()
-	return true
+	return err == nil
 }
 
 // Handle returns the kernel-level handle for this Binder object.

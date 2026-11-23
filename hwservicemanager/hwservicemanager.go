@@ -55,20 +55,17 @@ func (sm *HwServiceManager) GetService(
 	hp.WriteHidlString(fqName)
 	hp.WriteHidlString(instance)
 
-	data, keepAlive := hp.ToParcel()
-
-	reply, err := sm.transport.Transact(
-		ctx,
-		hwServiceManagerHandle,
-		transactionGet,
-		binder.FlagAcceptFDs,
-		data,
-	)
-	hwparcel.KeepBuffersAlive(keepAlive)
+	reply, err := TransactHidl(ctx, sm.transport, hwServiceManagerHandle, transactionGet, hp)
 	if err != nil {
 		return 0, fmt.Errorf("hwservicemanager: get(%q, %q): %w", fqName, instance, err)
 	}
-	defer reply.Recycle()
+	defer
+	// Dispose of the reply after decoding its service handle.
+	//
+	// Example: a valid handle remains available when reply cleanup fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "hwservicemanager.GetService", "reply", reply.Recycle())
+	}()
 
 	// HIDL reply format for get():
 	//   int32  HIDL status (0 = OK)
@@ -91,21 +88,35 @@ func (sm *HwServiceManager) GetService(
 	return handle, nil
 }
 
-// TransactHidl performs a raw HIDL transaction on a handle obtained from
-// GetService. The caller builds an HwParcel with the request data.
+// TransactHidl sends a raw HIDL request; a successful reply belongs to its caller.
+//
+// Example: pass a HwParcel to a service and decode its returned reply.
 func TransactHidl(
 	ctx context.Context,
 	transport binder.Transport,
 	handle uint32,
 	code binder.TransactionCode,
 	hp *hwparcel.HwParcel,
-) (*parcel.Parcel, error) {
+) (_ *parcel.Parcel, _err error) {
 	data, keepAlive := hp.ToParcel()
+	defer
+	// Dispose of the caller-owned scatter-gather request envelope.
+	//
+	// Example: release the envelope after the buffers are no longer borrowed.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "TransactHidl", "request", data.Recycle())
+	}()
 
 	reply, err := transport.Transact(ctx, handle, code, binder.FlagAcceptFDs, data)
 	hwparcel.KeepBuffersAlive(keepAlive)
 	if err != nil {
+		if reply != nil && reply != data {
+			binder.ReportParcelRecycleError(ctx, &err, "TransactHidl", "reply", reply.Recycle())
+		}
 		return nil, err
+	}
+	if reply == nil || reply == data {
+		return nil, fmt.Errorf("TransactHidl: missing or aliased reply (handle %d, code %d)", handle, code)
 	}
 
 	return reply, nil

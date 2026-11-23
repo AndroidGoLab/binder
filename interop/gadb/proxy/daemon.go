@@ -186,17 +186,39 @@ func (d *Daemon) executeTransaction(
 	}
 
 	p := parcel.FromBytes(data)
+	defer
+	// Recycle the request after forwarding the transaction.
+	//
+	// Example: report cleanup failure without changing the daemon's successful status.
+	func() {
+		binder.ReportParcelRecycleError(ctx, nil, "Daemon.executeTransaction", "request", p.Recycle())
+	}()
 	reply, err := svc.Transact(
 		ctx,
 		binder.TransactionCode(code),
 		binder.TransactionFlags(flags),
 		p,
 	)
+	if reply != nil && reply != p {
+		defer
+		// Recycle the received reply after retaining the returned payload.
+		//
+		// Example: the byte slice remains valid after the parcel is reset.
+		func() {
+			binder.ReportParcelRecycleError(ctx, nil, "Daemon.executeTransaction", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		logger.Warnf(ctx, "transact %s code=%d: %v", descriptor, code, err)
 		return nil, statusTransactFailed
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == p {
+		if binder.TransactionFlags(flags)&binder.FlagOneway != 0 {
+			return nil, 0
+		}
+		logger.Warnf(ctx, "transact %s code=%d: missing or aliased reply", descriptor, code)
+		return nil, statusTransactFailed
+	}
 
 	return reply.Data(), 0
 }
@@ -267,13 +289,30 @@ func queryDescriptor(
 	svc binder.IBinder,
 ) (_ string, _err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Recycle the request after the descriptor lookup.
+	//
+	// Example: preserve a successfully queried descriptor.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "queryDescriptor", "request", data.Recycle())
+	}()
 
 	reply, err := svc.Transact(ctx, binder.InterfaceTransaction, 0, data)
+	if reply != nil && reply != data {
+		defer
+		// Recycle the owned descriptor reply.
+		//
+		// Example: close unread descriptors without decoding a failed reply.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "queryDescriptor", "reply", reply.Recycle())
+		}()
+	}
 	if err != nil {
 		return "", fmt.Errorf("INTERFACE_TRANSACTION: %w", err)
 	}
-	defer reply.Recycle()
+	if reply == nil || reply == data {
+		return "", fmt.Errorf("INTERFACE_TRANSACTION: missing or aliased reply")
+	}
 
 	desc, err := reply.ReadString16()
 	if err != nil {

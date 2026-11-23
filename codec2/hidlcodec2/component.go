@@ -42,7 +42,13 @@ func (c *Component) Start(
 	if err != nil {
 		return fmt.Errorf("start transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the start reply after checking status.
+	//
+	// Example: retain a successful component start despite disposal failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Start", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "start")
 }
@@ -63,7 +69,13 @@ func (c *Component) Stop(
 	if err != nil {
 		return fmt.Errorf("stop transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the stop reply after checking status.
+	//
+	// Example: do not retry a committed stop on a cleanup error.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Stop", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "stop")
 }
@@ -84,7 +96,13 @@ func (c *Component) Reset(
 	if err != nil {
 		return fmt.Errorf("reset transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the reset reply after checking status.
+	//
+	// Example: retain the result of a committed reset.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Reset", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "reset")
 }
@@ -105,7 +123,13 @@ func (c *Component) Release(
 	if err != nil {
 		return fmt.Errorf("release transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the release reply after checking status.
+	//
+	// Example: do not report an already released component as live.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Release", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "release")
 }
@@ -127,7 +151,13 @@ func (c *Component) GetInterface(
 	if err != nil {
 		return nil, fmt.Errorf("getInterface transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the interface reply after reading its handle.
+	//
+	// Example: keep the returned interface usable when unrelated FD cleanup fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.GetInterface", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 28 {
@@ -170,7 +200,13 @@ func (c *Component) Queue(
 	if err != nil {
 		return fmt.Errorf("queue transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the queue reply after checking status.
+	//
+	// Example: avoid retrying already queued work on cleanup-only failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Queue", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "queue")
 }
@@ -193,7 +229,13 @@ func (c *Component) Flush(
 	if err != nil {
 		return fmt.Errorf("flush transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the flush reply after checking status.
+	//
+	// Example: preserve the original C2 status error on clean disposal.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Flush", "reply", reply.Recycle())
+	}()
 
 	data := reply.Data()
 	if len(data) < 8 {
@@ -227,7 +269,13 @@ func (c *Component) Drain(
 	if err != nil {
 		return fmt.Errorf("drain transaction: %w", err)
 	}
-	defer reply.Recycle()
+	defer
+	// Recycle the drain reply after checking status.
+	//
+	// Example: keep a committed drain successful if cleanup fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "Component.Drain", "reply", reply.Recycle())
+	}()
 
 	return parseStatusOnlyResponse(reply.Data(), "drain")
 }
