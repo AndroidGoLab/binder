@@ -781,7 +781,7 @@ func TestUseCase31_BluetoothAudioRouting(t *testing.T) {
 		t.Logf("IBluetoothA2dp: handle %d", a2dpBinder.Handle())
 
 		t.Run("GetSupportedCodecTypes", func(t *testing.T) {
-			codecs, err := a2dp.GetSupportedCodecTypes(ctx)
+			codecs, err := a2dp.GetSupportedCodecTypes(ctx, attr)
 			if err != nil && strings.Contains(err.Error(), "exception NullPointer") {
 				t.Skipf("A2DP not fully implemented on this device: %v", err)
 			}

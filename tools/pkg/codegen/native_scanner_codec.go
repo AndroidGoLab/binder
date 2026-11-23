@@ -81,6 +81,7 @@ func (s NativeScannerInputs) Required(
 func ReadNativeScannerInputs(
 	packages []*spec.PackageSpec,
 	nativeRoot string,
+	binderModuleRoot string,
 	emittedGoRoot string,
 ) (NativeScannerInputs, error) {
 	var inputs NativeScannerInputs
@@ -118,6 +119,12 @@ func ReadNativeScannerInputs(
 		}
 		if nativeRoot == "" {
 			return NativeScannerInputs{}, fmt.Errorf("native scanner inputs require -native-impls")
+		}
+		if binderModuleRoot == "" {
+			return NativeScannerInputs{}, fmt.Errorf("native scanner inputs require the Binder Go module")
+		}
+		if err := rejectScannerOutputAlias(nativeRoot, binderModuleRoot); err != nil {
+			return NativeScannerInputs{}, err
 		}
 		if err := rejectScannerOutputAlias(nativeRoot, emittedGoRoot); err != nil {
 			return NativeScannerInputs{}, err
@@ -163,6 +170,9 @@ func rejectScannerOutputAlias(
 		emitted, err := os.Stat(emittedPath)
 		if os.IsNotExist(err) {
 			continue // Output may not have been created yet.
+		}
+		if err == nil && !emitted.IsDir() {
+			return nil // There is no emitted Go tree at this path.
 		}
 		if err != nil {
 			return fmt.Errorf("native scanner emitted Go output %s: %w", emittedPath, err)

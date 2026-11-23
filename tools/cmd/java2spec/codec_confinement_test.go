@@ -67,6 +67,9 @@ func TestOriginalJavaEffectsBlockCodecEnrollment(t *testing.T) {
 		{"dest.writeInt(fetch(dest).mId);", "Id", false},
 		{"try { dest.writeInt(mId); } finally { helper(dest); }", "Id", false},
 		{"synchronized (monitor(dest)) { dest.writeInt(mId); }", "Id", false},
+		{"dest.writeInt(010);", "010", false},
+		{"dest.writeInt(-7);", "-7", true},
+		{"dest.writeInt(2147483648);", "2147483648", false},
 	} {
 		source := "package android.example; class Value { int mId; int mDivisor; Parcel other; void writeToParcel(Parcel dest, int flags) { " + tc.body + " } }"
 		layouts := parcelspec.NewJavaExtractor().ExtractSpecsWithNotes(source)
@@ -79,9 +82,9 @@ func TestOriginalJavaEffectsBlockCodecEnrollment(t *testing.T) {
 			JavaWireFormat: convertFieldSpecs(layouts[0].Fields),
 			JavaWireNotes:  layouts[0].Notes,
 		}
-		require.Equal(t, tc.ready, codegen.CompleteJavaParcelables([]*spec.PackageSpec{{
-			AIDLPackage: "android.example", Parcelables: []spec.ParcelableSpec{decl},
-		}})["android.example.Value"], tc.body)
+		packages := []*spec.PackageSpec{{AIDLPackage: "android.example", Parcelables: []spec.ParcelableSpec{decl}}}
+		require.Equal(t, tc.ready, codegen.CompleteJavaParcelables(packages)["android.example.Value"], tc.body)
+		require.Equal(t, !tc.ready, codegen.IncompleteParcelables(packages, codegen.NativeScannerInputs{})["android.example.Value"], tc.body)
 	}
 }
 
@@ -90,6 +93,9 @@ func TestOriginalJavaEffectsBlockCodecEnrollment(t *testing.T) {
 // Example: Display.Mode keeps both primitive array writes.
 func TestPinnedDirectJavaValuesRemainComplete(t *testing.T) {
 	t.Parallel()
+	// root is the pinned checkout location used by maintained Java generation.
+	//
+	// Example: Network resolves under the connectivity module.
 	const root = "../../pkg/3rdparty"
 	for _, tc := range []struct {
 		pkg, name, path string
@@ -121,5 +127,36 @@ func TestPinnedDirectJavaValuesRemainComplete(t *testing.T) {
 			require.Equal(t, tc.arrays, arrays, tc.name)
 		}
 		require.True(t, found, tc.name)
+	}
+}
+
+// TestJavaHelperCannotProveEntrypoint verifies the production winner and readiness independently.
+//
+// Example: the wider helper still supplies legacy fields but cannot hide its dirty caller.
+func TestJavaHelperCannotProveEntrypoint(t *testing.T) {
+	t.Parallel()
+	for _, tc := range []struct {
+		writer string
+		ready  bool
+	}{
+		{"void writeToParcel(Parcel dest, int flags) { dest.writeInt(mId); dest.writeInt(mOther); }", true},
+		{"void writeToParcel(Parcel dest, int flags) { int unused = 1 / mDivisor; dest.writeInt(mId); writeToParcelImpl(dest, flags); } void writeToParcelImpl(Parcel dest, int flags) { dest.writeInt(mId); dest.writeInt(mOther); }", false},
+	} {
+		root := t.TempDir()
+		path := "Value.java"
+		body := []byte("package android.example; class Value { int mId, mOther, mDivisor; " + tc.writer + " }")
+		require.NoError(t, os.WriteFile(filepath.Join(root, path), body, 0o644))
+		wire := []spec.JavaWireField{{Name: "Id", WriteMethod: "int32"}, {Name: "Other", WriteMethod: "int32"}}
+		encoded, err := json.Marshal(wire)
+		require.NoError(t, err)
+		identity := "android.example.Value"
+		pkg := &spec.PackageSpec{AIDLPackage: "android.example", Parcelables: []spec.ParcelableSpec{{Name: "Value"}}}
+		require.NoError(t, mergeJavaWireFormats(root, map[string]*spec.PackageSpec{"android/example": pkg}, map[string]codecSourceRecord{
+			identity: {Canonical: identity, Source: path, SourceSHA256: fmt.Sprintf("%x", sha256.Sum256(body)), LayoutSHA256: fmt.Sprintf("%x", sha256.Sum256(encoded))},
+		}))
+		require.Equal(t, wire, pkg.Parcelables[0].JavaWireFormat)
+		require.True(t, pkg.Parcelables[0].ConfinedJavaCodec)
+		require.Equal(t, tc.ready, codegen.CompleteJavaParcelables([]*spec.PackageSpec{pkg})[identity])
+		require.Equal(t, !tc.ready, codegen.IncompleteParcelables([]*spec.PackageSpec{pkg}, codegen.NativeScannerInputs{})[identity])
 	}
 }

@@ -5783,7 +5783,9 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mUserPortalUrl,0)
+        - unproved argument origin 0
         - uncertain dest.writeParcelable(mVenueInfoUrl,0)
+        - unproved argument origin 0
     - name: ConnectionInfo
       java_wire_format:
         - name: Protocol
@@ -6136,13 +6138,16 @@ parcelables:
         - uncertain dest.writeParcelable(mHttpProxy,flags)
         - unproved argument origin flags
         - uncertain dest.writeParcelable(mNat64Prefix,0)
+        - unproved argument origin 0
         - unproved initializer ArrayList<LinkProperties>stackedLinks=newArrayList<>(mStackedLinks.values())
         - unproved argument origin stackedLinks
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalApiUrl:null,0)
         - unproved argument origin mParcelSensitiveFields?mCaptivePortalApiUrl:null
+        - unproved argument origin 0
         - ternary mParcelSensitiveFields?mCaptivePortalApiUrl:null
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalData:null,0)
         - unproved argument origin mParcelSensitiveFields?mCaptivePortalData:null
+        - unproved argument origin 0
         - ternary mParcelSensitiveFields?mCaptivePortalData:null
     - name: LinkQualityInfo
       java_wire_format:
@@ -6627,6 +6632,7 @@ parcelables:
         - uncertain qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
         - unproved Parcel destination qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
         - unproved argument origin dest
+        - unproved argument origin 0
         - skipped return;
         - unproved argument origin NO_FILTER_PRESENT
         - 'skipped Log.e(LOG_TAG,"Parceling failed, unknown type of filter present: "+mQosFilter);'

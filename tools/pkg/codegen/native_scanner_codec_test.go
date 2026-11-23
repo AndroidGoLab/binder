@@ -21,7 +21,7 @@ func TestNativeScannerInventoryAdmitsOnlySourceBoundInputs(t *testing.T) {
 	require.NotNil(t, pkg)
 	packages := []*spec.PackageSpec{pkg}
 	nativeRoot := filepath.Join(root, "native_impls")
-	inventory, err := ReadNativeScannerInputs(packages, nativeRoot, root)
+	inventory, err := ReadNativeScannerInputs(packages, nativeRoot, root, t.TempDir())
 	require.NoError(t, err)
 	for _, method := range []string{"scan", "scanRequest", "startPnoScan"} {
 		identity := scannerPackage + ".SingleScanSettings"
@@ -46,7 +46,7 @@ func TestNativeScannerInventoryAdmitsOnlySourceBoundInputs(t *testing.T) {
 			}
 		}
 	}
-	inventory, err = ReadNativeScannerInputs(packages, nativeRoot, root)
+	inventory, err = ReadNativeScannerInputs(packages, nativeRoot, root, t.TempDir())
 	require.ErrorContains(t, err, "native scanner scan requires")
 	require.False(t, inventory.Required(NativeScannerDescriptor, "scan", 0, scannerPackage+".SingleScanSettings"))
 }
@@ -89,7 +89,7 @@ func TestNativeScannerInventoryRejectsEmittedOwners(t *testing.T) {
 		{nativeRoot, root, ""},
 		{alternate, notYetEmitted, ""},
 	} {
-		inventory, err := ReadNativeScannerInputs(packages, tc.source, tc.output)
+		inventory, err := ReadNativeScannerInputs(packages, tc.source, root, tc.output)
 		admitted := inventory.Required(NativeScannerDescriptor, "scan", 0, scannerPackage+".SingleScanSettings")
 		if tc.message == "" {
 			require.NoError(t, err)

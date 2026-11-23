@@ -138,13 +138,7 @@ func (g *Generator) GenerateAll() (_err error) {
 	skippedDefs := g.detectGoNameCollisions(allDefs)
 	windowOwner, hasWindowLeaf := allDefs[windowConfigurationIdentity].(*parser.ParcelableDecl)
 	hasWindowLeaf = hasWindowLeaf && !skippedDefs[windowConfigurationIdentity] && len(windowOwner.JavaWireFormat) != 0
-	// Apply the resolved ownership decision to this generation invocation only.
-	//
-	// Example: a reduced aggregate never imports an unbuilt shared body.
-	windowPlan := func(opts *GenOptions) {
-		opts.windowConfigurationLeaf = hasWindowLeaf
-		opts.windowConfigurationSkipped = skippedDefs[windowConfigurationIdentity]
-	}
+	windowPlan := windowConfigurationOwnership{emitLeaf: hasWindowLeaf, skipped: skippedDefs[windowConfigurationIdentity]}.apply
 
 	// Collect the set of output file paths and directories that will
 	// be generated. Used later to remove stale files from previous
@@ -914,4 +908,20 @@ func packageFromDef(
 	pkg := qualifiedName[:len(qualifiedName)-len(defName)]
 	pkg = strings.TrimRight(pkg, ".")
 	return pkg
+}
+
+// windowConfigurationOwnership carries the decision made by one aggregate invocation.
+//
+// Example: detecting an import graph alone does not authorize a shared leaf.
+type windowConfigurationOwnership struct {
+	emitLeaf bool
+	skipped  bool
+}
+
+// apply makes the resolved ownership available to one generator call.
+//
+// Example: both split passes receive the same leaf decision.
+func (p windowConfigurationOwnership) apply(opts *GenOptions) {
+	opts.windowConfigurationLeaf = p.emitLeaf
+	opts.windowConfigurationSkipped = p.skipped
 }

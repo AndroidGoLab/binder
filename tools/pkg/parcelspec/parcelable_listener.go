@@ -69,19 +69,31 @@ func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarat
 	// Attribute direct values against all fields, independent of source order.
 	//
 	// Example: a field declared below writeToParcel is still an instance field.
-	if body := ctx.ClassBody(); body != nil {
-		for _, child := range body.AllClassBodyDeclaration() {
-			if member := child.MemberDeclaration(); member != nil {
-				if field := member.FieldDeclaration(); field != nil && !isStaticField(child) {
-					if vars := field.VariableDeclarators(); vars != nil {
-						for _, decl := range vars.AllVariableDeclarator() {
-							if id := decl.VariableDeclaratorId(); id != nil && id.Identifier() != nil {
-								l.instanceFields[id.Identifier().GetText()] = true
-							}
-						}
-					}
-				}
+	l.collectInstanceFields(ctx.ClassBody())
+}
+
+// collectInstanceFields indexes declarations regardless of their source order.
+//
+// Example: a static constant cannot be mistaken for an instance field.
+func (l *parcelableListener) collectInstanceFields(body javaparser.IClassBodyContext) {
+	if body == nil {
+		return
+	}
+	for _, child := range body.AllClassBodyDeclaration() {
+		member := child.MemberDeclaration()
+		if member == nil || isStaticField(child) {
+			continue
+		}
+		field := member.FieldDeclaration()
+		if field == nil || field.VariableDeclarators() == nil {
+			continue
+		}
+		for _, decl := range field.VariableDeclarators().AllVariableDeclarator() {
+			id := decl.VariableDeclaratorId()
+			if id == nil || id.Identifier() == nil {
+				continue
 			}
+			l.instanceFields[id.Identifier().GetText()] = true
 		}
 	}
 }
@@ -222,6 +234,9 @@ func (l *parcelableListener) processWriteToParcel(
 	}
 	l.writerBindings = make(map[string]bool)
 	recordJavaWriterBindings(ctx, l.writerBindings)
+	if !isJavaParcelableEntrypoint(ctx) {
+		l.notes = append(l.notes, "layout does not originate in Parcelable.writeToParcel")
+	}
 	fields := l.extractFieldsFromBlock(block, "")
 
 	if len(fields) == 0 {
@@ -675,11 +690,11 @@ func (l *parcelableListener) extractFieldFromExpression(
 		return nil
 	}
 
-	for _, arg := range allExprs {
+	for i, arg := range allExprs {
 		if javaExpressionMayHaveEffects(arg) {
 			l.notes = append(l.notes, "unproved argument evaluation "+arg.GetText())
 		}
-		if !l.provedJavaWriterValue(arg) {
+		if !l.provedJavaWriterValue(arg, i == 0 && methodName == "writeInt") {
 			l.notes = append(l.notes, "unproved argument origin "+arg.GetText())
 		}
 	}
@@ -943,15 +958,18 @@ func recordJavaWriterBindings(node antlr.Tree, names map[string]bool) {
 // provedJavaWriterValue recognizes literal or direct instance values only.
 //
 // Example: this.mId qualifies even if a writer local shadows mId.
-func (l *parcelableListener) provedJavaWriterValue(expr javaparser.IExpressionContext) bool {
+func (l *parcelableListener) provedJavaWriterValue(
+	expr javaparser.IExpressionContext,
+	allowIntLiteral bool,
+) bool {
+	if allowIntLiteral && isJavaParcelIntLiteral(expr.GetText()) {
+		return true
+	}
 	switch node := expr.(type) {
 	case *javaparser.PrimaryExpressionContext:
 		primary, ok := node.Primary().(*javaparser.PrimaryContext)
 		if !ok {
 			return false
-		}
-		if primary.Literal() != nil {
-			return true
 		}
 		if id := primary.Identifier(); id != nil {
 			name := id.GetText()
@@ -962,4 +980,53 @@ func (l *parcelableListener) provedJavaWriterValue(expr javaparser.IExpressionCo
 		return ok && l.instanceFields[name]
 	}
 	return false
+}
+
+// isJavaParcelableEntrypoint identifies the instance Parcelable signature.
+//
+// Example: a wider writeToParcelImpl helper may win legacy projection but cannot enroll.
+func isJavaParcelableEntrypoint(method *javaparser.MethodDeclarationContext) bool {
+	if method.Identifier().GetText() != "writeToParcel" || method.TypeTypeOrVoid().GetText() != "void" {
+		return false
+	}
+	params := method.FormalParameters()
+	if params == nil || params.ReceiverParameter() != nil {
+		return false
+	}
+	first := params.FormalParameter()
+	if first == nil || first.TypeType() == nil || first.VariableDeclaratorId() == nil {
+		return false
+	}
+	switch first.TypeType().GetText() {
+	case "Parcel", "android.os.Parcel":
+	default:
+		return false
+	}
+	lists := params.AllFormalParameterList()
+	if len(lists) != 1 {
+		return false
+	}
+	tail := lists[0].AllFormalParameter()
+	return len(tail) == 1 && tail[0].TypeType() != nil &&
+		tail[0].TypeType().GetText() == "int" && tail[0].VariableDeclaratorId() != nil &&
+		first.ELLIPSIS() == nil && tail[0].ELLIPSIS() == nil &&
+		len(first.VariableDeclaratorId().AllLBRACK()) == 0 &&
+		len(tail[0].VariableDeclaratorId().AllLBRACK()) == 0
+}
+
+// isJavaParcelIntLiteral accepts only in-range wire literals Go emits as decimal int32.
+//
+// Example: Java octal 010 and suffixed 8L do not use this codec.
+func isJavaParcelIntLiteral(text string) bool {
+	digits := strings.TrimPrefix(text, "-")
+	if len(digits) == 0 || (len(digits) > 1 && digits[0] == '0') {
+		return false
+	}
+	for _, c := range digits {
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	_, err := strconv.ParseInt(text, 10, 32)
+	return err == nil
 }

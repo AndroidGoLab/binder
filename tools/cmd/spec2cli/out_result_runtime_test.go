@@ -146,7 +146,9 @@ func TestOut(t *testing.T) {
 			if err != nil || out.String() != "{\"result\":null}\n" {
 				t.Fatalf("null OUT: %v %q", err, out.String())
 			}
-		} else if !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult) || out.Len() != 0 {
+			continue
+		}
+		if !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult) || out.Len() != 0 {
 			t.Fatalf("present OUT: %v %q", err, out.String())
 		}
 	}

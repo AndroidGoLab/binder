@@ -107,13 +107,11 @@ func monoInputConfig() common.AudioConfigBase {
 	}
 }
 
-// micAttributes returns AudioAttributes for microphone capture.
-// The proxy expects media.AudioAttributes (an empty parcelable in the
-// generated code), not common.AudioAttributes which carries the actual
-// fields. The wire format is written by GetInputForAttr's proxy; the
-// empty struct just satisfies the type signature.
-func micAttributes() media.AudioAttributes {
-	return media.AudioAttributes{}
+// micAttributes selects the microphone source in the common audio AIDL type.
+//
+// Example: input policy receives MIC, rather than the default source.
+func micAttributes() common.AudioAttributes {
+	return common.AudioAttributes{Source: common.AudioSourceMIC}
 }
 
 // callerAttribution returns an AttributionSourceState for the current process.

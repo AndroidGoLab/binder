@@ -327,7 +327,7 @@ func TestParcelEdge_EmptyArray(t *testing.T) {
 
 	t.Run("NilTypedList", func(t *testing.T) {
 		p := parcel.New()
-		err := parcel.WriteTypedList[*edgeTestParcelable](p, nil)
+		err := parcel.WriteTypedList[*edgeTestParcelable](t.Context(), p, nil)
 		require.NoError(t, err)
 
 		p.SetPosition(0)

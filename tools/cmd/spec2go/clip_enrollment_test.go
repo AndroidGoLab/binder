@@ -36,6 +36,9 @@ func TestClipDataEnrollmentThroughPersistedSpecs(t *testing.T) {
 			require.NoError(t, os.MkdirAll(filepath.Dir(full), 0o755))
 			require.NoError(t, os.WriteFile(full, nil, 0o644))
 		}
+		// relative binds the fixture policy to the exact source path.
+		//
+		// Example: a different Intent.java cannot stand in for this file.
 		const relative = "frameworks-base/Intent.java"
 		java := []byte("package android.content; class Intent { int mId; int mDivisor; void writeToParcel(Parcel dest, int flags) { " + tc.effect + " dest.writeInt(mId); } }")
 		require.NoError(t, os.MkdirAll(filepath.Join(corpus, "frameworks-base"), 0o755))
@@ -54,6 +57,19 @@ func TestClipDataEnrollmentThroughPersistedSpecs(t *testing.T) {
 		cmd.Env = append(os.Environ(), "GOGC=50")
 		out, err := cmd.CombinedOutput()
 		require.NoError(t, err, "%s", out)
+		persisted, err := spec.ReadPackageSpec(filepath.Join(specs, "android/content/spec.yaml"))
+		require.NoError(t, err)
+		var intent *spec.ParcelableSpec
+		for i := range persisted.Parcelables {
+			if persisted.Parcelables[i].Name == "Intent" {
+				intent = &persisted.Parcelables[i]
+				break
+			}
+		}
+		require.NotNil(t, intent)
+		require.Equal(t, layout, intent.JavaWireFormat)
+		require.Equal(t, tc.enrolled, intent.ConfinedJavaCodec)
+		require.Equal(t, tc.effect == "", len(intent.JavaWireNotes) == 0)
 		dir := filepath.Join(root, "gen")
 		err = run(specs, dir, "", false, "", 36)
 		if tc.enrolled && tc.effect == "" {

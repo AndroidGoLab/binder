@@ -87,7 +87,11 @@ func run(
 	// Create a resolver wrapping the pre-populated registry.
 	r := newRegistryResolver(registry)
 
-	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, outputDir)
+	binderModuleRoot, err := codegen.FindBinderModuleRoot()
+	if err != nil {
+		return err
+	}
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, binderModuleRoot, outputDir)
 	if err != nil {
 		return err
 	}

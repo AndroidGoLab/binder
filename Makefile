@@ -2,8 +2,17 @@
        bindercli list-commands check-generated release proofs difftest javaparser \
        gralloc-bridge
 
-# All non-3rdparty Go packages.
-GO_PACKAGES = $(shell go list -e ./... | grep -v -e /3rdparty/ -e /native_impls/)
+# Select materialized module packages, not raw overlay or pinned AOSP inputs.
+# Example: ./android/gui is checked; ./native_impls/android/gui is not standalone.
+define select-go-packages
+dirs=$$(go list -e $(1) -f '{{.Dir}}' ./...) || exit $$?; \
+packages=$$(printf '%s\n' "$$dirs" | awk -v root="$$(pwd -P)/" '\
+	index($$0, root) == 1 { \
+		dir = substr($$0, length(root) + 1); \
+		if (dir !~ /^(native_impls|tools\/pkg\/3rdparty(-api35)?)(\/|$$)/) print "./" dir; \
+	}') || exit $$?; \
+if [ -z "$$packages" ]; then echo "no module Go packages selected" >&2; exit 1; fi
+endef
 
 # --- Android NDK / GrapheneOS paths ---
 
@@ -65,7 +74,7 @@ difftest: proofs
 
 # Run unit tests.
 test:
-	go test -v -race $(GO_PACKAGES)
+	$(call select-go-packages); go test -v -race $$packages
 
 # Run E2E tests on a connected device via adb.
 e2e:
@@ -87,7 +96,7 @@ e2e-bindercli:
 
 # Run go vet on all packages.
 vet:
-	go vet $(GO_PACKAGES)
+	$(call select-go-packages); go vet $$packages
 
 # Build all commands, tools, and examples.
 build:
@@ -109,7 +118,7 @@ bindercli:
 
 # Run linter.
 lint:
-	golangci-lint run ./...
+	$(call select-go-packages,-tags=e2e); golangci-lint run $$packages
 
 # List all available bindercli subcommands.
 list-commands:

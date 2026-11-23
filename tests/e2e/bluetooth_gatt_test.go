@@ -60,56 +60,56 @@ type gattCallbackSpy struct {
 	registeredCh chan int32
 }
 
-func (s *gattCallbackSpy) OnClientRegistered(_ context.Context, status int32) error {
+func (s *gattCallbackSpy) OnClientRegistered(_ context.Context, status int32, _ int32) error {
 	select {
 	case s.registeredCh <- status:
 	default:
 	}
 	return nil
 }
-func (s *gattCallbackSpy) OnClientConnectionState(context.Context, int32, bool, genBluetooth.BluetoothDevice) error {
+func (s *gattCallbackSpy) OnClientConnectionState(context.Context, int32, int32, bool, bool, genBluetooth.BluetoothDevice, string) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnPhyUpdate(context.Context, genBluetooth.BluetoothDevice, int32, int32, int32) error {
+func (s *gattCallbackSpy) OnPhyUpdate(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnPhyRead(context.Context, genBluetooth.BluetoothDevice, int32, int32, int32) error {
+func (s *gattCallbackSpy) OnPhyRead(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnSearchComplete(context.Context, genBluetooth.BluetoothDevice, []genBluetooth.BluetoothGattService, int32) error {
+func (s *gattCallbackSpy) OnSearchComplete(context.Context, string, genBluetooth.BluetoothDevice, []genBluetooth.BluetoothGattService, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnCharacteristicRead(context.Context, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
+func (s *gattCallbackSpy) OnCharacteristicRead(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnCharacteristicWrite(context.Context, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
+func (s *gattCallbackSpy) OnCharacteristicWrite(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnExecuteWrite(context.Context, genBluetooth.BluetoothDevice, int32) error {
+func (s *gattCallbackSpy) OnExecuteWrite(context.Context, string, genBluetooth.BluetoothDevice, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnDescriptorRead(context.Context, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
+func (s *gattCallbackSpy) OnDescriptorRead(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnDescriptorWrite(context.Context, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
+func (s *gattCallbackSpy) OnDescriptorWrite(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, []byte) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnNotify(context.Context, genBluetooth.BluetoothDevice, int32, []byte) error {
+func (s *gattCallbackSpy) OnNotify(context.Context, string, genBluetooth.BluetoothDevice, int32, []byte) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnReadRemoteRssi(context.Context, genBluetooth.BluetoothDevice, int32, int32) error {
+func (s *gattCallbackSpy) OnReadRemoteRssi(context.Context, string, genBluetooth.BluetoothDevice, int32, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnConfigureMTU(context.Context, genBluetooth.BluetoothDevice, int32, int32) error {
+func (s *gattCallbackSpy) OnConfigureMTU(context.Context, string, genBluetooth.BluetoothDevice, int32, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnConnectionUpdated(context.Context, genBluetooth.BluetoothDevice, int32, int32, int32, int32) error {
+func (s *gattCallbackSpy) OnConnectionUpdated(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, int32, int32) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnServiceChanged(context.Context, genBluetooth.BluetoothDevice) error {
+func (s *gattCallbackSpy) OnServiceChanged(context.Context, string, genBluetooth.BluetoothDevice) error {
 	return nil
 }
-func (s *gattCallbackSpy) OnSubrateChange(context.Context, genBluetooth.BluetoothDevice, int32, int32) error {
+func (s *gattCallbackSpy) OnSubrateChange(context.Context, string, genBluetooth.BluetoothDevice, int32, int32, int32, int32, int32) error {
 	return nil
 }
 
@@ -197,7 +197,8 @@ func TestBluetoothGATT_FullPipeline(t *testing.T) {
 			gattCallback := genBluetooth.NewBluetoothGattCallbackStub(spy)
 
 			appID := genOs.ParcelUuid{}
-			err = gattProxy.RegisterClient(ctx, appID, gattCallback, false, 0, shellAttribution())
+			attr := shellAttribution()
+			err = gattProxy.RegisterClient(ctx, appID, gattCallback, false, attr, 0, attr)
 			requireOrSkip(t, err)
 
 			select {

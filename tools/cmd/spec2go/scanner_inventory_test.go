@@ -42,6 +42,30 @@ func TestScannerGeneratorRejectsMissingNativeBodies(t *testing.T) {
 		require.ErrorIs(t, err, os.ErrNotExist)
 	}
 
+	// The checkout's emitted package is not maintained input, even for a different output owner.
+	moduleRoot, err := filepath.Abs(root)
+	require.NoError(t, err)
+	moduleAlias := filepath.Join(t.TempDir(), "module-alias")
+	require.NoError(t, os.Symlink(moduleRoot, moduleAlias))
+	for _, name := range []string{"singlescansettings.go", "pnosettings.go", "channelsettings.go", "hiddennetwork.go", "pnonetwork.go"} {
+		require.FileExists(t, filepath.Join(moduleRoot, scannerPath, name))
+	}
+	for _, nativeRoot := range []string{moduleRoot, moduleAlias} {
+		output := t.TempDir()
+		// Keep a baseline RED from copying the entire Binder checkout.
+		sentinel := filepath.Join(output, "android")
+		require.NoError(t, os.WriteFile(sentinel, []byte("unchanged"), 0o600))
+		err := run(specsDir, output, nativeRoot, false, "", 36)
+		entries, readErr := os.ReadDir(output)
+		require.NoError(t, readErr)
+		require.Len(t, entries, 1)
+		require.Equal(t, "android", entries[0].Name())
+		data, readErr := os.ReadFile(sentinel)
+		require.NoError(t, readErr)
+		require.Equal(t, "unchanged", string(data))
+		require.ErrorContains(t, err, "native scanner source is an emitted Go output")
+	}
+
 	// Use a disposable output owner so the unfixed route cannot write into the repository.
 	emitted := t.TempDir()
 	emittedPackage := filepath.Join(emitted, scannerPath)

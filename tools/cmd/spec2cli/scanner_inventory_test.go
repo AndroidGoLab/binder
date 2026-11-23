@@ -48,7 +48,7 @@ func TestScannerGeneratorRejectsMissingNativeBodies(t *testing.T) {
 
 	// A separate CLI destination must not make its module's emitted Go tree a native input.
 	emitted := t.TempDir()
-	require.NoError(t, os.WriteFile(filepath.Join(emitted, "go.mod"), []byte("module fixture\n"), 0o600))
+	require.NoError(t, os.WriteFile(filepath.Join(emitted, "go.mod"), []byte("module github.com/AndroidGoLab/binder\n"), 0o600))
 	emittedPackage := filepath.Join(emitted, scannerPath)
 	require.NoError(t, os.MkdirAll(emittedPackage, 0o755))
 	for _, name := range []string{"singlescansettings.go", "pnosettings.go", "channelsettings.go", "hiddennetwork.go", "pnonetwork.go"} {
@@ -58,7 +58,10 @@ func TestScannerGeneratorRejectsMissingNativeBodies(t *testing.T) {
 	}
 	alias := filepath.Join(t.TempDir(), "module-link")
 	require.NoError(t, os.Symlink(emitted, alias))
-	t.Chdir(emitted)
+	foreign := filepath.Join(emitted, "foreign")
+	require.NoError(t, os.Mkdir(foreign, 0o755))
+	require.NoError(t, os.WriteFile(filepath.Join(foreign, "go.mod"), []byte("module example.org/foreign\n"), 0o600))
+	t.Chdir(foreign)
 	for _, nativeRoot := range []string{emitted, alias} {
 		output := filepath.Join(t.TempDir(), "output")
 		err := run(specsDir, output, nativeRoot)

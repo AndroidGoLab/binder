@@ -29,7 +29,7 @@ import (
 )
 
 const (
-	modulePath = "github.com/AndroidGoLab/binder"
+	modulePath = codegen.BinderModulePath
 
 	// legacyInterfaceType is the legacy spelling of "any" produced by
 	// the codegen library for unresolvable types. Spelled as a
@@ -87,6 +87,9 @@ type methodInfo struct {
 	DisplayModePresence bool
 }
 
+// paramInfo records the proxy's argument shape and CLI input policy.
+//
+// Example: an OUT argument is allocated locally rather than exposed as a flag.
 type paramInfo struct {
 	Name                    string
 	Type                    string
@@ -266,24 +269,6 @@ func main() {
 	if err := run(*specsDir, *outputDir, *nativeImplsDir); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		os.Exit(1)
-	}
-}
-
-// findModuleRoot walks up from the current directory to find go.mod.
-func findModuleRoot() (string, error) {
-	dir, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	for {
-		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
-			return dir, nil
-		}
-		parent := filepath.Dir(dir)
-		if parent == dir {
-			return "", fmt.Errorf("go.mod not found")
-		}
-		dir = parent
 	}
 }
 
@@ -594,11 +579,14 @@ func run(
 	for _, pkg := range specs {
 		packages = append(packages, pkg)
 	}
-	root, err := findModuleRoot()
+	root, err := codegen.FindBinderModuleRoot()
 	if err != nil {
 		return fmt.Errorf("finding module root: %w", err)
 	}
-	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, root)
+	if root == "" {
+		return fmt.Errorf("Binder module %s not found from the working directory", modulePath)
+	}
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, root, outputDir)
 	if err != nil {
 		return err
 	}
@@ -813,7 +801,11 @@ func run(
 
 	// Verify the generated code compiles. If not, identify broken
 	// methods and regenerate with them excluded.
-	if excluded := verifyAndExclude(outputDir); excluded > 0 {
+	excluded, err := verifyAndExclude(outputDir)
+	if err != nil {
+		return err
+	}
+	if excluded > 0 {
 		fmt.Fprintf(os.Stderr, "Compile-check: excluded %d broken commands, regenerating...\n", excluded)
 		if err := writeRegistryGen(outputDir, interfaces); err != nil {
 			return fmt.Errorf("writing registry_gen.go (retry): %w", err)
@@ -837,14 +829,22 @@ func run(
 // and marks them as excluded (via goProxyMethodsWithInterfaceParams)
 // so the next generation pass skips them. Returns the number of
 // methods excluded.
-func verifyAndExclude(outputDir string) int {
-	cmd := exec.Command("go", "build", "./"+outputDir)
+func verifyAndExclude(outputDir string) (_ int, resultErr error) {
+	tmp, err := os.MkdirTemp("", "binder-cli-validation-")
+	if err != nil {
+		return 0, fmt.Errorf("creating CLI validation directory: %w", err)
+	}
+	// The link output is scratch, even if the compiler rejects a command.
+	//
+	// Example: verification never replaces a user-built executable at module root.
+	defer func() { resultErr = errors.Join(resultErr, os.RemoveAll(tmp)) }()
+	cmd := exec.Command("go", "build", "-o", filepath.Join(tmp, "bindercli"), "./"+outputDir)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "CLI compile diagnostics:\n%s", out)
 	}
 	if err == nil {
-		return 0 // compiles fine
+		return 0, nil // compiles fine
 	}
 
 	// Build a map of relative file path -> lines for all generated
@@ -868,7 +868,7 @@ func verifyAndExclude(outputDir string) int {
 	})
 
 	if len(genFiles) == 0 {
-		return 0
+		return 0, nil
 	}
 
 	// Collect error line numbers per file.
@@ -897,7 +897,7 @@ func verifyAndExclude(outputDir string) int {
 	}
 
 	if len(fileErrors) == 0 {
-		return 0
+		return 0, nil
 	}
 
 	excluded := map[string]bool{}
@@ -914,7 +914,7 @@ func verifyAndExclude(outputDir string) int {
 		goProxyMethodsWithInterfaceParams[mk] = true
 	}
 
-	return len(excluded)
+	return len(excluded), nil
 }
 
 // findMethodKeyForLine scans around a line number to find the

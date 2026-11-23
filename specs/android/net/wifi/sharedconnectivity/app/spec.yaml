@@ -51,6 +51,8 @@ parcelables:
         - name: Extras
           write_method: bundle
       confined_java_codec: true
+      java_wire_notes:
+        - unproved argument origin true
     - name: KnownNetworkConnectionStatus
       java_wire_format:
         - name: Status
