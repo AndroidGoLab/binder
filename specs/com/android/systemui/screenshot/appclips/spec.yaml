@@ -33,4 +33,6 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mHardwareBuffer,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(mParcelableColorSpace,flags)
+        - unproved argument origin flags

@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	aidlparser "github.com/AndroidGoLab/binder/tools/pkg/parser"
@@ -48,17 +49,26 @@ func TestGenerateFileRejectsAmbiguousImports(t *testing.T) {
 // Example: a standalone codec runs from its generated file without an installed shared body.
 func TestWindowConfigurationStandaloneAndAggregateOwnership(t *testing.T) {
 	t.Parallel()
-	doc, err := aidlparser.Parse("WindowConfiguration.aidl", []byte("package android.app; parcelable WindowConfiguration;"))
+	doc, err := aidlparser.Parse("WindowConfiguration.aidl", []byte("package android.app; parcelable WindowConfiguration; parcelable Container;"))
 	require.NoError(t, err)
 	decl := doc.Definitions[0].(*aidlparser.ParcelableDecl)
 	decl.Fields = []*aidlparser.FieldDecl{{FieldName: "State", Type: &aidlparser.TypeSpecifier{Name: "int"}}}
 	decl.JavaWireFormat = []aidlparser.JavaWireField{{Name: "State", WriteMethod: "int32"}}
+	container := doc.Definitions[1].(*aidlparser.ParcelableDecl)
+	container.Fields = []*aidlparser.FieldDecl{{FieldName: "Tail", Type: &aidlparser.TypeSpecifier{Name: "int"}}}
+	container.JavaWireFormat = []aidlparser.JavaWireField{
+		{Name: "Window", WriteMethod: "delegate", GoType: windowConfigurationIdentity},
+		{Name: "Tail", WriteMethod: "int32"},
+	}
 	r := resolver.New(nil)
 	root := t.TempDir()
 	g := NewGenerator(r, root)
 	require.NoError(t, g.GenerateFile(doc))
 	pkg := filepath.Join(root, "android", "app")
-	body := filepath.Join(pkg, "windowconfiguration.go")
+	graph := &ImportGraph{Edges: map[string]map[string]bool{}}
+	graphBody, err := g.generateDefinition(container, "app", "android.app.Container", WithImportGraph(graph))
+	require.NoError(t, err)
+	require.NotContains(t, string(graphBody), windowConfigurationGoPackage)
 	test := filepath.Join(pkg, "body_test.go")
 	require.NoError(t, os.WriteFile(test, []byte(`package app
 import ("testing"; "github.com/AndroidGoLab/binder/parcel")
@@ -68,18 +78,82 @@ import ("testing"; "github.com/AndroidGoLab/binder/parcel")
 func TestLocalBody(t *testing.T) {
 	t.Parallel()
 	p := parcel.New()
-	v := WindowConfiguration{State: 42}
-	if err := v.MarshalParcel(t.Context(),p); err != nil || p.Len() != 4 {
-		t.Fatalf("marshal: %v (%d bytes)",err,p.Len())
+	v := Container{Window: WindowConfiguration{State: 42}, Tail: 73}
+	if err := v.MarshalParcel(t.Context(),p); err != nil || string(p.Data()) != "\x2a\x00\x00\x00\x49\x00\x00\x00" {
+		t.Fatalf("marshal: %v (%x)",err,p.Data())
+	}
+	p = parcel.FromBytes(p.Data())
+	var decoded Container
+	if err := decoded.UnmarshalParcel(p); err != nil || decoded != v || p.Position() != 8 {
+		t.Fatalf("unmarshal: %v (%+v at %d)", err, decoded, p.Position())
 	}
 }
 `), 0o644))
-	cmd := exec.CommandContext(t.Context(), "go", "test", "-p=1", body, test)
+	cmd := exec.CommandContext(t.Context(), "go", "test", "-p=1", filepath.Join(pkg, "windowconfiguration.go"), filepath.Join(pkg, "container.go"), test)
 	cmd.Env = append(os.Environ(), "GOGC=50")
 	output, err := cmd.CombinedOutput()
 	require.NoError(t, err, "%s", output)
 
-	require.NoError(t, g.GenerateAll())
-	require.FileExists(t, filepath.Join(root, windowConfigurationGoPackage, "windowconfiguration.go"))
-	require.FileExists(t, filepath.Join(pkg, "types", "windowconfiguration.go"))
+	reduced := resolver.New(nil)
+	reducedDoc := *doc
+	reducedDoc.Definitions = []aidlparser.Definition{container}
+	require.NoError(t, reduced.ResolveDocument(&reducedDoc, "container.aidl"))
+	require.ErrorContains(t, NewGenerator(reduced, t.TempDir()).GenerateAll(), "android.app.Container.Window requires a modeled android.app.WindowConfiguration codec")
+
+	aggregate := t.TempDir()
+	require.NoError(t, NewGenerator(r, aggregate).GenerateAll())
+	for _, name := range []string{"go.mod", "go.sum"} {
+		body, err := os.ReadFile(filepath.Join("../../..", name))
+		require.NoError(t, err)
+		require.NoError(t, os.WriteFile(filepath.Join(aggregate, name), body, 0o644))
+	}
+	source, err := filepath.Abs("../../../parcel")
+	require.NoError(t, err)
+	entries, err := filepath.Glob(filepath.Join(source, "*.go"))
+	require.NoError(t, err)
+	require.NotEmpty(t, entries)
+	runtime := filepath.Join(aggregate, "parcel")
+	require.NoError(t, os.Mkdir(runtime, 0o755))
+	for _, path := range entries {
+		if !strings.HasSuffix(path, "_test.go") {
+			require.NoError(t, os.Symlink(path, filepath.Join(runtime, filepath.Base(path))))
+		}
+	}
+	require.NoError(t, os.WriteFile(filepath.Join(aggregate, "ownership_test.go"), []byte(windowConfigurationAggregateWitness), 0o644))
+	cmd = exec.CommandContext(t.Context(), "go", "test", "-p=1", ".")
+	cmd.Dir = aggregate
+	cmd.Env = append(os.Environ(), "GOGC=50", "GOWORK=off")
+	output, err = cmd.CombinedOutput()
+	require.NoError(t, err, "%s", output)
 }
+
+// windowConfigurationAggregateWitness checks aliases and delegates from an isolated invocation.
+//
+// Example: the split alias can be assigned directly to the canonical delegate field.
+const windowConfigurationAggregateWitness = `package ownership
+import (
+	"testing"
+	"github.com/AndroidGoLab/binder/android/app"
+	split "github.com/AndroidGoLab/binder/android/app/types"
+	leaf "github.com/AndroidGoLab/binder/android/app/windowconfiguration"
+	"github.com/AndroidGoLab/binder/parcel"
+)
+// TestSharedBody proves assignability and the delegated wire framing.
+//
+// Example: both aliases have the leaf's value and exactly one int32 on the wire.
+func TestSharedBody(t *testing.T) {
+	t.Parallel()
+	var canonical app.WindowConfiguration = leaf.WindowConfiguration{State: 42}
+	var splitValue split.WindowConfiguration = canonical
+	value := app.Container{Window: splitValue, Tail: 73}
+	p := parcel.New()
+	if err := value.MarshalParcel(t.Context(),p); err != nil || string(p.Data()) != "\x2a\x00\x00\x00\x49\x00\x00\x00" {
+		t.Fatalf("marshal: %v (%x)",err,p.Data())
+	}
+	p = parcel.FromBytes(p.Data())
+	var decoded app.Container
+	if err := decoded.UnmarshalParcel(p); err != nil || decoded != value || p.Position() != 8 {
+		t.Fatalf("unmarshal: %v (%+v at %d)", err, decoded, p.Position())
+	}
+}
+`

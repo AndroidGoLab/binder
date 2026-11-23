@@ -41,4 +41,37 @@ func TestScannerGeneratorRejectsMissingNativeBodies(t *testing.T) {
 		_, err = os.Stat(output)
 		require.ErrorIs(t, err, os.ErrNotExist)
 	}
+
+	// Use a disposable output owner so the unfixed route cannot write into the repository.
+	emitted := t.TempDir()
+	emittedPackage := filepath.Join(emitted, scannerPath)
+	require.NoError(t, os.MkdirAll(emittedPackage, 0o755))
+	for _, name := range []string{"singlescansettings.go", "pnosettings.go", "channelsettings.go", "hiddennetwork.go", "pnonetwork.go"} {
+		data, err := os.ReadFile(filepath.Join(root, "native_impls", scannerPath, name))
+		require.NoError(t, err)
+		require.NoError(t, os.WriteFile(filepath.Join(emittedPackage, name), data, 0o600))
+	}
+	alias := filepath.Join(t.TempDir(), "output-link")
+	require.NoError(t, os.Symlink(emitted, alias))
+	for _, nativeRoot := range []string{emitted, alias} {
+		require.ErrorContains(t, run(specsDir, emitted, nativeRoot, false, "", 36), "native scanner source is an emitted Go output")
+		entries, err := os.ReadDir(emittedPackage)
+		require.NoError(t, err)
+		require.Len(t, entries, 5)
+		for _, entry := range entries {
+			expected, err := os.ReadFile(filepath.Join(root, "native_impls", scannerPath, entry.Name()))
+			require.NoError(t, err)
+			actual, err := os.ReadFile(filepath.Join(emittedPackage, entry.Name()))
+			require.NoError(t, err)
+			require.Equal(t, expected, actual, entry.Name())
+		}
+	}
+	output := filepath.Join(t.TempDir(), "alternate-output")
+	require.NoError(t, run(specsDir, output, emitted, false, "", 36))
+	require.FileExists(t, filepath.Join(output, scannerPath, "iwifiscannerimpl.go"))
+	copied, err := os.ReadFile(filepath.Join(output, scannerPath, "pnonetwork.go"))
+	require.NoError(t, err)
+	source, err := os.ReadFile(filepath.Join(emittedPackage, "pnonetwork.go"))
+	require.NoError(t, err)
+	require.Equal(t, source, copied)
 }

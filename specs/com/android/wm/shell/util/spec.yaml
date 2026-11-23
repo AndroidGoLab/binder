@@ -12,3 +12,6 @@ parcelables:
         - name: Type
           write_method: int32
       confined_java_codec: true
+      java_wire_notes:
+        - unproved argument origin flags
+        - unproved argument origin flags

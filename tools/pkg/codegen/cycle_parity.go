@@ -14,7 +14,10 @@ import (
 // cycleParityShape compares the ordered declaration bodies by resolved import identity.
 //
 // Example: netTypes.Uri and types.Uri normalize alike when their imports match.
-func cycleParityShape(src []byte, splitOwners map[string]string) (string, error) {
+func cycleParityShape(
+	src []byte,
+	splitOwners map[string]string,
+) (string, error) {
 	files := token.NewFileSet()
 	file, err := goparser.ParseFile(files, "", src, 0)
 	if err != nil {
@@ -67,7 +70,10 @@ func cycleParityShape(src []byte, splitOwners map[string]string) (string, error)
 // verifyCycleParity rejects every unexplained declaration or codec difference.
 //
 // Example: moving a guard past a wire slot fails generation.
-func verifyCycleParity(canonical, copy []byte, splitOwners ...map[string]string) error {
+func verifyCycleParity(
+	canonical, copy []byte,
+	splitOwners ...map[string]string,
+) error {
 	var owners map[string]string
 	if len(splitOwners) != 0 {
 		owners = splitOwners[0]

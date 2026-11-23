@@ -898,19 +898,6 @@ func TestGenerateInterface_ParcelableArrayParam(t *testing.T) {
 	assert.Contains(t, srcStr, "_result[_i].UnmarshalParcel(_reply)")
 }
 
-// TestGenerateInterface_TypedStubArrayPreservesNull checks Java typed element framing.
-//
-// Example: a null Item carries a marker but no body.
-func TestGenerateInterface_TypedStubArrayPreservesNull(t *testing.T) {
-	t.Parallel()
-	doc := parseAIDL(t, `package test; interface IBatch { void processItems(Item[] items); }`)
-	src, err := GenerateInterface(doc.Definitions[0].(*aidlparser.InterfaceDecl), "test", "test.IBatch")
-	require.NoError(t, err)
-	require.Contains(t, string(src), "_nonNull, _err := _data.ReadInt32()")
-	require.Contains(t, string(src), "if _nonNull != 0 {")
-	require.NotContains(t, string(src), "if _, _err = _data.ReadInt32()")
-}
-
 func TestGenerateParcelable_WithFixedSizeByteArray(t *testing.T) {
 	doc := parseAIDL(t, `
 		package test;

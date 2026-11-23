@@ -24,6 +24,8 @@ func resolveTypeRef(
 // TypeRefResolver resolves AIDL type references to qualified Go type strings,
 // adding import statements to the GoFile when a type is from a different package.
 type TypeRefResolver struct {
+	windowConfigurationLeaf bool
+
 	Registry   *resolver.TypeRegistry
 	CurrentPkg string // current AIDL package (e.g., "android.hardware.audio.common")
 	CurrentDef string // fully qualified name of the definition being generated (e.g., "android.hardware.bluetooth.audio.CodecId")

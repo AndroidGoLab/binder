@@ -776,6 +776,7 @@ parcelables:
           write_method: opaque
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument origin associated?1:0
         - ternary associated?1:0
         - uncertain out.writeTypedList(radioChainInfos)
     - name: NativeWifiClient
@@ -785,6 +786,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation mMacAddress.toByteArray()
+        - unproved argument origin mMacAddress.toByteArray()
         - expression-derived field ToByteArray()
     - name: PnoNetwork
       java_wire_format:
@@ -796,6 +798,7 @@ parcelables:
           write_method: int_array
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument origin mIsHidden?1:0
         - ternary mIsHidden?1:0
       native_parcelable: true
     - name: PnoSettings
@@ -839,6 +842,7 @@ parcelables:
         - uncertain out.writeTypedList(channelSettings)
         - uncertain out.writeTypedList(hiddenNetworks)
         - unproved argument evaluation newbyte[0]
+        - unproved argument origin newbyte[0]
       native_parcelable: true
     - name: ChannelSettings
       java_wire_format:

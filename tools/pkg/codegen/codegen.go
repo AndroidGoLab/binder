@@ -136,6 +136,15 @@ func (g *Generator) GenerateAll() (_err error) {
 	// "VolumeShaperConfiguration" and a real type with that name also
 	// exists, skip the empty forward-declared one.
 	skippedDefs := g.detectGoNameCollisions(allDefs)
+	windowOwner, hasWindowLeaf := allDefs[windowConfigurationIdentity].(*parser.ParcelableDecl)
+	hasWindowLeaf = hasWindowLeaf && !skippedDefs[windowConfigurationIdentity] && len(windowOwner.JavaWireFormat) != 0
+	// Apply the resolved ownership decision to this generation invocation only.
+	//
+	// Example: a reduced aggregate never imports an unbuilt shared body.
+	windowPlan := func(opts *GenOptions) {
+		opts.windowConfigurationLeaf = hasWindowLeaf
+		opts.windowConfigurationSkipped = skippedDefs[windowConfigurationIdentity]
+	}
 
 	// Collect the set of output file paths and directories that will
 	// be generated. Used later to remove stale files from previous
@@ -168,7 +177,7 @@ func (g *Generator) GenerateAll() (_err error) {
 
 	// Collect cycle types for sub-package generation.
 	g.CycleTypes = make(map[string]string)
-	if _, ok := registry.Lookup(windowConfigurationIdentity); ok {
+	if hasWindowLeaf {
 		g.CycleTypes[windowConfigurationIdentity] = "android.app.types"
 	}
 	cycleTypeCallback := func(qualifiedName, typesPkg string) {
@@ -188,7 +197,7 @@ func (g *Generator) GenerateAll() (_err error) {
 			goPackage = "aidl"
 		}
 
-		if qualifiedName == windowConfigurationIdentity {
+		if hasWindowLeaf && qualifiedName == windowConfigurationIdentity {
 			body, err := g.generateDefinition(def, "windowconfiguration", qualifiedName, WithImportGraph(importGraph))
 			if err != nil {
 				return fmt.Errorf("generating shared WindowConfiguration body: %w", err)
@@ -205,6 +214,7 @@ func (g *Generator) GenerateAll() (_err error) {
 		src, err := g.generateDefinition(def, goPackage, qualifiedName,
 			WithImportGraph(importGraph),
 			WithCycleTypeCallback(cycleTypeCallback),
+			windowPlan,
 		)
 		if err != nil {
 			if g.SkipErrors {
@@ -258,7 +268,7 @@ func (g *Generator) GenerateAll() (_err error) {
 			outDir := filepath.Join(g.OutputDir, AIDLToGoPackage(typesPkg))
 			fileName := strings.ToLower(goTypeName) + ".go"
 
-			src, err := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback, nil, nil)
+			src, err := g.generateCycleTypeSource(qualifiedName, typesPkg, registry, importGraph, cycleTypeCallback, nil, nil, windowPlan)
 			if err != nil {
 				return fmt.Errorf("generating cycle copy %s: %w", qualifiedName, err)
 			}
@@ -293,7 +303,7 @@ func (g *Generator) GenerateAll() (_err error) {
 	sort.Strings(names)
 	for _, name := range names {
 		typesPkg := copies[name]
-		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports, splitOwners)
+		src, err := g.generateCycleTypeSource(name, typesPkg, registry, importGraph, cycleTypeCallback, splitImports, splitOwners, windowPlan)
 		if err != nil {
 			return fmt.Errorf("generating cycle copy %s: %w", name, err)
 		}
@@ -463,6 +473,7 @@ func (g *Generator) generateCycleTypeSource(
 	cycleTypeCallback func(string, string),
 	projected *ImportGraph,
 	splitOwners map[string]string,
+	windowPlan GenOption,
 ) ([]byte, error) {
 	def, ok := registry.Lookup(qualifiedName)
 	if !ok {
@@ -496,10 +507,11 @@ func (g *Generator) generateCycleTypeSource(
 		WithRegistry(registry),
 		WithImportGraph(strictGraph),
 		WithCycleTypeCallback(cycleTypeCallback),
+		windowPlan,
 	)
 	if err == nil && projected != nil {
 		if _, ok := def.(*parser.ParcelableDecl); ok {
-			canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph))
+			canonical, canonicalErr := g.generateDefinition(def, lastPackageSegment(origPkg), qualifiedName, WithImportGraph(importGraph), windowPlan)
 			if canonicalErr != nil {
 				return nil, canonicalErr
 			}
@@ -512,7 +524,10 @@ func (g *Generator) generateCycleTypeSource(
 // resolvedCycleOwners maps only symbols actually emitted in the split plan.
 //
 // Example: a split IIntentReceiver and its proxy constructor retain canonical identity.
-func resolvedCycleOwners(registry *resolver.TypeRegistry, copies map[string]string) map[string]string {
+func resolvedCycleOwners(
+	registry *resolver.TypeRegistry,
+	copies map[string]string,
+) map[string]string {
 	owners := make(map[string]string, len(copies))
 	for identity, splitPkg := range copies {
 		def, ok := registry.Lookup(identity)
@@ -764,8 +779,21 @@ func (g *Generator) generateDefinition(
 	qualifiedName string,
 	extraOptions ...GenOption,
 ) ([]byte, error) {
-	if qualifiedName == windowConfigurationIdentity && goPackage != "windowconfiguration" && applyGenOptions(extraOptions).ImportGraph != nil {
+	ownership := applyGenOptions(extraOptions)
+	if qualifiedName == windowConfigurationIdentity && ownership.windowConfigurationLeaf {
 		return windowConfigurationAlias(goPackage)
+	}
+	if decl, ok := def.(*parser.ParcelableDecl); ok {
+		for _, field := range decl.JavaWireFormat {
+			if field.WriteMethod != "delegate" || field.GoType != windowConfigurationIdentity {
+				continue
+			}
+			owner, found := g.Resolver.Registry.Lookup(windowConfigurationIdentity)
+			body, parcelable := owner.(*parser.ParcelableDecl)
+			if ownership.windowConfigurationSkipped || !found || !parcelable || len(body.JavaWireFormat) == 0 {
+				return nil, fmt.Errorf("%s.%s requires a modeled %s codec", qualifiedName, field.Name, windowConfigurationIdentity)
+			}
+		}
 	}
 	registry := g.Resolver.Registry
 	aidlPkg, typeName := definitionParts(registry, qualifiedName, def)

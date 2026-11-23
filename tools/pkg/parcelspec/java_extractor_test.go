@@ -15,9 +15,11 @@ func TestExtractSpecsWithNotes(t *testing.T) {
 	layouts := NewJavaExtractor().ExtractSpecsWithNotes(`
 package android.example;
 class Foo {
+	int mValue;
 	void writeToParcel(Parcel p, int flags) { p.writeInt(mValue); helper(p); }
 }
 class Bar {
+	int mValue;
 	void writeToParcel(Parcel p, int flags) { p.writeInt(mValue); }
 }
 `)

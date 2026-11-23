@@ -14,6 +14,9 @@ type Network struct {
 	NetId int32
 }
 
+// Verify that Network implements the Android parcel body contract.
+//
+// Example: a VPN Network array delegates each present element to this codec.
 var _ parcel.Parcelable = (*Network)(nil)
 
 // MarshalParcel writes the Android Parcelable body without a size header.

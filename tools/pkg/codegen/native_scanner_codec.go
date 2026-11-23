@@ -81,6 +81,7 @@ func (s NativeScannerInputs) Required(
 func ReadNativeScannerInputs(
 	packages []*spec.PackageSpec,
 	nativeRoot string,
+	emittedGoRoot string,
 ) (NativeScannerInputs, error) {
 	var inputs NativeScannerInputs
 	for _, pkg := range packages {
@@ -118,6 +119,9 @@ func ReadNativeScannerInputs(
 		if nativeRoot == "" {
 			return NativeScannerInputs{}, fmt.Errorf("native scanner inputs require -native-impls")
 		}
+		if err := rejectScannerOutputAlias(nativeRoot, emittedGoRoot); err != nil {
+			return NativeScannerInputs{}, err
+		}
 		dir, err := scannerBodyDir(nativeRoot)
 		if err != nil {
 			return NativeScannerInputs{}, err
@@ -145,6 +149,34 @@ func matchesScannerParameter(
 	ref := params[0].Type
 	return !ref.IsArray && ref.FixedSize == "" && !ref.IsNullable && len(ref.TypeArgs) == 0 && ref.Binding != nil &&
 		!ref.Binding.Unresolved && ref.Binding.Canonical == identity && ref.Binding.Package == scannerPackage && ref.Binding.Type == name
+}
+
+// rejectScannerOutputAlias keeps native source separate from the generator's output owner.
+//
+// Example: native_impls remains valid beneath -output ., but . and symlinks to it do not.
+func rejectScannerOutputAlias(
+	nativeRoot string,
+	emittedGoRoot string,
+) error {
+	for _, relative := range []string{"", scannerNativePath} {
+		emittedPath := filepath.Join(emittedGoRoot, relative)
+		emitted, err := os.Stat(emittedPath)
+		if os.IsNotExist(err) {
+			continue // Output may not have been created yet.
+		}
+		if err != nil {
+			return fmt.Errorf("native scanner emitted Go output %s: %w", emittedPath, err)
+		}
+		sourcePath := filepath.Join(nativeRoot, relative)
+		source, err := os.Stat(sourcePath)
+		if err != nil {
+			return fmt.Errorf("native scanner source directory %s: %w", sourcePath, err)
+		}
+		if os.SameFile(source, emitted) {
+			return fmt.Errorf("native scanner source is an emitted Go output: %s aliases %s", sourcePath, emittedPath)
+		}
+	}
+	return nil
 }
 
 // scannerBodyDir ensures every source directory is reachable by the generator's file walk.

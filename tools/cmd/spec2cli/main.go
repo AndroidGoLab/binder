@@ -594,7 +594,11 @@ func run(
 	for _, pkg := range specs {
 		packages = append(packages, pkg)
 	}
-	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir)
+	root, err := findModuleRoot()
+	if err != nil {
+		return fmt.Errorf("finding module root: %w", err)
+	}
+	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, root)
 	if err != nil {
 		return err
 	}
@@ -604,11 +608,6 @@ func run(
 	incompleteCLIParcelables = codegen.IncompleteParcelables(packages, scannerInputs)
 	fmt.Fprintf(os.Stderr, "Read %d package specs\n", len(specs))
 
-	// Detect module root and scan existing Go proxy methods.
-	root, err := findModuleRoot()
-	if err != nil {
-		return fmt.Errorf("finding module root: %w", err)
-	}
 	if err := scanGoProxyMethods(root); err != nil {
 		return fmt.Errorf("scanning Go proxy methods: %w", err)
 	}

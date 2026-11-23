@@ -12,6 +12,9 @@ import (
 
 // GenOptions holds optional parameters for code generation functions.
 type GenOptions struct {
+	windowConfigurationLeaf    bool
+	windowConfigurationSkipped bool
+
 	Registry            *resolver.TypeRegistry
 	CurrentPkg          string // AIDL package of the type being generated
 	CurrentDef          string // fully qualified name of the definition being generated (for nested type resolution)
@@ -290,6 +293,7 @@ func (opts GenOptions) newTypeRefResolver(goFile *GoFile) *TypeRefResolver {
 	}
 	r := NewTypeRefResolver(opts.Registry, opts.CurrentPkg, goFile)
 	r.CurrentDef = opts.CurrentDef
+	r.windowConfigurationLeaf = opts.windowConfigurationLeaf
 	r.ImportGraph = opts.ImportGraph
 	r.CycleTypeCallback = opts.CycleTypeCallback
 	return r

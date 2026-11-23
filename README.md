@@ -2097,8 +2097,7 @@ With the AOSP submodules in `tools/pkg/3rdparty/`:
 
 ```bash
 git submodule update --init --depth 1
-go run ./tools/cmd/aidl2spec -3rdparty tools/pkg/3rdparty -output specs/ -type-bindings tools/cmd/aidl2spec/type-bindings.yaml -corpus-version current
-go run ./tools/cmd/spec2go -specs specs/ -output . -smoke-tests
+make generate
 ```
 
 This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,421 Go files** across **417 packages**.
@@ -2178,7 +2177,7 @@ Walks all ~12,000 AIDL files, parses each, generates Go code, and verifies the o
 Auto-generated tests that instantiate every proxy type with a mock binder and call every method with zero-value arguments:
 
 ```bash
-go run ./tools/cmd/spec2go -specs specs/ -output . -smoke-tests
+make generate
 go test ./tests/e2e/...  # requires /dev/binder OR mock mode
 ```
 

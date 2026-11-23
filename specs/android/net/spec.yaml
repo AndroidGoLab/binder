@@ -5799,12 +5799,16 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation local.getAddress().getAddress()
+        - unproved argument origin local.getAddress().getAddress()
         - expression-derived field GetAddress()
         - unproved argument evaluation local.getPort()
+        - unproved argument origin local.getPort()
         - expression-derived field GetPort()
         - unproved argument evaluation remote.getAddress().getAddress()
+        - unproved argument origin remote.getAddress().getAddress()
         - expression-derived field GetAddress()
         - unproved argument evaluation remote.getPort()
+        - unproved argument origin remote.getPort()
         - expression-derived field GetPort()
     - name: ConnectivityDiagnosticsManager.ConnectivityReport
     - name: ConnectivityDiagnosticsManager.DataStallReport
@@ -5831,6 +5835,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(template,flags)
+        - unproved argument origin flags
     - name: DhcpInfo
       java_wire_format:
         - name: IpAddress
@@ -5879,10 +5884,13 @@ parcelables:
       java_wire_notes:
         - skipped InetAddressUtils.parcelInetAddress(dest,mSrcAddr,flags);
         - skipped InetAddressUtils.parcelInetAddress(dest,mDstAddr,flags);
+        - unproved argument origin mDstPortRange!=null?true:false
         - ternary mDstPortRange!=null?true:false
         - unproved argument evaluation mDstPortRange.getLower()
+        - unproved argument origin mDstPortRange.getLower()
         - expression-derived field GetLower()
         - unproved argument evaluation mDstPortRange.getUpper()
+        - unproved argument origin mDstPortRange.getUpper()
         - expression-derived field GetUpper()
     - name: EthernetNetworkManagementException
       java_wire_format:
@@ -5891,6 +5899,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation getMessage()
+        - unproved argument origin getMessage()
         - expression-derived field GetMessage()
     - name: EthernetNetworkUpdateRequest
       java_wire_format:
@@ -5901,7 +5910,9 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mIpConfig,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(mNetworkCapabilities,flags)
+        - unproved argument origin flags
     - name: InterfaceConfiguration
       java_wire_format:
         - name: HwAddr
@@ -5927,11 +5938,15 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation ipAssignment.name()
+        - unproved argument origin ipAssignment.name()
         - expression-derived field Name()
         - unproved argument evaluation proxySettings.name()
+        - unproved argument origin proxySettings.name()
         - expression-derived field Name()
         - uncertain dest.writeParcelable(staticIpConfiguration,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(httpProxy,flags)
+        - unproved argument origin flags
     - name: IpPrefix
       annotations:
         - JavaOnlyStableParcelable
@@ -5976,9 +5991,13 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeParcelable(mNetwork,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mEncryption,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mAuthentication,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mAuthenticatedEncryption,flags)
+        - unproved argument origin flags
     - name: IpSecSpiResponse
       java_wire_format:
         - name: Status
@@ -6012,6 +6031,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation HexDump.toHexString(mReplayBitmap)
+        - unproved argument origin HexDump.toHexString(mReplayBitmap)
         - expression-derived field ToHexString(mReplayBitmap)
     - name: IpSecTunnelInterfaceResponse
       java_wire_format:
@@ -6035,6 +6055,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeParcelable(fileDescriptor,Parcelable.PARCELABLE_WRITE_RETURN_VALUE)
+        - unproved argument origin Parcelable.PARCELABLE_WRITE_RETURN_VALUE
     - name: KeepalivePacketData
     - name: LinkAddress
       annotations:
@@ -6055,6 +6076,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation address.getAddress()
+        - unproved argument origin address.getAddress()
         - expression-derived field GetAddress()
     - name: LinkProperties
       annotations:
@@ -6095,8 +6117,10 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation getInterfaceName()
+        - unproved argument origin getInterfaceName()
         - expression-derived field GetInterfaceName()
         - unproved argument evaluation mLinkAddresses.size()
+        - unproved argument origin mLinkAddresses.size()
         - expression-derived field Size()
         - skipped for(LinkAddresslinkAddress:mLinkAddresses){dest.writeParcelable(linkAddress,flags);}
         - skipped writeAddresses(dest,mDnses);
@@ -6104,15 +6128,21 @@ parcelables:
         - skipped writeAddresses(dest,mPcscfs);
         - skipped writeAddress(dest,mDhcpServerAddress);
         - unproved argument evaluation mRoutes.size()
+        - unproved argument origin mRoutes.size()
         - expression-derived field Size()
         - skipped for(RouteInforoute:mRoutes){dest.writeParcelable(route,flags);}
+        - unproved argument origin (byte)1
         - expression-derived field (byte)1
         - uncertain dest.writeParcelable(mHttpProxy,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(mNat64Prefix,0)
         - unproved initializer ArrayList<LinkProperties>stackedLinks=newArrayList<>(mStackedLinks.values())
+        - unproved argument origin stackedLinks
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalApiUrl:null,0)
+        - unproved argument origin mParcelSensitiveFields?mCaptivePortalApiUrl:null
         - ternary mParcelSensitiveFields?mCaptivePortalApiUrl:null
         - uncertain dest.writeParcelable(mParcelSensitiveFields?mCaptivePortalData:null,0)
+        - unproved argument origin mParcelSensitiveFields?mCaptivePortalData:null
         - ternary mParcelSensitiveFields?mCaptivePortalData:null
     - name: LinkQualityInfo
       java_wire_format:
@@ -6149,8 +6179,11 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mUpstreamSelector,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(mUpstreamMulticastRoutingConfig,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelable(mDownstreamMulticastRoutingConfig,flags)
+        - unproved argument origin flags
     - name: LocalNetworkInfo
       java_wire_format:
         - name: UpstreamNetwork
@@ -6158,6 +6191,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mUpstreamNetwork,flags)
+        - unproved argument origin flags
     - name: MacAddress
       annotations:
         - JavaOnlyStableParcelable
@@ -6180,12 +6214,16 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation getSrcAddress().getHostAddress()
+        - unproved argument origin getSrcAddress().getHostAddress()
         - expression-derived field GetHostAddress()
         - unproved argument evaluation getDstAddress().getHostAddress()
+        - unproved argument origin getDstAddress().getHostAddress()
         - expression-derived field GetHostAddress()
         - unproved argument evaluation getSrcPort()
+        - unproved argument origin getSrcPort()
         - expression-derived field GetSrcPort()
         - unproved argument evaluation getDstPort()
+        - unproved argument origin getDstPort()
         - expression-derived field GetDstPort()
     - name: Network
       annotations:
@@ -6228,13 +6266,21 @@ parcelables:
           write_method: bool
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument origin allowBypass?1:0
         - ternary allowBypass?1:0
+        - unproved argument origin explicitlySelected?1:0
         - ternary explicitlySelected?1:0
+        - unproved argument origin acceptUnvalidated?1:0
         - ternary acceptUnvalidated?1:0
+        - unproved argument origin acceptPartialConnectivity?1:0
         - ternary acceptPartialConnectivity?1:0
+        - unproved argument origin provisioningNotificationDisabled?1:0
         - ternary provisioningNotificationDisabled?1:0
+        - unproved argument origin skip464xlat?1:0
         - ternary skip464xlat?1:0
+        - unproved argument origin excludeLocalRouteVpn?1:0
         - ternary excludeLocalRouteVpn?1:0
+        - unproved argument origin mVpnRequiresValidation?1:0
         - ternary mVpnRequiresValidation?1:0
     - name: NetworkCapabilities
       annotations:
@@ -6278,18 +6324,29 @@ parcelables:
           write_method: int32
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument origin mNetworkCapabilities&ALL_VALID_CAPABILITIES
+        - unproved argument origin mForbiddenNetworkCapabilities&ALL_VALID_CAPABILITIES
+        - unproved argument origin mTransportTypes&ALL_VALID_TRANSPORTS
         - uncertain dest.writeParcelable((Parcelable)mNetworkSpecifier,flags)
+        - unproved argument origin (Parcelable)mNetworkSpecifier
+        - unproved argument origin flags
         - expression-derived field (Parcelable)mNetworkSpecifier
         - uncertain dest.writeParcelable((Parcelable)mTransportInfo,flags)
+        - unproved argument origin (Parcelable)mTransportInfo
+        - unproved argument origin flags
         - expression-derived field (Parcelable)mTransportInfo
         - skipped writeParcelableArraySet(dest,mUids,flags);
         - unproved argument evaluation CollectionUtils.toIntArray(mAllowedUids)
+        - unproved argument origin CollectionUtils.toIntArray(mAllowedUids)
         - expression-derived field ToIntArray(mAllowedUids)
         - unproved argument evaluation getAdministratorUids()
+        - unproved argument origin getAdministratorUids()
         - expression-derived field GetAdministratorUids()
         - unproved argument evaluation CollectionUtils.toIntArray(mSubIds)
+        - unproved argument origin CollectionUtils.toIntArray(mSubIds)
         - expression-derived field ToIntArray(mSubIds)
         - uncertain dest.writeTypedList(mUnderlyingNetworks)
+        - unproved argument origin mEnterpriseId&ALL_VALID_ENTERPRISE_IDS
     - name: NetworkInfo
       java_wire_format:
         - name: NetworkType
@@ -6318,11 +6375,16 @@ parcelables:
       java_wire_notes:
         - unproved synchronization effects synchronized(this){dest.writeInt(mNetworkType);dest.writeInt(mSubtype);dest.writeString(mTypeName);dest.writeString(mSubtypeName);dest.writeString(mState.name());dest.writeString(mDetailedState.name());dest.writeInt(mIsFailover?1:0);dest.writeInt(mIsAvailable?1:0);dest.writeInt(mIsRoaming?1:0);dest.writeString(mReason);dest.writeString(mExtraInfo);}
         - unproved argument evaluation mState.name()
+        - unproved argument origin mState.name()
         - expression-derived field Name()
         - unproved argument evaluation mDetailedState.name()
+        - unproved argument origin mDetailedState.name()
         - expression-derived field Name()
+        - unproved argument origin mIsFailover?1:0
         - ternary mIsFailover?1:0
+        - unproved argument origin mIsAvailable?1:0
         - ternary mIsAvailable?1:0
+        - unproved argument origin mIsRoaming?1:0
         - ternary mIsRoaming?1:0
     - name: NetworkKey
       java_wire_format:
@@ -6363,6 +6425,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation type.name()
+        - unproved argument origin type.name()
         - expression-derived field Name()
     - name: NetworkScore
       java_wire_format:
@@ -6402,9 +6465,13 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeParcelable(networkInfo,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(linkProperties,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(networkCapabilities,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(network,flags)
+        - unproved argument origin flags
     - name: NetworkStateSnapshot
       java_wire_format:
         - name: Network
@@ -6420,8 +6487,11 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeParcelable(mNetwork,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mNetworkCapabilities,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mLinkProperties,flags)
+        - unproved argument origin flags
     - name: NetworkStats
       java_wire_format:
         - name: ElapsedRealtime
@@ -6535,8 +6605,10 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved condition evaluation !Uri.EMPTY.equals(mPacFileUrl)
+        - unproved argument origin (byte)1
         - expression-derived field (byte)1
         - skipped return;
+        - unproved argument origin (byte)1
         - expression-derived field (byte)1
     - name: QosFilterParcelable
       java_wire_format:
@@ -6550,9 +6622,13 @@ parcelables:
           write_method: int32
       confined_java_codec: true
       java_wire_notes:
+        - unproved argument origin QOS_SOCKET_FILTER
+        - unproved initializer finalQosSocketFilterqosSocketFilter=(QosSocketFilter)mQosFilter
         - uncertain qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
         - unproved Parcel destination qosSocketFilter.getQosSocketInfo().writeToParcelWithoutFd(dest,0)
+        - unproved argument origin dest
         - skipped return;
+        - unproved argument origin NO_FILTER_PRESENT
         - 'skipped Log.e(LOG_TAG,"Parceling failed, unknown type of filter present: "+mQosFilter);'
     - name: QosSession
       java_wire_format:
@@ -6579,7 +6655,9 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mDestination,flags)
+        - unproved argument origin flags
         - unproved initializer byte[]gatewayBytes=(mGateway==null)?null:mGateway.getAddress()
+        - unproved argument origin gatewayBytes
     - name: ScoredNetwork
       java_wire_format:
         - name: NetworkKey
@@ -6609,8 +6687,10 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(ipAddress,flags)
+        - unproved argument origin flags
         - skipped InetAddressUtils.parcelInetAddress(dest,gateway,flags);
         - unproved argument evaluation dnsServers.size()
+        - unproved argument origin dnsServers.size()
         - expression-derived field Size()
         - skipped for(InetAddressdnsServer:dnsServers){InetAddressUtils.parcelInetAddress(dest,dnsServer,flags);}
     - name: TcpKeepalivePacketData
@@ -6642,14 +6722,19 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation getSrcAddress().getHostAddress()
+        - unproved argument origin getSrcAddress().getHostAddress()
         - expression-derived field GetHostAddress()
         - unproved argument evaluation getDstAddress().getHostAddress()
+        - unproved argument origin getDstAddress().getHostAddress()
         - expression-derived field GetHostAddress()
         - unproved argument evaluation getSrcPort()
+        - unproved argument origin getSrcPort()
         - expression-derived field GetSrcPort()
         - unproved argument evaluation getDstPort()
+        - unproved argument origin getDstPort()
         - expression-derived field GetDstPort()
         - unproved argument evaluation getPacket()
+        - unproved argument origin getPacket()
         - expression-derived field GetPacket()
     - name: TestNetworkInterface
       java_wire_format:
@@ -6664,7 +6749,9 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain out.writeParcelable(mFileDescriptor,flags)
+        - unproved argument origin flags
         - uncertain out.writeParcelable(mMacAddress,flags)
+        - unproved argument origin flags
     - name: TetheringManager.TetheringRequest
     - name: UidRange
       java_wire_format:

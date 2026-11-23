@@ -17,6 +17,7 @@ type parcelableListener struct {
 	packageName       string
 	layouts           []JavaLayout
 	parcelDestination string
+	writerBindings    map[string]bool
 	javaClassFrame
 	parents []javaClassFrame
 }
@@ -26,7 +27,7 @@ type parcelableListener struct {
 // Example: Session.Info has independent fields from Session.
 type javaClassFrame struct {
 	className string
-	notes []string
+	notes     []string
 
 	// constants maps constant names (e.g. "HAS_ALTITUDE_MASK") to their
 	// integer values, extracted from static final int fields.
@@ -39,7 +40,8 @@ type javaClassFrame struct {
 	// fieldTypes maps field names (PascalCase, m-prefix stripped) to their
 	// declared Java type names. Used to resolve delegate types when the
 	// field name differs from the type name (e.g., mSmallIcon -> Icon).
-	fieldTypes map[string]string
+	fieldTypes     map[string]string
+	instanceFields map[string]bool
 }
 
 func newParcelableListener(packageName string) *parcelableListener {
@@ -58,15 +60,34 @@ func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarat
 		}
 	}
 	l.javaClassFrame = javaClassFrame{
-		className: name,
-		constants: make(map[string]int64),
-		hasMethods: make(map[string]string),
-		fieldTypes: make(map[string]string),
+		className:      name,
+		constants:      make(map[string]int64),
+		hasMethods:     make(map[string]string),
+		fieldTypes:     make(map[string]string),
+		instanceFields: make(map[string]bool),
+	}
+	// Attribute direct values against all fields, independent of source order.
+	//
+	// Example: a field declared below writeToParcel is still an instance field.
+	if body := ctx.ClassBody(); body != nil {
+		for _, child := range body.AllClassBodyDeclaration() {
+			if member := child.MemberDeclaration(); member != nil {
+				if field := member.FieldDeclaration(); field != nil && !isStaticField(child) {
+					if vars := field.VariableDeclarators(); vars != nil {
+						for _, decl := range vars.AllVariableDeclarator() {
+							if id := decl.VariableDeclaratorId(); id != nil && id.Identifier() != nil {
+								l.instanceFields[id.Identifier().GetText()] = true
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
 func (l *parcelableListener) ExitClassDeclaration(_ *javaparser.ClassDeclarationContext) {
-	last := len(l.parents)-1
+	last := len(l.parents) - 1
 	l.javaClassFrame = l.parents[last]
 	l.parents = l.parents[:last]
 }
@@ -199,6 +220,8 @@ func (l *parcelableListener) processWriteToParcel(
 			}
 		}
 	}
+	l.writerBindings = make(map[string]bool)
+	recordJavaWriterBindings(ctx, l.writerBindings)
 	fields := l.extractFieldsFromBlock(block, "")
 
 	if len(fields) == 0 {
@@ -246,7 +269,7 @@ func (l *parcelableListener) extractFieldsFromBlock(
 			if info, ok := extractSizeVarDecl(lvd); ok {
 				sizeVars[info.varName] = info
 			}
-			if javaExpressionMayHaveEffects(lvd) {
+			if javaLocalHasInitializer(lvd) {
 				l.notes = append(l.notes, "unproved initializer "+lvd.GetText())
 			}
 			continue
@@ -656,6 +679,9 @@ func (l *parcelableListener) extractFieldFromExpression(
 		if javaExpressionMayHaveEffects(arg) {
 			l.notes = append(l.notes, "unproved argument evaluation "+arg.GetText())
 		}
+		if !l.provedJavaWriterValue(arg) {
+			l.notes = append(l.notes, "unproved argument origin "+arg.GetText())
+		}
 	}
 
 	argText := allExprs[0].GetText()
@@ -869,6 +895,71 @@ func javaExpressionMayHaveEffects(node antlr.Tree) bool {
 		if javaExpressionMayHaveEffects(node.GetChild(i)) {
 			return true
 		}
+	}
+	return false
+}
+
+// javaLocalHasInitializer reports a declaration whose value is not modeled.
+//
+// Example: both a constant header and a division initializer require sideband evidence.
+func javaLocalHasInitializer(local javaparser.ILocalVariableDeclarationContext) bool {
+	if local.Expression() != nil {
+		return true
+	}
+	if decls := local.VariableDeclarators(); decls != nil {
+		for _, decl := range decls.AllVariableDeclarator() {
+			if decl.VariableInitializer() != nil {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// isStaticField distinguishes class storage from the parcelable instance.
+//
+// Example: a static header is not a mutable instance field.
+func isStaticField(body javaparser.IClassBodyDeclarationContext) bool {
+	for _, mod := range body.AllModifier() {
+		if mod.GetText() == "static" {
+			return true
+		}
+	}
+	return false
+}
+
+// recordJavaWriterBindings collects names that cannot be attributed to fields.
+//
+// Example: a writer formal shadowing mId is not the instance's mId.
+func recordJavaWriterBindings(node antlr.Tree, names map[string]bool) {
+	if id, ok := node.(*javaparser.VariableDeclaratorIdContext); ok {
+		names[id.GetText()] = true
+	}
+	for _, child := range node.GetChildren() {
+		recordJavaWriterBindings(child, names)
+	}
+}
+
+// provedJavaWriterValue recognizes literal or direct instance values only.
+//
+// Example: this.mId qualifies even if a writer local shadows mId.
+func (l *parcelableListener) provedJavaWriterValue(expr javaparser.IExpressionContext) bool {
+	switch node := expr.(type) {
+	case *javaparser.PrimaryExpressionContext:
+		primary, ok := node.Primary().(*javaparser.PrimaryContext)
+		if !ok {
+			return false
+		}
+		if primary.Literal() != nil {
+			return true
+		}
+		if id := primary.Identifier(); id != nil {
+			name := id.GetText()
+			return l.instanceFields[name] && !l.writerBindings[name]
+		}
+	case *javaparser.MemberReferenceExpressionContext:
+		name, ok := strings.CutPrefix(node.GetText(), "this.")
+		return ok && l.instanceFields[name]
 	}
 	return false
 }

@@ -68,15 +68,23 @@ parcelables:
           condition: mIPCInterface!=null
       confined_java_codec: true
       java_wire_notes:
+        - unproved initializer longflg=0
         - skipped if(mName!=null)flg|=0x8;
         - skipped if(mOtherParcelable!=null)flg|=0x40;
         - skipped if(mLinkAddresses4!=null)flg|=0x800;
         - skipped if(mLinkAddresses5!=null)flg|=0x10000;
         - skipped if(mIPCInterface!=null)flg|=0x400000;
+        - unproved argument origin flg
+        - unproved argument origin flags
         - skipped sParcellingForDate.parcel(mDate,dest,flags);
         - skipped sParcellingForPattern.parcel(mPattern,dest,flags);
         - uncertain dest.writeParcelableList(mLinkAddresses2,flags)
+        - unproved argument origin flags
         - uncertain dest.writeParcelableList(mLinkAddresses,flags)
+        - unproved argument origin flags
+        - unproved argument origin flags
         - uncertain dest.writeCharSequence(charSeq)
+        - unproved argument origin flags
         - uncertain dest.writeParcelableList(mLinkAddresses7,flags)
+        - unproved argument origin flags
         - uncertain dest.writeStrongInterface(mIPCInterface)

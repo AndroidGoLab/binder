@@ -30,7 +30,7 @@ func TestGeneratedCLIRejectsIncompleteOut(t *testing.T) {
 	require.NoError(t, os.WriteFile(workspace, []byte("go 1.25.0\n\nuse (\n.\n"+filepath.ToSlash(projectRef)+"\n)\n"), 0o644))
 	mode := &parser.TypeSpecifier{Name: "Mode"}
 	decl := &parser.InterfaceDecl{IntfName: "IMode", Methods: []*parser.MethodDecl{{
-		MethodName: "get", ReturnType: &parser.TypeSpecifier{Name: "int"},
+		MethodName: "get", ReturnType: mode,
 		Params: []*parser.ParamDecl{{ParamName: "output", Type: mode, Direction: parser.DirectionOut}},
 	}}}
 	proxy, err := codegen.GenerateInterface(decl, "endpoint", "endpoint.IMode",
@@ -47,7 +47,7 @@ func TestGeneratedCLIRejectsIncompleteOut(t *testing.T) {
 	gc := &genContext{iface: iface, ifaceAlias: "endpoint", importAliases: map[string]string{iface.ImportPath: "endpoint"}, aliasCounts: map[string]int{"endpoint": 1}}
 	var src bytes.Buffer
 	src.WriteString(outRuntimeImports)
-	writeMethodCmd(&src, iface, "endpoint", methodInfo{Name: "Get", ReturnType: "int32", Params: []paramInfo{{Name: "output", Type: "*Mode", IsOut: true}}}, gc)
+	writeMethodCmd(&src, iface, "endpoint", methodInfo{Name: "Get", ReturnType: "*Mode", Params: []paramInfo{{Name: "output", Type: "*Mode", IsOut: true}}}, gc)
 	src.WriteString(outRuntimeWitness)
 	require.NoError(t, os.WriteFile(filepath.Join(root, "out_test.go"), src.Bytes(), 0o644))
 	cmd := exec.CommandContext(t.Context(), "go", "test", "-p=1", ".")
@@ -61,19 +61,21 @@ func TestGeneratedCLIRejectsIncompleteOut(t *testing.T) {
 //
 // Example: conn.WithTransport runs discovery through a local fixture transport.
 const outRuntimeImports = `package outfixture
+
 import (
- "bytes"
- "context"
- "errors"
- "fmt"
- "testing"
- "example.org/outfixture/endpoint"
- "github.com/AndroidGoLab/binder/binder"
- "github.com/AndroidGoLab/binder/cmd/bindercli/conn"
- "github.com/AndroidGoLab/binder/cmd/bindercli/discovery"
- "github.com/AndroidGoLab/binder/cmd/bindercli/output"
- "github.com/AndroidGoLab/binder/parcel"
- "github.com/spf13/cobra"
+	"bytes"
+	"context"
+	"errors"
+	"fmt"
+	"testing"
+
+	"example.org/outfixture/endpoint"
+	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
+	"github.com/AndroidGoLab/binder/cmd/bindercli/discovery"
+	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
+	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/spf13/cobra"
 )
 `
 
@@ -81,22 +83,72 @@ import (
 //
 // Example: only a null OUT body permits a successful result.
 const outRuntimeWitness = `
-type transport struct { binder.VersionAwareTransport; marker int32 }
-func (*transport) APILevel() int { return 0 }
-func (*transport) ResolveCode(context.Context,string,string)(binder.TransactionCode,error){ return binder.FirstCallTransaction,nil }
-func (t *transport) Transact(_ context.Context, handle uint32, _ binder.TransactionCode, _ binder.TransactionFlags, _ *parcel.Parcel)(*parcel.Parcel,error) {
- p:=parcel.New();binder.WriteStatus(p,nil)
- if handle==0 {p.WriteStrongBinder(7)} else {p.WriteInt32(42);p.WriteInt32(t.marker)}
- return p,nil
+// transport supplies discovery and the two reply markers.
+//
+// Example: a null return does not hide a present undecodable OUT value.
+type transport struct {
+	binder.VersionAwareTransport
+	marker int32
 }
+
+// APILevel selects the unversioned fixture interface.
+//
+// Example: the generated proxy uses its static reply shape.
+func (*transport) APILevel() int { return 0 }
+
+// ResolveCode selects the only fixture operation.
+//
+// Example: discovery and the generated proxy need no device code table.
+func (*transport) ResolveCode(
+	context.Context,
+	string,
+	string,
+) (binder.TransactionCode, error) {
+	return binder.FirstCallTransaction, nil
+}
+
+// Transact returns status followed by discovery or generated-reply data.
+//
+// Example: handle 7 receives a null return marker then the configured OUT marker.
+func (t *transport) Transact(
+	_ context.Context,
+	handle uint32,
+	_ binder.TransactionCode,
+	_ binder.TransactionFlags,
+	_ *parcel.Parcel,
+) (*parcel.Parcel, error) {
+	p := parcel.New()
+	binder.WriteStatus(p, nil)
+	if handle == 0 {
+		p.WriteStrongBinder(7)
+	} else {
+		p.WriteInt32(0)
+		p.WriteInt32(t.marker)
+	}
+	return p, nil
+}
+
+// TestOut distinguishes a null result from a local decode failure.
+//
+// Example: OUT marker 1 yields no success output even though the return is null.
 func TestOut(t *testing.T) {
- t.Parallel()
- for _, marker := range []int32{0,1} {
-  var out bytes.Buffer
-  cmd:=newCmdEndpointIMode_Get();cmd.PersistentFlags().String("format","json", "");cmd.SetOut(&out);cmd.SilenceUsage=true;cmd.SilenceErrors=true
-  cmd.SetArgs([]string{"--service-name=mode"})
-  err:=cmd.ExecuteContext(conn.WithTransport(t.Context(),&transport{marker:marker}))
-  if marker==0 {if err!=nil || out.Len()==0 {t.Fatalf("null OUT: %v %q",err,out.String())}} else if !errors.Is(err,parcel.ErrIncompleteCodec)||errors.Is(err,parcel.ErrIncompleteResult)||out.Len()!=0 {t.Fatalf("present OUT: %v %q",err,out.String())}
- }
+	t.Parallel()
+	for _, marker := range []int32{0, 1} {
+		var out bytes.Buffer
+		cmd := newCmdEndpointIMode_Get()
+		cmd.PersistentFlags().String("format", "json", "")
+		cmd.SetOut(&out)
+		cmd.SilenceUsage = true
+		cmd.SilenceErrors = true
+		cmd.SetArgs([]string{"--service-name=mode"})
+		err := cmd.ExecuteContext(conn.WithTransport(t.Context(), &transport{marker: marker}))
+		if marker == 0 {
+			if err != nil || out.String() != "{\"result\":null}\n" {
+				t.Fatalf("null OUT: %v %q", err, out.String())
+			}
+		} else if !errors.Is(err, parcel.ErrIncompleteCodec) || errors.Is(err, parcel.ErrIncompleteResult) || out.Len() != 0 {
+			t.Fatalf("present OUT: %v %q", err, out.String())
+		}
+	}
 }
 `

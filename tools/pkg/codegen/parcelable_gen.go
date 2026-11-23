@@ -159,6 +159,9 @@ func GenerateParcelable(
 			}
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
+				if wf.GoType == windowConfigurationIdentity {
+					return nil, fmt.Errorf("%s.%s has no cycle-free %s codec", opts.CurrentDef, wf.Name, wf.GoType)
+				}
 				continue
 			}
 			goName := AIDLToGoName(wf.Name)
@@ -206,6 +209,10 @@ func GenerateParcelable(
 		f.P("// Verify that WindowConfiguration implements the Android parcel body contract.")
 		f.P("//")
 		f.P("// Example: Configuration can delegate to this shared codec.")
+	} else if opts.CurrentDef == "android.net.Network" {
+		f.P("// Verify that Network implements the Android parcel body contract.")
+		f.P("//")
+		f.P("// Example: a VPN Network array delegates each present element to this codec.")
 	}
 	f.P("var _ parcel.Parcelable = (*%s)(nil)", structName)
 	f.P("")
@@ -1806,7 +1813,7 @@ func resolveJavaWireGoType(
 	aidlQualifiedName string,
 ) string {
 	if typeRef != nil {
-		if aidlQualifiedName == windowConfigurationIdentity && typeRef.ImportGraph != nil {
+		if aidlQualifiedName == windowConfigurationIdentity && typeRef.windowConfigurationLeaf {
 			return typeRef.ensureImport("android.app.windowconfiguration") + ".WindowConfiguration"
 		}
 		// Check whether importing the target package would create a

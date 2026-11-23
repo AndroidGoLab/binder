@@ -39,21 +39,35 @@ type vanishedTransport struct {
 // ResolveCode selects the pinned callback transaction.
 //
 // Example: OnDisplayAreaVanished is dispatched without a device registry.
-func (*vanishedTransport) ResolveCode(context.Context, string, string) (binder.TransactionCode, error) {
+func (*vanishedTransport) ResolveCode(
+	context.Context,
+	string,
+	string,
+) (binder.TransactionCode, error) {
 	return TransactionIDisplayAreaOrganizerOnDisplayAreaVanished, nil
 }
 
 // ResolveMethodSignature selects the compiled callback signature.
 //
 // Example: the typed DisplayAreaInfo keeps its normal envelope.
-func (*vanishedTransport) ResolveMethodSignature(context.Context, string, string) []string {
+func (*vanishedTransport) ResolveMethodSignature(
+	context.Context,
+	string,
+	string,
+) []string {
 	return nil
 }
 
 // Transact captures the wire then dispatches it unchanged.
 //
 // Example: the receiver sees the same bytes that the proxy emitted.
-func (r *vanishedTransport) Transact(ctx context.Context, _ uint32, code binder.TransactionCode, _ binder.TransactionFlags, p *parcel.Parcel) (*parcel.Parcel, error) {
+func (r *vanishedTransport) Transact(
+	ctx context.Context,
+	_ uint32,
+	code binder.TransactionCode,
+	_ binder.TransactionFlags,
+	p *parcel.Parcel,
+) (*parcel.Parcel, error) {
 	r.request = append(r.request[:0], p.Data()...)
 	return r.stub.OnTransaction(ctx, code, p)
 }

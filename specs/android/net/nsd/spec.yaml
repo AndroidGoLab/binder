@@ -562,7 +562,9 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mServiceInfo,flags)
+        - unproved argument origin flags
         - unproved argument evaluation mTtl==null?-1:mTtl.getSeconds()
+        - unproved argument origin mTtl==null?-1:mTtl.getSeconds()
         - ternary mTtl==null?-1:mTtl.getSeconds()
     - name: DiscoveryRequest
       annotations:
@@ -579,6 +581,7 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mNetwork,flags)
+        - unproved argument origin flags
     - name: NsdServiceInfo
       annotations:
         - JavaOnlyStableParcelable
@@ -606,15 +609,19 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - unproved argument evaluation newArrayList<>(mSubtypes)
+        - unproved argument origin newArrayList<>(mSubtypes)
         - expression-derived field NewArrayList<>(mSubtypes)
         - unproved argument evaluation mTxtRecord.size()
+        - unproved argument origin mTxtRecord.size()
         - expression-derived field Size()
         - skipped for(Stringkey:mTxtRecord.keySet()){byte[]value=mTxtRecord.get(key);if(value!=null){dest.writeInt(1);dest.writeInt(value.length);dest.writeByteArray(value);}else{dest.writeInt(0);}dest.writeString(key);}
         - uncertain dest.writeParcelable(mNetwork,0)
         - unproved argument evaluation mHostAddresses.size()
+        - unproved argument origin mHostAddresses.size()
         - expression-derived field Size()
         - skipped for(InetAddressaddress:mHostAddresses){InetAddressUtils.parcelInetAddress(dest,address,flags);}
         - unproved argument evaluation mExpirationTime!=null?mExpirationTime.getEpochSecond():-1
+        - unproved argument origin mExpirationTime!=null?mExpirationTime.getEpochSecond():-1
         - ternary mExpirationTime!=null?mExpirationTime.getEpochSecond():-1
     - name: OffloadServiceInfo
       annotations:
@@ -635,3 +642,4 @@ parcelables:
       confined_java_codec: true
       java_wire_notes:
         - uncertain dest.writeParcelable(mKey,flags)
+        - unproved argument origin flags
