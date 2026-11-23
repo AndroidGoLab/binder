@@ -87,15 +87,6 @@ func (wb *WorkBundle) WriteTo(hp *hwparcel.HwParcel) {
 	writeWorkBundleToParcel(hp, wb)
 }
 
-// Inline struct sizes in the HIDL wire format.
-// These are the sizes of the fixed headers that are embedded in their
-// parent arrays, with dynamic data (strings, vecs, handles) stored in
-// separate child buffer objects.
-const (
-	hidlVecHeaderSize    = 16 // ptr(8) + size(4) + owns(1) + pad(3)
-	hidlHandleHeaderSize = 16 // ptr(8) + pad(8) -- hidl_handle is just a pointer
-)
-
 // writeWorkBundleToParcel performs the full HIDL scatter-gather
 // serialization of a WorkBundle.
 //

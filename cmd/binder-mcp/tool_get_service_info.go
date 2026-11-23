@@ -100,13 +100,18 @@ func queryDescriptor(
 	svc binder.IBinder,
 ) string {
 	p := parcel.New()
-	defer p.Recycle()
+	defer recycleToolParcel(ctx, p, "querying interface descriptor", "request", nil)
 
 	reply, err := svc.Transact(ctx, binder.InterfaceTransaction, 0, p)
+	switch {
+	case reply != nil && reply != p:
+		defer recycleToolParcel(ctx, reply, "querying interface descriptor", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return "(unknown)"
 	}
-	defer reply.Recycle()
 
 	desc, err := reply.ReadString16()
 	if err != nil {

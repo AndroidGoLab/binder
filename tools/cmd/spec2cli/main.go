@@ -15,6 +15,7 @@ import (
 	"go/format"
 	goparser "go/parser"
 	"go/token"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -37,8 +38,9 @@ const (
 	// scanning logic that must still match existing generated code.
 	legacyInterfaceType = "interface" + "{}"
 
-	// svcProxyVarPrefix is the "svcProxy." prefix used when scanning
-	// generated Go source to locate proxy method calls.
+	// svcProxyVarPrefix identifies a typed proxy call in an emitted command.
+	//
+	// Example: svcProxy.GetServices(ctx) selects the GetServices command.
 	svcProxyVarPrefix = "svcProxy."
 )
 
@@ -285,13 +287,15 @@ func scanGoProxyMethods(
 	proxyParamImports = make(map[string]proxyParamSignature)
 	cliParamPackages = make(map[*spec.TypeRef]string)
 	knownGoTypes = map[string]string{}
-	return filepath.Walk(moduleRoot, func(path string, info os.FileInfo, err error) error {
+	// Visit each directory before reading its entries so exclusions remain intentional.
+	//
+	// Example: a broken input under tools does not affect the proxy inventory.
+	return filepath.WalkDir(moduleRoot, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
-			return nil
+			return err
 		}
-		if info.IsDir() {
-			base := filepath.Base(path)
-			switch base {
+		if entry.IsDir() {
+			switch entry.Name() {
 			case ".git", "vendor", "tools", "cmd", "specs":
 				return filepath.SkipDir
 			}
@@ -303,14 +307,13 @@ func scanGoProxyMethods(
 
 		relDir, relErr := filepath.Rel(moduleRoot, filepath.Dir(path))
 		if relErr != nil {
-			fmt.Fprintf(os.Stderr, "warning: filepath.Rel(%s, %s): %v\n", moduleRoot, filepath.Dir(path), relErr)
-			return nil
+			return fmt.Errorf("finding proxy source path relative to %s: %w", moduleRoot, relErr)
 		}
 		importPath := modulePath + "/" + relDir
 
 		data, err := os.ReadFile(path)
 		if err != nil {
-			return nil
+			return err
 		}
 		lines := strings.Split(string(data), "\n")
 		imports := proxyImports(path, data)
@@ -584,7 +587,7 @@ func run(
 		return fmt.Errorf("finding module root: %w", err)
 	}
 	if root == "" {
-		return fmt.Errorf("Binder module %s not found from the working directory", modulePath)
+		return fmt.Errorf("module %s for Binder not found from the working directory", modulePath)
 	}
 	scannerInputs, err := codegen.ReadNativeScannerInputs(packages, nativeImplsDir, root, outputDir)
 	if err != nil {
@@ -834,79 +837,85 @@ func verifyAndExclude(outputDir string) (_ int, resultErr error) {
 	if err != nil {
 		return 0, fmt.Errorf("creating CLI validation directory: %w", err)
 	}
-	// The link output is scratch, even if the compiler rejects a command.
+	// Remove the scratch link output after the check, including on compiler failure.
 	//
 	// Example: verification never replaces a user-built executable at module root.
-	defer func() { resultErr = errors.Join(resultErr, os.RemoveAll(tmp)) }()
+	defer func() {
+		if err := os.RemoveAll(tmp); err != nil {
+			resultErr = errors.Join(resultErr, fmt.Errorf("removing CLI validation directory: %w", err))
+		}
+	}()
 	cmd := exec.Command("go", "build", "-o", filepath.Join(tmp, "bindercli"), "./"+outputDir)
 	out, err := cmd.CombinedOutput()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "CLI compile diagnostics:\n%s", out)
-	}
 	if err == nil {
-		return 0, nil // compiles fine
+		return 0, nil
 	}
+	fmt.Fprintf(os.Stderr, "CLI compile diagnostics:\n%s", out)
+	buildErr := fmt.Errorf("building generated CLI: %w", err)
 
-	// Build a map of relative file path -> lines for all generated
-	// commands.go files inside gen subdirectories.
 	genDir := filepath.Join(outputDir, "gen")
 	genFiles := map[string][]string{}
-
-	filepath.Walk(genDir, func(path string, info os.FileInfo, walkErr error) error {
-		if walkErr != nil || info.IsDir() {
+	// Read the entire generated command inventory before attributing any error.
+	//
+	// Example: a missing sibling file makes even a known command diagnostic inconclusive.
+	if err := filepath.WalkDir(genDir, func(path string, entry fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		if entry.IsDir() || entry.Name() != "commands.go" {
 			return nil
 		}
-		if filepath.Base(path) != "commands.go" {
-			return nil
-		}
-		data, readErr := os.ReadFile(path)
-		if readErr != nil {
-			return nil
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
 		}
 		genFiles[path] = strings.Split(string(data), "\n")
 		return nil
-	})
-
-	if len(genFiles) == 0 {
-		return 0, nil
+	}); err != nil {
+		return 0, errors.Join(buildErr, fmt.Errorf("reading generated CLI command inventory: %w", err))
 	}
 
-	// Collect error line numbers per file.
-	type fileError struct {
-		filePath string
-		lineNo   int
-	}
-	var fileErrors []fileError
-	for _, line := range strings.Split(string(out), "\n") {
-		for filePath := range genFiles {
-			if !strings.Contains(line, filePath+":") {
-				continue
-			}
-			idx := strings.Index(line, filePath+":")
-			rest := line[idx+len(filePath)+1:]
-			parts := strings.SplitN(rest, ":", 3)
-			if len(parts) < 2 {
-				continue
-			}
-			lineNo := 0
-			fmt.Sscanf(parts[0], "%d", &lineNo)
-			if lineNo > 0 {
-				fileErrors = append(fileErrors, fileError{filePath: filePath, lineNo: lineNo})
-			}
+	excluded := map[string]struct{}{}
+	mappedDiagnostic := false
+	for line := range strings.SplitSeq(string(out), "\n") {
+		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "# ") {
+			mappedDiagnostic = false
+			continue
 		}
-	}
-
-	if len(fileErrors) == 0 {
-		return 0, nil
-	}
-
-	excluded := map[string]bool{}
-	for _, fe := range fileErrors {
-		lines := genFiles[fe.filePath]
-		methodKey := findMethodKeyForLine(lines, fe.lineNo)
-		if methodKey != "" {
-			excluded[methodKey] = true
+		// The compiler attaches "have" and "want" to the preceding type diagnostic.
+		if mappedDiagnostic && (strings.HasPrefix(line, "\thave ") || strings.HasPrefix(line, "\twant ")) {
+			continue
 		}
+		path, location, found := strings.Cut(line, ":")
+		if !found {
+			return 0, buildErr
+		}
+		source, found := genFiles[filepath.Clean(path)]
+		if !found {
+			return 0, buildErr
+		}
+		lineText, remainder, found := strings.Cut(location, ":")
+		if !found {
+			return 0, buildErr
+		}
+		columnText, message, found := strings.Cut(remainder, ":")
+		if !found || strings.TrimSpace(message) == "" {
+			return 0, buildErr
+		}
+		lineNo, lineErr := strconv.Atoi(lineText)
+		column, columnErr := strconv.Atoi(columnText)
+		if lineErr != nil || columnErr != nil || lineNo <= 0 || column <= 0 {
+			return 0, buildErr
+		}
+		methodKey := findMethodKeyForLine(source, lineNo)
+		if methodKey == "" {
+			return 0, buildErr
+		}
+		excluded[methodKey] = struct{}{}
+		mappedDiagnostic = true
+	}
+	if len(excluded) == 0 {
+		return 0, buildErr
 	}
 
 	for mk := range excluded {
@@ -917,69 +926,77 @@ func verifyAndExclude(outputDir string) (_ int, resultErr error) {
 	return len(excluded), nil
 }
 
-// findMethodKeyForLine scans around a line number to find the
-// method key (importPath:MethodName) for the enclosing command function.
-func findMethodKeyForLine(lines []string, lineNo int) string {
+// findMethodKeyForLine identifies the typed proxy method within one emitted command.
+//
+// Example: a diagnostic on the result conversion does not select the next command.
+func findMethodKeyForLine(
+	lines []string,
+	lineNo int,
+) string {
 	if lineNo <= 0 || lineNo > len(lines) {
 		return ""
 	}
 
-	// Scan forward for "svcProxy.MethodName(" to extract the method name.
-	// The svcProxy call is usually after the struct-building code.
-	methodName := ""
-	for i := lineNo - 1; i < len(lines) && i < lineNo+200; i++ {
-		line := strings.TrimSpace(lines[i])
-		if strings.HasPrefix(line, "result") || strings.HasPrefix(line, "err") || strings.HasPrefix(line, "_, err") {
-			if strings.Contains(line, svcProxyVarPrefix) {
-				idx := strings.Index(line, svcProxyVarPrefix)
-				rest := line[idx+len(svcProxyVarPrefix):]
-				if paren := strings.Index(rest, "("); paren > 0 {
-					methodName = rest[:paren]
-					break
-				}
-			}
+	// Emitted top-level command functions have an unindented declaration and
+	// closing brace. Stay inside one of them, including the closing brace.
+	start := lineNo - 1
+	for start >= 0 && !strings.HasPrefix(lines[start], "func ") {
+		if start != lineNo-1 && lines[start] == "}" {
+			return ""
 		}
+		start--
 	}
-
-	// Also try backward if forward didn't find it.
-	if methodName == "" {
-		for i := lineNo - 1; i >= 0 && i > lineNo-200; i-- {
-			line := strings.TrimSpace(lines[i])
-			if strings.Contains(line, svcProxyVarPrefix) && !strings.HasPrefix(line, "svcProxy :=") {
-				idx := strings.Index(line, svcProxyVarPrefix)
-				rest := line[idx+len(svcProxyVarPrefix):]
-				if paren := strings.Index(rest, "("); paren > 0 {
-					methodName = rest[:paren]
-					break
-				}
-			}
-		}
-	}
-
-	if methodName == "" {
+	if start < 0 || !strings.HasSuffix(lines[start], "() *cobra.Command {") {
 		return ""
 	}
 
-	// Scan backwards for FindServiceByDescriptor to get the interface.
-	for i := lineNo - 1; i >= 0 && i > lineNo-500; i-- {
-		line := strings.TrimSpace(lines[i])
-		if strings.Contains(line, "FindServiceByDescriptor") {
-			q1 := strings.LastIndex(line, "\"")
-			if q1 < 0 {
-				continue
+	var descriptor, method string
+	for i := start + 1; i < len(lines); i++ {
+		line := lines[i]
+		if line == "}" {
+			if i < lineNo-1 || descriptor == "" || method == "" {
+				return ""
 			}
-			q0 := strings.LastIndex(line[:q1], "\"")
-			if q0 < 0 {
-				continue
+			lastDot := strings.LastIndexByte(descriptor, '.')
+			if lastDot <= 0 || !token.IsIdentifier(descriptor[lastDot+1:]) {
+				return ""
 			}
-			descriptor := line[q0+1 : q1]
-			goPkg := strings.ReplaceAll(descriptor[:strings.LastIndex(descriptor, ".")], ".", "/")
-			goPkg = strings.ReplaceAll(goPkg, "/internal/", "/internal_/")
-			importPath := modulePath + "/" + goPkg
-			return importPath + ":" + methodName
+			goPackage := strings.ReplaceAll(descriptor[:lastDot], ".", "/")
+			goPackage = strings.ReplaceAll(goPackage, "/internal/", "/internal_/")
+			return modulePath + "/" + goPackage + ":" + method
+		}
+		if strings.HasPrefix(line, "func ") {
+			return ""
+		}
+		_, call, found := strings.Cut(line, "= ")
+		if !found {
+			continue
+		}
+		switch {
+		case strings.HasPrefix(call, svcProxyVarPrefix):
+			name, _, found := strings.Cut(strings.TrimPrefix(call, svcProxyVarPrefix), "(")
+			if method != "" || !found || !token.IsIdentifier(name) {
+				return ""
+			}
+			method = name
+		case strings.HasPrefix(call, "discovery.FindWifiScanner("):
+			if descriptor != "" {
+				return ""
+			}
+			descriptor = codegen.NativeScannerDescriptor
+		case strings.HasPrefix(call, "discovery.FindServiceByDescriptor("),
+			strings.HasPrefix(call, "conn.FindServiceByDescriptor("):
+			end := strings.LastIndexByte(call, '"')
+			if end == -1 {
+				return ""
+			}
+			start := strings.LastIndexByte(call[:end], '"')
+			if start == -1 || descriptor != "" {
+				return ""
+			}
+			descriptor = call[start+1 : end]
 		}
 	}
-
 	return ""
 }
 
@@ -1130,30 +1147,6 @@ func typeRefToTypeSpecifier(
 	return ts
 }
 
-// isPrimitiveGoType returns true for Go primitive types and common
-// types that don't need import resolution.
-func isPrimitiveGoType(
-	goType string,
-) bool {
-	switch goType {
-	case "string", "bool", "int32", "int64", "float32", "float64",
-		"byte", "uint16", "any", legacyInterfaceType, "error", "":
-		return true
-	}
-
-	if strings.HasPrefix(goType, "[]") {
-		return isPrimitiveGoType(goType[2:])
-	}
-	if strings.HasPrefix(goType, "*") {
-		return isPrimitiveGoType(goType[1:])
-	}
-	if strings.HasPrefix(goType, "map[") {
-		return true // generic check; map types are complex anyway
-	}
-
-	return false
-}
-
 // convertInterfaceSpec converts a spec.InterfaceSpec to an interfaceInfo.
 func convertInterfaceSpec(
 	iface spec.InterfaceSpec,
@@ -1226,25 +1219,6 @@ func isIdentityParam(
 	}
 
 	return p.Type.Name == expectedAIDLType
-}
-
-// sanitizeGoIdent ensures Go reserved words don't clash with param names.
-func sanitizeGoIdent(
-	name string,
-) string {
-	switch name {
-	case "break", "case", "chan", "const", "continue", "default",
-		"defer", "else", "fallthrough", "for", "func", "go", "goto",
-		"if", "import", "interface", "map", "package", "range",
-		"return", "select", "struct", "switch", "type", "var",
-		// Pre-declared identifiers.
-		"append", "cap", "close", "complex", "copy", "delete",
-		"imag", "len", "make", "new", "panic", "print", "println",
-		"real", "recover", "error", "bool", "byte", "int", "string",
-		"true", "false", "nil", "iota":
-		return name + "_"
-	}
-	return name
 }
 
 // convertMethodSpec converts a spec.MethodSpec to a methodInfo.
@@ -2240,7 +2214,7 @@ func cleanupGeneratedCommands(outDir string) error {
 	}
 	for _, entry := range entries {
 		name := entry.Name()
-		if name != "commands_gen.go" && !(strings.HasPrefix(name, "commands_gen_") && strings.HasSuffix(name, ".go")) {
+		if name != "commands_gen.go" && (!strings.HasPrefix(name, "commands_gen_") || !strings.HasSuffix(name, ".go")) {
 			continue
 		}
 		if err := removeGeneratedCLI(filepath.Join(outDir, name)); err != nil {
@@ -3456,8 +3430,7 @@ func normalizeType(t string) string {
 func sanitizeVarName(
 	name string,
 ) string {
-	// Do not strip trailing underscores: they may be intentional escaping
-	// added by sanitizeGoIdent for Go reserved words (e.g. "type_").
+	// Preserve trailing underscores used to escape Go reserved words.
 	return name
 }
 

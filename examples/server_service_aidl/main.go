@@ -65,8 +65,8 @@ func main() {
 
 	err = sm.AddService(ctx, servicemanager.ServiceName(serviceName), stubReceiver, false, 0)
 
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		fmt.Printf("Registered service %q\n", serviceName)
 		remoteTest(ctx, sm)
 	default:

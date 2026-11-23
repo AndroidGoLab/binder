@@ -95,14 +95,16 @@ func (ts *ToolSet) handleCheckPermissions(
 func pingService(
 	ctx context.Context,
 	svc binder.IBinder,
-) error {
+) (_err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "ping service", "request", &_err)
 
 	reply, err := svc.Transact(ctx, binder.PingTransaction, 0, data)
+	if reply != nil && reply != data {
+		defer recycleToolParcel(ctx, reply, "ping service", "reply", &_err)
+	}
 	if err != nil {
 		return err
 	}
-	reply.Recycle()
 	return nil
 }

@@ -5,7 +5,6 @@ package e2e
 import (
 	"context"
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"sync"
 	"testing"
@@ -587,10 +586,12 @@ func camConnectDevice(
 	data.SetTargetAPILevel(capabilities.APILevel)
 	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
 	defer
-		// Release any callback registration lease on every return path.
-		//
-		// Example: propagate a cleanup error after a failed transaction.
-		func() { _err = errors.Join(_err, data.Recycle()) }()
+	// Release any callback registration lease on every return path.
+	//
+	// Example: propagate a cleanup error after a failed transaction.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "camera connectDevice", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkService.DescriptorICameraService)
 	if err := binder.WriteBinderToParcel(ctx, data, callback.AsBinder(), svc.Transport()); err != nil {
 		return nil, err
@@ -603,10 +604,21 @@ func camConnectDevice(
 	}
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "camera connectDevice", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return nil, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("status: %w", err)
@@ -634,10 +646,12 @@ func camCreateStreamWithSurface(
 	data.SetTargetAPILevel(capabilities.APILevel)
 	data.SetDisplayInfoWireProfile(capabilities.DisplayInfoWireProfile)
 	defer
-		// Release the producer registration lease on every return path.
-		//
-		// Example: allow producer cleanup after stream creation.
-		func() { _err = errors.Join(_err, data.Recycle()) }()
+	// Release the producer registration lease on every return path.
+	//
+	// Example: allow producer cleanup after stream creation.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "camera createStream", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // non-null OutputConfiguration
 
@@ -674,10 +688,21 @@ func camCreateStreamWithSurface(
 		0,
 		data,
 	)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "camera createStream", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return 0, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return 0, fmt.Errorf("status: %w", err)
@@ -694,8 +719,15 @@ func camCreateDefaultRequestRaw(
 	ctx context.Context,
 	deviceUser fwkDevice.ICameraDeviceUser,
 	templateId fwkDevice.TemplateId,
-) ([]byte, error) {
+) (_ []byte, _err error) {
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "camera createDefaultRequest", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(int32(templateId))
 
@@ -705,10 +737,21 @@ func camCreateDefaultRequestRaw(
 		0,
 		data,
 	)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "camera createDefaultRequest", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return nil, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("status: %w", err)
@@ -741,10 +784,17 @@ func camSubmitRequestRaw(
 	deviceUser fwkDevice.ICameraDeviceUser,
 	captureReq fwkDevice.CaptureRequest,
 	isRepeating bool,
-) (fwkDevice.SubmitInfo, error) {
+) (_ fwkDevice.SubmitInfo, _err error) {
 	var result fwkDevice.SubmitInfo
 
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "camera submitRequestList", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(fwkDevice.DescriptorICameraDeviceUser)
 	data.WriteInt32(1) // requestList: array of 1
 	data.WriteInt32(1) // non-null indicator
@@ -759,10 +809,21 @@ func camSubmitRequestRaw(
 		0,
 		data,
 	)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "camera submitRequestList", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return result, fmt.Errorf("transaction: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return result, fmt.Errorf("status: %w", err)
@@ -1019,7 +1080,9 @@ func TestCameraCapture_DebugAllocator(t *testing.T) {
 				t.Logf("    mmap offset=0 %s: %v", s.name, err)
 			} else {
 				t.Logf("    mmap offset=0 %s: OK (first 16 bytes: %x)", s.name, data[:16])
-				unix.Munmap(data)
+				if err := unix.Munmap(data); err != nil {
+					t.Errorf("munmap FD[%d]=%d mode=%s offset=0: %v", i, fd, s.name, err)
+				}
 			}
 		}
 
@@ -1047,7 +1110,9 @@ func TestCameraCapture_DebugAllocator(t *testing.T) {
 					t.Logf("    mmap %s offset=0x%x: %v", off.name, pageOffset, err)
 				} else {
 					t.Logf("    mmap %s offset=0x%x: OK (first 16 bytes: %x)", off.name, pageOffset, data[:16])
-					unix.Munmap(data)
+					if err := unix.Munmap(data); err != nil {
+						t.Errorf("munmap FD[%d]=%d mode=RW|SHARED %s offset=0x%x: %v", i, fd, off.name, pageOffset, err)
+					}
 				}
 			}
 		}

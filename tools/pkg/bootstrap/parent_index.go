@@ -69,10 +69,10 @@ func validateNativeGitCWD(
 	caller *NativeCaller,
 	git OriginalGitContext,
 ) (result error) {
-	if caller == nil { return errors.New("Git context requires held native caller") }
+	if caller == nil { return errors.New("held native caller required for Git context") }
 	caller.mu.Lock()
 	defer caller.mu.Unlock()
-	if caller.directory == nil { return errors.New("Git context caller is closed") }
+	if caller.directory == nil { return errors.New("closed native caller for Git context") }
 	worktree, err := os.OpenRoot(string(git.WorkTreeRoot))
 	if err != nil { return err }
 	defer closeNativeGitRoot(worktree, &result)

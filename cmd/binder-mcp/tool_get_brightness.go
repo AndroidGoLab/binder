@@ -54,16 +54,21 @@ func (ts *ToolSet) handleGetBrightness(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getBrightness", "request", nil)
 	data.WriteInterfaceToken(displayManagerDescriptor)
 	// getBrightness(int displayId) -- use display 0 (default).
 	data.WriteInt32(0)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getBrightness", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getBrightness: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getBrightness status: %v", err)), nil

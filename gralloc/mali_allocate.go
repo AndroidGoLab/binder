@@ -99,7 +99,7 @@ func maliRGBALayout(b *Buffer) (rgbaLayout, error) {
 	}
 	stride := int(byteStride)
 	if uint64(b.Height) > (math.MaxInt-offset)/uint64(stride) {
-		return out, errors.New("Mali buffer dimensions overflow")
+		return out, errors.New("buffer dimensions overflow for Mali")
 	}
 	length := int(offset + uint64(stride)*uint64(b.Height))
 	var stat unix.Stat_t
@@ -107,7 +107,7 @@ func maliRGBALayout(b *Buffer) (rgbaLayout, error) {
 		return out, fmt.Errorf("stat Mali buffer: %w", err)
 	}
 	if stat.Size < int64(length) {
-		return out, fmt.Errorf("Mali pixel plane exceeds dma-buf size: need %d, have %d", length, stat.Size)
+		return out, fmt.Errorf("pixel plane for Mali exceeds dma-buf size: need %d, have %d", length, stat.Size)
 	}
 	out = rgbaLayout{fd: int(b.Handle.Fds[0]), offset: int(offset), stride: stride, length: length}
 	return out, nil

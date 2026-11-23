@@ -624,7 +624,9 @@ func TestRecycle(t *testing.T) {
 	assert.Greater(t, p.Len(), 0)
 	assert.NotEmpty(t, p.Objects())
 
-	p.Recycle()
+	if err := p.Recycle(); err != nil {
+		t.Errorf("recycling test parcel: %v", err)
+	}
 
 	assert.Equal(t, 0, p.Len())
 	assert.Equal(t, 0, p.Position())

@@ -107,16 +107,21 @@ func (ts *ToolSet) queryDisplayInfo(ctx context.Context) DisplayInfo {
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getBrightness", "request", nil)
 	data.WriteInterfaceToken(displayManagerDescriptor)
 	// getBrightness(int displayId) -- use display 0 (default).
 	data.WriteInt32(0)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getBrightness", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return DisplayInfo{Error: fmt.Sprintf("getBrightness: %v", err)}
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return DisplayInfo{Error: fmt.Sprintf("getBrightness status: %v", err)}
@@ -137,16 +142,21 @@ func transactBool(
 	svc binder.IBinder,
 	descriptor string,
 	code binder.TransactionCode,
-) (bool, error) {
+) (_ bool, _err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "querying device state", "request", &_err)
 	data.WriteInterfaceToken(descriptor)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "querying device state", "reply", &_err)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return false, err
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return false, err

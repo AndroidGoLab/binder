@@ -97,13 +97,18 @@ func (ts *ToolSet) handleCallMethod(
 		}
 		data = parcel.FromBytes(raw)
 	}
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "calling Binder method", "request", nil)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "calling Binder method", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("transact failed: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	replyData := reply.Data()
 	result := CallMethodResult{

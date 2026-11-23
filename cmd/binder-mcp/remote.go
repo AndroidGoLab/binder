@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -23,6 +24,24 @@ import (
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
+
+// errMissingToolReply indicates that a synchronous MCP transaction returned no distinct reply.
+//
+// Example: an alias of the request is not a status-bearing reply.
+var errMissingToolReply = errors.New("expected a distinct Binder reply")
+
+// recycleToolParcel releases one parcel while preserving the original tool outcome.
+//
+// Example: a tool with an error return supplies its primary error; a boolean probe logs cleanup failures.
+func recycleToolParcel(
+	ctx context.Context,
+	p *parcel.Parcel,
+	operation string,
+	role string,
+	primary *error,
+) {
+	binder.ReportParcelRecycleError(ctx, primary, operation, role, p.Recycle())
+}
 
 // runRemoteMode creates a gadb proxy Session to the device, builds a
 // remote-aware ServiceManager, and serves the same MCP tools as device
@@ -174,15 +193,17 @@ func probeListServices(
 	code binder.TransactionCode,
 ) bool {
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "probing listServices", "request", nil)
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
 	reply, err := rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
-	if err != nil {
+	if reply != nil && reply != data {
+		defer recycleToolParcel(ctx, reply, "probing listServices", "reply", nil)
+	}
+	if err != nil || reply == nil || reply == data {
 		return false
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return false
@@ -256,15 +277,20 @@ func (rsm *remoteServiceManager) ListServices(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "listServices", "request", &_err)
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteInt32(dumpFlagPriorityAll)
 
 	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "listServices", "reply", &_err)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return nil, fmt.Errorf("listServices: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return nil, fmt.Errorf("listServices: %w", err)
@@ -323,22 +349,27 @@ func (rsm *remoteServiceManager) CheckService(
 func (rsm *remoteServiceManager) isServiceRegistered(
 	ctx context.Context,
 	name servicemanager.ServiceName,
-) (bool, error) {
+) (_ bool, _err error) {
 	code := rsm.table.Resolve(serviceManagerDescriptor, "checkService")
 	if code == 0 {
 		return false, fmt.Errorf("cannot resolve checkService transaction code")
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "checkService", "request", &_err)
 	data.WriteInterfaceToken(serviceManagerDescriptor)
 	data.WriteString16(string(name))
 
 	reply, err := rsm.rt.Transact(ctx, serviceManagerDescriptor, uint32(code), 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "checkService", "reply", &_err)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return false, fmt.Errorf("checkService(%q): %w", name, err)
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return false, fmt.Errorf("checkService(%q): %w", name, err)
@@ -414,9 +445,9 @@ func probeInterfaceTransaction(
 	ctx context.Context,
 	rt *proxy.RemoteTransport,
 	descriptor string,
-) (string, error) {
+) (_ string, _err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "interface transaction", "request", &_err)
 
 	reply, err := rt.Transact(
 		ctx,
@@ -425,10 +456,15 @@ func probeInterfaceTransaction(
 		0,
 		data,
 	)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "interface transaction", "reply", &_err)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return "", err
 	}
-	defer reply.Recycle()
 
 	return reply.ReadString16()
 }

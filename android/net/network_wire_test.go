@@ -90,7 +90,15 @@ func TestNetworkStubTypedElements(t *testing.T) {
 					reply, err := (&VpnManagerStub{Impl: &receiver}).OnTransaction(ctx, TransactionIVpnManagerSetUnderlyingNetworksForVpn, &request)
 					require.NoError(t, err)
 					require.NotNil(t, reply)
-					defer reply.Recycle()
+					defer
+					// Release the test-owned parcel without hiding an earlier failure.
+					//
+					// Example: still report close failure after a failed wire assertion.
+					func() {
+						if err := reply.Recycle(); err != nil {
+							t.Errorf("recycling VPN stub reply parcel: %v", err)
+						}
+					}()
 					require.NoError(t, binder.ReadStatus(reply))
 				case DescriptorINetworkAgentRegistry:
 					reply, err := (&NetworkAgentRegistryStub{Impl: &receiver}).OnTransaction(ctx, TransactionINetworkAgentRegistrySendUnderlyingNetworks, &request)

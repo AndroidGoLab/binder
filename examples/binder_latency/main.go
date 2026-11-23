@@ -70,13 +70,15 @@ func main() {
 			start := time.Now()
 			reply, err := svc.Transact(ctx, binder.PingTransaction, 0, data)
 			elapsed := time.Since(start)
-			data.Recycle()
+			if reply != nil && reply != data {
+				binder.ReportParcelRecycleError(ctx, &err, "latency ping", "reply", reply.Recycle())
+			}
+			binder.ReportParcelRecycleError(ctx, &err, "latency ping", "request", data.Recycle())
 
 			if err != nil {
 				fmt.Fprintf(os.Stderr, "  %s round %d: %v\n", name, i, err)
 				continue
 			}
-			reply.Recycle()
 
 			totalDur += elapsed
 			if i == 0 || elapsed < minDur {

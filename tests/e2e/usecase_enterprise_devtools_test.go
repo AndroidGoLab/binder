@@ -345,10 +345,16 @@ func TestUseCase90_BinderFuzzer(t *testing.T) {
 		if err != nil {
 			t.Logf("  fuzz[%d] %d bytes -> error (expected): %v", i, junkLen, err)
 		} else {
-			t.Logf("  fuzz[%d] %d bytes -> reply %d bytes", i, junkLen, reply.Len())
-			reply.Recycle()
+			replyLen := 0
+			if reply != nil && reply != data {
+				replyLen = reply.Len()
+			}
+			t.Logf("  fuzz[%d] %d bytes -> reply %d bytes", i, junkLen, replyLen)
 		}
-		data.Recycle()
+		if reply != nil && reply != data {
+			assert.NoError(t, reply.Recycle(), "recycling probe reply (iteration %d)", i)
+		}
+		assert.NoError(t, data.Recycle(), "recycling probe request (iteration %d)", i)
 	}
 
 	// Verify service is still alive after fuzzing.
@@ -449,9 +455,11 @@ func TestUseCase93_BinderLatency(t *testing.T) {
 		start := time.Now()
 		reply, err := sf.Transact(ctx, binder.PingTransaction, 0, data)
 		elapsed := time.Since(start)
+		if reply != nil && reply != data {
+			assert.NoError(t, reply.Recycle(), "recycling ping reply (round %d)", i)
+		}
+		assert.NoError(t, data.Recycle(), "recycling ping request (round %d)", i)
 		require.NoError(t, err)
-		reply.Recycle()
-		data.Recycle()
 		totalDur += elapsed
 	}
 
@@ -542,8 +550,9 @@ func TestUseCase95_MockService(t *testing.T) {
 			reply.WriteBool(time.Since(svc.startTime) < 24*time.Hour)
 			return reply, nil
 		default:
-			reply.Recycle()
-			return nil, assert.AnError
+			err := assert.AnError
+			binder.ReportParcelRecycleError(ctx, &err, "mock service invalid transaction", "reply", reply.Recycle())
+			return nil, err
 		}
 	}
 
@@ -558,8 +567,8 @@ func TestUseCase95_MockService(t *testing.T) {
 		require.NoError(t, err)
 		assert.Greater(t, ts, int64(0))
 		t.Logf("Timestamp: %d", ts)
-		reply.Recycle()
-		data.Recycle()
+		assert.NoError(t, reply.Recycle(), "recycling timestamp reply")
+		assert.NoError(t, data.Recycle(), "recycling timestamp request")
 	})
 
 	// Test GetVersion.
@@ -573,8 +582,8 @@ func TestUseCase95_MockService(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, "mock-v1.0.0", ver)
 		t.Logf("Version: %s", ver)
-		reply.Recycle()
-		data.Recycle()
+		assert.NoError(t, reply.Recycle(), "recycling version reply")
+		assert.NoError(t, data.Recycle(), "recycling version request")
 	})
 
 	// Test IsHealthy.
@@ -588,8 +597,8 @@ func TestUseCase95_MockService(t *testing.T) {
 		require.NoError(t, err)
 		assert.True(t, healthy)
 		t.Logf("Healthy: %v", healthy)
-		reply.Recycle()
-		data.Recycle()
+		assert.NoError(t, reply.Recycle(), "recycling healthy reply")
+		assert.NoError(t, data.Recycle(), "recycling healthy request")
 	})
 
 	_ = ctx // Satisfy linters; no binder driver needed for in-process mock.

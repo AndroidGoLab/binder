@@ -223,7 +223,7 @@ func (w *wrappedLeaseTransport) UnderlyingBinderTransport() Transport { return w
 // Example: exercise transport identity and release behavior.
 type nonComparableLeaseTransport struct {
 	Transport
-	values []int
+	_ []int // Keep the value non-comparable even though no test reads the field.
 }
 
 // nestedLeaseTransport provides a transport for lease tests.

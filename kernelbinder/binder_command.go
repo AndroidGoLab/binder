@@ -26,7 +26,6 @@ var (
 	bcClearDeathNotif   = binderCommand(iow('c', 15, binderHandleCookieSize))
 	bcDeadBinderDone    = binderCommand(iow('c', 16, unsafe.Sizeof(uintptr(0))))
 	bcTransactionSG     = binderCommand(iow('c', 17, unsafe.Sizeof(binderTransactionDataSG{})))
-	bcReplySG           = binderCommand(iow('c', 18, unsafe.Sizeof(binderTransactionDataSG{})))
 )
 
 // binderTransactionDataSG extends binderTransactionData with a buffers_size

@@ -66,7 +66,7 @@ func (ts *ToolSet) handleGetLocation(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getLastLocation", "request", nil)
 	data.WriteInterfaceToken(locationManagerDescriptor)
 
 	// getLastLocation(LocationRequest request, String packageName, String attributionTag)
@@ -79,10 +79,15 @@ func (ts *ToolSet) handleGetLocation(
 	data.WriteInt32(-1)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getLastLocation", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getLastLocation: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getLastLocation status: %v", err)), nil

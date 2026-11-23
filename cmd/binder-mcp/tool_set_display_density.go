@@ -41,8 +41,8 @@ func handleSetDisplayDensity(
 	}
 
 	var cmd string
-	switch {
-	case dpi == 0:
+	switch dpi {
+	case 0:
 		cmd = "wm density reset"
 	default:
 		cmd = fmt.Sprintf("wm density %d", dpi)
@@ -54,8 +54,8 @@ func handleSetDisplayDensity(
 	}
 
 	if out == "" {
-		switch {
-		case dpi == 0:
+		switch dpi {
+		case 0:
 			out = "display density reset to physical default"
 		default:
 			out = fmt.Sprintf("display density set to %d DPI", dpi)

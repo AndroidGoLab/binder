@@ -72,7 +72,7 @@ func main() {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "GetMemoryTrimLevel: %v\n", err)
 	} else {
-		trimName := "unknown"
+		var trimName string
 		switch {
 		case trimLevel == 0:
 			trimName = "none"

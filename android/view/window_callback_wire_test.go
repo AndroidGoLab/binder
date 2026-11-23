@@ -42,7 +42,15 @@ func TestWindowCallbackConsumesBinderBeforeScalars(t *testing.T) {
 	receiver := &windowCallbackReceiver{}
 	stub := &WindowManagerStub{Impl: receiver}
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := data.Recycle(); err != nil {
+			t.Errorf("recycling window callback request parcel: %v", err)
+		}
+	}()
 	data.WriteInterfaceToken(DescriptorIWindowManager)
 	data.WriteNullStrongBinder()
 	data.WriteStrongBinder(42)
@@ -50,7 +58,15 @@ func TestWindowCallbackConsumesBinderBeforeScalars(t *testing.T) {
 	data.WriteInt32(71)
 	reply, err := stub.OnTransaction(context.Background(), TransactionIWindowManagerOverridePendingAppTransitionMultiThumbFuture, data)
 	require.NoError(t, err)
-	defer reply.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := reply.Recycle(); err != nil {
+			t.Errorf("recycling window callback reply parcel: %v", err)
+		}
+	}()
 	require.NoError(t, binder.ReadStatus(reply))
 	require.NotNil(t, receiver.callback)
 	require.EqualValues(t, 42, receiver.callback.AsBinder().Handle())

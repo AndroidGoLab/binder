@@ -98,10 +98,10 @@ func main() {
 	svc := &pingService{}
 	err = sm.AddService(ctx, servicemanager.ServiceName(pingServiceName), svc, false, 0)
 
-	switch {
-	case err == nil:
+	switch err {
+	case nil:
 		fmt.Printf("Registered service %q\n", pingServiceName)
-		remoteTest(ctx, sm)
+		err = remoteTest(ctx, sm)
 
 	default:
 		// AddService typically fails from the shell SELinux context.
@@ -114,49 +114,81 @@ func main() {
 			fmt.Fprintf(os.Stderr, "add service: %v\n", err)
 			fmt.Fprintf(os.Stderr, "Falling back to in-process self-test.\n\n")
 		}
-		inProcessTest(ctx, svc)
+		err = inProcessTest(ctx, svc)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
 	}
 }
 
 // remoteTest looks up the service via the ServiceManager and calls it
 // through the binder driver, exercising the full IPC path.
-func remoteTest(ctx context.Context, sm *servicemanager.ServiceManager) {
+//
+// Example: exercise ping then echo before reporting a successful device round trip.
+func remoteTest(
+	ctx context.Context,
+	sm *servicemanager.ServiceManager,
+) error {
 	remote, err := sm.GetService(ctx, servicemanager.ServiceName(pingServiceName))
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "get service: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("get service: %w", err)
 	}
 
-	callPing(ctx, remote)
-	callEcho(ctx, remote, "hello from Go")
+	if err := callPing(ctx, remote); err != nil {
+		return err
+	}
+	if err := callEcho(ctx, remote, "hello from Go"); err != nil {
+		return err
+	}
 	fmt.Println("All remote self-tests passed.")
+	return nil
 }
 
 // inProcessTest calls OnTransaction directly, verifying the handler
 // logic without requiring ServiceManager registration.
-func inProcessTest(ctx context.Context, svc *pingService) {
+//
+// Example: run the ping and echo checks despite ServiceManager registration denial.
+func inProcessTest(
+	ctx context.Context,
+	svc *pingService,
+) (_err error) {
 	// Ping
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the request without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "in-process ping", "request", data.Recycle())
+		}()
 		data.WriteInterfaceToken(pingServiceDescriptor)
 
 		reply, err := svc.OnTransaction(ctx, codePing, data)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "in-process ping: %v\n", err)
-			os.Exit(1)
+		switch {
+		case reply != nil && reply != data:
+			defer
+			// Release the reply without replacing the original transaction result.
+			//
+			// Example: retain a primary status error when disposal also fails.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "in-process ping", "reply", reply.Recycle())
+			}()
+		case err == nil:
+			err = fmt.Errorf("expected a distinct Binder reply")
 		}
-		defer reply.Recycle()
+		if err != nil {
+			return fmt.Errorf("in-process ping: %w", err)
+		}
 
 		if err := binder.ReadStatus(reply); err != nil {
-			fmt.Fprintf(os.Stderr, "in-process ping status: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("in-process ping status: %w", err)
 		}
 
 		result, err := reply.ReadString16()
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "in-process ping read: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("in-process ping read: %w", err)
 		}
 		fmt.Printf("Ping -> %q\n", result)
 	}
@@ -164,80 +196,138 @@ func inProcessTest(ctx context.Context, svc *pingService) {
 	// Echo
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the request without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "in-process echo", "request", data.Recycle())
+		}()
 		data.WriteInterfaceToken(pingServiceDescriptor)
 		data.WriteString16("hello from Go")
 
 		reply, err := svc.OnTransaction(ctx, codeEcho, data)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "in-process echo: %v\n", err)
-			os.Exit(1)
+		switch {
+		case reply != nil && reply != data:
+			defer
+			// Release the reply without replacing the original transaction result.
+			//
+			// Example: retain a primary status error when disposal also fails.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "in-process echo", "reply", reply.Recycle())
+			}()
+		case err == nil:
+			err = fmt.Errorf("expected a distinct Binder reply")
 		}
-		defer reply.Recycle()
+		if err != nil {
+			return fmt.Errorf("in-process echo: %w", err)
+		}
 
 		if err := binder.ReadStatus(reply); err != nil {
-			fmt.Fprintf(os.Stderr, "in-process echo status: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("in-process echo status: %w", err)
 		}
 
 		result, err := reply.ReadString16()
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "in-process echo read: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("in-process echo read: %w", err)
 		}
 		fmt.Printf("Echo -> %q\n", result)
 	}
 
 	fmt.Println("All in-process self-tests passed.")
+	return nil
 }
 
-func callPing(ctx context.Context, remote binder.IBinder) {
+// callPing verifies the example service through Binder IPC.
+//
+// Example: print the decoded ping response after a successful status.
+func callPing(
+	ctx context.Context,
+	remote binder.IBinder,
+) (_err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "ping", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(pingServiceDescriptor)
 
 	reply, err := remote.Transact(ctx, codePing, 0, data)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "ping transact: %v\n", err)
-		os.Exit(1)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "ping", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
 	}
-	defer reply.Recycle()
+	if err != nil {
+		return fmt.Errorf("ping transact: %w", err)
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
-		fmt.Fprintf(os.Stderr, "ping status: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("ping status: %w", err)
 	}
 
 	result, err := reply.ReadString16()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ping read result: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("ping read result: %w", err)
 	}
 	fmt.Printf("Ping -> %q\n", result)
+	return nil
 }
 
-func callEcho(ctx context.Context, remote binder.IBinder, msg string) {
+// callEcho sends and verifies an echo through Binder IPC.
+//
+// Example: print the service response to a caller-supplied message.
+func callEcho(
+	ctx context.Context,
+	remote binder.IBinder,
+	msg string,
+) (_err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "echo", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken(pingServiceDescriptor)
 	data.WriteString16(msg)
 
 	reply, err := remote.Transact(ctx, codeEcho, 0, data)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "echo transact: %v\n", err)
-		os.Exit(1)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "echo", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
 	}
-	defer reply.Recycle()
+	if err != nil {
+		return fmt.Errorf("echo transact: %w", err)
+	}
 
 	if err := binder.ReadStatus(reply); err != nil {
-		fmt.Fprintf(os.Stderr, "echo status: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("echo status: %w", err)
 	}
 
 	result, err := reply.ReadString16()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "echo read result: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("echo read result: %w", err)
 	}
 	fmt.Printf("Echo -> %q\n", result)
+	return nil
 }

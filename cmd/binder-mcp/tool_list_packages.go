@@ -50,14 +50,19 @@ func (ts *ToolSet) handleListPackages(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getAllPackages", "request", nil)
 	data.WriteInterfaceToken(packageManagerDescriptor)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getAllPackages", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getAllPackages: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getAllPackages status: %v", err)), nil

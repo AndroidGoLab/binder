@@ -70,14 +70,19 @@ func (ts *ToolSet) handleGetBluetoothState(
 	}
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getState", "request", nil)
 	data.WriteInterfaceToken(bluetoothManagerDescriptor)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getState", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getState: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getState status: %v", err)), nil

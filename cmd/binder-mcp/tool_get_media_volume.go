@@ -135,17 +135,22 @@ func transactStreamInt32(
 	svc binder.IBinder,
 	code binder.TransactionCode,
 	streamType int32,
-) (int32, error) {
+) (_ int32, _err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "querying stream volume", "request", &_err)
 	data.WriteInterfaceToken(audioServiceDescriptor)
 	data.WriteInt32(streamType)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "querying stream volume", "reply", &_err)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return 0, err
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return 0, err

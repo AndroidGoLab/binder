@@ -46,8 +46,6 @@ const (
 	// KeyEvent fields so the receiver knows which subclass follows).
 	parcelTokenKeyEvent = 2
 
-	// InputManager.INJECT_INPUT_EVENT_MODE_ASYNC
-	injectModeAsync = 0
 	// InputManager.INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH
 	injectModeWaitForFinish = 2
 )
@@ -151,9 +149,15 @@ func injectKeyEvent(
 	keycode int32,
 	action int32,
 	eventTimeMs int64,
-) error {
+) (_err error) {
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "injectInputEvent", "request", data.Recycle())
+	}()
 
 	data.WriteInterfaceToken(input.DescriptorIInputManager)
 
@@ -190,10 +194,21 @@ func injectKeyEvent(
 	}
 
 	reply, err := im.Remote.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "injectInputEvent", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return fmt.Errorf("transact injectInputEvent: %w", err)
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return fmt.Errorf("injectInputEvent status: %w", err)

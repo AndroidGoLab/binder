@@ -58,7 +58,7 @@ func main() {
 	getCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 
-	svc, err = sm.GetService(getCtx, "this.service.does.not.exist")
+	_, err = sm.GetService(getCtx, "this.service.does.not.exist")
 	if err != nil {
 		fmt.Printf("GetService with timeout: %v\n", err)
 	}

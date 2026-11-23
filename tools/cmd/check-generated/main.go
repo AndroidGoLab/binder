@@ -509,7 +509,9 @@ func (w *baselineWalker) visit(
 		}
 		return os.MkdirAll(filepath.Join(w.dst, rel), directoryMode)
 	}
-	if filepath.Ext(rel) != ".go" && !(strings.HasPrefix(rel, "specs"+string(filepath.Separator)) && entry.Name() == "spec.yaml") && rel != "README.md" {
+	if filepath.Ext(rel) != ".go" &&
+		(!strings.HasPrefix(rel, "specs"+string(filepath.Separator)) || entry.Name() != "spec.yaml") &&
+		rel != "README.md" {
 		return nil
 	}
 	info, err := entry.Info()

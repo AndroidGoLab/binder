@@ -71,8 +71,9 @@ func (s *mockService) OnTransaction(
 		return reply, nil
 
 	default:
-		reply.Recycle()
-		return nil, fmt.Errorf("unknown transaction code %d", code)
+		err := fmt.Errorf("unknown transaction code %d", code)
+		binder.ReportParcelRecycleError(ctx, &err, "mock service invalid transaction", "reply", reply.Recycle())
+		return nil, err
 	}
 }
 
@@ -122,15 +123,19 @@ func main() {
 		data.WriteInterfaceToken(mockDescriptor)
 
 		reply, err := svc.OnTransaction(ctx, tc.code, data)
-		data.Recycle()
 		if err != nil {
+			if reply != nil && reply != data {
+				binder.ReportParcelRecycleError(ctx, &err, tc.name, "reply", reply.Recycle())
+			}
+			binder.ReportParcelRecycleError(ctx, &err, tc.name, "request", data.Recycle())
 			fmt.Printf("  %s: ERROR: %v\n", tc.name, err)
 			continue
 		}
 
 		if err := binder.ReadStatus(reply); err != nil {
+			binder.ReportParcelRecycleError(ctx, &err, tc.name, "reply", reply.Recycle())
+			binder.ReportParcelRecycleError(ctx, &err, tc.name, "request", data.Recycle())
 			fmt.Printf("  %s: STATUS ERROR: %v\n", tc.name, err)
-			reply.Recycle()
 			continue
 		}
 
@@ -146,7 +151,8 @@ func main() {
 			fmt.Printf("  %s: %v\n", tc.name, healthy)
 		}
 
-		reply.Recycle()
+		binder.ReportParcelRecycleError(ctx, nil, tc.name, "reply", reply.Recycle())
+		binder.ReportParcelRecycleError(ctx, nil, tc.name, "request", data.Recycle())
 	}
 
 	fmt.Println("\nAll mock service tests passed.")

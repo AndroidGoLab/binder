@@ -49,7 +49,7 @@ func (ts *ToolSet) handleWakeScreen(
 	// wakeUp(long time, int reason, String details, String opPackageName)
 	// reason=0 (WAKE_REASON_UNKNOWN), details="binder-mcp"
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "wakeUp", "request", nil)
 	data.WriteInterfaceToken(powerManagerDescriptor)
 	data.WriteInt64(time.Now().UnixMilli())
 	data.WriteInt32(0)
@@ -57,10 +57,15 @@ func (ts *ToolSet) handleWakeScreen(
 	data.WriteString16("com.android.shell")
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "wakeUp", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("wakeUp: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("wakeUp status: %v", err)), nil

@@ -6,6 +6,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
@@ -16,6 +18,14 @@ import (
 const (
 	defaultScrollMaxAttempts = 10
 	scrollPauseMS            = 300
+	// defaultScrollWidth is the fallback width before computing swipe coordinates.
+	//
+	// Example: a truncated wm size response uses the full 540-by-960 pair.
+	defaultScrollWidth = 540
+	// defaultScrollHeight is the fallback height paired with defaultScrollWidth.
+	//
+	// Example: an invalid physical width also keeps the height at 960.
+	defaultScrollHeight = 960
 )
 
 func registerScrollToElement(s *server.MCPServer) {
@@ -71,8 +81,7 @@ func handleScrollToElement(
 		return mcp.NewToolResultError(fmt.Sprintf("wm size: %v", err)), nil
 	}
 
-	cx, cy := 540, 960 // Default fallback.
-	fmt.Sscanf(sizeOut, "Physical size: %dx%d", &cx, &cy)
+	cx, cy := parseScrollDisplaySize(sizeOut)
 	cx /= 2
 	cy /= 2
 
@@ -125,4 +134,27 @@ func handleScrollToElement(
 		"element not found after %d scroll attempts (text=%q, resource_id=%q, content_desc=%q)",
 		maxAttempts, textFilter, resourceIDFilter, contentDescFilter,
 	)), nil
+}
+
+// parseScrollDisplaySize reads a complete physical size, or returns both defaults.
+//
+// Example: an override on the next line does not change coordinates based on 1440x3120.
+func parseScrollDisplaySize(output string) (width, height int) {
+	physical, _, _ := strings.Cut(output, "\n")
+	size, found := strings.CutPrefix(strings.TrimSpace(physical), "Physical size: ")
+	if !found {
+		return defaultScrollWidth, defaultScrollHeight
+	}
+
+	widthText, heightText, found := strings.Cut(size, "x")
+	if !found {
+		return defaultScrollWidth, defaultScrollHeight
+	}
+	width, widthErr := strconv.Atoi(widthText)
+	height, heightErr := strconv.Atoi(heightText)
+	if widthErr != nil || heightErr != nil || width <= 0 || height <= 0 {
+		return defaultScrollWidth, defaultScrollHeight
+	}
+
+	return width, height
 }

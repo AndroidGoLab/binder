@@ -25,7 +25,15 @@ func TestBusConfigUnionArmWire(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			p := parcel.New()
-			defer p.Recycle()
+			defer
+			// Release the test-owned parcel without hiding an earlier failure.
+			//
+			// Example: still report close failure after a failed wire assertion.
+			func() {
+				if err := p.Recycle(); err != nil {
+					t.Errorf("recycling bus configuration parcel: %v", err)
+				}
+			}()
 			require.NoError(t, (&BusConfig{InterfaceId: tc.id}).MarshalParcel(context.Background(), p))
 			var want []byte
 			for _, word := range tc.words {

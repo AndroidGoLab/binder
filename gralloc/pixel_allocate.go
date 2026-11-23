@@ -53,7 +53,7 @@ func pixelDescriptor(width, height int32) ([]byte, error) {
 // Example: allocate four buffers for a Pixel 6a virtual display queue.
 func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, api int, width, height int32, count int) (_ []*Buffer, resultErr error) {
 	if api != 34 {
-		return nil, fmt.Errorf("Pixel gralloc4 allocator requires Android API 34, detected %d", api)
+		return nil, fmt.Errorf("gralloc4 allocator for Pixel requires Android API 34, detected %d", api)
 	}
 	if sm == nil || count < 1 || count > 64 {
 		return nil, errors.New("invalid service manager or buffer count")
@@ -79,7 +79,7 @@ func AllocatePixelRGBA(ctx context.Context, sm *servicemanager.ServiceManager, a
 	// Example: reject a truncated reply without leaking its remaining FDs.
 	func() { resultErr = errors.Join(resultErr, reply.Recycle()) }()
 	if err = binder.ReadStatus(reply); err != nil {
-		return nil, fmt.Errorf("Pixel allocator status: %w", err)
+		return nil, fmt.Errorf("status from Pixel allocator: %w", err)
 	}
 	present, err := reply.ReadInt32()
 	if err != nil || present != 1 {

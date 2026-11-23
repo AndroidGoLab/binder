@@ -5,10 +5,7 @@ package e2e
 import (
 	"context"
 	"errors"
-	"strings"
 	"testing"
-
-	"github.com/stretchr/testify/require"
 
 	aidlerrors "github.com/AndroidGoLab/binder/errors"
 	genIntegrity "github.com/AndroidGoLab/binder/android/content/integrity"
@@ -26,45 +23,6 @@ func isPermissionError(err error) bool {
 	}
 	return se.Exception == aidlerrors.ExceptionSecurity ||
 		se.Exception == aidlerrors.ExceptionServiceSpecific
-}
-
-// isTransportError returns true if the error is a transport-level failure
-// (e.g. SELinux denial for VINTF HAL services).
-func isTransportError(err error) bool {
-	if err == nil {
-		return false
-	}
-	var txnErr *aidlerrors.TransactionError
-	return errors.As(err, &txnErr) || err.Error() == "binder: failed transaction"
-}
-
-// requireNoErrorOrTransport fails the test only if err is non-nil and NOT a
-// transport-level failure. HAL services behind SELinux often reject
-// non-privileged callers at the binder driver level.
-func requireNoErrorOrTransport(t *testing.T, err error, msgAndArgs ...interface{}) {
-	t.Helper()
-	if err == nil {
-		return
-	}
-	errStr := err.Error()
-	if isTransportError(err) {
-		t.Skipf("skipping: HAL service rejected transaction (SELinux): %v", err)
-		return
-	}
-	if strings.Contains(errStr, "read beyond end") {
-		t.Skipf("skipping: binder read beyond end (version mismatch): %v", err)
-		return
-	}
-	if strings.Contains(errStr, "null binder") ||
-		strings.Contains(errStr, "unexpected null") {
-		t.Skipf("skipping: service not available on this device: %v", err)
-		return
-	}
-	if strings.Contains(errStr, "not found in version") {
-		t.Skipf("skipping: method not available on this API level: %v", err)
-		return
-	}
-	require.NoError(t, err, msgAndArgs...)
 }
 
 // --- Batch 2: HAL hardware services ---

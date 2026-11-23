@@ -91,18 +91,26 @@ func (s *bridgeService) OnTransaction(
 
 func main() {
 	ctx := context.Background()
+	if err := runBridge(ctx); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+// runBridge exercises the local bridge and disposes its parcels before returning an error.
+//
+// Example: a rejected echo returns to main only after both owned parcels are released.
+func runBridge(ctx context.Context) (_err error) {
 
 	driver, err := kernelbinder.Open(ctx, binder.WithMapSize(128*1024))
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "open binder: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("open binder: %w", err)
 	}
 	defer driver.Close(ctx)
 
 	_, err = versionaware.NewTransport(ctx, driver, 0)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "version-aware transport: %v\n", err)
-		os.Exit(1)
+		return fmt.Errorf("version-aware transport: %w", err)
 	}
 
 	// In-process demonstration: test the bridge service directly.
@@ -111,24 +119,38 @@ func main() {
 	// Ping via bridge.
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the request without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "bridge ping", "request", data.Recycle())
+		}()
 		data.WriteInterfaceToken(bridgeDescriptor)
 
 		reply, err := svc.OnTransaction(ctx, codePing, data)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "bridge ping: %v\n", err)
-			os.Exit(1)
+		switch {
+		case reply != nil && reply != data:
+			defer
+			// Release the reply without replacing the original transaction result.
+			//
+			// Example: retain a primary status error when disposal also fails.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "bridge ping", "reply", reply.Recycle())
+			}()
+		case err == nil:
+			err = fmt.Errorf("expected a distinct Binder reply")
 		}
-		defer reply.Recycle()
+		if err != nil {
+			return fmt.Errorf("bridge ping: %w", err)
+		}
 
 		if err := binder.ReadStatus(reply); err != nil {
-			fmt.Fprintf(os.Stderr, "bridge ping status: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("bridge ping status: %w", err)
 		}
 		result, err := reply.ReadString16()
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "bridge ping read: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("bridge ping read: %w", err)
 		}
 		fmt.Printf("Ping -> %q\n", result)
 	}
@@ -136,25 +158,39 @@ func main() {
 	// Echo via bridge (with transformation).
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the request without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "bridge echo", "request", data.Recycle())
+		}()
 		data.WriteInterfaceToken(bridgeDescriptor)
 		data.WriteString16("hello from Go")
 
 		reply, err := svc.OnTransaction(ctx, codeEcho, data)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "bridge echo: %v\n", err)
-			os.Exit(1)
+		switch {
+		case reply != nil && reply != data:
+			defer
+			// Release the reply without replacing the original transaction result.
+			//
+			// Example: retain a primary status error when disposal also fails.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "bridge echo", "reply", reply.Recycle())
+			}()
+		case err == nil:
+			err = fmt.Errorf("expected a distinct Binder reply")
 		}
-		defer reply.Recycle()
+		if err != nil {
+			return fmt.Errorf("bridge echo: %w", err)
+		}
 
 		if err := binder.ReadStatus(reply); err != nil {
-			fmt.Fprintf(os.Stderr, "bridge echo status: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("bridge echo status: %w", err)
 		}
 		result, err := reply.ReadString16()
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "bridge echo read: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("bridge echo read: %w", err)
 		}
 		fmt.Printf("Echo -> %q\n", result)
 	}
@@ -162,19 +198,34 @@ func main() {
 	// Query stats.
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the request without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "bridge stats", "request", data.Recycle())
+		}()
 		data.WriteInterfaceToken(bridgeDescriptor)
 
 		reply, err := svc.OnTransaction(ctx, codeStats, data)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "bridge stats: %v\n", err)
-			os.Exit(1)
+		switch {
+		case reply != nil && reply != data:
+			defer
+			// Release the reply without replacing the original transaction result.
+			//
+			// Example: retain a primary status error when disposal also fails.
+			func() {
+				binder.ReportParcelRecycleError(ctx, &_err, "bridge stats", "reply", reply.Recycle())
+			}()
+		case err == nil:
+			err = fmt.Errorf("expected a distinct Binder reply")
 		}
-		defer reply.Recycle()
+		if err != nil {
+			return fmt.Errorf("bridge stats: %w", err)
+		}
 
 		if err := binder.ReadStatus(reply); err != nil {
-			fmt.Fprintf(os.Stderr, "bridge stats status: %v\n", err)
-			os.Exit(1)
+			return fmt.Errorf("bridge stats status: %w", err)
 		}
 		pings, _ := reply.ReadInt64()
 		echos, _ := reply.ReadInt64()
@@ -182,4 +233,5 @@ func main() {
 	}
 
 	fmt.Println("All bridge self-tests passed.")
+	return nil
 }

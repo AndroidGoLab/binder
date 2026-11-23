@@ -65,7 +65,7 @@ func completeJavaLayout(pkg string, decl spec.ParcelableSpec) bool {
 		if field.Condition != "" || field.DelegateType != "" || len(field.Elements) != 0 {
 			return false
 		}
-		if !isValidGoFieldName(field.Name) && !(field.WriteMethod == "int32" && isJavaWireNumericLiteral(field.Name)) {
+		if !isValidGoFieldName(field.Name) && (field.WriteMethod != "int32" || !isJavaWireNumericLiteral(field.Name)) {
 			return false
 		}
 		if RequiredDisplayModeArray(pkg, decl, field.Name, field.WriteMethod) {

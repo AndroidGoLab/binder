@@ -173,20 +173,6 @@ func TestUseCase22_FlashlightTorch(t *testing.T) {
 	// to bypass media.camera SELinux restrictions (kernel status -61).
 }
 
-// torchClientToken is a minimal TransactionReceiver used as the client
-// binder token for SetTorchMode.
-type torchClientToken struct{}
-
-func (t *torchClientToken) Descriptor() string { return "torch.client" }
-
-func (t *torchClientToken) OnTransaction(
-	_ context.Context,
-	_ binder.TransactionCode,
-	_ *parcel.Parcel,
-) (*parcel.Parcel, error) {
-	return parcel.New(), nil
-}
-
 // noopCameraServiceListener implements ICameraServiceListenerServer for
 // use with the framework camera service's AddListener. The listener
 // receives status updates but does not act on them.
@@ -666,7 +652,11 @@ func TestUseCase30_BLESensorCollector(t *testing.T) {
 		gattCallback := genBluetooth.NewBluetoothGattCallbackStub(spy)
 
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the callback registration held by the GATT request.
+		//
+		// Example: report failed parcel cleanup if registration is rejected.
+		func() { assert.NoError(t, data.Recycle(), "recycling GATT registration request") }()
 		data.WriteInterfaceToken(genBluetooth.DescriptorIBluetoothGatt)
 		data.WriteInt32(1) // non-null ParcelUuid
 		data.WriteInt64(0x0000180000001000)

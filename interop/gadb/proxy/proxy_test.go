@@ -48,14 +48,25 @@ func TestSession(t *testing.T) {
 	// Verify basic connectivity with INTERFACE_TRANSACTION (fixed code).
 	t.Run("InterfaceTransaction", func(t *testing.T) {
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Assert request disposal even when the descriptor probe fails.
+		//
+		// Example: report cleanup without hiding a failed transaction.
+		func() { assert.NoError(t, data.Recycle(), "recycling interface probe request") }()
 
 		reply, err := transport.Transact(
 			ctx, smDescriptor,
 			uint32(binder.InterfaceTransaction), 0, data,
 		)
+		if reply != nil && reply != data {
+			defer
+			// Assert disposal of the distinct reply on every return.
+			//
+			// Example: an undecodable descriptor still releases its reply.
+			func() { assert.NoError(t, reply.Recycle(), "recycling interface probe reply") }()
+		}
 		require.NoError(t, err, "INTERFACE_TRANSACTION must succeed")
-		defer reply.Recycle()
+		require.True(t, reply != nil && reply != data, "INTERFACE_TRANSACTION must return a distinct reply")
 
 		desc, err := reply.ReadString16()
 		require.NoError(t, err)
@@ -80,20 +91,23 @@ func TestSession(t *testing.T) {
 			data.WriteInt32(dumpFlagPriorityAll)
 
 			reply, err := transport.Transact(ctx, smDescriptor, code, 0, data)
-			data.Recycle()
-			if err != nil {
+			assert.NoError(t, data.Recycle(), "recycling listServices request")
+			if err != nil || reply == nil || reply == data {
+				if reply != nil && reply != data {
+					assert.NoError(t, reply.Recycle(), "recycling failed listServices reply")
+				}
 				continue
 			}
 
 			status, err := reply.ReadInt32()
 			if err != nil || status != 0 {
-				reply.Recycle()
+				assert.NoError(t, reply.Recycle(), "recycling listServices reply")
 				continue
 			}
 
 			count, err := reply.ReadInt32()
 			if err != nil || count < 100 {
-				reply.Recycle()
+				assert.NoError(t, reply.Recycle(), "recycling listServices reply")
 				continue
 			}
 
@@ -106,7 +120,7 @@ func TestSession(t *testing.T) {
 				}
 				services = append(services, name)
 			}
-			reply.Recycle()
+			assert.NoError(t, reply.Recycle(), "recycling listServices reply")
 			found = true
 		}
 

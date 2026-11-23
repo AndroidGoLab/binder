@@ -54,9 +54,6 @@ const (
 	transactionGetPoolClientMgr   = binder.TransactionCode(7)
 	transactionGetStoreConfigurable = binder.TransactionCode(8)
 
-	// IComponentStore 1.1 inherits 1.0 (8 methods), adds one.
-	transactionCreateComponent11 = binder.TransactionCode(9)
-
 	// IComponentStore 1.2 inherits 1.1 (9 methods), adds one.
 	transactionCreateComponent12 = binder.TransactionCode(10)
 

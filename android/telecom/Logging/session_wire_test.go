@@ -15,7 +15,15 @@ func TestSessionInfoJavaWire(t *testing.T) {
 	t.Parallel()
 	empty, owner := "", "o"
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := p.Recycle(); err != nil {
+			t.Errorf("recycling session info parcel: %v", err)
+		}
+	}()
 	input := SessionInfo{MethodPath: &empty, OwnerInfo: &owner}
 	require.NoError(t, input.MarshalParcel(context.Background(), p))
 	require.Equal(t, []byte{255,255,255,255, 0,0,0,0, 0,0,0,0, 1,0,0,0, 'o',0,0,0}, p.Data())

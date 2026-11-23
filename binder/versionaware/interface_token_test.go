@@ -172,7 +172,9 @@ func TestInterfaceTokenPassThrough(t *testing.T) {
 func TestAndroid10TokenMarkerLifecycle(t *testing.T) {
 	recycled := parcel.New()
 	recycled.WriteInterfaceToken("example.IFoo")
-	recycled.Recycle()
+	if err := recycled.Recycle(); err != nil {
+		t.Errorf("recycling interface token parcel: %v", err)
+	}
 	recycled.WriteRawBytes([]byte{1, 2, 3, 4})
 	prefixed := parcel.New()
 	prefixed.WriteInt32(123)

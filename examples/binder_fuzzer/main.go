@@ -68,16 +68,21 @@ func main() {
 
 		// Send as PING transaction (safe, won't modify state).
 		reply, err := sf.Transact(ctx, binder.PingTransaction, 0, data)
+		replyLen := 0
+		if reply != nil && reply != data {
+			if err == nil {
+				replyLen = reply.Len()
+			}
+			binder.ReportParcelRecycleError(ctx, &err, "fuzz ping", "reply", reply.Recycle())
+		}
+		binder.ReportParcelRecycleError(ctx, &err, "fuzz ping", "request", data.Recycle())
 		if err != nil {
 			fmt.Printf("  [%2d] %d bytes -> error: %v\n", i+1, junkLen, err)
 			failed++
 		} else {
-			fmt.Printf("  [%2d] %d bytes -> reply %d bytes\n", i+1, junkLen, reply.Len())
+			fmt.Printf("  [%2d] %d bytes -> reply %d bytes\n", i+1, junkLen, replyLen)
 			succeeded++
-			reply.Recycle()
 		}
-
-		data.Recycle()
 	}
 
 	fmt.Printf("\nResults: %d succeeded, %d failed (errors are expected for junk data)\n", succeeded, failed)

@@ -192,7 +192,7 @@ func buildZeroCallArgs(
 		case argType.Implements(iBinderType) || argType == iBinderType:
 			// Pass the interceptor so sub-binder calls are also tracked.
 			args[i] = reflect.ValueOf(interceptor)
-		case argType.Kind() == reflect.Ptr && argType.Elem().Kind() == reflect.Struct:
+		case argType.Kind() == reflect.Pointer && argType.Elem().Kind() == reflect.Struct:
 			args[i] = reflect.New(argType.Elem())
 		default:
 			args[i] = reflect.Zero(argType)

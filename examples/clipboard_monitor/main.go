@@ -122,11 +122,17 @@ func setPrimaryClipText(
 	remote binder.IBinder,
 	label string,
 	text string,
-) error {
+) (_err error) {
 	identity := remote.Identity()
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "setPrimaryClip", "request", data.Recycle())
+	}()
 
 	data.WriteInterfaceToken(content.DescriptorIClipboard)
 
@@ -197,10 +203,21 @@ func setPrimaryClipText(
 	}
 
 	reply, err := remote.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "setPrimaryClip", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return err
 	}
-	defer reply.Recycle()
 
 	return binder.ReadStatus(reply)
 }
@@ -210,12 +227,18 @@ func setPrimaryClipText(
 func getPrimaryClipText(
 	ctx context.Context,
 	remote binder.IBinder,
-) (content.ClipData, error) {
+) (_ content.ClipData, _err error) {
 	var empty content.ClipData
 	identity := remote.Identity()
 
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "getPrimaryClip", "request", data.Recycle())
+	}()
 
 	data.WriteInterfaceToken(content.DescriptorIClipboard)
 
@@ -265,10 +288,21 @@ func getPrimaryClipText(
 	}
 
 	reply, err := remote.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "getPrimaryClip", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = fmt.Errorf("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return empty, err
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return empty, err

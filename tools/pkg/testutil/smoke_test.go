@@ -2,6 +2,7 @@ package testutil
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -30,15 +31,33 @@ func (p *testProxy) AsBinder() binder.IBinder {
 // SimpleMethod writes an interface token, transacts, and reads status.
 func (p *testProxy) SimpleMethod(
 	ctx context.Context,
-) (bool, error) {
+) (_ bool, _err error) {
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "SimpleMethod", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken("test.ITestProxy")
 
 	reply, err := p.remote.Transact(ctx, binder.FirstCallTransaction, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "SimpleMethod", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = errors.New("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return false, err
 	}
-	defer reply.Recycle()
 
 	if err = binder.ReadStatus(reply); err != nil {
 		return false, err
@@ -52,17 +71,35 @@ func (p *testProxy) MethodWithArgs(
 	ctx context.Context,
 	value int32,
 	name string,
-) error {
+) (_err error) {
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "MethodWithArgs", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken("test.ITestProxy")
 	data.WriteInt32(value)
 	data.WriteString16(name)
 
 	reply, err := p.remote.Transact(ctx, binder.FirstCallTransaction+1, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "MethodWithArgs", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = errors.New("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return err
 	}
-	defer reply.Recycle()
 
 	return binder.ReadStatus(reply)
 }
@@ -72,18 +109,36 @@ func (p *testProxy) MethodWithArgs(
 func (p *testProxy) MethodWithIBinder(
 	ctx context.Context,
 	b binder.IBinder,
-) error {
+) (_err error) {
 	// With the fix, b is a *MockBinder, so Handle() works fine.
 	_ = b.Handle()
 
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "MethodWithIBinder", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken("test.ITestProxy")
 
 	reply, err := p.remote.Transact(ctx, binder.FirstCallTransaction+2, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "MethodWithIBinder", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = errors.New("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return err
 	}
-	defer reply.Recycle()
 
 	return binder.ReadStatus(reply)
 }
@@ -138,15 +193,33 @@ func (p *testProxyWithDescriptor) InterfaceDescriptor() string {
 
 func (p *testProxyWithDescriptor) DoWork(
 	ctx context.Context,
-) error {
+) (_err error) {
 	data := parcel.New()
+	defer
+	// Release the request without replacing the original transaction result.
+	//
+	// Example: retain a primary status error when disposal also fails.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "DoWork", "request", data.Recycle())
+	}()
 	data.WriteInterfaceToken("test.IDescriptor")
 
 	reply, err := p.remote.Transact(ctx, binder.FirstCallTransaction, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer
+		// Release the reply without replacing the original transaction result.
+		//
+		// Example: retain a primary status error when disposal also fails.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "DoWork", "reply", reply.Recycle())
+		}()
+	case err == nil:
+		err = errors.New("expected a distinct Binder reply")
+	}
 	if err != nil {
 		return err
 	}
-	defer reply.Recycle()
 
 	return binder.ReadStatus(reply)
 }

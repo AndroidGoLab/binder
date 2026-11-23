@@ -49,17 +49,22 @@ func (ts *ToolSet) handleSleepScreen(
 	// goToSleep(long time, int reason, int flags)
 	// reason=4 (GO_TO_SLEEP_REASON_POWER_BUTTON), flags=0
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "goToSleep", "request", nil)
 	data.WriteInterfaceToken(powerManagerDescriptor)
 	data.WriteInt64(time.Now().UnixMilli())
 	data.WriteInt32(4)
 	data.WriteInt32(0)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "goToSleep", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("goToSleep: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("goToSleep status: %v", err)), nil

@@ -123,11 +123,11 @@ func qcomRGBALayout(b *Buffer) (rgbaLayout, error) {
 	}
 	stride := uint64(uint32(b.Stride)) * 4
 	if stride > math.MaxInt || uint64(b.Height) > uint64(math.MaxInt)/stride {
-		return out, errors.New("Qualcomm buffer dimensions overflow")
+		return out, errors.New("buffer dimensions overflow for Qualcomm")
 	}
 	extent := stride * uint64(b.Height)
 	if extent > uint64(uint32(a[qcomSizeIndex])) {
-		return out, fmt.Errorf("Qualcomm pixel plane exceeds allocation")
+		return out, fmt.Errorf("pixel plane for Qualcomm exceeds allocation")
 	}
 	out = rgbaLayout{fd: int(b.Handle.Fds[0]), stride: int(stride), length: int(extent)}
 	return out, nil
@@ -167,7 +167,7 @@ func copyQcomMappedRGBAInto(b *Buffer, layout rgbaLayout, pixels []byte) (result
 		return fmt.Errorf("stat Qualcomm buffer: %w", err)
 	}
 	if stat.Size < int64(layout.length) {
-		return errors.New("Qualcomm buffer descriptor is too short")
+		return errors.New("buffer descriptor for Qualcomm is too short")
 	}
 	data, err := unix.Mmap(layout.fd, 0, layout.length, unix.PROT_READ|unix.PROT_WRITE, unix.MAP_SHARED)
 	if err != nil {

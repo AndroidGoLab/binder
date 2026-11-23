@@ -185,7 +185,7 @@ func diffBaselineParams(
 
 	// Diff each method in current specs against baseline.
 	var diffCount int
-	for goPkg, ps := range currentSpecs {
+	for _, ps := range currentSpecs {
 		for i := range ps.Interfaces {
 			iface := &ps.Interfaces[i]
 			for j := range iface.Methods {
@@ -197,17 +197,7 @@ func diffBaselineParams(
 				}
 				baselineMethod, ok := baselineMethods[key]
 				if !ok {
-					// Method not in baseline — all params are new.
-					// But we only annotate if the baseline package
-					// existed (i.e., the interface was present).
-					_, baselinePkgExists := baselineSpecs[goPkg]
-					if !baselinePkgExists {
-						continue
-					}
-					// Interface exists in baseline but method doesn't:
-					// the method was added in the new API. We don't
-					// annotate individual params since the whole method
-					// is new (handled by ResolveCode returning an error).
+					// An entirely new method needs no per-parameter version annotations.
 					continue
 				}
 				changed, err := compareVersionParams(baselineMethod.Params, m.Params)

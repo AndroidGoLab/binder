@@ -205,11 +205,12 @@ func GenerateParcelable(
 	}
 
 	// Parcelable interface compliance.
-	if opts.CurrentDef == windowConfigurationIdentity {
+	switch opts.CurrentDef {
+	case windowConfigurationIdentity:
 		f.P("// Verify that WindowConfiguration implements the Android parcel body contract.")
 		f.P("//")
 		f.P("// Example: Configuration can delegate to this shared codec.")
-	} else if opts.CurrentDef == "android.net.Network" {
+	case "android.net.Network":
 		f.P("// Verify that Network implements the Android parcel body contract.")
 		f.P("//")
 		f.P("// Example: a VPN Network array delegates each present element to this codec.")

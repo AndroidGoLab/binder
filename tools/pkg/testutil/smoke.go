@@ -190,7 +190,7 @@ func typeContainsUnmockableInterfaceVisited(t reflect.Type, visited map[reflect.
 				return true
 			}
 		}
-	case reflect.Ptr:
+	case reflect.Pointer:
 		return typeContainsUnmockableInterfaceVisited(t.Elem(), visited)
 	case reflect.Slice, reflect.Array:
 		return typeContainsUnmockableInterfaceVisited(t.Elem(), visited)
@@ -215,7 +215,7 @@ func buildZeroArgs(methodType reflect.Type) []reflect.Value {
 			args[i] = reflect.ValueOf(context.Background())
 		case argType.Implements(iBinderType) || argType == iBinderType:
 			args[i] = reflect.ValueOf(NewMockBinder())
-		case argType.Kind() == reflect.Ptr && argType.Elem().Kind() == reflect.Struct:
+		case argType.Kind() == reflect.Pointer && argType.Elem().Kind() == reflect.Struct:
 			args[i] = reflect.New(argType.Elem())
 		default:
 			args[i] = reflect.Zero(argType)

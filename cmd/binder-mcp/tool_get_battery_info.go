@@ -46,7 +46,7 @@ func handleGetBatteryInfo(
 	logger.Tracef(ctx, "handleGetBatteryInfo")
 	defer func() { logger.Tracef(ctx, "/handleGetBatteryInfo") }()
 
-	result := BatteryInfoResult{}
+	var result BatteryInfoResult
 
 	// Try dumpsys battery first (most reliable on Android).
 	out, err := shellExec("dumpsys battery")

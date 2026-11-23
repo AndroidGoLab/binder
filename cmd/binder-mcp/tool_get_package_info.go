@@ -6,7 +6,9 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -69,17 +71,22 @@ func (ts *ToolSet) handleGetPackageInfo(
 
 	// getPackageInfo(String packageName, long flags, int userId)
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getPackageInfo", "request", nil)
 	data.WriteInterfaceToken(packageManagerDescriptor)
 	data.WriteString16(pkgName)
 	data.WriteInt64(0) // flags
 	data.WriteInt32(0) // userId
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getPackageInfo", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getPackageInfo: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getPackageInfo status: %v", err)), nil
@@ -123,16 +130,35 @@ func parsePackageInfoFromShell(pkgName string) PackageInfoResult {
 		return PackageInfoResult{PackageName: pkgName, Error: fmt.Sprintf("dumpsys: %v", err)}
 	}
 
-	result := PackageInfoResult{PackageName: pkgName}
+	return parsePackageInfoDump(pkgName, out)
+}
 
-	// Parse versionCode and versionName from dumpsys output lines like:
-	//   versionCode=33 minSdk=30 targetSdk=33
-	//   versionName=13.0
-	for _, line := range strings.Split(out, "\n") {
+// parsePackageInfoDump reads version metadata from successful dumpsys output.
+//
+// Example: versionCode=33 minSdk=30 records 33 without consuming the SDK fields.
+func parsePackageInfoDump(
+	pkgName string,
+	output string,
+) PackageInfoResult {
+	result := PackageInfoResult{PackageName: pkgName}
+	for line := range strings.SplitSeq(output, "\n") {
 		trimmed := strings.TrimSpace(line)
 		switch {
 		case strings.HasPrefix(trimmed, "versionCode="):
-			fmt.Sscanf(trimmed, "versionCode=%d", &result.VersionCode)
+			if result.Error != "" {
+				continue
+			}
+			token := strings.TrimPrefix(trimmed, "versionCode=")
+			if end := strings.IndexFunc(token, unicode.IsSpace); end >= 0 {
+				token = token[:end]
+			}
+			code, err := strconv.ParseInt(token, 10, 32)
+			if err != nil {
+				result.VersionCode = 0
+				result.Error = fmt.Sprintf("invalid versionCode: %v", err)
+				continue
+			}
+			result.VersionCode = int32(code)
 		case strings.HasPrefix(trimmed, "versionName="):
 			result.VersionName = trimmed[len("versionName="):]
 		}

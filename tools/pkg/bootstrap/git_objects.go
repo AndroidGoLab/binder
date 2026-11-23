@@ -68,7 +68,7 @@ func OpenGitObjects(
 // Example: a missing owner blob returns an error rather than working-tree bytes.
 func (g *GitObjects) Read(oid string) (_object GitObject, _err error) {
 	defer g.noteReadResult(&_err)
-	if g.closed { return GitObject{}, errors.New("Git object session is closed") }
+	if g.closed { return GitObject{}, errors.New("closed Git object session") }
 	return readGitObject(g.input, g.output, g.format, oid)
 }
 
@@ -104,7 +104,7 @@ func readGitObject(input io.Writer, output *bufio.Reader, format, oid string) (G
 	// hash.Hash.Write never returns an error; streaming avoids copying the payload.
 	_, _ = io.WriteString(digest, object.Kind+" "+strconv.Itoa(len(object.Data))+"\x00")
 	_, _ = digest.Write(object.Data)
-	if hex.EncodeToString(digest.Sum(nil)) != oid { return GitObject{}, errors.New("Git object hash mismatch") }
+	if hex.EncodeToString(digest.Sum(nil)) != oid { return GitObject{}, errors.New("hash mismatch for Git object") }
 	return object, nil
 }
 
@@ -113,7 +113,7 @@ func readGitObject(input io.Writer, output *bufio.Reader, format, oid string) (G
 //
 // Example: defer Close immediately after opening an object session.
 func (g *GitObjects) Close() error {
-	if g.closed { return errors.New("Git object session already closed") }
+	if g.closed { return errors.New("already closed Git object session") }
 	g.closed = true
 	closeErr := g.input.Close()
 	var killErr error

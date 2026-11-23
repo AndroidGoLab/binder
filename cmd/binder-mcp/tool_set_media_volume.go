@@ -67,7 +67,7 @@ func (ts *ToolSet) handleSetMediaVolume(
 
 	// setStreamVolume(int streamType, int index, int flags, String callingPackage)
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "setStreamVolume", "request", nil)
 	data.WriteInterfaceToken(audioServiceDescriptor)
 	data.WriteInt32(stream)
 	data.WriteInt32(volume)
@@ -75,10 +75,15 @@ func (ts *ToolSet) handleSetMediaVolume(
 	data.WriteString16("com.android.shell")
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "setStreamVolume", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("setStreamVolume: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("setStreamVolume status: %v", err)), nil

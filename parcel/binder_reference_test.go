@@ -52,7 +52,9 @@ func TestBinderReferenceVersionedStability(t *testing.T) {
 			p.SetPosition(0)
 			_, err = p.ReadBinderReference()
 			require.Error(t, err)
-			p.Recycle()
+			if err := p.Recycle(); err != nil {
+				t.Errorf("recycling binder reference parcel: %v", err)
+			}
 		}
 	}
 }

@@ -220,7 +220,15 @@ func TestUsecase76_CustomBinderService_BridgeOnTransaction(t *testing.T) {
 	// Ping via raw parcel.
 	{
 		data := parcel.New()
-		defer data.Recycle()
+		defer
+		// Release the test-owned parcel without hiding an earlier failure.
+		//
+		// Example: still report close failure after a failed wire assertion.
+		func() {
+			if err := data.Recycle(); err != nil {
+				t.Errorf("recycling ping request parcel: %v", err)
+			}
+		}()
 		data.WriteInterfaceToken(bridgeDescriptor)
 		data.WriteString16("test-ping")
 
@@ -242,7 +250,15 @@ func TestUsecase77_AIDLBridge_InProcessStub(t *testing.T) {
 
 	// Build ping parcel.
 	data := parcel.New()
-	defer data.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := data.Recycle(); err != nil {
+			t.Errorf("recycling ping request parcel: %v", err)
+		}
+	}()
 	data.WriteInterfaceToken(bridgeDescriptor)
 
 	// Verify the interface token round-trips correctly.
@@ -253,7 +269,15 @@ func TestUsecase77_AIDLBridge_InProcessStub(t *testing.T) {
 
 	// Build echo parcel.
 	echoData := parcel.New()
-	defer echoData.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := echoData.Recycle(); err != nil {
+			t.Errorf("recycling echo request parcel: %v", err)
+		}
+	}()
 	echoData.WriteInterfaceToken(bridgeDescriptor)
 	echoData.WriteString16("hello bridge")
 

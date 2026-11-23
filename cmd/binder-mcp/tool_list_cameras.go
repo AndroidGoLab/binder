@@ -58,15 +58,20 @@ func (ts *ToolSet) handleListCameras(
 
 	// getNumberOfCameras(int type) -- type=0 for CAMERA_TYPE_BACKWARD_COMPATIBLE
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getNumberOfCameras", "request", nil)
 	data.WriteInterfaceToken(cameraServiceDescriptor)
 	data.WriteInt32(0)
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getNumberOfCameras", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getNumberOfCameras: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getNumberOfCameras status: %v", err)), nil

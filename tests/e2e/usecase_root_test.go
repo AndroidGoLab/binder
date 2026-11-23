@@ -94,6 +94,27 @@ func TestUseCase22_SetTorchMode_Root(t *testing.T) {
 	t.Log("Torch OFF")
 }
 
+// torchClientToken is the client Binder token used by the root-only torch test.
+//
+// Example: pass a locally registered callback handle to SetTorchMode.
+type torchClientToken struct{}
+
+// Descriptor identifies the torch client to Binder.
+//
+// Example: register the torch client with the test transport.
+func (t *torchClientToken) Descriptor() string { return "torch.client" }
+
+// OnTransaction supplies the empty response for this token-only receiver.
+//
+// Example: acknowledge a transaction without changing the camera service state.
+func (t *torchClientToken) OnTransaction(
+	_ context.Context,
+	_ binder.TransactionCode,
+	_ *parcel.Parcel,
+) (*parcel.Parcel, error) {
+	return parcel.New(), nil
+}
+
 // ---------------------------------------------------------------------------
 // #23: GetCameraCharacteristics (HAL ServiceSpecific error as shell)
 // ---------------------------------------------------------------------------
@@ -378,6 +399,5 @@ func TestUseCase38_DnsConfig_NetdCreateDestroyOemNetwork_Root(t *testing.T) {
 
 // Ensure imports are used.
 var (
-	_ = parcel.New
 	_ = content.ComponentName{}
 )

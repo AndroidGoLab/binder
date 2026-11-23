@@ -167,11 +167,27 @@ func TestDisplayAreaVanishedConfigurationWire(t *testing.T) {
 func TestConfigurationRequiresLocaleList(t *testing.T) {
 	t.Parallel()
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := p.Recycle(); err != nil {
+			t.Errorf("recycling configuration parcel: %v", err)
+		}
+	}()
 	var cfg res.Configuration
 	require.NoError(t, cfg.MarshalParcel(t.Context(), p))
 	split := parcel.New()
-	defer split.Recycle()
+	defer
+	// Release the test-owned parcel without hiding an earlier failure.
+	//
+	// Example: still report close failure after a failed wire assertion.
+	func() {
+		if err := split.Recycle(); err != nil {
+			t.Errorf("recycling split configuration parcel: %v", err)
+		}
+	}()
 	var splitCfg restypes.Configuration
 	require.NoError(t, splitCfg.MarshalParcel(t.Context(), split))
 	require.Equal(t, p.Data(), split.Data())

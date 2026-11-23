@@ -58,15 +58,20 @@ func (ts *ToolSet) handleGetDisplaySize(
 
 	// getInitialDisplaySize(int displayId, out Point size)
 	data := parcel.New()
-	defer data.Recycle()
+	defer recycleToolParcel(ctx, data, "getInitialDisplaySize", "request", nil)
 	data.WriteInterfaceToken(windowManagerDescriptor)
 	data.WriteInt32(0) // default display
 
 	reply, err := svc.Transact(ctx, code, 0, data)
+	switch {
+	case reply != nil && reply != data:
+		defer recycleToolParcel(ctx, reply, "getInitialDisplaySize", "reply", nil)
+	case err == nil:
+		err = errMissingToolReply
+	}
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getInitialDisplaySize: %v", err)), nil
 	}
-	defer reply.Recycle()
 
 	if err := binder.ReadStatus(reply); err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getInitialDisplaySize status: %v", err)), nil

@@ -100,8 +100,8 @@ func (t TypeRef) equalOccurrenceShape(other TypeRef) bool {
 //
 // Example: an unresolved generic argument cannot imply a type change.
 func (t TypeRef) validateIdentity() error {
-	switch {
-	case t.Binding == nil:
+	switch t.Binding {
+	case nil:
 		if parser.BuiltinTypeIdentity(t.Name) == "" {
 			return fmt.Errorf("type %q has no established identity; regenerate the spec from AIDL", t.Name)
 		}
