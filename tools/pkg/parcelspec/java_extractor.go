@@ -9,13 +9,21 @@ import (
 	"github.com/AndroidGoLab/binder/tools/pkg/javaparser"
 )
 
-// JavaExtractor reuses an ANTLR lexer/parser across multiple files.
-// The DFA cache built by the ATN simulator persists across calls,
-// dramatically reducing allocation and GC pressure.
+const (
+	// javaPredictionEpochSize is the number of extraction calls served by one cache pair.
+	//
+	// Example: parsing file 201 begins the second epoch.
+	javaPredictionEpochSize = 200
+)
+
+// JavaExtractor reuses an ANTLR lexer and parser with private prediction caches.
+//
+// Example: after 200 files, the next extraction starts with fresh prediction caches.
 type JavaExtractor struct {
-	lexer  *javaparser.JavaLexer
-	stream *antlr.CommonTokenStream
-	parser *javaparser.JavaParser
+	lexer        *javaparser.JavaLexer
+	stream       *antlr.CommonTokenStream
+	parser       *javaparser.JavaParser
+	filesInEpoch int
 }
 
 // NewJavaExtractor creates a reusable extractor.
@@ -27,11 +35,35 @@ func NewJavaExtractor() *JavaExtractor {
 	parser := javaparser.NewJavaParser(stream)
 	parser.RemoveErrorListeners()
 
-	return &JavaExtractor{
+	e := &JavaExtractor{
 		lexer:  lexer,
 		stream: stream,
 		parser: parser,
 	}
+	e.resetPredictionCaches()
+	return e
+}
+
+// resetPredictionCaches replaces both interpreters while retaining the grammar ATNs.
+//
+// Example: parser DFA states from one epoch are not consulted in the next.
+func (e *JavaExtractor) resetPredictionCaches() {
+	lexerATN := e.lexer.GetATN()
+	parserATN := e.parser.GetATN()
+	e.lexer.Interpreter = antlr.NewLexerATNSimulator(e.lexer, lexerATN, newPredictionDFAs(lexerATN), antlr.NewPredictionContextCache())
+	e.parser.Interpreter = antlr.NewParserATNSimulator(e.parser, parserATN, newPredictionDFAs(parserATN), antlr.NewPredictionContextCache())
+	e.filesInEpoch = 0
+}
+
+// newPredictionDFAs allocates one private DFA for each ATN decision.
+//
+// Example: extractors share grammar decisions but not learned transitions.
+func newPredictionDFAs(atn *antlr.ATN) []*antlr.DFA {
+	dfas := make([]*antlr.DFA, len(atn.DecisionToState))
+	for i, state := range atn.DecisionToState {
+		dfas[i] = antlr.NewDFA(state, i)
+	}
+	return dfas
 }
 
 // JavaLayout is an extracted layout together with source evidence of omissions.
@@ -58,6 +90,10 @@ func (e *JavaExtractor) ExtractSpecs(javaSrc string) []ParcelableSpec {
 //
 // Example: a delegated write can be flagged without changing the projected YAML.
 func (e *JavaExtractor) ExtractSpecsWithNotes(javaSrc string) []JavaLayout {
+	if e.filesInEpoch == javaPredictionEpochSize {
+		e.resetPredictionCaches()
+	}
+	e.filesInEpoch++
 	input := antlr.NewInputStream(javaSrc)
 	e.lexer.SetInputStream(input)
 	e.stream.SetTokenSource(e.lexer)

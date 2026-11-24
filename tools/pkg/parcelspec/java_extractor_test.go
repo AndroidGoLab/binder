@@ -4,8 +4,79 @@ import (
 	"os"
 	"testing"
 
+	"github.com/AndroidGoLab/binder/tools/pkg/javaparser"
+	"github.com/antlr4-go/antlr/v4"
 	"github.com/stretchr/testify/require"
 )
+
+// TestJavaExtractorPredictionEpoch checks cache ownership and the production boundary.
+//
+// Example: call 200 still shares call 1's caches even when some files have no layout.
+func TestJavaExtractorPredictionEpoch(t *testing.T) {
+	t.Parallel()
+	e, fresh := NewJavaExtractor(), NewJavaExtractor()
+	globalLexer := javaparser.NewJavaLexer(antlr.NewInputStream(""))
+	globalParser := javaparser.NewJavaParser(antlr.NewCommonTokenStream(globalLexer, antlr.TokenDefaultChannel))
+	lexer, parser := e.lexer.Interpreter, e.parser.Interpreter
+	requirePrivatePredictionState(t, lexer, globalLexer.Interpreter)
+	requirePrivatePredictionState(t, parser, globalParser.Interpreter)
+	requirePrivatePredictionState(t, lexer, fresh.lexer.Interpreter)
+	requirePrivatePredictionState(t, parser, fresh.parser.Interpreter)
+	require.NotSame(t, lexer.SharedContextCache(), parser.SharedContextCache())
+
+	// witness contains both a projected field and an unsupported side effect.
+	//
+	// Example: helper calls produce a note without deleting the int field.
+	const witness = `package fixture; class Item {
+	int value;
+	void writeToParcel(Parcel dest, int flags) { dest.writeInt(value); helper(dest); }
+}`
+	want := fresh.ExtractSpecsWithNotes(witness)
+	require.Len(t, want, 1)
+	require.Len(t, want[0].Fields, 1)
+	require.NotEmpty(t, want[0].Notes)
+	for i := 1; i <= 200; i++ {
+		switch i % 3 {
+		case 0:
+			e.ExtractSpecsWithNotes("class Broken {")
+		case 1:
+			require.Equal(t, want, e.ExtractSpecsWithNotes(witness))
+		case 2:
+			require.Empty(t, e.ExtractSpecsWithNotes(""))
+		}
+		require.Same(t, lexer, e.lexer.Interpreter, "call %d", i)
+		require.Same(t, parser, e.parser.Interpreter, "call %d", i)
+	}
+	require.Equal(t, want, e.ExtractSpecsWithNotes(witness))
+	nextLexer, nextParser := e.lexer.Interpreter, e.parser.Interpreter
+	requirePrivatePredictionState(t, nextLexer, lexer)
+	requirePrivatePredictionState(t, nextParser, parser)
+	requirePrivatePredictionState(t, nextLexer, globalLexer.Interpreter)
+	requirePrivatePredictionState(t, nextParser, globalParser.Interpreter)
+	requirePrivatePredictionState(t, nextLexer, fresh.lexer.Interpreter)
+	requirePrivatePredictionState(t, nextParser, fresh.parser.Interpreter)
+	require.NotSame(t, nextLexer.SharedContextCache(), nextParser.SharedContextCache())
+}
+
+// requirePrivatePredictionState checks that simulators own every mutable cache.
+//
+// Example: two epochs may share the grammar ATN but no decision DFA.
+func requirePrivatePredictionState(
+	t *testing.T,
+	current, previous antlr.IATNSimulator,
+) {
+	t.Helper()
+	require.Same(t, previous.ATN(), current.ATN())
+	require.NotNil(t, current.SharedContextCache())
+	require.NotSame(t, previous.SharedContextCache(), current.SharedContextCache())
+	old, next := previous.DecisionToDFA(), current.DecisionToDFA()
+	require.NotEmpty(t, old)
+	require.Len(t, next, len(old))
+	for i, dfa := range next {
+		require.NotNil(t, dfa)
+		require.NotSame(t, old[i], dfa, "decision %d", i)
+	}
+}
 
 // TestExtractSpecsWithNotes ties diagnostics to the layout that produced them.
 //
