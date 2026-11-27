@@ -1,11 +1,9 @@
 package binder
 
 import (
+	"bytes"
 	"context"
-	"errors"
 	"fmt"
-	"io"
-	"os"
 
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,52 +21,28 @@ func Dump(
 	b IBinder,
 	args []string,
 ) (_ []byte, _err error) {
-	r, w, err := os.Pipe()
+	var out bytes.Buffer
+	pipe, err := NewOutputPipe(ctx, &out)
 	if err != nil {
-		return nil, fmt.Errorf("dump: pipe: %w", err)
+		return nil, fmt.Errorf("dump: %w", err)
 	}
-	defer r.Close()
-
-	// Read concurrently: the service writes during the transaction and
-	// would block on a full pipe otherwise.
-	type result struct {
-		data []byte
-		err  error
-	}
-	done := make(chan result, 1)
-	go func() {
-		data, err := io.ReadAll(r)
-		done <- result{data, err}
-	}()
+	defer pipe.Close()
 
 	data := parcel.New()
 	defer func() { ReportParcelRecycleError(ctx, &_err, "dump", "request", data.Recycle()) }()
-	data.WriteFileDescriptor(int32(w.Fd()))
-	data.WriteInt32(int32(len(args)))
-	for _, arg := range args {
-		data.WriteString16(arg)
-	}
-	reply, txErr := b.Transact(ctx, DumpTransaction, 0, data)
+	data.WriteFileDescriptor(pipe.FD())
+	// A nil list would encode as -1 (null); services expect an empty array.
+	data.WriteStringList(append([]string{}, args...))
+	reply, err := b.Transact(ctx, DumpTransaction, 0, data)
 	if reply != nil && reply != data {
 		defer func() { ReportParcelRecycleError(ctx, &_err, "dump", "reply", reply.Recycle()) }()
 	}
-	// The service received its own copy; ours must go for EOF to arrive.
-	closeErr := w.Close()
-	if txErr != nil || closeErr != nil {
-		r.Close()
-		<-done
-		return nil, fmt.Errorf("dump: %w", errors.Join(txErr, closeErr))
+	if err != nil {
+		return nil, fmt.Errorf("dump: %w", err)
 	}
 
-	select {
-	case res := <-done:
-		if res.err != nil {
-			return nil, fmt.Errorf("dump: read: %w", res.err)
-		}
-		return res.data, nil
-	case <-ctx.Done():
-		r.Close()
-		<-done
-		return nil, fmt.Errorf("dump: %w", ctx.Err())
+	if err := pipe.Wait(ctx); err != nil {
+		return nil, fmt.Errorf("dump: %w", err)
 	}
+	return out.Bytes(), nil
 }

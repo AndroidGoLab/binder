@@ -148,6 +148,11 @@ func (d *Daemon) handleConnection(
 			}
 			continue
 		}
+		if length == processRequestMarker {
+			// A process session owns the rest of the connection.
+			d.serveProcess(ctx, conn)
+			return
+		}
 		if length == wireFeatureQueryMarker {
 			if first {
 				logger.Debugf(ctx, "wire feature query before capability negotiation")

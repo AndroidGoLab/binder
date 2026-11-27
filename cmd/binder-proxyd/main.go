@@ -21,7 +21,7 @@ import (
 )
 
 func main() {
-	listenAddr := flag.String("listen", ":7100", "TCP address to listen on")
+	listenAddr := flag.String("listen", ":7100", "TCP address to listen on; an empty host (the default) or 0.0.0.0 listens on all interfaces, 127.0.0.1 on loopback only")
 	flag.Parse()
 
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)

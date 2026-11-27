@@ -30,6 +30,7 @@ func newServiceCmd() *cobra.Command {
 	cmd.AddCommand(newServiceTransactCmd())
 	cmd.AddCommand(newServiceMethodsCmd())
 	cmd.AddCommand(newServiceResolveCmd())
+	cmd.AddCommand(newServiceShellCommandCmd())
 
 	return cmd
 }

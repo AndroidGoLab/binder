@@ -111,6 +111,7 @@ and invoking Android Binder services using AIDL-generated Go bindings.`,
 	cmd.AddCommand(newServiceCmd())
 	cmd.AddCommand(newAIDLCmd())
 	cmd.AddCommand(newCameraCmd())
+	cmd.AddCommand(newRemoteCmd())
 
 	return cmd
 }
