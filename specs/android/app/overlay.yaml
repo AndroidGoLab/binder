@@ -1,1 +1,5 @@
-parcelables: []
+parcelables:
+    # Java writeToParcel without a size header; hand-written codec in
+    # native_impls/android/app/types/appopsmanagerpackageops.go.
+    - name: AppOpsManager.PackageOps
+      native_parcelable: true
